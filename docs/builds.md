@@ -55,6 +55,7 @@ The plain summary for a reader is in `CHANGELOG.md`.
 
 | Build | Day | Commit | What it is | Save | On the itch page |
 |---|---|---|---|---|---|
+| 134 | 30 Nov 2026 | `COMMIT134` | A fault since build 89: the itch.io package left out all 94 of his weapon drawings (the hammer, tooth, clapper, bow, thorns, and each on his back), so every weapon was swung with the sword's. The package now takes them by name; a check guards it | no | yes (now) |
 | 133 | 28 Nov 2026 | `153c435` | Phase 19, build 3: the Deep's five pieces, made in code, and its air made as it plays; under the water all the music muffled; at the Source the tune whole | no | yes (now) |
 | 132 | 28 Nov 2026 | `4405c72` | Phase 19, build 2, the pilot: the Scriptorium as the Cloister's piece through a wall, with a harpsichord figure that starts over before its end; the other way (made whole in code) in Listen | no | yes (now) |
 | 131 | 28 Nov 2026 | `d5e4577` | Phase 19, build 1: no section silent (every wing and far end its region's piece and ambience, as a stand-in; the Eye and the Shard's room nearly silent on purpose); the Auger's made piece; Options, Listen | no | yes (now) |
@@ -149,6 +150,42 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 134: every weapon's drawings in the game
+
+*A fault you found (30 Nov: "the new weapon frames and animations aren't in the game"). Pictures:
+`docs/weapons-shipped-build134.png` (from the package itself: the hammer, the clapper, the tooth, the bow, the thorns).*
+
+**What was wrong.** The game is uploaded to itch.io as a package (`tools/build-itch.mjs`, using
+`tools/build-side-artifact.mjs`). To keep it small, the package does not take all of his drawings, only a list of the
+ones the game uses. That list was written at build 49, before any weapon was drawn, and never grew. From build 89 on,
+each weapon was given a whole set of drawings (the hammer's `hm_`, the tooth's `tt_`, the clapper's `cl_`, the bow's
+`bw_`, the thorns' `th_`, and `bk_` for him carrying each on his back): 94 in all, and none of them was in the package.
+The game, not finding a weapon's drawing, falls back to the sword's, and says nothing. So on itch.io, since build 89,
+he swung the hammer, the bow and the rest with the sword's drawings.
+
+**Why it was not seen.** Every check I make in the browser opens the game from the project's folder, where every
+drawing is. Nothing opened the package.
+
+**For the player**
+
+- **Each weapon is drawn as it was made:** the hammer two-handed and slow, the clapper, the tooth, the bow, the thorns;
+  and the one not in hand on his back.
+- **To try:** pick up any weapon past the sword, swap to it (R, or the swap button), swing it, roll, crouch.
+
+**What changed**
+
+- **The package takes every weapon's drawings by name:** each weapon's prefix is read from the weapons themselves
+  (`motor.js`), so a weapon added later is shipped with it. 109 of his drawings are shipped now, where there were 37.
+  The package is 23.8 MB.
+- **A new check (`tests/side-ship.test.mjs`) builds the package** and fails if any weapon's drawing, or any drawing the
+  code names, is not in it, or a picture it names is missing.
+- **Every level opened from the package** in the test browser: no file missing, no errors. And with each of the five
+  weapons in hand, every one of its drawings came from the package.
+
+- **Save: not moved.**
+- **Checked:** the three new checks; every file of the game compiles. The game's own code is unchanged but for its
+  build number.
 
 ### Build 133: the Deep has music of its own
 

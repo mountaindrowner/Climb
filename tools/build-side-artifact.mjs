@@ -24,6 +24,12 @@ const files = [...seen, 'vendor/three/three.min.js', 'vendor/three/GLTFLoader.js
 // the art the game loads now: the 16-pixel cast (with the normal maps that light it by its shape), the warrior's strips
 // that are drawn (not every one he has), the bosses in pieces, the combo's effects, the far paintings, the palette
 const HERO = ['stand', 'idle', 'run', 'jump', 'fall', 'hurt', 'plunge', 'plunge_fall', 'plunge_land', 'fall_back', 'fall_dive', 'block', 'roll2_px', 'flip_px', 'land_px', 'climb_own', 'climb_hang2', 'climb_px', 'atk_slam_v3', 'atk_slam_px', 'atk_spin_px', 'atk_rise_px', 'atk_dash_px', 'getup', 'atk_spade', 'spade_idle', 'air', 'crouch', 'crouch_walk', 'spade_run', 'spade_air', 'spade_crouch', 'spade_crouch_walk', 'atk_spade1', 'atk_spade2', 'spade_plunge', 'receive'];
+// (build 134) and every drawing of his with a weapon: its own set by its prefix (motor.js, each weapon's `pre`: the
+// hammer's hm_, the tooth's tt_, ...) and him carrying it on his back (bk_). Until build 134 the list above was all that
+// was shipped, written before the weapons were drawn: on itch.io he swung every weapon with the sword's drawings
+const PRES = [...readFileSync(join(root, 'src/side/motor.js'), 'utf8').matchAll(/pre: '([a-z]+_)'/g)].map(m => m[1]).concat('bk_');
+const ALLHERO = Object.keys(JSON.parse(readFileSync(join(root, 'assets/side/mask_tall_c/sprite.json'), 'utf8')).anims);
+HERO.push(...ALLHERO.filter(k => !HERO.includes(k) && PRES.some(p => k.startsWith(p))));
 const SIDE = new RegExp('^assets/side/(px_(?!hat/|hood/|knight/|mask/|spitter/)[a-z_0-9]+/.*\\.(png|json)|mask_tall_c/(sprite\\.json|(' + HERO.join('|') + ')(_n)?\\.png)|colossus/(fist|forearm|upperarm)(_armor)?16(_n)?\\.png|warden/\\w+16(_n)?\\.png|(toll|wyrm|thunderhead|mother|fallen)/\\w+\\.(png|json)|vfx/cut\\d/(fx\\.json|pack/(front|behind)\\.png)|bg/(far|cloister|spires|tempest|gardens|firmament|workings)\\.png|palette\\.json)$');
 const AUDIO = /^assets\/audio\/(manifest\.json|music\/\w+\.mp3|sfx\/\w+\.wav)$/;   // the recorded score and sounds
 (function add(dir){ if (!existsSync(join(root, dir))) return; for (const n of readdirSync(join(root, dir))){ const p = join(dir, n); if (statSync(join(root, p)).isDirectory()) add(p); else if (SIDE.test(p) || AUDIO.test(p)) files.push(p); } })('assets');
