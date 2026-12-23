@@ -35,7 +35,66 @@ changes when it falls; what it leaves; its Annals line; a hint; its art; and how
 | The Great Shaft | **The Hoistman** | the drop, half-way (`drop`) | The only way to him is in the kibble he hauls, and he lets it fall | A drawing; the kibble in code |
 | The Hollow | **The Shot-firer** | the circles (`circles`) | His charges go off at the end of a burning fuse: cut it, or be down in a rut | A drawing |
 
-Ten of the eleven are in rooms that are there now. Only the Night-Lantern needs a room cut for it.
+*(As first written. Each now has an arena of its own: the next section.)*
+
+## Each its own arena (23 Dec 2026)
+
+Your words: "each mini boss should have its own space, its own arena, area specific... really interesting qualities to
+it. The boss of every area has its own big interesting mechanics. A mini boss is something smaller, more basic, more
+simple. But still complex."
+
+The first sheet put ten of the eleven into rooms that were there already. **That is changed: each has an arena built for
+it,** cut into rock (or sky) that holds nothing now, beside the room it was going to be in. Only the Spires' is a room
+rebuilt, because the bridge is the fight. Where this and the entries below disagree, this is right.
+
+**What each is held to**
+
+- **One screen to four, and nothing else in it.** No creature, no shortcut through it: the room is the fight.
+- **Made of its area, for that fight.** Take the arena away and the fight does not work.
+- **Its own direction:** which way the fight runs. No two next to each other in the climb run the same way.
+- **Three parts, no more:** the one idea; the thing in the room that he can use against it; and one turn at half. A
+  keeper has a whole region's rule, an entrance and its phases. This is what makes these smaller.
+- **Just off the way up,** its door on the way and what is behind it seen from there. He can go by. (The Roped are the
+  one that cannot be gone by: they are on the bridge.)
+
+| | Arena | Where it is cut | Size | The fight runs | What in the room he can use | The turn, at half |
+|---|---|---|---|---|---|---|
+| **The Hauler** (Roots) | **The Draw-house:** a long low vault where the Well's water was drawn, its floor sloping down to a channel in the middle, a draw-hatch at each end | East of the well's foot, under the Ossuary | 2 x 1 | **Along,** back and forth | **The slope.** Turned downhill, his buckets carry him twice as far, and his back is open twice as long. Uphill, hardly at all | The buckets are slopped out: he is quick, and goes to a hatch to draw. **Strike the hatch's lid shut** and he has to cross the room to the other |
+| **The Precentor** (Cloister) | **The Chapter-house:** the hall the house met in, stone benches in tiers up both sides, his desk at the far end | Past the belfry, east | 2 x 1 | **Round:** his four walk down one side and up the other | **The benches.** High ground, out of the maces' reach for one beat. Then that beat breaks the bench | He stops keeping the bell's time: he lifts the staff and **holds** it |
+| **The Roped** (Spires) | **The rope bridge, rebuilt:** three spans and two gaps over the drop, and the pass's wind | The bridge itself | 1 x 1, and the sky over it | **Outward,** to the edges | **The gust.** It comes down the pass with a warning (the snow lies flat first). With it, a blow carries a man over; against it, nothing does | They spread out and draw the rope **taut** between them, at his knees |
+| **The Weathercock** (Tempest) | **The Vane deck:** a railed platform on the tops of four masts, open to the storm, the vane on its spindle in the middle | East of the crossing | 2 x 1 | **About the middle** | **The chains** on the four masts. Struck, one swings, and the vane turns to it. A mast the bolt has hit stays live a while | A second bolt, **behind it,** where its tail points |
+| **The Topiary** (Gardens) | **The walled garden:** clipped yews in rows (an urn, a bird, a chair, a bishop) between brick walls with walks along their tops | West of the sundial's hall | 2 x 2 | **Up and down:** large, it has the floor and he has the walls; small, it is in under the hedges | **The yews.** It grows **by eating them.** Cut one down first and there is less for it to grow from | Its frame is bent: it eats twice as fast, and takes the big ones first |
+| **The Shot-firer** (Hollow) | **The powder-room:** a round cut chamber, ruts deep enough to crouch in, three timber props holding its roof | The west end of the circles, under the roof's foot | 1 x 1 | **Down,** under the blast | **The props.** A charge that goes off beside one brings down that third of the roof: on him, if he is under it | **Two fuses** at once, one each way |
+| **The Hoistman** (Great Shaft) | **The winding-shaft:** a shaft of its own beside the drop, its wheel at the top, his stage under the wheel, the kibble on its rope down the middle | East of the drop | 1 x 2 | **Up** | **The kibble:** the only way to him, and it can be cut loose under him when he leans out over it | He **swings** it from wall to wall as it comes up |
+| **The Geode** (Vein) | **The ring:** galleries in two loops, one inside the other, a lamp at each of six joinings | East of the knot | 2 x 2 | **Away:** it runs | **The lamps.** It will not pass a lit one. Built so that six lamps lit always leave it one gallery (this answers doubt 13) | Its rind splits: it can go **through** one lamp's light, once, and the lamp goes out |
+| **The Lid** (Flooded Levels) | **The great dome:** one wide dome of trapped air over deep water, a ledge at each side, drowned lamps on the bottom | Over the pockets | 2 x 1 | **Under, then over** | **The lamps on the bottom.** Struck, one flares, and it draws back from the light: that is where he can come up | It **lets go** and sinks: now the water is its, and the air is his |
+| **The Shift-boss** (Workings) | **The shunting yard:** two tracks one over the other, a ramp between, two sets of points, a spur with buffers, a pit | Under the long level's east end, the level made one column wider | 2 x 1 | **On rails** | **The points.** He goes where they send him: into the buffers, or the pit | He **throws the points himself** as he passes. The lever moves first |
+| **The Night-Lantern** (Firmament) | **The dark room:** the astronomers' dome, a stair of ledges round its inside | West of the gnomon | 2 x 2 (it was 1 x 2) | **With the turn** | **The dark place** where the stopped star is, and the lamp's little door, which faces it | The globe is let down and **turns the other way** |
+
+*Sketched to scale, each miniboss and the hero stood in it: `docs/phase21-art/the-arenas.png` (a plan of the space, not
+how it will be painted). The drawings, beside the hero: `docs/phase21-art/the-drawings.png`. Neither is in the game.*
+
+**The drawings, as made**
+
+- **Picked** (`docs/phase21-art/picks/`; every take is beside them, with its PixelLab id to make the moves from): the
+  Hauler, bowed under a beam grown into his shoulders; the Precentor, a cracked bell on two thin legs; the Roped, one
+  climber in ice, used for all three; the Shot-firer; the Hoistman, wound with his own rope; the Shift-boss, a speaking
+  horn for a head and the shift's lamp hung from it; the Lid; and the Topiary at its four sizes.
+- **Turned down by the standing rules:** two Precentors and two Hoistmen that were plain men in coats; six hounds turned
+  at an angle; three Lids that came out as fish.
+- **Made in code and not drawn yet:** the Weathercock, the Geode, the Night-Lantern; the Precentor's staff, the Hauler's
+  buckets, the Topiary's shears (its drawings have teeth), the cart, the kibble, the ropes and the fuses.
+- **The weakest is the Lid:** a skin with arms, but stiff. It gets its life from its arms moving, or it is drawn again.
+
+**What that changes below**
+
+- **The stories, their one ideas, what they leave and what each changes in its level when it falls:** as written.
+- **"Where", and how each is first seen:** from the door of its arena. The Shift-boss is still heard from the long level.
+- **The Hoistman and the drop:** the drop itself stays empty, "the quietest place" (doubt 4). His shaft beside it, once
+  he has fallen, is the lift.
+- **The ropeway** keeps its way across at every point of the fight: a fall is still the shelf under it, not a death.
+- **The Hauler's hint said how to beat him** ("Watch the buckets, not the man"). A hint is never a giveaway (0.27). It
+  is now: *Someone still carries water under the well. I hear the buckets before I see him.*
 
 ## What all eleven share
 
@@ -130,8 +189,8 @@ The Hauler stays at the well, as proposed.
   stair from the grotto's spring, not a climb of shelves.
 - **What he leaves.** *The Hauler's Pad* (the pad under the yoke). **Hits do not knock you back.**
 - **Annals.** *The last of the Well's keepers. Nobody told him he could put the water down.*
-- **The hint.** Corwen, in the chamber: *Someone still carries water at the well's foot. Watch the buckets, not the
-  man.*
+- **The hint.** Corwen, in the chamber: *Someone still carries water under the well. I hear the buckets before I see
+  him.*
 - **Art.** One drawing, standing and walking, about $0.07; his swing and his drawing at the hatch made from it. The
   yoke, the buckets and the water in code, so they can swing.
 - **Checked.** In the real game: standing in the middle of the arc costs a heart, standing past its end costs none;

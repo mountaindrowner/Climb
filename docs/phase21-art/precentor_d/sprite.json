@@ -1,0 +1,15 @@
+{
+ "name": "precentor_d",
+ "ppu": 16,
+ "anims": {
+  "stand": {
+   "frames": 1,
+   "w": 64,
+   "h": 64,
+   "foot": 62,
+   "cx": 31.0,
+   "footLast": 62,
+   "cxLast": 31.0
+  }
+ }
+}

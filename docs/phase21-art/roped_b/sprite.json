@@ -1,0 +1,15 @@
+{
+ "name": "roped_b",
+ "ppu": 16,
+ "anims": {
+  "stand": {
+   "frames": 1,
+   "w": 64,
+   "h": 64,
+   "foot": 63,
+   "cx": 30.0,
+   "footLast": 63,
+   "cxLast": 30.0
+  }
+ }
+}

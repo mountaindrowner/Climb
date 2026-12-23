@@ -1,0 +1,15 @@
+{
+ "name": "topiary4_b",
+ "ppu": 16,
+ "anims": {
+  "stand": {
+   "frames": 1,
+   "w": 128,
+   "h": 128,
+   "foot": 123,
+   "cx": 64.5,
+   "footLast": 123,
+   "cxLast": 64.5
+  }
+ }
+}
