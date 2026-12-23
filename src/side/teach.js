@@ -127,6 +127,7 @@ export const ICONS = {
   tally: ['', '.kkkkkkkkkkkkk', '.kWWWWWWWWWWWk', '.kWcWcWcWcWWWk', '.kWcWcWcWcWWWk', '.kWcWcWcWcWWWk', '.kuuuuuuuuuuuk', '.kkkkkkkkkkkkk'],
   felt: ['', '.....kkkkkk', '....kllllllk', '...klpllllllk', '...kllllllllk', '...kkkkkkkkkk', '...kWuWuWuWuk', '...kllllllllk', '...kllllllmmk', '....kllllmmk', '.....kkkkkk'],
   pad: ['', '', '....kkkkkkk', '..kkuuuuuuukk', '.kuuyuuyuuyuuk', '.kuWuuWuuWuuWk', 'kuuuuuuuuuuuuuk', 'kWuWuuWuuWuuWuWk', 'kWWkkkkkkkkkkWWk', '.kpk........kpk', '.klk........klk', '..k..........k'],
+  pipe: ['', '.............kk', '............kyk', '...........kuYk', '..........kuyk', '.........kukk', '........kuyk', '......kkkyk', '.....kyuyk', '....kWYyk', '....kWWk', '.....kk'],
   turnstone: ['', '', '....kkkkkkkk', '...kpppppllk', '..kpplllllmmk', '..kplkklkklmk', '..klllllllmmk', '...kmmmmmmmk', '....kkkkkkk'],
   flint: ['', '', '......kkkk', '....kkllllk', '...kllpllmk', '..kllllmmmk..Y', '..klmmmmmk..yY', '...kkmmkk..oy', '.....kk...o'],
   stillair: ['', '', '.....kkkkkk', '...kkWWWWWWkk', '..kWWWppppWWWk', '..kWWp....pWWk', '..kWWp....pWWk', '..kWWWppppWWWk', '...kkWWWWWWkk', '.....kkkkkk'],

@@ -481,7 +481,7 @@ export const weaponOf = P => ARMS[P.weapon] || BLADE;
 // the tooth's dive has met something: he is thrown back up, with his second jump and his dash to use again
 export function pogo(P){ P.dive = null; P.atk = null; P.plant = 0; P.vy = launchSpeed(POGO.height, MV.launch.ground); P.launch = MV.launch.ground; P.jumpT = 0; P.grounded = false; P.bounce = true; P.flip = 0; P.airTop = P.y; P.airJumps = FEEL.doubleJump ? 1 : 0; P.airDash = 1; ev(P, 'pogo'); }
 export const swingOf = (P, A) => A.special ? weaponOf(P)[A.special] : weaponOf(P).combo[A.i];
-export const SIDE = { fallSafe: 9, feather: false, watching: false, leaf: false, stone: false, pad: false, boots: false, calm: false, hour: false, bell: false, rope: false, tally: false };   // calm: a Breath of the Eye is worn: under the glide he sinks more slowly
+export const SIDE = { fallSafe: 9, feather: false, watching: false, leaf: false, stone: false, pad: false, pipe: false, boots: false, calm: false, hour: false, bell: false, rope: false, tally: false };   // calm: a Breath of the Eye is worn: under the glide he sinks more slowly
 //   // boots: the Wright's Boots are worn: live iron does not shock him
 //   // stone: the Pilgrim's Stone is worn: after a blow nothing can hurt him for longer
 //   // leaf: the Copyist's Blank Leaf is unspent: the next blow that lands does no harm
@@ -489,7 +489,8 @@ export const SIDE = { fallSafe: 9, feather: false, watching: false, leaf: false,
 //   slam   the Warden's weight: down on the ground (from the air, a plunge first); the blow runs along the floor both ways
 //   cleave the Toll's step: a level rush forward through everything in the way, untouchable while it lasts
 //   gust   the Wyrm's wind: up, turning, in a rising wind that throws what is round him
-export const ARTS = { cost: 10, slam: { time: 0.32 }, cleave: { time: 0.26, speed: 19 }, gust: { up: 14, time: 0.42, safe: 0.3 } };
+export const ARTS = { full: 10, get cost(){ return SIDE.pipe ? 8 : this.full; },   // (the Precentor's Pipe is worn: two fewer)
+   slam: { time: 0.32 }, cleave: { time: 0.26, speed: 19 }, gust: { up: 14, time: 0.42, safe: 0.3 } };
 export function startArt(P, kind){
   P.atk = null; P.roll = 0; P.glide = false; P.blocking = false;
   if (kind === 'slam' && !P.grounded && !P.swim && !P.mantle && !P.climbing && heightAbove(P) > 0.6){ P.dive = { t: 0, art: true }; P.vx = 0; P.vy = -MV.dive.speed * 1.2; P.flip = 0; return 'dive'; }

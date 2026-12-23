@@ -8,5 +8,7 @@
 // None shuts its room: he can leave, and then it goes back to its work, whole.
 import { makeHauler } from './hauler.js';
 import { drawHauler } from './hauler-draw.js';
-export const MINIS = { 0: (scene, R) => makeHauler(scene, R, drawHauler) };
-export const MINI_IDS = ['hauler'];
+import { makePrecentor } from './precentor.js';
+import { drawPrecentor } from './precentor-draw.js';
+export const MINIS = { 0: (scene, R) => makeHauler(scene, R, drawHauler), 1: (scene, R) => makePrecentor(scene, R, drawPrecentor) };
+export const MINI_IDS = ['hauler', 'precentor'];

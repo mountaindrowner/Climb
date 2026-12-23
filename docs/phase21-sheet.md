@@ -229,36 +229,47 @@ The Hauler stays at the well, as proposed.
   which opens only after the Warden, so he could not have been met with the sword alone. And it had a stair up the
   well's west side when he falls: the bucket does the same work, and says what he was for.
 
-## 2. The Cloister: the Precentor
+## 2. The Cloister: the Precentor (built: build 136)
 
-- **Where.** The cloister walk (`cloister`): two screens, where both ways up through the house (the bell tower; the
-  stairwell) meet under the hole up to the chapel. Everyone passes through it.
+*As built. What the first sheet had different is at the end.*
+
+- **Where.** The Chapter-house, the hall the house met in, off the bell tower's stair by a door in its east wall. In at
+  a gallery, down on to a floor level from end to end: stone seats in three tiers behind, a pierced screen before them,
+  four long benches, his desk at the far end. Nothing shuts it, and nothing in it is needed to climb. The code: the hall
+  is `src/side/regions/chapterhouse.js`, the fight `precentor.js`, the bodies `precentor-rig.js` and `acolyte-rig.js`.
 - **What he is.** He gave the beat for the hours: the house came in on his staff. When the flame went dark the house
-  kept its hours harder, and he kept the time. He walks the cloister at the head of four acolytes, facing them,
-  beating time, and the bell gives him his: his staff comes down on the Toll's stroke.
-- **His one idea.** His four do nothing on their own. He lifts the staff and they lift their maces; it comes down and
-  all four strike at once, each where it stands. Between beats they only walk.
-- **Shown first.** The whole house has taught the beat already: its doors open and shut on the Toll's stroke (since
-  build 58). From the bell tower's door, before he is near, he sees the procession go by: staff up, maces up, staff
-  down, four blows on nothing.
+  kept its hours harder, and he kept the time. He is mostly a cracked bell now, on two thin legs, with a mask on a long
+  neck; four of the house are still with him.
+- **His one idea.** The four do nothing on their own. He lifts the staff and they lift their hammers; it comes down and
+  all strike at once, each where it stands. Between beats they only walk.
+- **Shown first.** From the gallery, before he has seen you: they go round, staff up, hammers up, staff down, blows on
+  nothing. On the wall: *When the staff comes down, all come down together.*
 - **The fight.**
-  1. On the bell. Between beats, get among them; on the downbeat, be where no mace reaches (between two of them, or
-     over them). He is at the head, and can be struck between beats. One of the four struck down gets up on the next
-     downbeat: only he matters.
-  2. From half, he stops taking his time from the bell. He lifts the staff and holds it (short, then long, then short)
-     and they strike only when it comes down. Whoever moves on the bell is caught.
-  If the Toll has already fallen, he keeps the time himself, knocking it on the floor with the staff.
-- **How strong.** About 18 blows.
-- **When he falls.** His four stand where the last beat left them, maces up, and do not move again. They are stone
-  now, and solid: steps up to the chest high on the vault, which until then only the hung step reaches.
-- **What he leaves.** *The Precentor's Pipe.* **Ember powers cost 8 embers, not 10.**
+  1. The four go round him in a ring: along this side of the screen, where they can reach you, and back behind it, where
+     they cannot. So there are two or so to mind at a time, and which two changes.
+  2. He keeps the Toll's time: on two of its strokes and not on the third. The staff is up for 0.45 of a second or more
+     first. If the Toll has fallen he keeps the time himself.
+  3. The ways out: be where no hammer reaches, roll, or block. Or strike one of the four: it goes down on its knees and
+     misses the next beat. It takes nothing off him.
+  4. **The benches.** Up on one, no hammer reaches for one beat. That beat breaks the bench.
+  5. **The bell.** After five quick hits he lets the bell down over himself. It takes every blow, rings, and throws back
+     whoever is by it.
+  6. At half he sings, and the four come in close round him and strike. After, they go round the other way, and he
+     keeps nobody's time: he lifts the staff and holds it, short or long, 0.6 to 1.5 seconds, and nothing strikes until it
+     comes down.
+- **How strong.** 30: about 23 blows of the sword (the last of each combo counts double). A blow of his costs one heart.
+- **When he falls.** The four walk to their last places, lift their hammers, each a little further than the one before,
+  and turn to stone. The hammers are steps, and from the last two of them you can jump to the shelf over his desk.
+- **What he leaves.** *The Precentor's Pipe.* **Ember powers cost 8 embers, not 10.** In the chest on that shelf.
 - **Annals.** *He gave the beat for the hours. Four of them still come in on it.*
-- **The hint.** Corwen, in the nave: *They still walk the hours in the cloister. Someone at their head keeps the
-  time.*
-- **Art.** One drawing: a tall monk with a staff, about $0.07. The acolytes are drawn already.
-- **Checked.** The four blows land on the frame the staff comes down; moving between beats is never struck; the hold
-  lasts 0.6 to 1.5 seconds, and nothing strikes during it; a struck acolyte rises on the next downbeat; after he falls
-  the four are solid and the vault's chest is reached from them.
+- **The hint.** Corwen, in the nave: *Some of the house still meet, in the hall beside the tower. I hear one staff come
+  down, and then four hammers.*
+- **Their bodies.** 97 pictures for the five of them, drawn and moved in code (0.39): over 80 pieces at once for him, over
+  20 for each of the four, and each of theirs painted twice, in cloth and in stone.
+- **Changed from the first sheet.** It had him in the cloister walk, which everyone must pass. It had the four walk in
+  a line ahead of him: from the side that was four bodies in a heap, so they go round, behind the screen and before it.
+  Their maces are long hammers, which can be seen going up from across the hall. And his four were to be the acolytes
+  already in the game; they are made new, to stand by him.
 
 ## 3. The Spires: the Roped
 

@@ -329,7 +329,8 @@ export function makeProps(scene, R){
     const ladle = w => { const W8 = Math.round(w * PPU), c = cnv(W8, 14), g = c.getContext('2d'); g.clearRect(0, 0, W8, 14); px(g, PAL.ink, 0, 0, W8, 4); px(g, '#8b9bb4', 1, 1, W8 - 2, 1); px(g, '#5a6988', 1, 2, W8 - 2, 1); for (let y = 4; y < 14; y++){ const inset = 1 + ((y - 4) >> 1); px(g, PAL.ink, inset, y, W8 - inset * 2, 1); if (y < 13) px(g, '#3a4466', inset + 1, y, W8 - inset * 2 - 2, 1); } px(g, '#5a6988', 4, 6, 2, 5); return texOf(c); };
     // the floor of the guild's cage (the Workings' far end, build 120): planks on an iron sole
     const cagefloor = w => { const W8 = Math.round(w * PPU), c = cnv(W8, 14), g = c.getContext('2d'); g.clearRect(0, 0, W8, 14); px(g, PAL.ink, 0, 0, W8, 7); px(g, '#e4a672', 1, 1, W8 - 2, 1); px(g, '#b86f50', 1, 2, W8 - 2, 2); for (let x = 9; x < W8 - 2; x += 10) px(g, PAL.ink, x, 1, 1, 3); px(g, '#5a6988', 1, 4, W8 - 2, 2); return texOf(c); };
-    for (const m of LEVEL.movers){ const P0 = { m, plate: new THREE.Mesh(new THREE.PlaneGeometry(m.w, 14 / PPU), basic(m.kind === 'raft' ? raft(m.w) : m.look === 'bucket' ? bucket(m.w) : m.look === 'rung' ? rung(m.w) : m.look === 'ladle' ? ladle(m.w) : m.look === 'cagefloor' ? cagefloor(m.w) : plate(m.w), { opacity: 1 })) }; P0.plate.position.z = 0.048; scene.add(P0.plate);
+    for (const m of LEVEL.movers){ if (m.kind === 'still') continue;   // (drawn by whose they are: precentor-draw.js)
+      const P0 = { m, plate: new THREE.Mesh(new THREE.PlaneGeometry(m.w, 14 / PPU), basic(m.kind === 'raft' ? raft(m.w) : m.look === 'bucket' ? bucket(m.w) : m.look === 'rung' ? rung(m.w) : m.look === 'ladle' ? ladle(m.w) : m.look === 'cagefloor' ? cagefloor(m.w) : plate(m.w), { opacity: 1 })) }; P0.plate.position.z = 0.048; scene.add(P0.plate);
       if (m.kind === 'raft'){ planets.push(P0); continue; }
       if (m.kind === 'arm'){ P0.arm = new THREE.Mesh(new THREE.PlaneGeometry(1, 3 / PPU), basic(null, { color: 0xb86f50, opacity: 0.9 })); P0.arm.position.z = 0.02; scene.add(P0.arm);
         const key = m.cx + ',' + m.cy; if (!hubs.has(key)){ hubs.add(key); const c = cnv(22, 22), g = c.getContext('2d'); g.clearRect(0, 0, 22, 22); for (let y = -10; y <= 10; y++){ const half = Math.floor(Math.sqrt(100 - y * y)); px(g, PAL.ink, 11 - half - 1, 11 + y, half * 2 + 2, 1); } for (let y = -9; y <= 9; y++){ const half = Math.floor(Math.sqrt(81 - y * y)); px(g, y < -3 ? '#fee761' : '#feae34', 11 - half, 11 + y, half * 2 + 1, 1); } px(g, '#ffffff', 7, 6, 3, 2); const h = new THREE.Mesh(new THREE.PlaneGeometry(22 / PPU, 22 / PPU), basic(texOf(c), { opacity: 1 })); h.position.set(m.cx, m.cy - 0.3, 0.021); scene.add(h); R.glint && 0; } }
@@ -400,7 +401,7 @@ export function makeProps(scene, R){
     } }
   const showHeld = () => { for (const B of held){ B.m.visible = !RULE.fallen; if (B.plank) B.plank.visible = RULE.fallen; } for (const B of doors){ const shut = RULE.shut && !RULE.fallen; B.m.visible = shut; B.stub.visible = !shut; }
     for (const B of shutters){ const shut = RULE.ring > 0 && !RULE.still; B.m.visible = shut; if (B.stub) B.stub.visible = !shut; } for (const B of grates) B.m.visible = !(RULE.still || RULE.gates.has('unbar'));   /* (build 122: or unbarred from under) */ for (const B of kepts) B.m.visible = RULE.upset > 0 && !RULE.unkept; for (const B of sluices){ const rows = Math.round(B.h / T), up = RULE.gates.has(B.key) ? rows : Math.min(rows, RULE.lift[B.key] || 0); B.m.visible = up < rows; B.m.position.y = B.y + up * T; } /* a slab on a scale goes up by rows: it slides into its lintel */ for (const B of ways) B.m.visible = !RULE.turned; for (const B of ices) B.m.visible = !(RULE.litAll || RULE.lit.has(B.fire)); };
-  RULE.shut = false; showHeld(); let bellT = 1.2;
+  RULE.shut = false; RULE.toll = null; showHeld(); let bellT = 1.2;
   // ---- the storm's gantries (live decks): each run an iron grating; while the storm rules it spits
   const decks = [];
   // (and the works' iron, the Wreck of the Works: a deck of one half is copper, of the other steel)
@@ -475,9 +476,9 @@ export function makeProps(scene, R){
       for (const W of pools) if (W.lamp) R.glint(W.lx, W.ly, 0xffb060, 0.3, 3.2);   // Ordric's lamp over the water, small and warm
       // the doors on the bell's beat: every toll they turn, shut to open and back; one will not shut on him (the toll
       // waits until he is clear). props.toll(shut) is main.js's, for the sound
-      if (doors.length && !RULE.fallen){ bellT -= dt;
+      if (doors.length && !RULE.fallen){ bellT -= dt; RULE.toll = bellT;
         if (bellT <= 0){ const to = !RULE.shut, inWay = to && P && doors.some(B => P.x + 0.5 > B.x0 && P.x - 0.5 < B.x1 && P.y + 2.5 > B.y0 && P.y < B.y1);
-          if (!inWay){ RULE.shut = to; bellT = to ? 2.2 : 2.8; showHeld(); if (API.toll) API.toll(to, doors); } } }
+          if (!inWay){ RULE.shut = to; RULE.strokes = (RULE.strokes || 0) + 1; bellT = to ? 2.2 : 2.8; showHeld(); if (API.toll) API.toll(to, doors); } } }
       if (glamps.length){ let n = 0; for (const Q of glamps){ const on = RULE.lit.has(Q.id); if (on !== Q.on){ Q.on = on; Q.a.visible = !on; Q.b.visible = on; } Q.glow.material.opacity = on ? 0.5 + 0.08 * Math.sin(t * 5 + Q.x) : 0; }
         if (P) for (const Q of glamps.filter(Q => Q.on && Math.abs(Q.x - P.x) < 15 && Math.abs(Q.y - P.y) < 10).sort((u, v) => Math.hypot(u.x - P.x, u.y - P.y) - Math.hypot(v.x - P.x, v.y - P.y))){ if (++n > 4) break; R.glint(Q.x, Q.y, 0xffd9a0, 1.05, 7.2, 0); } }
       for (const Q of planets){ const m = Q.m, [x, y] = moverAt(m, PHASE.t); Q.plate.position.x = x; Q.plate.position.y = y - 7 / PPU + 2 / PPU; if (Q.arm){ const dx = x - m.cx, dy = y - 0.3 - (m.cy - 0.3), L = Math.hypot(dx, dy); Q.arm.scale.x = L; Q.arm.position.x = m.cx + dx / 2; Q.arm.position.y = m.cy - 0.3 + dy / 2; Q.arm.rotation.z = Math.atan2(dy, dx); } }

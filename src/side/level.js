@@ -28,6 +28,7 @@ import * as ORRERY from './regions/orrery.js';
 import * as DROWNED from './regions/drowned.js';
 import * as ROOTSFAR from './regions/rootsfar.js';
 import * as DRAWHOUSE from './regions/drawhouse.js';
+import * as CHAPTERHOUSE from './regions/chapterhouse.js';
 import * as CLOISTERFAR from './regions/cloisterfar.js';
 import * as SPIRESFAR from './regions/spiresfar.js';
 import * as TEMPESTFAR from './regions/tempestfar.js';
@@ -45,7 +46,7 @@ import * as HOLLOWFAR from './regions/hollowfar.js';
 const WINGS = { 0: [DROWNED.wing, OSSUARY.after], 1: [SCRIPTORIUM.wing, FOUNDRY.wing, REFECTORY.wing], 2: [CAIRNS.wing, GLACIER.wing], 3: [WORKS.wing, EYE.wing], 4: [AQUEDUCTS.wing, HOUSES.wing], 5: [ORRERY.wing] };   // a region's wings: each `left` columns added west of it or `right` columns east, and what it builds there
 // (build 116) what is built past a wing's far end, or under or over a region, in the rows the lift left for it (docs/edges-sheet.md).
 // Built last, after the keeper's rule, so that the rooms there were keep their order (a save keeps the rooms he has seen by it)
-const EDGES = { 0: [ROOTSFAR.far, DRAWHOUSE.far], 1: [CLOISTERFAR.far, FACES.far], 2: [SPIRESFAR.far, FACES.far, FACES.cliffs], 3: [TEMPESTFAR.far, FACES.far, FACES.cliffs], 4: [GARDENSFAR.far, FACES.far], 5: [FIRMAMENTFAR.far, FACES.far, SHARD.far], 6: [WORKINGSFAR.far], 7: [VEINFAR.far], 8: [FLOODEDFAR.far], 9: [SHAFTFAR.far], 10: [HOLLOWFAR.far] };
+const EDGES = { 0: [ROOTSFAR.far, DRAWHOUSE.far], 1: [CLOISTERFAR.far, FACES.far, CHAPTERHOUSE.far], 2: [SPIRESFAR.far, FACES.far, FACES.cliffs], 3: [TEMPESTFAR.far, FACES.far, FACES.cliffs], 4: [GARDENSFAR.far, FACES.far], 5: [FIRMAMENTFAR.far, FACES.far, SHARD.far], 6: [WORKINGSFAR.far], 7: [VEINFAR.far], 8: [FLOODEDFAR.far], 9: [SHAFTFAR.far], 10: [HOLLOWFAR.far] };
 export { T, ROOM, EMPTY, ROCK, LEDGE, SPIKES, CRACKED, GLASS_A, GLASS_B, HOLD, DOOR, GIVEN, LIVE, VELLUM, SHUTTER, STILLED, FACED, MELT, IRON_A, IRON_B, CALM, KEPT, ROUGH, TIER_A, TIER_B, SLUICE };
 
 // ---- the first region: up from the bottom of the mountain
@@ -979,7 +980,8 @@ export const facedAt = (tx, ty) => tx >= 0 && ty >= 0 && tx < LEVEL.W && ty < LE
 export const liveAt = (tx, ty) => { if (tx < 0 || ty < 0 || tx >= LEVEL.W || ty >= LEVEL.H) return false; const t = LEVEL.tiles[ty * LEVEL.W + tx]; if (t === LIVE) return !RULE.fallen;
   if (t === IRON_A || t === IRON_B) return !RULE.still && !RULE.swFree && (RULE.surge > 0 || (t === IRON_A) === (RULE.sw === 0)); return false; };   // the works' iron: the half the current is in (all of it, while the Jar lets go)
 // where a mover is at a time: the middle of its top (he stands on it as on a plank: from above only)
-export const moverAt = (m, t) => { if (m.kind === 'raft') return [m.cx, m.cy - (m.sink || 0)]; if (m.kind === 'free') return [m.fx, m.fy];   // (free: where its owner says: the Auger's back)
+export const moverAt = (m, t) => { if (m.kind === 'raft') return [m.cx, m.cy - (m.sink || 0)]; if (m.kind === 'free') return [m.fx, m.fy]; if (m.kind === 'still') return [m.cx, m.gone || (m.key && !RULE.gates.has(m.key)) ? -99 : m.cy];   // (still: a thing to stand on that is no tile: a bench until it is broken, a stone hammer once it is stone. build 136)
+    // (free: where its owner says: the Auger's back)
   if (m.kind === 'rail'){ const g = railAt(m.key, t); return [m.cx + m.ax * (2 * g - 1), m.cy + m.ay * (2 * g - 1)]; }
   if (m.key) t = keyClock(m.key, t);
   if (m.kind === 'chain'){ const f = (((t / m.period + m.ph) % 1) + 1) % 1; return [m.cx + m.ax * (2 * f - 1), m.cy + m.ay * (2 * f - 1)]; }   // (a chain: from one end of its way to the other at one pace, and then at the first end again: the buckets of a well)

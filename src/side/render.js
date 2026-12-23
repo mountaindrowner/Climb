@@ -256,8 +256,9 @@ export function makeRenderer(canvas){
       const x = (m.x + 0.5) * T, y = m.y * T;
       if (m.type === 'torch'){
         const fl = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1), new THREE.MeshBasicMaterial({ map: torchGlow, transparent: true, depthWrite: false, color: 0xffb060, blending: THREE.AdditiveBlending, opacity: 0.85 }));
-        fl.position.set(x, y + 0.65, 1); scene.add(fl); flames.push({ m: fl, ph: rnd() * 9 });
-        const ft = flameTexs[burning.length % flameTexs.length], core = new THREE.Mesh(new THREE.PlaneGeometry(8 / PPU, 12 / PPU), new THREE.MeshBasicMaterial({ map: ft, transparent: true, alphaTest: 0.5 })); core.position.set(x, y + 0.86, 0.9); scene.add(core); burning.push(core);   // the flame itself, drawn, four frames
+        fl.position.set(x, y + 0.65, m.back ? m.back + 0.0001 : 1); scene.add(fl); flames.push({ m: fl, ph: rnd() * 9 });
+        const ft = flameTexs[burning.length % flameTexs.length], core = new THREE.Mesh(new THREE.PlaneGeometry(8 / PPU, 12 / PPU), new THREE.MeshBasicMaterial({ map: ft, transparent: true, alphaTest: 0.5 })); core.position.set(x, y + 0.86, m.back || 0.9);   // (`back`: one that stands behind whoever walks by it)
+        scene.add(core); burning.push(core);   // the flame itself, drawn, four frames
         lights.push({ x, y: y + 0.8, color: 0xff9a40, power: 1.5, range: 7, ph: rnd() * 9, torch: true });
       }
       if (m.type === 'shrine'){   // a leak: cold and soft (it was a flame, whose light washed out whoever stood by it)

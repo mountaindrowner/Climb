@@ -323,7 +323,7 @@ Corwen in the library.
 
 **Underneath.** Compulsion and ritual, done for a light that cannot see it.
 
-**Rooms.** undercroft · nave · belfry · stairwell · cells · library (*the Scriptorium opens off it*) · cloister · chapel ·
+**Rooms.** undercroft · nave · belfry (*the Chapter-house, off its stair*) · stairwell · cells · library (*the Scriptorium opens off it*) · cloister · chapel ·
 *the refectory* (new: a long table set for pilgrims, bread turned to stone) · *the slype* (new: the passage to the
 Bell-Foundry).
 

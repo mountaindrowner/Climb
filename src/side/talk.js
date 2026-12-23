@@ -61,7 +61,7 @@ export const SCRIPT = {
   ],
   scribe: [
     [INTRO.scribe, 'These caves are the Roots. The whole mountain stands on them.', 'Open your map to see where you have been.', 'Someone still carries water under the well. I hear the buckets before I see him.'],
-    ['This house kept the flame\'s hours. Every mark on these walls is a night they rang.', 'The last mark is a night with no bell.'],
+    ['This house kept the flame\'s hours. Every mark on these walls is a night they rang.', 'The last mark is a night with no bell.', 'Some of the house still meet, in the hall beside the tower. I hear one staff come down, and then four hammers.'],
     ['The Spires. Nothing was built here. The pass at the top is the only way on.'],
     ['The Tempest is new. My oldest pages show clear sky here.', 'The storm came when the flame went out.'],
     ['The Gardens fed the keepers of the flame. They grow well with no one tending them.', 'I have no entry that explains that.'],

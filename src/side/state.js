@@ -155,6 +155,7 @@ export const RELICS = {   // name: whose it was; line: what it does; lore: whose
   flint:       { name: 'Climber\'s Flint',        line: 'Each hit you land gives 2 embers instead of 1.', lore: 'It lit the shelter\'s fire every night of the climb. On the last night no one struck it.' },
   turnstone:   { name: 'Pilgrim\'s Stone',        line: 'After you are hit, nothing can hit you again for a little longer.', lore: 'The top stone of a cairn. You carried it up once, and set it down. NOT YET is scratched on it.' },
   pad:         { name: 'The Hauler\'s Pad',      line: 'Hits do not knock you back.', lore: 'It lay under the yoke. He wore it through, and wore the next one through, and never set down what it was for.' },
+  pipe:        { name: 'The Precentor\'s Pipe',  line: 'Ember powers cost 8 embers, not 10.', lore: 'He took the note from it before every hour. It still gives the note. There is no one left who is waiting for it.' },
   starcompass: { name: 'Astronomer\'s Compass',    line: 'Your map shows what is left to find.',       lore: 'It does not point north. It points at the star that is missing.' },
 };
 // what each keeper leaves him, by region: `does`, plainly; `how`, with the keys ({action}, teach.js fill); `icon`, its picture

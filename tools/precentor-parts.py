@@ -160,8 +160,45 @@ out('crook', Piece(30, 32, 64).limb((8, 31), 2.8, (7, 17), 2.7, 'bell').limb((7,
 out('smallbell', Piece(13, 13, 65).slab([(4, 1), (9, 1), (10, 7), (12, 11), (1, 11), (3, 7)], 4, 'bell').do(dots([(3, 9), (4, 9), (8, 9)], '#3e8948')).paint(facet=0))
 out('bead', Piece(5, 5, 66).ball(2.5, 2.5, 2.2, 2.2, 'iron').paint(facet=0))
 out('shoe', Piece(10, 11, 67).slab([(1, 0), (9, 0), (8, 8), (6, 11), (4, 11), (2, 8)], 3, 'iron').paint(facet=0))
+# ---- his four: the acolytes who strike when his staff comes down. Hooded, girt with rope, a bell-hammer each; every
+# piece twice, in cloth and in stone, for what they are when no beat comes (src/side/acolyte-rig.js puts them together)
+RAMPS.update({k: [H(c) for c in v.split()] for k, v in dict(habit='#181425 #3e2731 #733e39 #733e39 #a22633', hood='#3e2731 #733e39 #a22633 #a22633 #e43b44', flesh='#3e2731 #b86f50 #e4a672 #ead4aa #ead4aa', steel='#262b44 #3a4466 #5a6988 #8b9bb4 #ffffff').items()})
+CUT = dict(habit='far', hood='iron', flesh='iron', rope='far', wood='far', steel='iron', bell='far', dark='dark')
+def mate(name, make, **k):
+    k.setdefault('facet', 0); out('ac_' + name, make().paint(**k)); p = make(); im = p.paint(ramp=CUT, **k); q = im.load(); R = random.Random(len(name) * 7)
+    G = {H(a): H(b) for a, b in (('#feae34', '#8b9bb4'), ('#a22633', '#5a6988'), ('#b86f50', '#3a4466'), ('#3e2731', '#262b44'), ('#733e39', '#3a4466'), ('#e43b44', '#5a6988'))}
+    for x in range(im.width):
+        for y in range(im.height):
+            if q[x, y][3] and q[x, y][:3] in G: q[x, y] = G[q[x, y][:3]] + (255,)
+    for _ in range(im.width * im.height // 26):   # lichen and lime on what has stood a long time
+        x, y = R.randrange(im.width), R.randrange(im.height)
+        if q[x, y][3] and q[x, y][:3] != INK: q[x, y] = H(R.choice(('#8b9bb4', '#3e8948', '#265c42', '#262b44'))) + (255,)
+    out('st_' + name, im)
+mate('robe', lambda: Piece(19, 21, 80).slab([(5, 0), (14, 0), (17, 9), (18, 21), (1, 21), (2, 9)], 7, 'habit').slab([(8, 2), (12, 2), (13, 20), (8, 20)], 3, 'hood', lift=1.6))
+for k, (w, h) in enumerate(((10, 17), (12, 18), (10, 17))): mate(f'skirt{k}', lambda w=w, h=h, k=k: Piece(w, h, 81 + k).slab([(1, 0), (w - 1, 0), (w, h - 3), (w * .7, h - 1), (w * .5, h - 4), (w * .3, h), (0, h - 2)], 4, 'habit'))
+mate('front', lambda: Piece(8, 22, 84).slab([(1, 0), (7, 0), (7, 18), (4, 22), (1, 18)], 3, 'hood').do(dots([(4, 13), (4, 14), (4, 15), (4, 16), (3, 14), (5, 14)], '#feae34')))
+mate('girdle', lambda: Piece(18, 5, 85).slab([(0, 0), (18, 0), (18, 5), (0, 5)], 2.4, 'rope'))
+mate('cord', lambda: Piece(4, 15, 86).limb((2, 0), 1.3, (2, 11), 1.2, 'rope').ball(2, 12.6, 1.9, 2, 'rope', lift=1))
+mate('cape', lambda: Piece(24, 12, 87).slab([(7, 0), (17, 0), (22, 5), (24, 10), (18, 9), (15, 12), (11, 9), (6, 12), (3, 9), (0, 11), (2, 5)], 5, 'habit').do(dots([(x, 8 - (x in (3, 4, 20, 21))) for x in range(3, 22)], '#a22633')))
+def hood():
+    p = Piece(21, 21, 88).ball(9.5, 9.5, 8.6, 8.8, 'hood').slab([(8, 1), (15, 2), (19, 7), (18, 12), (14, 19), (5, 19), (1, 14), (3, 6)], 6, 'hood', lift=1)
+    def dark(px, ins):
+        for x in range(12, 19):
+            for y in range(6, 18):
+                if ((x - 16.4) / 4.2) ** 2 + ((y - 11.6) / 5.4) ** 2 < 1 and px[x, y][3]: px[x, y] = INK + (255,)
+    return p.do(dark)
+mate('hood', hood)
+mate('tail', lambda: Piece(8, 14, 89).slab([(0, 0), (7, 0), (7, 6), (3, 13), (1, 9)], 3, 'hood'))
+mate('jaw', lambda: Piece(7, 7, 90).slab([(1, 0), (6, 1), (6, 4), (3, 6), (0, 4)], 2.4, 'flesh', lift=0), bias=-.3)
+mate('uparm', lambda: Piece(10, 14, 91).ball(5, 4, 4.4, 4, 'habit').limb((5, 4), 4, (5, 10), 3.6, 'habit'))
+mate('sleeve', lambda: Piece(12, 14, 92).slab([(3, 0), (9, 0), (11, 8), (12, 12), (8, 11), (5, 14), (1, 11)], 4, 'habit').do(dots([(x, 10) for x in range(2, 11)], '#a22633')))
+mate('hand', lambda: Piece(7, 7, 93).ball(3.5, 3.5, 3, 3, 'flesh').do(dots([(2, 4), (4, 4)], '#b86f50')))
+mate('shoe', lambda: Piece(12, 6, 94).slab([(1, 1), (6, 0), (11, 3), (12, 6), (1, 6)], 3, 'flesh').do(dots([(4, 2), (4, 3), (7, 2), (7, 3)], '#3e2731')))
+mate('haft', lambda: Piece(5, 38, 95).slab([(1, 0), (4, 0), (4, 38), (1, 38)], 1.8, 'wood').slab([(0, 9), (5, 9), (5, 15), (0, 15)], 2, 'rope', lift=2), grain=2)
+mate('mace', lambda: Piece(21, 15, 96).slab([(2, 2), (19, 2), (20, 7), (19, 13), (2, 13), (1, 7)], 5, 'steel').slab([(0, 1), (4, 0), (4, 15), (0, 14)], 2, 'steel', lift=3).slab([(17, 0), (21, 1), (21, 14), (17, 15)], 2, 'steel', lift=3).ball(10.5, 7.5, 3, 3, 'bell', lift=5))
+mate('count', lambda: Piece(6, 8, 97).slab([(2, 0), (4, 0), (6, 7), (0, 7)], 2, 'bell'))
 json.dump(SIZE, open(os.path.join(OUT, 'sizes.json'), 'w')); print(len(SIZE), 'pieces')
-x = y = 4; row = 0; o = Image.new('RGBA', (300, 330), H('#3a4466') + (255,))
+x = y = 4; row = 0; o = Image.new('RGBA', (300, 470), H('#3a4466') + (255,))
 for n in SIZE:
     im = Image.open(os.path.join(OUT, n + '.png'))
     if x + im.width > 296: x = 4; y += row + 4; row = 0
