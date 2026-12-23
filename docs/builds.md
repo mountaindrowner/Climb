@@ -55,7 +55,7 @@ The plain summary for a reader is in `CHANGELOG.md`.
 
 | Build | Day | Commit | What it is | Save | On the itch page |
 |---|---|---|---|---|---|
-| 135 | 23 Dec 2026 | `COMMIT` | Phase 21, the first miniboss: the Hauler, in an arena of his own under the Roots' well (the Draw-house); the Hauler's Pad; the well's bucket goes when he has fallen; the lore book's long pages split, its long lines wrapped | no (follows) | yes (now) |
+| 135 | 23 Dec 2026 | `559d3b8` | Phase 21, the first miniboss: the Hauler, in an arena of his own under the Roots' well (the Draw-house); the Hauler's Pad; the well's bucket goes when he has fallen; the lore book's long pages split, its long lines wrapped | no (follows) | yes (now) |
 | 134 | 30 Nov 2026 | `90c4a49` | A fault since build 89: the itch.io package left out all 94 of his weapon drawings (the hammer, tooth, clapper, bow, thorns, and each on his back), so every weapon was swung with the sword's. The package now takes them by name; a check guards it | no | yes (now) |
 | 133 | 28 Nov 2026 | `153c435` | Phase 19, build 3: the Deep's five pieces, made in code, and its air made as it plays; under the water all the music muffled; at the Source the tune whole | no | yes (now) |
 | 132 | 28 Nov 2026 | `4405c72` | Phase 19, build 2, the pilot: the Scriptorium as the Cloister's piece through a wall, with a harpsichord figure that starts over before its end; the other way (made whole in code) in Listen | no | yes (now) |
@@ -191,7 +191,8 @@ the Hauler is meant for the sword alone. And the stair up the well's west side i
 
 **Checked**
 
-- **CHECKS**
+- The full suite, all 64 files. It found three things in the new vault, now mended and run again: a yoke hung in the rock, one
+  one-way platform over the Roots' budget (the hatch: the budget is one more), a torch's stand a tile off the floor.
 - Fought without a screen by the real moves, six ways: standing still loses; rolling through him loses one heart or
   none; blocking, none. A won fight is about 25 seconds without a mistake. The warning is over a second for the big
   swing and over 0.6 for the quick one, at every distance and on every part of the slope.
