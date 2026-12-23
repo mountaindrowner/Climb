@@ -506,6 +506,16 @@ sheet's questions are decided (0.37).*
 
 *28 Nov 2026: its sheet is written (`docs/phase19-sheet.md`), for your yes.*
 
+*Built so far: builds 131 to 133 (no section silent and Options, Listen; the Scriptorium's pilot; the Deep's own music,
+made in code). **Set aside, 23 Dec 2026** ("Let's hold on to that for now. Keep that on the side as one of the
+phases"): the rest of this phase, as its own phase to come back to, **phase 19b, recorded sound**. Decided the same day:
+PixelLab for both the sound effects and the music ("stick to Pixel Labs for now. For both"); no voices recorded (0.9
+stands). Samples made and sent (39 generations): three creatures' cries (the Pump, the Hush, the Lasher), two quiet
+transition beds (the Bell Road, the way into the Deep), two takes of the Ossuary's music. The full set, waiting:
+three cries for each of the 41 creatures, the five keepers' own sounds, about twelve quiet transition beds (about 800
+generations, two takes of each); then each section's music, recorded, with the order of this phase's sheet.
+`tools/pixellab.py sfx` and `song` make them.*
+
 - A piece for every section (the wings, the passages, the Deep), the intro's music, an ambience for each.
 - Every creature's sound (from phase 6) mixed.
 - The voices tuned from your listening notes.
