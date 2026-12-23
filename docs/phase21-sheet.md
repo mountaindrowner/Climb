@@ -104,7 +104,7 @@ like; none of them goes into the game. Where an entry below says "one drawing", 
 | | What moves on its own |
 |---|---|
 | **The Hauler** (made) | Yoke in three, bending with its load; two buckets on ropes, their water tilting and slopping; jaw, brow, eye; back plates; three fingers and a thumb a hand; ten joints of rag; moss |
-| The Precentor | The bell that is his body swings over his legs, its clapper and its crack; the mask's round mouth; the staff and its own bell; long thin arms |
+| **The Precentor** (made; not in the game yet) | The bell that is his body swings over his legs, its clapper under it, its crack lit when he sounds; a wheel of six little bells behind the mask, turning at each beat; the mask's brow, eye, round mouth and chin; a neck of seven bones; the staff and its own bell; three candles, a stole, a veil, five rags; and he can let the bell down over himself |
 | The Roped | Three rigs on one real rope; ice that breaks off them, plate by plate, as they are struck; hoods, packs, icicles |
 | The Weathercock | Spindle, arrow, tail, the cock's neck, comb, wings and feathers of copper sheet; four chains |
 | The Topiary | A wire hound inside, and clumps of leaf hung on it that come off when cut and grow when it eats: one rig at every size |
