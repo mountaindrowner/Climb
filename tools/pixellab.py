@@ -14,9 +14,11 @@
 #   python3 tools/pixellab.py image <file> "<description>" <w> <h> [alpha]     -> assets/side/<file>.png (backgrounds, props)
 #   python3 tools/pixellab.py tileset <file> "<material>" "<top layer>"        -> assets/side/<file>/ (32px side-scroller tiles)
 #   python3 tools/pixellab.py unbg <file>                                      -> clears a flat backdrop the image came with
+#   python3 tools/pixellab.py sfx <out.wav> "<description>" [seconds]           -> a sound effect (PixelLab's sound tool), saved as WAV
+#   python3 tools/pixellab.py song <out-prefix> "<style>" [seconds] [bpm]        -> two takes of a piece of music: <out-prefix>_1.mp3, _2.mp3
 #   python3 tools/pixellab.py normals <folder> [anim ...]                      -> a normal map (lite, 0.1 generation) for each strip:
 #        assets/side/<folder>/<anim>_n.png, and "n": 1 on the strip in sprite.json, so the game lights it by its shape
-import json, os, sys, time, io, zipfile, urllib.request
+import json, os, sys, time, io, zipfile, urllib.request, urllib.error
 API = 'https://api.pixellab.ai/v2'
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '..'))
 OUT = os.path.join(ROOT, 'assets', 'side'); BOOK = os.environ.get('PIXELLAB_BOOK') or os.path.join(OUT, 'pixellab.json')   # PIXELLAB_BOOK: a book of its own, for several runs at once
@@ -37,6 +39,32 @@ def wait(job, what):
             print(what, j['status']); return j
         print(what, j['status'], round((j.get('last_response') or {}).get('progress') or 0, 2)); time.sleep(8)
 
+def fetch(url, out):
+    # (the file host turns away Python's own name for itself: 403. A plain client name is let through)
+    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'climb-build/1.0'}), timeout=180) as r: open(out, 'wb').write(r.read())
+def said(fn):   # a refusal printed with what the server said, not only its code
+    try: return fn()
+    except urllib.error.HTTPError as e: print('HTTP', e.code, e.read()[:800].decode('utf8', 'replace')); raise SystemExit(1)
+def sfx(out, prompt, seconds=1.5):
+    r = said(lambda: call('POST', '/sound-effects', { 'prompt': prompt, 'seconds': float(seconds), 'name': os.path.basename(out) }))
+    sid = (r.get('sound_effect') or {}).get('id'); print('sfx', os.path.basename(out), 'quoted', r.get('quoted_generations'), 'generations')
+    for _ in range(90):
+        j = said(lambda: call('GET', f'/sound-effects/{sid}'))
+        if j['status'] == 'completed': fetch(j['audio_url'], out); print('saved', out, j.get('duration_ms'), 'ms'); return out
+        if j['status'] in ('failed', 'cancelled'): print('failed', j.get('error')); return None
+        time.sleep(4)
+def song(prefix, style, seconds=None, bpm=None):
+    body = { 'style': style, 'instrumental': True, 'name': os.path.basename(prefix) }
+    if seconds: body['length_s'] = float(seconds)
+    if bpm: body['bpm'] = int(bpm)
+    r = said(lambda: call('POST', '/music', body)); print('song', os.path.basename(prefix), json.dumps({k: v for k, v in r.items() if k != 'usage'})[:600])
+    return r
+def songget(sid, out):
+    for _ in range(40):
+        j = said(lambda: call('GET', f'/music/{sid}'))
+        if j['status'] == 'completed': fetch(j['audio_url'], out); print('saved', out, {k: j.get(k) for k in ('duration_s', 'loop_start_s', 'loop_end_s')}); return j
+        if j['status'] in ('failed', 'cancelled'): print('failed', j.get('error')); return None
+        time.sleep(10)
 def character(name, desc, size=128, detail='highly detailed'):
     # never onto a folder that is there already: build 69 drew the Houses' moth over Ordric (both 'px_moth'). FORCE=1 to mean it
     if os.path.isdir(os.path.join(OUT, name)) and not os.environ.get('FORCE'): sys.exit(f'assets/side/{name} exists already: choose another name, or set FORCE=1 to draw over it')
@@ -192,6 +220,9 @@ if __name__ == '__main__':
     elif cmd == 'character': character(a[0], a[1], int(a[2]) if len(a) > 2 else 128, a[3] if len(a) > 3 else 'highly detailed')
     elif cmd == 'animate': animate(a[0], a[1], a[2], a[3] if len(a) > 3 else 8, a[4] if len(a) > 4 else 'v3')
     elif cmd == 'pull': pull(a[0])
+    elif cmd == 'sfx': sfx(a[0], a[1], float(a[2]) if len(a) > 2 else 1.5)
+    elif cmd == 'song': song(a[0], a[1], a[2] if len(a) > 2 else None, a[3] if len(a) > 3 else None)
+    elif cmd == 'songget': songget(a[0], a[1])
     elif cmd == 'image': image(a[0], a[1], a[2], a[3], len(a) > 4 and a[4] == 'alpha')
     elif cmd == 'unbg': unbg(a[0])
     elif cmd == 'normals': normals(a[0], a[1:] or None, 'object' if a[0] in ('warden', 'colossus', 'toll', 'wyrm', 'thunderhead', 'mother', 'fallen', 'props') else 'character')
