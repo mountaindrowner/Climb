@@ -35,6 +35,7 @@ export const far = { left: 0, right: 0, build(X){
   const r = X.addRoom((HOUSE.x - X.X0) / 40, (well.ty0 - X.Y0) / 23 - 1, drawhouse, { mini: 'hauler' });
   // the wear has had its way with the walls and the roof; the floor he walks is swept, and the flue and the landing are as cut
   for (let x = HOUSE.lip + 1; x <= HOUSE.east; x++){ const f = heightAt(x); X.set(r.tx0 + x, r.ty0 + f - 1, R); for (let y = f; y <= f + 13; y++) X.set(r.tx0 + x, r.ty0 + y, E); }
+  for (const m of X.marks) if (m.type === 'torch' && m.mount === 'stand' && m.x > r.tx0 + HOUSE.lip && m.x <= r.tx0 + HOUSE.east && m.y >= r.ty0 && m.y < r.ty0 + HOUSE.h) m.base = r.ty0 + heightAt(m.x - r.tx0);   // (their stands on the swept floor)
   for (let x = HOUSE.flue[0]; x <= HOUSE.lip; x++) X.set(r.tx0 + x, r.ty0 + HOUSE.land - 1, R);
   for (let x = HOUSE.flue[0]; x <= HOUSE.flue[1]; x++){ for (let y = HOUSE.land; y < HOUSE.h; y++) if (!(y === HOUSE.land + 5 && x < HOUSE.flue[0] + 2)) X.set(r.tx0 + x, r.ty0 + y, E); X.set(r.tx0 + x, well.ty0, E); X.set(r.tx0 + x, well.ty0 + 1, L); }
   // the well's own bucket, on its chain up the middle of the shaft between the shelves. It hangs at the bottom while the
