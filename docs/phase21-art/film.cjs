@@ -1,0 +1,5 @@
+// frames of a rig page, exact in time: node film.cjs page.html outdir move seconds fps
+const { chromium } = require('playwright'), fs = require('fs'), [,, page, out, move, secs, fps, apart] = process.argv;
+(async () => { const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', e => { console.log('ERR', e.message); }); await p.goto('file://' + require('path').resolve(page) + '#still'); await p.waitForFunction('window.READY'); fs.mkdirSync(out, { recursive: true });
+  const f = await p.evaluate(([m, s, fps, ap]) => { document.getElementById('apart').value = ap; for (let i = 0; i < 90; i++) FRAME(1 / 60); PLAY(m); const o = [], c = document.getElementById('c'), k = Math.round(60 / fps); for (let i = 0; i < s * 60; i++){ FRAME(1 / 60); if (i % k === 0) o.push(c.toDataURL().slice(22)); } return o; }, [move, +secs, +fps, apart || 0]);
+  f.forEach((d, i) => fs.writeFileSync(`${out}/${String(i).padStart(4, '0')}.png`, Buffer.from(d, 'base64'))); console.log(move, f.length, await p.evaluate('RIG().parts.length')); await b.close(); })();

@@ -86,6 +86,33 @@ how it will be painted). The drawings, beside the hero: `docs/phase21-art/the-dr
   buckets, the Topiary's shears (its drawings have teeth), the cart, the kibble, the ropes and the fuses.
 - **The weakest is the Lid:** a skin with arms, but stiff. It gets its life from its arms moving, or it is drawn again.
 
+**How each is made (23 Dec 2026, decision 0.39)**
+
+As the golem is: a puppet of pieces, put together and moved in code. The drawings above are what each is made to look
+like; none of them goes into the game. Where an entry below says "one drawing", this is right and it is not.
+
+- **The pieces** are painted by rule (`tools/rig_paint.py`: solid shapes, lit from above, cut into the palette's bands;
+  stone in facets, wood in its grain, cloth in folds), in each one's own `tools/<name>-parts.py`.
+- **The strings** (`docs/phase21-art/rig.js`): arms and legs that reach for a place and bend to get there; cloth, moss
+  and chains that hang and swing; loads on ropes that go slack and rest on the floor; moves blended one into the next.
+- **What each must have:** a face or its like that can change (eyes, lids, brow, jaw); hands with fingers where it has
+  hands; at least three things that swing by themselves; a way to be struck, a warning and an ending of its own.
+- **Bigger than the first drawings:** about two and a half times his height, where the first were one and a half.
+
+| | What moves on its own |
+|---|---|
+| **The Hauler** (made) | Yoke in three, bending with its load; two buckets on ropes, their water tilting and slopping; jaw, brow, eye; back plates; three fingers and a thumb a hand; ten joints of rag; moss |
+| The Precentor | The bell that is his body swings over his legs, its clapper and its crack; the mask's round mouth; the staff and its own bell; long thin arms |
+| The Roped | Three rigs on one real rope; ice that breaks off them, plate by plate, as they are struck; hoods, packs, icicles |
+| The Weathercock | Spindle, arrow, tail, the cock's neck, comb, wings and feathers of copper sheet; four chains |
+| The Topiary | A wire hound inside, and clumps of leaf hung on it that come off when cut and grow when it eats: one rig at every size |
+| The Shot-firer | Helmet and its slit, match cord burning down, powder sticks taken one by one off his belt, cracks that glow as he heats |
+| The Hoistman | The drum that turns with his arm, the rope paid out from it, the long neck, the hook, the kibble |
+| The Geode | A rind in plates that open; crystals inside that light in turn; six short legs |
+| The Lid | A skin of a dozen joints that ripples with the water; ten arms of five joints; the mouth |
+| The Shift-boss | The horn that swells, the lamp on its rim, rows of number tags, the shovel, the cart and its wheels |
+| The Night-Lantern | The globe in rings that turn against each other, its shutters, its door, the chains it hangs by |
+
 **What that changes below**
 
 - **The stories, their one ideas, what they leave and what each changes in its level when it falls:** as written.
