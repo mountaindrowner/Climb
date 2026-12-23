@@ -126,6 +126,7 @@ export const ICONS = {
   seedheart: ['.......gg', '......gGgg', '.......G', '......kkk', '.....kuuuk', '....kuyuuuk', '....kuuuuWk', '....kuuuWWk', '.....kWWWk', '......kkk'],
   tally: ['', '.kkkkkkkkkkkkk', '.kWWWWWWWWWWWk', '.kWcWcWcWcWWWk', '.kWcWcWcWcWWWk', '.kWcWcWcWcWWWk', '.kuuuuuuuuuuuk', '.kkkkkkkkkkkkk'],
   felt: ['', '.....kkkkkk', '....kllllllk', '...klpllllllk', '...kllllllllk', '...kkkkkkkkkk', '...kWuWuWuWuk', '...kllllllllk', '...kllllllmmk', '....kllllmmk', '.....kkkkkk'],
+  pad: ['', '', '....kkkkkkk', '..kkuuuuuuukk', '.kuuyuuyuuyuuk', '.kuWuuWuuWuuWk', 'kuuuuuuuuuuuuuk', 'kWuWuuWuuWuuWuWk', 'kWWkkkkkkkkkkWWk', '.kpk........kpk', '.klk........klk', '..k..........k'],
   turnstone: ['', '', '....kkkkkkkk', '...kpppppllk', '..kpplllllmmk', '..kplkklkklmk', '..klllllllmmk', '...kmmmmmmmk', '....kkkkkkk'],
   flint: ['', '', '......kkkk', '....kkllllk', '...kllpllmk', '..kllllmmmk..Y', '..klmmmmmk..yY', '...kkmmkk..oy', '.....kk...o'],
   stillair: ['', '', '.....kkkkkk', '...kkWWWWWWkk', '..kWWWppppWWWk', '..kWWp....pWWk', '..kWWp....pWWk', '..kWWWppppWWWk', '...kkWWWWWWkk', '.....kkkkkk'],

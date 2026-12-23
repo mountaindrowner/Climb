@@ -35,6 +35,15 @@ stone, bell, ice, storm, garden, himself. All are drawn at 16 pixels a unit with
 out of date and are fixed: the Warden's (now *it will not let you rise* / *what held you down is broken*) and the Wyrm's
 (*the pass is open*, since the Spires are no longer the summit).
 
+## The minibosses
+
+One in each level, in an arena of its own (phase 21; `docs/phase21-sheet.md`). Smaller than a keeper: one idea, one thing
+in the room to use against it, one turn at half. Each is a puppet of many pieces moved in code, as the keepers are.
+
+| Region | Miniboss | What it is | How it is beaten |
+|---|---|---|---|
+| Roots | The Hauler | The last of the Well's keepers, a yoke grown into his back, still carrying the water. A light under a hood, no face | Be past him when his buckets go: they drag him on, and his back is open. Shut a hatch's lid and he has to cross the vault to draw |
+
 ## The creatures
 
 | Region | Creature | What it is | Fights by |

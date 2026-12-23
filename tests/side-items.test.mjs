@@ -10,10 +10,12 @@ const relics = [];
 for (let N = 0; N < LEVELS.length; N++){
   const { W, H, tiles, marks, rooms } = { ...loadLevel(N) }, NAME = LEVELS[N].name;
   const wingOf = m => { const r = rooms.find(r => (r.gate || r.wing) && m.x >= r.tx0 && m.x < r.tx1 && m.y >= r.ty0 && m.y < r.ty1); return r ? r.title || r.name : ''; };
+  const miniOf = m => rooms.find(r => r.mini && m.x >= r.tx0 && m.x < r.tx1 && m.y >= r.ty0 && m.y < r.ty1);   // (phase 21) in a miniboss's arena: it leaves a relic of its own
   const at = (i, j) => i < 0 || j < 0 || i >= W || j >= H ? ROCK : tiles[j * W + i];
   test(`${NAME}: a relic, two threads, the three people`, () => {
     const chests = marks.filter(m => m.type === 'chest'), relic = m => /^relic:/.test(m.holds || ''), wings = new Set(marks.map(wingOf).filter(Boolean));
-    const rel = chests.filter(m => relic(m) && !wingOf(m));
+    const rel = chests.filter(m => relic(m) && !wingOf(m) && !miniOf(m));
+    for (const r of rooms.filter(r => r.mini)){ const c = chests.filter(m => relic(m) && miniOf(m) === r); assert.equal(c.length, 1, `one relic of the ${r.mini}'s`); assert.equal(c[0].prize, r.mini, 'shut until it has fallen'); const id = c[0].holds.slice(6); assert.ok(RELICS[id]); relics.push(id); }
     assert.equal(rel.length, 1, 'one relic'); const id = rel[0].holds.slice(6); assert.ok(RELICS[id], `relic ${id} is not a known one`); relics.push(id);
     // (a far end with a name of its own, build 116 on: it is the end of a wing that has its relic, and has none)
     const farOnly = w => rooms.filter(r => (r.gate || r.wing) && (r.title || r.name) === w).every(r => r.far);
@@ -38,7 +40,7 @@ test("Corwen's Annals: every creature entered, each under the region it lives in
   const { ANNALS } = await import('../src/side/annals.js'), all = new Set(ANNALS.flatMap(a => a.creatures.map(c => c.type)));
   const NOT = new Set(['spawn', 'torch', 'crystal', 'shrine', 'boss', 'exit', 'npc', 'pass', 'arrive', 'urn', 'chest', 'thread', 'bloom', 'updraft', 'pool', 'bell', 'keep', 'deco', 'runnel', 'gust', 'rod', 'pilgrim', 'sweeper', 'clapper', 'hiscairn', 'brazier', 'sitter', 'server', 'lever', 'coil', 'crane', 'wheel', 'flow', 'setting', 'mover', 'hours', 'glamp', 'water', 'raft', 'dlamp', 'valve', 'gate', 'windlass', 'ring', 'pan', 'bonestack', 'windbreak', 'ladder', 'winch', 'cage']   /* the last two: who he passes in the passages (phase 9), not creatures */);
   for (let N = 0; N < LEVELS.length; N++){
-    const { marks, theme } = loadLevel(N), here = new Set(marks.filter(m => !NOT.has(m.type)).map(m => m.type));
+    const { marks, theme, rooms } = loadLevel(N), here = new Set([...marks.filter(m => !NOT.has(m.type)).map(m => m.type), ...rooms.filter(r => r.mini).map(r => r.mini)]);
     for (const t of here) assert.ok(all.has(t), `${t} (in ${LEVELS[N].name}) has no entry`);
     for (const c of ANNALS[N].creatures) assert.ok(here.has(c.type), `${c.type} is entered under ${LEVELS[N].name} but does not live there`);
     assert.equal(ANNALS[N].keeper.theme, theme);

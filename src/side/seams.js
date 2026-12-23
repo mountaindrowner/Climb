@@ -267,6 +267,7 @@ export const LOWER = {
 // into it and adds the quick way's rooms. While the keeper stands its rule makes the region slower, never impassable;
 // the quick way is stone at both ends. When it falls the rule ends and the quick way is found open.
 // the Roots' quick way: the foot of the well, under the well room, from the pithead. Stone shelves and a knotted rope
+const FOOT = 30;
 function wellfoot(){
   const r = room(1, 2); walls(r); door(r, 'left', 2, 7); door(r, 'top', 16, 19);
   // up it: shelves of the well's own stone, out of one wall and then the other, the rope hanging down between their
@@ -275,7 +276,8 @@ function wellfoot(){
   shelf(r, 'R', 19, 9); shelf(r, 'L', 14, 15); shelf(r, 'R', 19, 20); shelf(r, 'L', 14, 26); shelf(r, 'R', 16, 31);
   rect(r, 12, 37, 15, 43); rect(r, 20, 37, 23, 43); for (const y of [37, 41]) ledge(r, 16, 19, y); keepUp(r, 17, 18, 34, 44);
   for (const y of [3, 9, 15, 21, 27, 34]) deco(r, 'rope', 16, y); deco(r, 'knot', 16, 40);   // the rope, and Ordric's knot on it
-  mark(r, 'torch', 30, 14); mark(r, 'torch', 5, 20); mark(r, 'torch', 30, 36); mark(r, 'urn', 34, 2); mark(r, 'urn', 26, 32);
+  mark(r, 'torch', 26, 14); mark(r, 'torch', 5, 20); mark(r, 'torch', 26, 36); mark(r, 'urn', 25, 2); mark(r, 'urn', 24, 32);
+  rect(r, FOOT - 2, 0, r.w - 1, r.h - 1);                          // (build 135: thirty columns wide, not forty. The ten to the east are the Draw-house's: regions/drawhouse.js)
   r.title = 'THE WELL\'S FOOT';
   return r;
 }
@@ -283,7 +285,7 @@ export const RULES = {
   // the Warden's weight: slabs pressed down into the doorways on the way up (he goes under them crouched or rolling).
   // Its quick way: the well's foot, from the pithead up into the well room, stone at both ends until it falls
   0: X => { const { HOLD, GIVEN } = X.tile, pit = X.roomOf('pithead'), well = X.roomOf('well');
-    X.addRoom(3, 0, wellfoot, { after: true, quick: true });
+    const foot = X.addRoom(3, 0, wellfoot, { after: true, quick: true }); foot.tx1 = foot.tx0 + FOOT; foot.x1 = foot.tx1 * 0.5;
     for (let y = 2; y <= 7; y++) for (const x of [38, 39]) X.set(pit.tx0 + x, pit.ty0 + y, HOLD);
     for (let x = 16; x <= 19; x++){ X.set(well.tx0 + x, well.ty0, HOLD); X.set(well.tx0 + x, well.ty0 + 1, GIVEN); }
     for (const [a, b] of [['chamber', 'ascent'], ['ascent', 'gallery'], ['gallery', 'well']]) X.lintel(a, b);

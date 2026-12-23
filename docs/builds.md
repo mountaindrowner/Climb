@@ -55,6 +55,7 @@ The plain summary for a reader is in `CHANGELOG.md`.
 
 | Build | Day | Commit | What it is | Save | On the itch page |
 |---|---|---|---|---|---|
+| 135 | 23 Dec 2026 | `COMMIT` | Phase 21, the first miniboss: the Hauler, in an arena of his own under the Roots' well (the Draw-house); the Hauler's Pad; the well's bucket goes when he has fallen; the lore book's long pages split, its long lines wrapped | no (follows) | yes (now) |
 | 134 | 30 Nov 2026 | `90c4a49` | A fault since build 89: the itch.io package left out all 94 of his weapon drawings (the hammer, tooth, clapper, bow, thorns, and each on his back), so every weapon was swung with the sword's. The package now takes them by name; a check guards it | no | yes (now) |
 | 133 | 28 Nov 2026 | `153c435` | Phase 19, build 3: the Deep's five pieces, made in code, and its air made as it plays; under the water all the music muffled; at the Source the tune whole | no | yes (now) |
 | 132 | 28 Nov 2026 | `4405c72` | Phase 19, build 2, the pilot: the Scriptorium as the Cloister's piece through a wall, with a harpsichord figure that starts over before its end; the other way (made whole in code) in Listen | no | yes (now) |
@@ -150,6 +151,54 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 135: the Hauler, under the well
+
+*Phase 21, the first of eleven (decisions 0.38 and 0.39; the sheet: `docs/phase21-sheet.md` 1, now as built). You, of
+his moving figure: "That's exactly what I want. That kind of detail." Pictures: `docs/hauler-build135.png` (desktop:
+the landing, the warning, the swing, at the hatch, the bellow, put down) and `docs/hauler-phone-build135.png`.*
+
+**For the player**
+
+- **A hatch in the well's floor,** in the Roots. Down it, a landing over a long vault, and the last of the Well's keepers
+  walking his round with two full buckets on a yoke. Nothing shuts you in, and you can leave him be.
+- **The fight.** He leans back, then hurls the buckets, and they drag him on past: his back is open. In front, a full
+  bucket takes the blow. Down the slope they drag him far; up it, hardly. Empty, he stops to draw water, open from
+  every side. Strike a hatch's lid shut and the other one opens, and he has to cross the room. At half he bellows,
+  spills half of it, and is quicker.
+- **When he falls** he puts the yoke down and stays there, and the well's own bucket runs again: a ride up the shaft.
+- **The Hauler's Pad,** in the chest on the landing: hits do not knock you back.
+- **The lore book:** a region with more than five creatures has a second page (they ran off the bottom), and a long line
+  goes on under itself (it ran off the side).
+- **To try:** from the well's floor, down with jump on the hatch. Roll through him as he lets go, and strike. Shut a lid
+  when he is empty. After, stand in the middle of the well's floor and wait for the bucket.
+
+**What changed**
+
+- **His body** (`src/side/hauler-rig.js`, `rig.js`): 60 pictures of our own, over 90 pieces at once, moved in code. They
+  are packed into one picture (`tools/atlas.py`) and drawn in one go (`puppet.js`), so he costs what one creature does.
+- **The arena** (`src/side/regions/drawhouse.js`): 90 by 23 tiles in rock that held nothing. The well's foot beside it is
+  ten columns narrower. The Roots' budget of one-way platforms is one more, for the hatch.
+- **What every miniboss will share** (`minis.js` and `main.js`): its bar, the hush when it first sees him, the view kept
+  between the two of them, its mark on the map, its prize chest, staying fallen, and going back to its work, whole, if
+  he leaves.
+- **A lift can take up whoever stands in its way** (`scoop`, `motor.js`): only the well's bucket has it.
+
+**Changed from the sheet, and why.** The vault was to be off the well's foot, but that opens only after the Warden, and
+the Hauler is meant for the sword alone. And the stair up the well's west side is the well's bucket instead.
+
+**What it does to a save.** A save from before loads as it did; the Draw-house is added after every room it knows.
+
+**Checked**
+
+- **CHECKS**
+- Fought without a screen by the real moves, six ways: standing still loses; rolling through him loses one heart or
+  none; blocking, none. A won fight is about 25 seconds without a mistake. The warning is over a second for the big
+  swing and over 0.6 for the quick one, at every distance and on every part of the slope.
+- In the browser, desktop and phone: the way in, each of his moves, his fall, the chest and the relic, the bucket's
+  ride, both lore pages.
+
+**Not checked:** on a real phone, and by a person's hands: how hard he is for someone meeting him with five hearts.
 
 ### Build 134: every weapon's drawings in the game
 

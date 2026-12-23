@@ -128,7 +128,7 @@ export function makeItems(scene, R, n){
     const x = (mk.x + 0.5) * T, y = mk.y * T, id = mk.type[0] + mk.x + ',' + mk.y;
     if (mk.type === 'urn'){ if (took(n, id)) continue; const m = flat(ut, 9, 11); m.position.set(x, y, 0.025); list.push({ type: 'urn', id, x, y, m, w: 0.4, h: 0.7 }); }
     else if (mk.type === 'chest'){
-      const prize = /^gift:/.test(mk.holds || ''), rich = prize || /^relic|^thread/.test(mk.holds || ''), tex = prize ? prizeTex() : chestTex(rich), open = took(n, id), m = prize ? flat(tex, 26, 20) : flat(tex, 18, 14); m.position.set(x, y, 0.025); if (open) tex.offset.x = 0.5;
+      const prize = !!mk.prize || /^gift:/.test(mk.holds || ''), rich = prize || /^relic|^thread/.test(mk.holds || ''), tex = prize ? prizeTex() : chestTex(rich), open = took(n, id), m = prize ? flat(tex, 26, 20) : flat(tex, 18, 14); m.position.set(x, y, 0.025); if (open) tex.offset.x = 0.5;
       const gl = rich && !open ? halo(prize ? 0xfee761 : 0xffd27a, prize ? 3.4 : 2.2, 0.3) : null; if (gl) gl.position.set(x, y + (prize ? 0.7 : 0.5), 0.02);
       list.push({ type: 'chest', id, x, y, m, tex, gl, open, holds: mk.holds || 'shards', prize: prize ? mk.prize || 'still' : null, w: prize ? 0.85 : 0.6, h: prize ? 1.2 : 0.85 });
     }

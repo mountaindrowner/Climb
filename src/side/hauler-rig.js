@@ -1,5 +1,8 @@
-// The Hauler, put together and moved: his pieces are tools/hauler-parts.py's, his strings rig.js's. draw(list) gives every
-// piece in the order it is drawn: [picture, x, y, angle, anchor x, anchor y, scale x, scale y].
+// The Hauler, put together and moved: his pieces are tools/hauler-parts.py's, his strings rig.js's. `parts` is every piece
+// in the order it is drawn: [picture, x, y, angle, anchor x, anchor y, scale x, scale y]. The page that shows him
+// (docs/phase21-art/page.py) and the game (hauler.js) move him with this same file. The game sets what the page leaves
+// be: `water` (how full his buckets are; null: as the move says), `pace` (how fast he walks), `rate` (how fast a move
+// goes), `carry` (how far a swing carries him, 1 as drawn), `dry` (nothing pours when he bellows).
 import { D, clamp, lerp, at, joint, reach, Hang, Load, pose } from './rig.js';
 // what can be moved, and how he stands. Degrees; lean and nod are forward; a hand's hold is 1 on the yoke, 0 where it is sent
 export const BASE = { dx: 0, hx: 0, hy: 39, lean: 10, bend: 0, nod: 4, jaw: 0, eye: 1, glow: 0.4, brow: 0, tilt: 0, yx: 0, yy: 0, free: 0, fx: 0, fy: 50, holdN: 1, holdF: 1, nx: 22, ny: 34, fxh: 40, fyh: 40, curlN: 1, curlF: 1,
@@ -30,13 +33,13 @@ export const MOVES = {
 };
 export class Hauler {
   constructor(){ this.t = 0; this.x = 0; this.x0 = 0; this.time = 0; this.phase = 0; this.C = { ...BASE }; this.move = 'stand'; this.mix = 1; this.from = { ...BASE }; this.F = new Load(33, 45); this.B = new Load(33, 45); this.slosh = [new Hang({ k: 90, damp: 2.2, drag: 0.02 }), new Hang({ k: 90, damp: 2.2, drag: 0.02 })];
-    const h = (k, damp) => new Hang({ k, damp }); this.rags = [h(70, 5), h(50, 4), h(60, 5), h(45, 4), h(75, 5), h(48, 4), h(70, 6), h(55, 4), h(60, 5), h(44, 4)]; this.moss = Array.from({ length: 9 }, (_, i) => h(80 + i * 7, 4)); this.parts = []; this.roots = 0; }
+    const h = (k, damp) => new Hang({ k, damp }); this.rags = [h(70, 5), h(50, 4), h(60, 5), h(45, 4), h(75, 5), h(48, 4), h(70, 6), h(55, 4), h(60, 5), h(44, 4)]; this.moss = Array.from({ length: 9 }, (_, i) => h(80 + i * 7, 4)); this.parts = []; this.roots = 0; this.water = null; this.pace = 1; this.rate = 1; this.carry = 1; this.dry = false; }
   play(m){ this.from = { ...this.C, dx: 0, gait: 0 }; this.move = m; this.t = 0; this.mix = 0; this.x0 = this.x; this.done = false; }
   step(dt, emit = () => {}){
-    const M = MOVES[this.move], t0 = this.t; this.time += dt; this.t += dt; if (this.t >= M.dur){ if (M.loop) this.t -= M.dur; else { this.t = M.dur; if (!M.hold) this.done = true; } }
+    const M = MOVES[this.move], t0 = this.t; this.time += dt; this.t += dt * (M.walk ? this.pace : this.rate); if (this.t >= M.dur){ if (M.loop) this.t -= M.dur; else { this.t = M.dur; if (!M.hold) this.done = true; } }
     for (const [t, e] of M.ev || []) if (t0 < t && this.t >= t) emit(e, this);
     this.mix = Math.min(1, this.mix + dt / 0.22); const C = pose(M, this.t, BASE), u = this.mix * this.mix * (3 - 2 * this.mix); for (const k in C) if (k !== 'dx' && k !== 'gait') C[k] = lerp(this.from[k], C[k], u);
-    const px = this.x; if (M.walk) this.x += M.walk * dt * u; else this.x = this.x0 + C.dx; this.phase += (this.x - px) / C.stride; this.C = C; this.solve(C, dt, emit); }
+    if (this.water !== null) C.fill = this.water; if (this.dry) C.pour = 0; const px = this.x; if (M.walk) this.x += M.walk * this.pace * dt * u; else this.x = this.x0 + C.dx * this.carry; this.phase += (this.x - px) / C.stride; this.C = C; this.solve(C, dt, emit); }
   solve(C, dt, emit){
     const out = [], T = this.time, p = (n, J, ax, ay, z, sx = 1, sy = 1, dr = 0) => out.push([n, J.x, J.y, J.r + dr, ax, ay, sx, sy, z]);
     const br = Math.sin(T * 1.9) * C.breath, sh = () => (Math.random() - 0.5) * C.shake * 1.6, g = C.gait, ph = this.phase * Math.PI * 2;

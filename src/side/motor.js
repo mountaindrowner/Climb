@@ -114,7 +114,8 @@ export function hurt(P, n, fromX, msg){
   if (P.hp <= 0 && SIDE.hour){ SIDE.hour = false; P.hp = 1; ev(P, 'lastpage'); }   // the Almanac's last page: once each rest, the blow that would end him leaves him one heart
   P.inv = (TUNE.player.invuln || 1) * (SIDE.stone ? 1.6 : 1); P.hurtT = MV.hurtStun; P.atk = null; P.dive = null;
   const away = fromX == null ? -P.face : Math.sign(P.x - fromX) || -P.face;
-  P.vx = away * MV.knock; P.vy = MV.knockUp; P.grounded = false;
+  if (SIDE.pad){ P.vx = 0; P.hurtT = MV.hurtStun * 0.5; }   // the Hauler's Pad is worn: he keeps his feet, and is himself again sooner
+  else { P.vx = away * MV.knock; P.vy = MV.knockUp; P.grounded = false; }
   ev(P, spared ? 'spared' : 'hurt', { n, msg });
   return true;
 }
@@ -305,6 +306,8 @@ export function stepPlayer(P, dt){
   // ---- move: across (climbing steps on the way), then up or down
   const wasGrounded = P.grounded, y0 = P.y;
   moveX(P, P.vx * dt);
+  // (build 135) one that comes up through the floor he stands on takes him up with it (scoop: the well's bucket)
+  if (P.grounded && !P.ride && P.drop <= 0) for (const m of MS) if (m.scoop && m.y > P.y && m.y < P.y + 0.3 && m.py <= P.y + 0.03 && onMover(P, m) && !boxRock(P, P.x, m.y)){ P.y = m.y; P.ride = m; P.rideX = m.x; P.rideY = m.y; break; }
   if (P.grounded){
     const on = P.ride && onMover(P, P.ride) && P.drop <= 0; if (P.ride && !on) P.ride = null;
     if (!on && !support(P, P.x, P.y)){ const m = MS.length && P.drop <= 0 ? MS.find(q => Math.abs(q.y - P.y) < 0.03 && onMover(P, q)) : null; if (m){ P.ride = m; P.rideX = m.x; P.rideY = m.y; } else { P.grounded = false; P.vy = 0; P.coyote = MV.coyote; P.airTop = P.y; } }
@@ -478,7 +481,7 @@ export const weaponOf = P => ARMS[P.weapon] || BLADE;
 // the tooth's dive has met something: he is thrown back up, with his second jump and his dash to use again
 export function pogo(P){ P.dive = null; P.atk = null; P.plant = 0; P.vy = launchSpeed(POGO.height, MV.launch.ground); P.launch = MV.launch.ground; P.jumpT = 0; P.grounded = false; P.bounce = true; P.flip = 0; P.airTop = P.y; P.airJumps = FEEL.doubleJump ? 1 : 0; P.airDash = 1; ev(P, 'pogo'); }
 export const swingOf = (P, A) => A.special ? weaponOf(P)[A.special] : weaponOf(P).combo[A.i];
-export const SIDE = { fallSafe: 9, feather: false, watching: false, leaf: false, stone: false, boots: false, calm: false, hour: false, bell: false, rope: false, tally: false };   // calm: a Breath of the Eye is worn: under the glide he sinks more slowly
+export const SIDE = { fallSafe: 9, feather: false, watching: false, leaf: false, stone: false, pad: false, boots: false, calm: false, hour: false, bell: false, rope: false, tally: false };   // calm: a Breath of the Eye is worn: under the glide he sinks more slowly
 //   // boots: the Wright's Boots are worn: live iron does not shock him
 //   // stone: the Pilgrim's Stone is worn: after a blow nothing can hurt him for longer
 //   // leaf: the Copyist's Blank Leaf is unspent: the next blow that lands does no harm

@@ -60,7 +60,7 @@ export const SCRIPT = {
     ['This is as far as I go, for now. I can see the top from here.', 'What is up there is yours to face.', 'Go on. I will follow. There is no hurry any more.'],
   ],
   scribe: [
-    [INTRO.scribe, 'These caves are the Roots. The whole mountain stands on them.', 'Open your map to see where you have been.'],
+    [INTRO.scribe, 'These caves are the Roots. The whole mountain stands on them.', 'Open your map to see where you have been.', 'Someone still carries water under the well. I hear the buckets before I see him.'],
     ['This house kept the flame\'s hours. Every mark on these walls is a night they rang.', 'The last mark is a night with no bell.'],
     ['The Spires. Nothing was built here. The pass at the top is the only way on.'],
     ['The Tempest is new. My oldest pages show clear sky here.', 'The storm came when the flame went out.'],

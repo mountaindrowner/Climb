@@ -1,6 +1,8 @@
 # Phase 21: a miniboss in every level (the sheet)
 
-*Written 28 Nov 2026, for your yes before anything is built. Nothing here is built, drawn or tried. It takes the
+***Built so far:** the Hauler (build 135, 23 Dec 2026). The rest is as written.*
+
+*Written 28 Nov 2026, for your yes before anything is built. Nothing here was then built, drawn or tried. It takes the
 roadmap's phase 21 (your words of 18 Nov: "interesting minibosses to every level, each unique and contextually
 designed") and its six proposals, and adds the five levels of the Deep, which the roadmap left for later. Where I have
 changed one of the six, it says so and why. The names are checked against `docs/writing.md` (names, rule 4). The
@@ -59,7 +61,7 @@ rebuilt, because the bridge is the fight. Where this and the entries below disag
 
 | | Arena | Where it is cut | Size | The fight runs | What in the room he can use | The turn, at half |
 |---|---|---|---|---|---|---|
-| **The Hauler** (Roots) | **The Draw-house:** a long low vault where the Well's water was drawn, its floor sloping down to a channel in the middle, a draw-hatch at each end | East of the well's foot, under the Ossuary | 2 x 1 | **Along,** back and forth | **The slope.** Turned downhill, his buckets carry him twice as far, and his back is open twice as long. Uphill, hardly at all | The buckets are slopped out: he is quick, and goes to a hatch to draw. **Strike the hatch's lid shut** and he has to cross the room to the other |
+| **The Hauler** (Roots; **built, 135**) | **The Draw-house:** a long low vault where the Well's water was drawn, its floor falling from both ends to a channel in the middle, a draw-hatch at each end, a chain over the roof from one hatch's lid to the other's | Under the well, by a hatch in its floor | 2 1/4 x 1 | **Along,** back and forth | **The slope.** Turned downhill, his buckets carry him nearly twice as far, and his back is open as long. Uphill, hardly at all | The buckets are slopped out: he is quick, and goes to a hatch to draw. **Strike the hatch's lid shut** and he has to cross the room to the other |
 | **The Precentor** (Cloister) | **The Chapter-house:** the hall the house met in, stone benches in tiers up both sides, his desk at the far end | Past the belfry, east | 2 x 1 | **Round:** his four walk down one side and up the other | **The benches.** High ground, out of the maces' reach for one beat. Then that beat breaks the bench | He stops keeping the bell's time: he lifts the staff and **holds** it |
 | **The Roped** (Spires) | **The rope bridge, rebuilt:** three spans and two gaps over the drop, and the pass's wind | The bridge itself | 1 x 1, and the sky over it | **Outward,** to the edges | **The gust.** It comes down the pass with a warning (the snow lies flat first). With it, a blow carries a man over; against it, nothing does | They spread out and draw the rope **taut** between them, at his knees |
 | **The Weathercock** (Tempest) | **The Vane deck:** a railed platform on the tops of four masts, open to the storm, the vane on its spindle in the middle | East of the crossing | 2 x 1 | **About the middle** | **The chains** on the four masts. Struck, one swings, and the vane turns to it. A mast the bolt has hit stays live a while | A second bolt, **behind it,** where its tail points |
@@ -186,43 +188,46 @@ The Hauler stays at the well, as proposed.
 
 ---
 
-## 1. The Roots: the Hauler
+## 1. The Roots: the Hauler (built: build 135)
 
-- **Where.** The floor of the well (`well`): the foot of its two-screen shaft, between the gallery's door and the
-  Ossuary's cracked door. On one of the Roots' two ways up (the gallery's); the other (the bridge, the grotto) comes
-  in at the well's door half-way up and looks down on him.
+*As built. What the first sheet had different is at the end.*
+
+- **Where.** The Draw-house, a vault of his own under the well. In by a hatch in the well's floor, down a flue, on to a
+  landing over the vault's west end. Nothing shuts it, and nothing in it is needed to climb. The code: the vault is
+  `src/side/regions/drawhouse.js`, the fight `hauler.js`, his body `hauler-rig.js`.
 - **What he is.** Before the dark nobody came here but the Well's keepers, who drew water and carried it up
-  (`docs/world.md`, the Roots). He is the last of them, yoked to two full buckets. He walks his round of the well's
-  floor and turns at the foot of the keepers' stair: he lifts its bar, goes up three steps, comes back down, drops
-  the bar. Nobody told him he could put the water down. (The Carrier's Yoke, in the Aqueducts, is one that was put
-  down.) Drawn as what is left of a man under a yoke: grey as the well's stone, hooded, no face, the yoke grown into
-  his shoulders.
-- **His one idea.** The buckets are heavier than he is. When he swings them, their weight carries him on, three or
-  four steps past where he turned, and while it carries him his back is open. Where the buckets go, he goes.
-- **Shown first.** From the well's door half-way up, before he can be reached: he turns at the end of his round, the
-  buckets swing, and they carry him on along the floor. A bat that flies into a bucket's path is knocked into the
-  wall.
+  (`docs/world.md`, the Roots). He is the last of them, a yoke grown into his back and a full bucket at each end of
+  it. He walks his round from one draw-hatch to the other. No one told him he could put the water down. Not a man any
+  more: the well's stone, moss, rope and boards, and a light under a hood.
+- **His one idea.** The buckets are heavier than he is. Where they go, he goes.
+- **Shown first.** From the landing, before he can be reached: he crosses the vault, turns, and crosses it again. On
+  the wall: *Two rounds a day. One of us still walks them.*
 - **The fight.**
-  1. Full buckets. He turns to him and swings (the warning: he plants his feet and leans back). The buckets sweep a
-     wide arc at the height of a man and carry him on past. Strike his back while he is carried; do not be where the
-     arc ends.
-  2. From half, water has slopped out. The buckets are lighter: they swing faster and carry him less, so his back is
-     open for less time. When they are empty he goes to the hatch in the floor to draw, and while he draws he cannot
-     turn. That is the long opening.
-- **How strong.** About 14 blows. It is the first fight of the game after the Roots' creatures, with the sword alone.
-- **When he falls.** He sets the buckets down, side by side, and they stay. The bar at the foot of the keepers' stair
-  is left up. The stair (in `docs/world.md`'s list for this room since the first plan, "carved steps worn to a
-  curve", and never built) goes up the well's west side to the door half-way up: from then on the well's floor is a
-  stair from the grotto's spring, not a climb of shelves.
-- **What he leaves.** *The Hauler's Pad* (the pad under the yoke). **Hits do not knock you back.**
-- **Annals.** *The last of the Well's keepers. Nobody told him he could put the water down.*
+  1. He plants his feet and leans back (the warning: 1.1 seconds), then hurls both buckets. They carry him on past.
+     From in front, a full bucket takes a blow. His back is open while he is dragged and until he is up: a second and a
+     quarter or more. Down the slope he is carried nearly twice as far as on the level; up it, hardly.
+  2. The ways out: roll through him, or block (a shove back, no harm).
+  3. Each swing slops out a quarter of the water. With none left he goes to the nearest open hatch to draw, and
+     cannot turn while he does: the long opening, from every side. After seven hits he breaks off.
+  4. **The lids.** Strike a hatch's lid and it falls shut, and the chain draws the other's up. He has to cross the
+     vault to it with nothing to swing.
+  5. At half he throws his head back, bellows, and half the water goes. The buckets are lighter now: between the big
+     swings a quick one, out and straight back (0.65 of a second's warning), and he stays where he is.
+- **How strong.** 24: about 19 blows of the sword (the last of each combo counts double). A blow of his costs one heart.
+- **When he falls.** He sinks to his knees and sets the yoke down, both buckets upright, and there he stays. **The
+  well's own bucket goes again,** on its chain up the middle of the shaft: from the floor to the grotto's door and back,
+  for good. It takes up whoever stands in its way.
+- **What he leaves.** *The Hauler's Pad* (the pad under the yoke). **Hits do not knock you back.** In the chest on the
+  landing, shut while he walks.
+- **Annals.** *The last of the Well's keepers. No one told him he could put the water down.*
 - **The hint.** Corwen, in the chamber: *Someone still carries water under the well. I hear the buckets before I see
   him.*
-- **Art.** One drawing, standing and walking, about $0.07; his swing and his drawing at the hatch made from it. The
-  yoke, the buckets and the water in code, so they can swing.
-- **Checked.** In the real game: standing in the middle of the arc costs a heart, standing past its end costs none;
-  a blow on his back while he is carried lands; while he draws he does not turn. The stair is a way from the floor to
-  the door half-way up once he has fallen, and not before.
+- **His body.** 60 pictures, over 90 pieces at once, drawn and moved in code (0.39). They are packed into one picture
+  (`tools/atlas.py`) and drawn as one mesh (`puppet.js`), so he costs a phone what one creature does. The buckets are
+  real weights on ropes: they swing, drag, go slack and rest on the floor.
+- **Changed from the first sheet.** It had him on the well's own floor. Then it had the arena off the well's foot,
+  which opens only after the Warden, so he could not have been met with the sword alone. And it had a stair up the
+  well's west side when he falls: the bucket does the same work, and says what he was for.
 
 ## 2. The Cloister: the Precentor
 

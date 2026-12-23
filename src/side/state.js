@@ -16,6 +16,7 @@
 import { TUNE } from '../config/tuning.js';
 const KEY = 'climb-side', OKEY = 'climb-side-opts';
 const blank = () => ({ can: {}, seamed: 1, level: 0, top: 0, beat: [], shards: 0, threads: 0, hearts: 0, flasks: 0, edge: 0, relics: [], worn: [], knots: 0, arms: [], wield: 'blade', got: {}, broke: {}, met: {}, charts: [], began: false, falls: 0, seen: {}, slain: {}, keepers: {}, blocked: {}, fallsBy: {}, sealed: {}, rooms: {}, joined: 1, winged: 6 });
+//   G.mini    the minibosses that have fallen, by name; G.minimet the ones he has met (minis.js)
 export const G = blank();
 export const OPT = { music: 0.7, sfx: 1, voice: 0.8, text: 'normal', shake: 1, flash: 1, diff: 1, synth: false, rumble: true, phone: 'auto', hints: true, big: false, draw: 'auto', pad: 'jump', ring: 'mid' };   // hints: the opening's help when he struggles (teach.js)   // phone: 'auto' (by the device), true, false   // diff: 0 story, 1 climber, 2 summit
 const read = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e){ return null; } };
@@ -153,6 +154,7 @@ export const RELICS = {   // name: whose it was; line: what it does; lore: whose
   lampstone:   { name: 'Raw Lampstone',          line: 'Your lamp lights a wider area.', lore: 'A piece of the vein that gives light without being broken. The guild sealed the level it came from, and then opened it again.' },
   flint:       { name: 'Climber\'s Flint',        line: 'Each hit you land gives 2 embers instead of 1.', lore: 'It lit the shelter\'s fire every night of the climb. On the last night no one struck it.' },
   turnstone:   { name: 'Pilgrim\'s Stone',        line: 'After you are hit, nothing can hit you again for a little longer.', lore: 'The top stone of a cairn. You carried it up once, and set it down. NOT YET is scratched on it.' },
+  pad:         { name: 'The Hauler\'s Pad',      line: 'Hits do not knock you back.', lore: 'It lay under the yoke. He wore it through, and wore the next one through, and never set down what it was for.' },
   starcompass: { name: 'Astronomer\'s Compass',    line: 'Your map shows what is left to find.',       lore: 'It does not point north. It points at the star that is missing.' },
 };
 // what each keeper leaves him, by region: `does`, plainly; `how`, with the keys ({action}, teach.js fill); `icon`, its picture

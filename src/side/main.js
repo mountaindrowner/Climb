@@ -24,6 +24,7 @@ import { makeRenderer, makeSprite, VIEW_H, makeSwingFx, LOW, MOOD, DRAW } from '
 import { spawnFx, stepFx } from './fx.js';
 import { spawnEnemies, stepEnemies, strikeEnemies, slamEnemies, hitBox, keepOut } from './enemies.js';
 import { KEEPERS } from './keepers.js';
+import { MINIS, MINI_IDS } from './minis.js';
 import { makeEntrance } from './entrance.js';
 import { makeStory, REGION_SPAN, storyImages } from './story.js';
 import { makeHud } from './hud.js';
@@ -36,7 +37,7 @@ const MV = TUNE.move;
 // Where the game is, set with every build: the build's number, the day, which phase of the plan (docs/roadmap.md) it
 // is in, and the last thing built. Shown on the title and the opening (top right), over the pause screen, and (the
 // number alone) in the corner in play, so a stale copy is easy to spot
-const VERSION = { build: 134, date: '30 NOV 2026', phase: 19, phases: 22, last: 'EVERY WEAPON\'S DRAWINGS IN THE GAME' };
+const VERSION = { build: 135, date: '23 DEC 2026', phase: 21, phases: 22, last: 'THE HAULER, UNDER THE WELL' };
 const BUILD = 'SIDE ' + VERSION.build, VERSION_LINES = [`BUILD ${VERSION.build} - ${VERSION.date}`, `PHASE ${VERSION.phase} OF ${VERSION.phases} - ${VERSION.last}`];
 
 const canvas = document.getElementById('gl'), hud = document.getElementById('hud'), hx = hud.getContext('2d');
@@ -78,7 +79,7 @@ const HERO_P = loadHero(HERO).catch(() => loadHero('hero_a')).catch(() => loadHe
 // what a region has in it: made by setup, again each time he comes into one
 let RAISE = null, DISS = null; const TOUCHED = new Set();   // the region's raising water; a fall coming apart; the waters touched since he came in
 const DISS_T = { dark: 1.25, raise: 1.85, end: 2.7 };   // a fall: the drops; the dark from `dark`; raised at `raise`; the dark gone by `end`
-let fx, E, BOSS, SHRINES, MAP, SCF, SWINGFX, PROPS, ITEMS, ENT = { lead: false, reset(){}, step(){}, start(){}, open(){} };   // ENT: the keeper's entrance (entrance.js)
+let fx, E, BOSS, MINI = null, FOE = null, HUSHT = 0, SHRINES, MAP, SCF, SWINGFX, PROPS, ITEMS, ENT = { lead: false, reset(){}, step(){}, start(){}, open(){} };   // ENT: the keeper's entrance (entrance.js)
 const TALK = makeTalk();
 let NOTE = null, SCREEN = '', DIRTY = 0, NAMED = true;
 const TRAIL = [];   // where he has been since he last rose, to run back when he falls   // a card that waits for a press (something learned, a relic); which menu is up; the save wants writing
@@ -102,7 +103,7 @@ function learn(){
   if ((b(4) || (DEV && LEVEL.index > 4)) && !armed('thorns') && !GIFTING){ (G.arms = G.arms || []).push('thorns'); swapButton(); }   // Mother Thorn's are the thorns (build 94)
   if ((b(3) || (DEV && LEVEL.index > 3)) && !armed('bow') && !GIFTING){ (G.arms = G.arms || []).push('bow'); swapButton(); }   // the Thunderhead's is the bow (build 93)
   if ((b(2) || (DEV && LEVEL.index > 2)) && !armed('tooth') && !GIFTING){ (G.arms = G.arms || []).push('tooth'); swapButton(); }   // the Wyrm's is the tooth (build 91; a save whose Wyrm had fallen has it now)
-  SIDE.feather = has('featherfall'); SIDE.stone = has('turnstone'); SIDE.boots = has('boots'); SIDE.calm = has('stillair'); SIDE.bell = has('shiftbell'); SIDE.rope = has('lastrope'); if (CAN.breaker && !G.lamp){ G.lamp = 1; G.lampNew = 1; } if (P){ P.flaskMax = maxFlask(); P.flask = Math.min(P.flask, P.flaskMax); const mh = maxHearts(); if (mh > P.maxHp) P.hp += mh - P.maxHp; P.maxHp = mh; P.hp = Math.min(P.hp, mh); }
+  SIDE.feather = has('featherfall'); SIDE.stone = has('turnstone'); SIDE.pad = has('pad'); SIDE.boots = has('boots'); SIDE.calm = has('stillair'); SIDE.bell = has('shiftbell'); SIDE.rope = has('lastrope'); if (CAN.breaker && !G.lamp){ G.lamp = 1; G.lampNew = 1; } if (P){ P.flaskMax = maxFlask(); P.flask = Math.min(P.flask, P.flaskMax); const mh = maxHearts(); if (mh > P.maxHp) P.hp += mh - P.maxHp; P.maxHp = mh; P.hp = Math.min(P.hp, mh); }
   // (the yoke, the second place: worn or taken off; then the Gardener's Seed. This last statement has twice been found
   // inside a comment, doing nothing: builds 49 to 66, and 69 to 77. tests/side-swallowed.test.mjs now looks for that)
 }
@@ -124,6 +125,7 @@ function setup(walked = false){
   RULE.litAll = false; RULE.lit = new Set((G.lit && G.lit[LEVEL.index]) || []);   // the Glacier Galleries: the fires he has lit here burn on
   RULE.turned = false; RULE.down = !!G.cairnDown; WAY.was = false; WAY.said = new Map(); WAY.fall.length = 0;   // the Pilgrims' Cairns: the way is whole as he comes in; his own cairn, once down, stays down
   RULE.tide = 1; RULE.bore = 0;
+  for (const id of MINI_IDS) RULE[id] = !!(G.mini && G.mini[id]);   // a miniboss's prize: shut while it stands (items.js)
   RULE.sat = !!G.seatedDown;   // the Glacier Galleries' Seated, once down
   RULE.ring = 0; RULE.still = !!(G.still && G.still[LEVEL.index]);   // the Bell-Foundry: nothing rings as he comes in; its Cracked Bell, once fallen, stays fallen
   RULE.fallen = !!(G.beat[LEVEL.index] || G.top > LEVEL.index || !KEEPERS[LEVEL.theme]);   // has this region's keeper fallen: what it held is let go (level.js RULE)
@@ -148,6 +150,7 @@ function setup(walked = false){
   ];
   RAISE = SHRINES.find(S => S.raise) || null; TOUCHED.clear();
   CHECK = null; WON = false; DEATH = 0; TRAIL.length = 0;
+  MINI = MINIS[LEVEL.index] ? MINIS[LEVEL.index](R.scene, R) : null; FOE = BOSS;   // (phase 21) the level's miniboss (minis.js). FOE: which of the two his blows are for, by whose room he is in
   if (!BOSS) for (const x of R.exits) x.set(true);   // nothing guards the way on
   // the map: the region drawn a pixel a tile, each room shown once he has been in it
   const c = document.createElement('canvas'); c.width = LEVEL.W; c.height = LEVEL.H; const g = c.getContext('2d'), img = g.createImageData(LEVEL.W, LEVEL.H);
@@ -372,7 +375,7 @@ function watch(list){ if (!VIEW.on){ VIEW.snap = JSON.stringify(G); VIEW.on = tr
 function nextView(){
   if (!VIEW.list.length){ VIEW.wait = true; VIEW.n = -1; setTimeout(() => { title(); keepers(); }, 0); return; }   // after this frame is done (it would wake the keeper again)
   const n = VIEW.list.shift(); VIEW.n = n; VIEW.wait = true; VIEW.done = false; G.keepers = {};   // as if it were the first time
-  if (BOSS) BOSS.reset(); ENT.reset(); resume(n);
+  if (BOSS) BOSS.reset(); if (MINI) MINI.reset(); ENT.reset(); resume(n);
 }
 function viewStep(dt){
   if (VIEW.wait){
@@ -384,7 +387,7 @@ function viewStep(dt){
   if (!VIEW.done && ENT.title && ENT.title.t > 4.2){ VIEW.done = true; VIEW.t = 0.8; }
   if (VIEW.done && (VIEW.t -= dt) <= 0){ VIEW.done = false; nextView(); }
 }
-function endView(){ VIEW.on = false; WATCHING.on = false; VIEW.list = []; SIDE.watching = false; ENT.reset(); if (BOSS) BOSS.reset(); for (const k of Object.keys(G)) delete G[k]; Object.assign(G, JSON.parse(VIEW.snap)); store(); }
+function endView(){ VIEW.on = false; WATCHING.on = false; VIEW.list = []; SIDE.watching = false; ENT.reset(); if (BOSS) BOSS.reset(); if (MINI) MINI.reset(); for (const k of Object.keys(G)) delete G[k]; Object.assign(G, JSON.parse(VIEW.snap)); store(); }
 // ---- trying a place (from the title): any level from its start, or one of a few moments, with what he would have by
 // then. It is for looking at the game, a level at a time. It is not his save: that is put by when a trial begins and
 // is back, untouched, when he returns to the title (state.js TRY: what a trial stores is written beside it)
@@ -427,7 +430,7 @@ function tryStart(t){
 // (the world is made again as his own save has it while the trial is still on, so that making it stores nothing of
 // his: a climb never begun stays never begun)
 function endTry(){ const back = () => { for (const k of Object.keys(G)) delete G[k]; Object.assign(G, JSON.parse(TRYING.snap)); }; ENT.reset(); back(); resetLevels(); enter(Math.min(G.level || 0, LEVELS.length - 1)); back(); TRY.on = false; TRYING.snap = null; BANNER = null; LATER.length = 0; }
-function resume(n){ menuHide(); STORY.kind = null; SCREEN = ''; PAUSE = false; if (LEVEL.index !== n) enter(n); else { const s = spawnPoint(); P = born(s.x, s.y); CHECK = null; if (BOSS) BOSS.reset(); ENT.reset(); banner(LEVEL.name, SUB[n] || '', 4); G.level = n; store(); } }
+function resume(n){ menuHide(); STORY.kind = null; SCREEN = ''; PAUSE = false; if (LEVEL.index !== n) enter(n); else { const s = spawnPoint(); P = born(s.x, s.y); CHECK = null; if (BOSS) BOSS.reset(); if (MINI) MINI.reset(); ENT.reset(); banner(LEVEL.name, SUB[n] || '', 4); G.level = n; store(); } }
 function title(){
   STORY.after = () => ({ done: !!G.done, source: !!G.source });   // the title after the end shows the light down the scar (story.js)
   if (VIEW.on) endView();   // back from watching: the save as it was
@@ -537,6 +540,7 @@ function pageFull(){ const L = ITEMS.left(); return L.threads + L.chests === 0 &
 function sealPage(){ const n = LEVEL.index; if ((G.sealed = G.sealed || {})[n] || !corwenMet() || !pageFull()) return; G.sealed[n] = 1; store(); sfx.relic(); banner('Region complete', `You have found everything in ${LEVEL.name}.`, 4.5); }
 function mapDots(){
   const dots = SHRINES.filter(S => MAP.seen.has(S.room)).map(S => ({ x: S.x, y: S.y + 0.5, c: '#0099db', r: S.raise ? 1 : 0 }));   // the water: the raising pool larger
+  if (MINI && MAP.seen.has(MINI.room)) dots.push({ x: MINI.st === 'fight' ? MINI.x : MINI.cx, y: MINI.stageY + 1, c: MINI.st === 'dead' ? '#5a6988' : '#e43b44', r: 1 });
   if (BOSS && MAP.seen.has(BOSS.room)) dots.push({ x: BOSS.cx, y: BOSS.stageY + 1, c: BOSS.st === 'dead' ? '#5a6988' : '#e43b44', r: 1 });
   for (const N of ITEMS.people) if (MAP.seen.has(roomAt(N.x, N.y + 0.5))) dots.push({ x: N.x, y: N.y + 0.5, c: { lamplighter: '#feae34', wren: '#63c74d', scribe: '#2ce8f5' }[N.who] });   // the stations he has found
   if (has('starcompass')) for (const it of ITEMS.left().all) dots.push({ x: it.x, y: it.y + 0.5, c: '#f6757a', find: true });   // what is still to be found
@@ -577,9 +581,12 @@ function drawMap(){ const met = corwenMet(), dots = mapDots();
     if ((G.sealed || {})[n]){ HUD.seal(HUD.W - 43, 36); HUD.fine('REGION', HUD.W - 43, 48, '#fee761', 'center'); HUD.fine('COMPLETE', HUD.W - 43, 55, '#fee761', 'center'); HUD.fine('EVERYTHING', HUD.W - 43, 66, '#c0cbdc', 'center'); HUD.fine('HERE IS FOUND', HUD.W - 43, 73, '#c0cbdc', 'center'); }
     return; }
   if (((G.taught || {}).mapN || 0) <= 3 && OPT.hints !== false){ let y = 50; for (const para of [CARDS.map.does, ...CARDS.map.how[0].split(/(?<=\.)\s+/)]){ let line = ''; for (const w of para.toUpperCase().split(' ')){ if (line && (line + ' ' + w).length > 17){ HUD.fine(line, HUD.W - 43, y, '#c0cbdc', 'center'); y += 7; line = w; } else line = line ? line + ' ' + w : w; } HUD.fine(line, HUD.W - 43, y, '#c0cbdc', 'center'); y += 12; } } }   // what the marks are, the first few times
-function annals(page){
-  SCREEN = 'annals'; PAUSE = true; PAGE = Math.max(0, Math.min(ANNALS.length, page)); release();
-  const turn = d => () => { PAGE = (PAGE + d + ANNALS.length + 1) % (ANNALS.length + 1); sfx.ui(); };
+// (build 135) a page holds five entries: a region with more has another page. LEAVES: [region, its entries from, to]; the
+// people's page is after them all
+const LEAVES = ANNALS.flatMap((A, n) => { const out = [[n, 0, 4]]; for (let i = 4; i < A.creatures.length; i += 5) out.push([n, i, i + 5]); return out; }), PAGES = LEAVES.length + 1;
+function annals(region){
+  SCREEN = 'annals'; PAUSE = true; PAGE = Math.max(0, LEAVES.findIndex(l => l[0] === region)); release();
+  const turn = d => () => { PAGE = (PAGE + d + PAGES) % PAGES; sfx.ui(); };
   const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:8px';
   row.appendChild(menuButton('<', turn(-1), true)); row.appendChild(menuButton('Back', () => pause(true), true)); row.appendChild(menuButton('>', turn(1), true));
   menuShow([row], false, () => pause(true)); MENU.style.top = 'auto'; MENU.style.bottom = '1.5%'; MSEL = 1; menuMark();
@@ -597,20 +604,20 @@ function entry(x, y, art, name, line, known, note, col){
     g.imageSmoothingEnabled = false; g.drawImage(im, c.x, c.y, 22, 22, x + 1, y + 1, 22, 22); }
   else HUD.text('?', x + 12, y + 8, '#5a6988', 1, 'center');
   HUD.text(known ? name.toUpperCase() : '? ? ?', x + 29, y + 1, known ? col : '#5a6988', 1, 'left');
-  HUD.fine(known ? line.toUpperCase() : 'NOT SEEN YET.', x + 29, y + 10, known ? '#c0cbdc' : '#5a6988', 'left');
-  if (known && note) HUD.fine(note, x + 29, y + 17, '#8b9bb4', 'left');
+  // (build 135: a long line goes on under itself; what is known of it is beside its name)
+  if (!known) HUD.fine('NOT SEEN YET.', x + 29, y + 10, '#5a6988', 'left'); else wrapFine(line.toUpperCase(), HUD.W - x - 35).slice(0, 2).forEach((l, i) => HUD.fine(l, x + 29, y + 10 + i * 7, '#c0cbdc', 'left'));
+  if (known && note) HUD.fine(note, x + 29 + textWidth(name.toUpperCase()) + 7, y + 3, '#8b9bb4', 'left');
 }
 function drawAnnals(W){
-  HUD.dark(1, '#181425'); const people = PAGE >= ANNALS.length, A = ANNALS[PAGE];
+  HUD.dark(1, '#181425'); const people = PAGE >= LEAVES.length, [N, from, to] = LEAVES[PAGE] || [], A = ANNALS[N];
   HUD.text("CORWEN'S ANNALS", W / 2, 5, '#2ce8f5', 1, 'center');
   HUD.text(people ? 'PEOPLE' : A.region.toUpperCase(), W / 2, 14, '#fff2d0', 2, 'center');
-  HUD.rule(Math.round(W / 2), 33, 70, '#ead4aa'); HUD.fine(`${PAGE + 1} OF ${ANNALS.length + 1}`, W / 2 + 76, 31, '#8b9bb4', 'left');
+  HUD.rule(Math.round(W / 2), 33, 70, '#ead4aa'); HUD.fine(`${PAGE + 1} OF ${PAGES}`, W / 2 + 76, 31, '#8b9bb4', 'left');
   const x = Math.max(6, Math.round(W / 2 - 150));
   if (people){ PEOPLE_PAGE.forEach((p, i) => { const met = Object.keys(G.met).filter(k => k.endsWith(':' + p.who)).length; entry(x, 44 + i * 30, p.art, p.name, p.line, met > 0, met ? `MET IN ${met} REGION${met === 1 ? '' : 'S'}` : '', '#fee761'); }); return; }
-  const K = A.keeper, met = (G.keepers || {})[K.theme] || G.beat[PAGE];
-  entry(x, 41, K.art, K.name, K.line, !!met, G.beat[PAGE] ? 'BEATEN' : met ? 'NOT BEATEN YET' : '', '#e43b44');
-  const step = A.creatures.length > 7 ? 22 : 24;   // a long page: its entries a little closer
-  A.creatures.forEach((c, i) => { const seen = (G.seen || {})[c.type], n = (G.slain || {})[c.type] || 0; entry(x, 67 + i * step, c.art, c.name, c.line, !!seen, n ? `KILLED ${n}` : 'SEEN, NOT KILLED YET', '#fee761'); });
+  const K = A.keeper, met = (G.keepers || {})[K.theme] || G.beat[N];
+  if (!from) entry(x, 41, K.art, K.name, K.line, !!met, G.beat[N] ? 'BEATEN' : met ? 'NOT BEATEN YET' : '', '#e43b44');
+  A.creatures.slice(from, to).forEach((c, i) => { const seen = (G.seen || {})[c.type], n = (G.slain || {})[c.type] || 0; entry(x, (from ? 41 : 67) + i * 24, c.art, c.name, c.line, !!seen, n ? `KILLED ${n}` : 'SEEN, NOT KILLED YET', '#fee761'); });
 }
 // the Lamplighter's wares, for shards
 const WARES = () => [
@@ -739,7 +746,7 @@ function pause(on){
 }
 addEventListener('keydown', e => {
   if (TALK.on || NOTE){ if (['Enter', 'Space', 'KeyE', 'KeyS', 'ArrowDown', 'KeyJ'].includes(e.code)) press(); return; }
-  if (SCREEN === 'annals' && ['ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD', 'KeyQ', 'KeyE'].includes(e.code)){ PAGE = (PAGE + (['ArrowLeft', 'KeyA', 'KeyQ'].includes(e.code) ? -1 : 1) + ANNALS.length + 1) % (ANNALS.length + 1); sfx.ui(); e.preventDefault(); return; }
+  if (SCREEN === 'annals' && ['ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD', 'KeyQ', 'KeyE'].includes(e.code)){ PAGE = (PAGE + (['ArrowLeft', 'KeyA', 'KeyQ'].includes(e.code) ? -1 : 1) + PAGES) % PAGES; sfx.ui(); e.preventDefault(); return; }
   if (MENU.style.display !== 'none' && MENU.children.length){   // a menu is up: move in it, pick from it
     const items = menuItems(); if (['ArrowDown', 'KeyS'].includes(e.code)){ MSEL = (MSEL + 1) % items.length; menuMark(); e.preventDefault(); return; } if (['ArrowUp', 'KeyW'].includes(e.code)){ MSEL = (MSEL + items.length - 1) % items.length; menuMark(); e.preventDefault(); return; }
     if (e.code === 'Enter' || e.code === 'Space'){ const b = items[MSEL]; if (b) b.dispatchEvent(new PointerEvent('pointerdown')); menuMark(); e.preventDefault(); return; }
@@ -763,7 +770,7 @@ function padUI(){
   const menu = MENU.style.display !== 'none' && MENU.children.length;
   if (TALK.on || NOTE){ if (edge(9)) press(); return; }   // A and X come through play's own input (the frame hands them on)
   if (STORY.active() && STORY.kind !== 'title'){ if (edge(0) || edge(9)) STORY.press(); return; }
-  if (menu && SCREEN === 'annals'){ const ax = pad.axes[0] || 0, side = now[14] || ax < -0.6 ? -1 : now[15] || ax > 0.6 ? 1 : 0; if (side && side !== PADUI.side){ PAGE = (PAGE + side + ANNALS.length + 1) % (ANNALS.length + 1); sfx.ui(); } PADUI.side = side; if (edge(4)){ PAGE = (PAGE + ANNALS.length) % (ANNALS.length + 1); sfx.ui(); } if (edge(5)){ PAGE = (PAGE + 1) % (ANNALS.length + 1); sfx.ui(); } }
+  if (menu && SCREEN === 'annals'){ const ax = pad.axes[0] || 0, side = now[14] || ax < -0.6 ? -1 : now[15] || ax > 0.6 ? 1 : 0; if (side && side !== PADUI.side){ PAGE = (PAGE + side + PAGES) % PAGES; sfx.ui(); } PADUI.side = side; if (edge(4)){ PAGE = (PAGE + PAGES - 1) % PAGES; sfx.ui(); } if (edge(5)){ PAGE = (PAGE + 1) % PAGES; sfx.ui(); } }
   if (menu){
     const items = menuItems(); if (!items.length) return;
     if (dir !== PADUI.dir){ PADUI.dir = dir; PADUI.next = t + 360; if (dir){ MSEL = (MSEL + dir + items.length) % items.length; menuMark(); sfx.ui(); } }
@@ -796,7 +803,7 @@ const SCORE = makeScore();
 const LISTEN = { piece: null, made: false, amb: null, air: '' };
 function score(){
   if (!HEARD) return; const A = ac(); if (!A) return; if (!MUSIC){ MUSIC = makeMusic(A, musicBus() || A.destination); LAYER = makeMusic(A, musicBus() || A.destination); AIRS = makeAir(A, musicBus() || A.destination); }   // (LAYER: a place's own layer over its region's piece, build 132)
-  const k = STORY.kind, fight = BOSS && BOSS.active() && BOSS.st !== 'die', inHall = BOSS && BOSS.room && P.x >= BOSS.room.x0 && P.x < BOSS.room.x1 && P.y >= BOSS.room.y0 - 1 && P.y < BOSS.room.y1, quiet = ENT.hush || (BOSS && (BOSS.st === 'die' || (BOSS.st === 'dead' && !WON && inHall)));   // (a fallen keeper's hall is silent; the rest of its region has its music again. Until build 78 the whole region stayed silent until he left it)
+  const k = STORY.kind, fight = BOSS && BOSS.active() && BOSS.st !== 'die', inHall = BOSS && BOSS.room && P.x >= BOSS.room.x0 && P.x < BOSS.room.x1 && P.y >= BOSS.room.y0 - 1 && P.y < BOSS.room.y1, quiet = ENT.hush || HUSHT > 0 || (BOSS && (BOSS.st === 'die' || (BOSS.st === 'dead' && !WON && inHall)));   // (a fallen keeper's hall is silent; the rest of its region has its music again. Until build 78 the whole region stayed silent until he left it)
   if (LISTEN.piece !== null){ SCORE.wall(20000); MUSIC.wall(20000); LAYER.play(''); AIRS.play(LISTEN.air || ''); AIRS.tick(); const p = LISTEN.piece; if (!LISTEN.made && SCORE.has(p)){ SCORE.play(p); MUSIC.play(''); } else { SCORE.play(''); MUSIC.play(p); } SCORE.duck(1); MUSIC.volume(0.7); MUSIC.tick(); ambience(LISTEN.amb || '', 0.5); return; }
   const here = R.look(), door = !fight && R.exits.find(x => x.on && x.next && Math.hypot(P.x - x.x, P.y - x.y) < 7);   // by an open way on, the next region can be heard
   const ROOMNOW = roomAt(P.x, P.y), PL = placeSound(here, REGION_DATA[LEVEL.index], p => SCORE.has(p) || !!SONGS[p], ROOMNOW ? ROOMNOW.name : '');   // (build 131: a wing with no piece of its own plays its region's; music.js)
@@ -1001,7 +1008,7 @@ function frame(ts){
   // what is in reach to use: someone to talk to, a chest to open (down)
   if (VIEW.on) viewStep(dt);
   if (ENT.lead && !ENT.first && (IN.pressed.has('jump') || IN.pressed.has('attack'))){ IN.pressed.delete('jump'); IN.pressed.delete('attack'); ENT.skip(); }   // seen it before: a press goes straight to the keeper
-  USE = P.hp > 0 && P.grounded && !FLIGHT && !GO.st && WAKE <= 0 && !(BOSS && BOSS.active() && BOSS.st !== 'dead') ? ITEMS.near(P) : null;
+  USE = P.hp > 0 && P.grounded && !FLIGHT && !GO.st && WAKE <= 0 && !(MINI && MINI.st === 'fight') && !(BOSS && BOSS.active() && BOSS.st !== 'dead') ? ITEMS.near(P) : null;
   if (!USE && P.hp > 0 && P.grounded && !FLIGHT && !GO.st && WAKE <= 0 && (G.relics.length || G.under)){ const S = SHRINES.find(S => Math.abs(P.x - S.x) < S.half && Math.abs(P.y - S.y) < 1.5); if (S) USE = { type: 'flame', x: S.x, y: S.y, S }; }   // at a flame: the knots
   if (USE && IN.pressed.has('down')){ IN.pressed.delete('down'); if (USE.type === 'npc') talkTo(USE); else if (USE.type === 'flame'){ ATWATER = USE.S; knotMenu(); } else ITEMS.open(USE, evs); }
   const h = 1 / 120;
@@ -1012,6 +1019,7 @@ function frame(ts){
   if (!ENT.lead) stepEnemies(E, P, sdt, fx, evs); if (BOSS && BOSS.room && BOSS.active() && BOSS.st !== 'dead') keepOut(E, BOSS.room); stepArts(sdt); ITEMS.step(sdt, time, P, evs);   // while a keeper's hall shuts and he cannot move, nothing else moves either
   for (const e of E.list) if (e.alive && !e.d.harmless && !(G.seen = G.seen || {})[e.type] && Math.abs(e.x - P.x) < 9 && Math.abs(e.y - P.y) < 5){ G.seen[e.type] = 1; DIRTY = DIRTY > 0 ? DIRTY : 2; }   // met: entered in the Annals
   { const RD = REGION_DATA[LEVEL.index]; if (RD.tick) RD.tick(sdt, time, TICK); }   // the region's own weather and workings (its file)
+  FOE = MINI && MINI.near(P) ? MINI : BOSS; if (MINI){ MINI.step(P, ENT.lead ? 0 : sdt, fx, evs); if (MINI.active()) keepOut(E, MINI.room); } HUSHT = Math.max(0, HUSHT - dt);
   if (BOSS) BOSS.step(P, ENT.lead ? 0 : sdt, fx, evs);   // held, while its hall shuts and the ground begins to go
   ENT.step(sdt, P);
   for (const e of P.events) onEvent(e);
@@ -1077,6 +1085,7 @@ function frame(ts){
   let wantX = P.x + CAM.lead, wantY = P.y + 1.8 + (P.grounded ? 0 : Math.min(0, P.vy) * 0.08) + (LOOKT > 0.3 ? 3.4 : 0);
   if (FLIGHT){ wantX = FLIGHT.x; wantY = FLIGHT.y + 0.6; }   // the view goes back with him
   if (fight) wantY = Math.max(wantY, BOSS.stageY + 4.6);   // the stage near the bottom, the Warden's head near the top
+  if (MINI && MINI.active() && MINI.near(P)) wantY = Math.max(wantY, MINI.room.y0 + 6.2), wantX = P.x + Math.max(-6, Math.min(6, (MINI.x - P.x) * 0.5));   // all of a miniboss in the picture, its floor under it, and the view between the two of them
   if (ENT.cam){ wantX = ENT.cam.x; wantY = ENT.cam.y; }   // the entrance: to the slab coming down, then to where it will rise
   CAM.x += (wantX - CAM.x) * Math.min(1, dt * (FLIGHT ? 16 : ENT.cam ? 2.6 : 5)); CAM.y += (wantY - CAM.y) * Math.min(1, dt * (FLIGHT ? 16 : P.grounded ? 4 : 6));
   const halfH = VIEW_H / 2 * CAM.zoom, halfW = halfH * (R.size().w / R.size().h);
@@ -1259,7 +1268,7 @@ function toothStep(){
   if (P.dive && !P.dive.art){
     const out = [], seen = new Set(); hitBox(E, P.x - 0.75, P.x + 0.75, P.y - 2.0, P.y + 0.4, POGO.dmg + (G.edge ? 1 : 0), out, seen, P.x);
     let spikes = false; for (const dy of [0.3, 0.8, 1.3]) for (const dx of [-0.3, 0.3]) if (tileAt(Math.floor((P.x + dx) / T), Math.floor((P.y - dy) / T)) === SPIKES) spikes = true;
-    const boss = BOSS && BOSS.slam && BOSS.active && BOSS.active() ? BOSS.slam({ ...P, y: P.y - 1.2 }, 0.9, POGO.dmg, out) : false;   // a keeper under him: as a plunge lands on it
+    const boss = FOE && FOE.slam && FOE.active && FOE.active() ? FOE.slam({ ...P, y: P.y - 1.2 }, 0.9, POGO.dmg, out) : false;   // a keeper under him: as a plunge lands on it
     if (seen.size || spikes || boss){ pogo(P); for (const o of out) onEvent(o); }
   }
   const A = P.atk, sw = A && swingOf(P, A);
@@ -1290,7 +1299,7 @@ function arrowsStep(dt){
       const out = [], vert = !a.vx, before = a.seen.size;
       hitBox(E, a.x - (vert ? 0.35 : 0.5), a.x + (vert ? 0.35 : 0.5), a.y - (vert ? 0.6 : 0.5), a.y + (vert ? 0.6 : 0.5), a.dmg, out, a.seen, a.x - Math.sign(a.vx || 0));
       const dir = Math.sign(a.vx) || P.face || 1, from = { x: a.x - dir * 0.4, y: a.y - 1.3, face: dir, grounded: true };
-      if (!vert && BOSS && BOSS.strike && !a.boss){ const o2 = []; BOSS.strike(from, 0.8, a.dmg, o2); if (o2.length){ a.boss = true; out.push(...o2); } }
+      if (!vert && FOE && FOE.strike && !a.boss){ const o2 = []; FOE.strike(from, 0.8, a.dmg, o2); if (o2.length){ a.boss = true; out.push(...o2); } }
       if (!vert) ITEMS.strike(from, 0.8, out);
       for (const o of out) onEvent(o);
       if (a.seen.size > before || a.boss){ fx.burst({ x: a.x, y: a.y }, 8, 0x2ce8f5); if (!a.pierce) done = true; }
@@ -1316,7 +1325,7 @@ function art(e){
   if (how === 'slam'){ sfx.slam(); sfx.impact(true); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.4); fx.puff({ x: P.x, y: P.y }, 26, 4); fx.ring({ x: P.x, y: P.y + 0.2 }, 0xffd27a); R.shock(P.x, P.y + 0.3, true); waves(P.x, P.y); }
   else if (how === 'dive') sfx.whoosh();
   else if (how === 'cleave'){ sfx.dash(); sfx.swing(true); P.art.seen = new Set(); FEEL_FX.kick = P.face * 0.3; }
-  else if (how === 'gust'){ sfx.whoosh(); sfx.gust(); const out = []; hitBox(E, P.x - 2.6, P.x + 2.6, P.y - 0.6, P.y + 3.2, 2, out, new Set(), P.x, 1.2); if (BOSS) BOSS.slam(P, 2.4, 1, out); for (const o of out){ o.art = true; onEvent(o); }
+  else if (how === 'gust'){ sfx.whoosh(); sfx.gust(); const out = []; hitBox(E, P.x - 2.6, P.x + 2.6, P.y - 0.6, P.y + 3.2, 2, out, new Set(), P.x, 1.2); if (FOE) FOE.slam(P, 2.4, 1, out); for (const o of out){ o.art = true; onEvent(o); }
     fx.ring({ x: P.x, y: P.y + 1 }, 0xc0f4ff); fx.burst({ x: P.x, y: P.y + 1 }, 24, 0xc0cbdc); R.shock(P.x, P.y + 1, false); }
 }
 // the slam's blow, run out along the floor both ways: it strikes what it reaches, breaks cracked stone, stops at a wall
@@ -1325,13 +1334,13 @@ function stepArts(dt){
   const out = [];
   if (P.art && P.art.k === 'cleave'){ const a = P.art;   // all that he rushes through
     hitBox(E, Math.min(a.from, P.x) - 0.7, Math.max(a.from, P.x) + 0.7, P.y - 0.3, P.y + 2.6, 2, out, a.seen, P.x - a.dir * 2);
-    if (BOSS && !a.boss && BOSS.strike(P, 1.6, 2, out)) a.boss = true;
+    if (FOE && !a.boss && FOE.strike(P, 1.6, 2, out)) a.boss = true;
     fx.streak({ x: P.x, y: P.y }, a.dir); if (Math.random() < 0.6) fx.burst({ x: P.x, y: P.y + 1.2 }, 2, 0xfee761); }
   if (P.art && P.art.k === 'gust'){ fx.burst({ x: P.x + Math.cos(P.art.t * 30) * 1.2, y: P.y + 1 + Math.sin(P.art.t * 30) * 0.6 }, 2, 0xc0f4ff); }
   for (let i = WAVES.length - 1; i >= 0; i--){ const w = WAVES[i]; w.t += dt; w.x += w.dir * 14 * dt;
     if (w.t > w.life || solidAt(w.x + w.dir * 0.3, w.y + 0.4) || !solidAt(w.x, w.y - 0.3)){ breakRock(w.x + w.dir * 0.4, w.y + 0.2, 0.9, w.dig); fx.dust({ x: w.x, y: w.y }, 8, 2.5); WAVES.splice(i, 1); continue; }   // a wall (cracked stone breaks), or the floor ends
     hitBox(E, w.x - 0.7, w.x + 0.7, w.y - 0.3, w.y + 1.8, 2, out, w.seen, w.x - w.dir);
-    if (BOSS && !w.boss && BOSS.slam({ x: w.x, y: w.y, face: w.dir }, 0.7, 1, out)) w.boss = true;
+    if (FOE && !w.boss && FOE.slam({ x: w.x, y: w.y, face: w.dir }, 0.7, 1, out)) w.boss = true;
     breakRock(w.x, w.y + 0.2, 0.9, w.dig);
     fx.kick({ x: w.x, y: w.y }, w.dir, 3, 3); R.glint(w.x, w.y + 0.4, 0xffd27a, 0.5, 3); }
   for (const o of out){ o.art = true; onEvent(o); }
@@ -1380,7 +1389,7 @@ const POOL_LINES = ['The water brings you back.', 'Again.', 'You did not earn th
 let RISEN = null;   // the word over him as he comes up: { t, line, n }
 function raise(){
   const s = RAISE ? { x: RAISE.x, y: RAISE.y } : spawnPoint(), keep = EMBER.n, n = G.falls || 1;
-  P = born(s.x, s.y); refill(); if (BOSS) BOSS.reset(); ENT.reset(); EMBER.n = keep; SIDE.leaf = has('blankleaf'); SIDE.hour = has('lastpage'); SIDE.tally = has('tallysend'); SCF.reset(s.x, s.y + 1.8); TRAIL.length = 0; CAM.x = s.x; CAM.y = s.y + 2; CAM.lead = 0; FX2.ghosts.forEach(G2 => { G2.life = 0; }); store();
+  P = born(s.x, s.y); refill(); if (BOSS) BOSS.reset(); if (MINI) MINI.reset(); ENT.reset(); EMBER.n = keep; SIDE.leaf = has('blankleaf'); SIDE.hour = has('lastpage'); SIDE.tally = has('tallysend'); SCF.reset(s.x, s.y + 1.8); TRAIL.length = 0; CAM.x = s.x; CAM.y = s.y + 2; CAM.lead = 0; FX2.ghosts.forEach(G2 => { G2.life = 0; }); store();
   WAKE = 1.1; RISEN = { t: 0, line: POOL_LINES[(n - 1) % POOL_LINES.length], n }; if (RAISE) TOUCHED.add(RAISE);   // raised in it: it needs no telling
   splash(s.x, s.y); sfx.shrine();
 }
@@ -1398,7 +1407,7 @@ const TCTX = { get P(){ return P; }, solidAt };
 // the Bell-Foundry: how long iron rings (a touch, a blow on the Bell); the Founder's Felt (how far a parry's ring stills, how long)
 const RING = [3.6, 4.6], FELT = { r: 7, t: 1.1 }, SURGE = 0.6;
 // a wing's keeper has no hall of its own: its name and strength show once it has been struck, while he is near it
-const miniHud = () => { if (!E || !P) return null; const e = E.list.find(q => q.d.name && q.alive && q.woke && Math.hypot(q.x - P.x, q.y - P.y) < 34); return e ? { name: e.d.name, frac: Math.max(0, e.hp / e.d.hp), phase: e.two ? 2 : 1 } : null; };
+const miniHud = () => { if (!E || !P) return null; if (MINI && MINI.hud()) return MINI.hud(); const e = E.list.find(q => q.d.name && q.alive && q.woke && Math.hypot(q.x - P.x, q.y - P.y) < 34); return e ? { name: e.d.name, frac: Math.max(0, e.hp / e.d.hp), phase: e.two ? 2 : 1 } : null; };
 const cry = (c, what) => { if (!c) return; const d = Math.hypot(c.x - P.x, c.y - P.y); beast(c.type, what, Math.max(0, 1 - d / 22)); };
 function onEvent(e){
   const at = { x: P.x, y: P.y }; TEACHER.event(e, TCTX);
@@ -1414,7 +1423,7 @@ function onEvent(e){
     case 'slam': { if (e.art) waves(P.x, P.y); PLUNGE_T = PLUNGE_LAND; landT = 0; sfx.slam(); fx.puff(at, 24, 3.6); R.shock(P.x, P.y + 0.3, true); fx.ring(at, 0xffd27a);
       buzz(0.55, 0.45, 150); const storm = has('stormglass'), spade = P.weapon === 'spade', rad = MV.dive.radius * (storm ? 1.5 : 1) * (spade ? 0.8 : P.weapon === 'tooth' ? 0.5 : P.weapon === 'clapper' ? 1.5 : P.weapon === 'thorns' ? 0.7 : 1), dmg = MV.dive.dmg + (storm ? 1 : 0) + (G.edge && !spade ? 1 : 0), out = [];   // the spade's plunge: narrower, and it breaks what is under him
       if (storm){ sfx.thunder(); R.glint(P.x, P.y + 1, 0xcfe6ff, 1.4, 8, 0.25); FLASH = Math.max(FLASH, 0.1); for (let k = 0; k < 14; k++) fx.burst({ x: P.x + (Math.random() - 0.5) * 0.5, y: P.y + k * 0.7 }, 3, 0xcfe6ff); }
-      slamEnemies(E, P, rad, dmg, out); if (BOSS) BOSS.slam(P, rad, dmg, out); ITEMS.slam(P, rad, out); breakRock(P.x, P.y + 0.2, 1.5, spade); for (const o of out) onEvent(o); break; }
+      slamEnemies(E, P, rad, dmg, out); if (FOE) FOE.slam(P, rad, dmg, out); ITEMS.slam(P, rad, out); breakRock(P.x, P.y + 0.2, 1.5, spade); for (const o of out) onEvent(o); break; }
     case 'roll': sfx.whoosh(); fx.kick(at, -P.rollDir, 10, 2.6); break;
     case 'dashCut': sfx.dash(); fx.kick(at, -P.face, 14, 3.4); FX2.ghostT = 0; break;
     case 'dive': sfx.whoosh(); break;
@@ -1436,7 +1445,7 @@ function onEvent(e){
       const along = e.sw.dash && !e.sw.pierce && P.dashFrom != null, from = along ? { ...P, x: P.dashFrom } : P, reach = (e.sw.reach || weaponOf(P).reach) + (along ? Math.abs(P.x - P.dashFrom) : 0);   // (a thrust has its own reach; the tooth's charge strikes as it goes, toothStep)
       if (thrust && !(P.atk && P.atk.up)){ R.glint(P.x + P.face * reach, P.y + 1.3, 0xdff4ff, 0.8, 4, 0.2); fx.burst({ x: P.x + P.face * reach, y: P.y + 1.3 }, 5, 0xdff4ff); } if (thrust && P.atk && P.atk.up){ R.glint(P.x, P.y + 2.4 + reach, 0xdff4ff, 0.8, 4, 0.2); }
       const digs = !!weaponOf(P).digs, dmg = digs ? (P.grounded ? e.sw.dmg : Math.max(1, e.sw.dmg - 2)) + (big && has('whetstone') ? 1 : 0) : e.sw.dmg + (big && has('whetstone') ? 1 : 0) + (G.edge >= 2 || (G.edge && big) ? 1 : 0), out = [];   // the whetstone; the blade's tempering; the spade weak in the air
-      strikeEnemies(E, from, reach, dmg, out, !!(P.atk && P.atk.up), P.weapon !== 'blade' ? { ...weaponOf(P), round: !!e.sw.round } : null); if (BOSS) BOSS.strike(from, reach, dmg, out); ITEMS.strike(from, reach, out);
+      strikeEnemies(E, from, reach, dmg, out, !!(P.atk && P.atk.up), P.weapon !== 'blade' ? { ...weaponOf(P), round: !!e.sw.round } : null); if (FOE) FOE.strike(from, reach, dmg, out); ITEMS.strike(from, reach, out);
       breakRock(P.x + P.face * (digs ? 1.8 : 1.2), P.y + (digs ? 0.6 : 1.2), digs ? 1.5 : 1.3, digs);   // the spade digs where it lands; the blade rings off
       if (e.sw.wave && P.grounded){ waves(P.x + P.face * 1.6, P.y, [P.face], 0.38); sfx.slam(); R.shock(P.x + P.face * 1.8, P.y + 0.3, true); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.3); }   // its last blow runs on along the ground, a little way
       for (const o of out) onEvent(o); break; }
@@ -1550,6 +1559,18 @@ function onEvent(e){
     case 'hurt': { window.__side.lastHurt = e.msg; buzz(0.7, 0.5, 200); sfx.hurt(); fx.burst({ x: P.x, y: P.y + 1.3 }, 10, 0xff6060); const a = SCF.tip(); fx.burst({ x: a.x, y: a.y }, 12, 0xff7030); fx.burst({ x: a.x, y: a.y }, 6, 0xfee761); FLASH = Math.max(FLASH, 0.12); break; }   // the end of the scarf burns off
     case 'skid': fx.kick(at, Math.sign(P.vx) || P.face, 6, 2.2); break;
     case 'bossWake': { const first = !(G.keepers && G.keepers[LEVEL.theme]); (G.keepers = G.keepers || {})[LEVEL.theme] = 1; store(); BOSS.shown = false; BANNER = null; ENT.start(BOSS, first, P, { theme: LEVEL.theme, epithet: EPITHET[LEVEL.index] || '' }); SCORE.load(LEVEL.index === CLIMB_TOP ? 'boss_final' : 'boss'); break; }   // the hall shuts, then it comes (entrance.js); its name comes up with the bars (drawHud)
+    // ---- a miniboss (minis.js). It has seen him: the first time, the music stops for a breath; after that, straight to it
+    case 'miniWake': BANNER = null; if (e.first){ (G.minimet = G.minimet || {})[e.mini.id] = 1; (G.seen = G.seen || {})[e.mini.id] = 1; store(); HUSHT = 1.6; } break;
+    case 'miniTell': sfx.creak(); break;
+    case 'miniWhoosh': sfx.swing(true); sfx.gust(); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.12); break;
+    case 'miniRoar': sfx.roar(); buzz(0.5, 0.4, 260); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.4); R.shock(e.at.x, e.at.y, true); fx.ring(e.at, 0x9fe8ff); break;
+    case 'miniSplash': sfx.splash(); break;
+    case 'miniLid': sfx.slam(); sfx.clang(); fx.dust(e.at, 10, 2.4); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.2); break;
+    case 'miniDie': buzz(0.8, 0.7, 420); sfx.roar(); sfx.crack(); FEEL_FX.hitstop = 0.22; FEEL_FX.shake = 0.5; SLOW = 0.8; FLASH = Math.max(FLASH, 0.3); fx.burst(e.at, 30, 0x8b9bb4); (G.slain = G.slain || {})[e.mini.id] = 1; break;
+    case 'miniDead': { const id = e.mini.id; (G.mini = G.mini || {})[id] = 1; RULE[id] = true; ITEMS.spill(e.at.x, e.at.y + 1, 40); banner(e.mini.dead[0], e.mini.dead[1], 5);
+      // what it kept from going goes (a mover on its key: the well's own bucket), and stays going (level.js setGates)
+      if (LEVEL.marks.some(m => m.type === 'mover' && m.key === id) && !RULE.gates.has(id)){ RULE.gates.add(id); keyRun(id, true); ((G.gates = G.gates || {})[LEVEL.index] = G.gates[LEVEL.index] || {})[id] = 1; LATER.push({ t: 1.2, f: () => { sfx.rumble(); sfx.creak(); } }); }
+      store(); break; }
     case 'bossToll': sfx.parry(); sfx.rumble(); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.2); break;
     case 'bossTell': sfx.creak(); break;
     case 'bossSlam': buzz(e.soft ? 0.4 : 0.8, 0.5, e.soft ? 120 : 260); sfx.impact(true); sfx.slam(); fx.dust(e.at, e.soft ? 10 : 26, 4); R.glint(e.at.x, e.at.y + 0.5, 0xffd27a, e.soft ? 0.4 : 0.9, 6, 0.3); if (!e.soft) fx.ring(e.at, 0xffd27a); FEEL_FX.shake = Math.max(FEEL_FX.shake, e.soft ? 0.18 : 0.42); break;
@@ -1598,7 +1619,7 @@ const TIPS = [['hearts', () => true, () => [16, 6, P.maxHp * 8, 6], 'YOUR HEARTS
   ['shards', () => G.shards > 0, () => [HUD.shardAt - 2, 5, 10 + textWidth(String(G.shards)), 8], 'SHARDS: MONEY'], ['strands', () => G.threads % THREADS_A_HEART > 0, () => [(HUD.strandAt || 40) - 1, 15, THREADS_A_HEART * 6, 6], `RED STRANDS: ${THREADS_A_HEART} MAKE A HEART`]];
 let TIP = null;
 function hudTips(dt){
-  if (PAUSE || NOTE || TALK.on || GO.st || STORY.active() || OPT.hints === false || (BOSS && BOSS.active() && BOSS.st !== 'dead')) return;
+  if (PAUSE || NOTE || TALK.on || GO.st || STORY.active() || OPT.hints === false || (MINI && MINI.active()) || (BOSS && BOSS.active() && BOSS.st !== 'dead')) return;
   const T2 = (G.taught = G.taught || {});
   if (!TIP){ if (PLAYED < 2.5) return; const next = TIPS.find(t => !T2['hud_' + t[0]] && t[1]()); if (!next) return; T2['hud_' + next[0]] = 1; store(); TIP = { tip: next, t: 0 }; }
   TIP.t += dt; const a = Math.max(0, Math.min(1, TIP.t / 0.3, (6 - TIP.t) / 0.6)), [x, y, w, h] = TIP.tip[2](); HUD.point(x, y, w, h, TIP.tip[3], a, TIP.t); if (TIP.t > 6) TIP = null;
@@ -1683,7 +1704,7 @@ function drawHud(dt){
   HUD.end();
   const pips = document.getElementById('pips'), pv = '●'.repeat(P.flask) + '○'.repeat(Math.max(0, P.flaskMax - P.flask)); if (pips && pips.textContent !== pv) pips.textContent = pv;
 }
-window.__side = { TRYING, DRAW, LISTEN, listenMenu, options, copySave, pasteSave, FPS, get arrows(){ return ARROWS; }, knotMenu, tryMenu, tryStart, TRIES, MOMENTS, TRY, waterMenu, goUnder, waterList, get under(){ return UNDER; }, set atWater(v){ ATWATER = v; }, get shrines(){ return SHRINES; }, giftStart, get gift(){ return GIFT; }, teach: TEACHER, card, carryScreen, onEvent: e => onEvent(e), get music(){ return MUSIC; }, get GO(){ return GO; }, get ENT(){ return ENT; }, low: LOW, entered: ENTERED, crossed: CROSSED, gate: GATE, annals, score: SCORE, get P(){ return P; }, set P(v){ P = v; }, R, LEVEL, RULE, VERSION, CAN, PHASE, G, OPT, get props(){ return PROPS; }, get items(){ return ITEMS; }, talk: TALK, shop, pause, learn, get note(){ return NOTE; }, weapons: null, CAM, input: null, get E(){ return E; }, get BOSS(){ return BOSS; }, capture: CAPTURE, go, enter, story: STORY, title, get scarf(){ return SCF; }, ember: EMBER };
+window.__side = { get MINI(){ return MINI; }, TRYING, DRAW, LISTEN, listenMenu, options, copySave, pasteSave, FPS, get arrows(){ return ARROWS; }, knotMenu, tryMenu, tryStart, TRIES, MOMENTS, TRY, waterMenu, goUnder, waterList, get under(){ return UNDER; }, set atWater(v){ ATWATER = v; }, get shrines(){ return SHRINES; }, giftStart, get gift(){ return GIFT; }, teach: TEACHER, card, carryScreen, onEvent: e => onEvent(e), get music(){ return MUSIC; }, get GO(){ return GO; }, get ENT(){ return ENT; }, low: LOW, entered: ENTERED, crossed: CROSSED, gate: GATE, annals, score: SCORE, get P(){ return P; }, set P(v){ P = v; }, R, LEVEL, RULE, VERSION, CAN, PHASE, G, OPT, get props(){ return PROPS; }, get items(){ return ITEMS; }, talk: TALK, shop, pause, learn, get note(){ return NOTE; }, weapons: null, CAM, input: null, get E(){ return E; }, get BOSS(){ return BOSS; }, capture: CAPTURE, go, enter, story: STORY, title, get scarf(){ return SCF; }, ember: EMBER };
 import('../core/input.js').then(m => { window.__side.input = m; });
 import('../config/weapons.js').then(m => { window.__side.weapons = m.WEAPONS.sword; });
 addEventListener('pointerdown', () => ac(), { once: true });

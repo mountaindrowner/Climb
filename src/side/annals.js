@@ -11,7 +11,8 @@ export const ANNALS = [
       { type: 'skimmer', name: 'Skimmer', art: 'px_skimmer', line: 'It keeps over the last of the water, and spits it at what comes near.' },
       { type: 'squid', name: 'The Squid', art: 'px_squid', line: 'It came up the drain when the halls went under, and grew to fill the weir. It does not see. It feels the water move.' },
       { type: 'burrower', name: 'Delver', art: 'px_burrower', line: 'A blind worm of the deep. It hears every step.' },
-      { type: 'sexton', name: 'The Sexton', art: 'px_sexton', line: 'Sent down to bury the dead. Nobody sent word to stop.' } ] },
+      { type: 'sexton', name: 'The Sexton', art: 'px_sexton', line: 'Sent down to bury the dead. Nobody sent word to stop.' },
+      { type: 'hauler', name: 'The Hauler', art: 'px_hauler/face', line: 'The last of the Well\'s keepers. No one told him he could put the water down.' } ] },
   { region: 'The Cloister', keeper: { theme: 'cloister', art: 'toll/bell', name: 'The Toll', line: 'It rings for a light it cannot see.' },
     creatures: [
       { type: 'copyist', name: 'Copyist', art: 'px_copyist', line: 'He copies the first page. One blot, and he begins it again.' },

@@ -1,0 +1,12 @@
+// The minibosses (phase 21, docs/phase21-sheet.md): one in each level, in an arena of its own. By level: the maker, which
+// is given the scene and the renderer and gives back what main.js runs:
+//   id, name, room       who it is (G.mini[id]: it has fallen; G.minimet[id]: he has met it), and its arena
+//   st                   'asleep' (at its own work; it has not seen him), 'fight', 'die', 'dead'
+//   step, strike, slam   as a keeper's are (keepers.js). hud: its bar, while it fights
+//   near(P)              he is in its arena
+//   dead                 what is said when it has fallen
+// None shuts its room: he can leave, and then it goes back to its work, whole.
+import { makeHauler } from './hauler.js';
+import { drawHauler } from './hauler-draw.js';
+export const MINIS = { 0: (scene, R) => makeHauler(scene, R, drawHauler) };
+export const MINI_IDS = ['hauler'];

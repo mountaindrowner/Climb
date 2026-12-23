@@ -27,6 +27,7 @@ import * as HOUSES from './regions/houses.js';
 import * as ORRERY from './regions/orrery.js';
 import * as DROWNED from './regions/drowned.js';
 import * as ROOTSFAR from './regions/rootsfar.js';
+import * as DRAWHOUSE from './regions/drawhouse.js';
 import * as CLOISTERFAR from './regions/cloisterfar.js';
 import * as SPIRESFAR from './regions/spiresfar.js';
 import * as TEMPESTFAR from './regions/tempestfar.js';
@@ -44,7 +45,7 @@ import * as HOLLOWFAR from './regions/hollowfar.js';
 const WINGS = { 0: [DROWNED.wing, OSSUARY.after], 1: [SCRIPTORIUM.wing, FOUNDRY.wing, REFECTORY.wing], 2: [CAIRNS.wing, GLACIER.wing], 3: [WORKS.wing, EYE.wing], 4: [AQUEDUCTS.wing, HOUSES.wing], 5: [ORRERY.wing] };   // a region's wings: each `left` columns added west of it or `right` columns east, and what it builds there
 // (build 116) what is built past a wing's far end, or under or over a region, in the rows the lift left for it (docs/edges-sheet.md).
 // Built last, after the keeper's rule, so that the rooms there were keep their order (a save keeps the rooms he has seen by it)
-const EDGES = { 0: [ROOTSFAR.far], 1: [CLOISTERFAR.far, FACES.far], 2: [SPIRESFAR.far, FACES.far, FACES.cliffs], 3: [TEMPESTFAR.far, FACES.far, FACES.cliffs], 4: [GARDENSFAR.far, FACES.far], 5: [FIRMAMENTFAR.far, FACES.far, SHARD.far], 6: [WORKINGSFAR.far], 7: [VEINFAR.far], 8: [FLOODEDFAR.far], 9: [SHAFTFAR.far], 10: [HOLLOWFAR.far] };
+const EDGES = { 0: [ROOTSFAR.far, DRAWHOUSE.far], 1: [CLOISTERFAR.far, FACES.far], 2: [SPIRESFAR.far, FACES.far, FACES.cliffs], 3: [TEMPESTFAR.far, FACES.far, FACES.cliffs], 4: [GARDENSFAR.far, FACES.far], 5: [FIRMAMENTFAR.far, FACES.far, SHARD.far], 6: [WORKINGSFAR.far], 7: [VEINFAR.far], 8: [FLOODEDFAR.far], 9: [SHAFTFAR.far], 10: [HOLLOWFAR.far] };
 export { T, ROOM, EMPTY, ROCK, LEDGE, SPIKES, CRACKED, GLASS_A, GLASS_B, HOLD, DOOR, GIVEN, LIVE, VELLUM, SHUTTER, STILLED, FACED, MELT, IRON_A, IRON_B, CALM, KEPT, ROUGH, TIER_A, TIER_B, SLUICE };
 
 // ---- the first region: up from the bottom of the mountain
@@ -673,7 +674,7 @@ function build(n){
     // a room of its own, on a cell the region left empty (as the region counts cells), worn like the rest
     const addRoom = (cx, cy, make, more = {}) => { const r = make(), x0 = X0 + cx * ROOM.w, y0 = Y0 + cy * ROOM.h, sub = new Uint8Array(r.w * r.h), ms = r.marks.map(m => ({ ...m }));
       for (let y = 0; y < r.h; y++) for (let x = 0; x < r.w; x++) sub[y * r.w + x] = r.tiles[y][x];
-      const subRaw = sub.slice(), rec0 = roomRec(make.name, r.title || '', 0, 0, r.w, r.h); organic(sub, r.w, r.h, ms, [rec0], R.seed + 31 * (cx + 7 * cy), R.wear);
+      const subRaw = sub.slice(), rec0 = roomRec(make.name, r.title || '', 0, 0, r.w, r.h); organic(sub, r.w, r.h, ms, [rec0], Math.round(R.seed + 31 * (cx + 7 * cy)), R.wear);
       for (let y = 0; y < r.h; y++) for (let x = 0; x < r.w; x++){ tiles[(y0 + y) * W + x0 + x] = sub[y * r.w + x]; raw[(y0 + y) * W + x0 + x] = subRaw[y * r.w + x]; }
       for (const m of ms){ m.x += x0; m.y += y0; } mountTorches(tiles, W, H, ms); marks.push(...ms);
       const rec = roomRec(make.name, r.title || '', x0, y0, r.w, r.h, { gate: r.gate || '', ...(r.look ? { look: r.look } : {}), ...more }); rooms.push(rec); return rec; };
@@ -710,7 +711,7 @@ function finish(L){
     if (m.type === 'bloom') for (let a = -1; a <= 1; a++) pads.set(m.y * L.W + m.x + a, m);
     if (m.type === 'updraft') updrafts.push({ x0: m.x * T, y0: m.y * T, x1: (m.x + (m.w || 4)) * T, y1: (m.y + (m.h || 12)) * T, ...(m.gate ? { gate: m.gate } : {}), ...(m.cold ? { cold: true } : {}), ...(m.wall ? { wall: m.wall } : {}) });   // gate: this rising air is a wing's way in (the simple reach test counts it only with the gift)
     if (m.type === 'flow') flows.push({ x0: m.x * T, y0: m.y * T, x1: (m.x + (m.w || 4)) * T, y1: (m.y + (m.h || 2)) * T, dx: m.dir === 'w' ? -1 : m.dir === 'e' ? 1 : 0, dy: m.dir === 'd' ? -1 : 0, key: m.key || '', soft: !!m.soft });   // (soft: only to be looked at: thin water falling, that bears nothing down)   // running water (the Aqueducts): it carries what stands in it; falling, nothing rises through it. It runs while its wheel is open (RULE.wet)
-    if (m.type === 'mover') movers.push({ kind: m.kind || 'arm', cx: (m.x + 0.5) * T, cy: m.y * T, r: (m.r || 8) * T, ax: (m.ax || 0) * T, ay: (m.ay || 0) * T, period: m.period || 8, ph: m.ph || 0, dir: m.dir || 1, w: (m.w || 5) * T, x: 0, y: 0, px: 0, py: 0, at: -1, ...(m.key ? { key: m.key } : {}), ...(m.look ? { look: m.look } : {}), ...(m.needs ? { needs: m.needs } : {}), ...(m.kind === 'rail' ? { cx: (m.x + 0.5 + (m.dx || 0) / 2) * T, cy: (m.y + (m.dy || 0) / 2) * T, ax: (m.dx || 0) / 2 * T, ay: (m.dy || 0) / 2 * T, half: m.secs || 3 } : {}) });   // (a rail: from where its mark is to dx, dy further, in `secs`)   // a thing that moves and can be stood on (the Orrery Wing): a planet on an arm (round cx, cy at r), or a pallet that slides (by ax, ay either side of cx, cy). Its place is the world's clock's (PHASE.t), nothing else's
+    if (m.type === 'mover') movers.push({ scoop: !!m.scoop, kind: m.kind || 'arm', cx: (m.x + 0.5) * T, cy: m.y * T, r: (m.r || 8) * T, ax: (m.ax || 0) * T, ay: (m.ay || 0) * T, period: m.period || 8, ph: m.ph || 0, dir: m.dir || 1, w: (m.w || 5) * T, x: 0, y: 0, px: 0, py: 0, at: -1, ...(m.key ? { key: m.key } : {}), ...(m.look ? { look: m.look } : {}), ...(m.needs ? { needs: m.needs } : {}), ...(m.kind === 'rail' ? { cx: (m.x + 0.5 + (m.dx || 0) / 2) * T, cy: (m.y + (m.dy || 0) / 2) * T, ax: (m.dx || 0) / 2 * T, ay: (m.dy || 0) / 2 * T, half: m.secs || 3 } : {}) });   // (a rail: from where its mark is to dx, dy further, in `secs`)   // a thing that moves and can be stood on (the Orrery Wing): a planet on an arm (round cx, cy at r), or a pallet that slides (by ax, ay either side of cx, cy). Its place is the world's clock's (PHASE.t), nothing else's
     // deep water (phase 16, the Flooded Levels; motor.js SWIM): a body of it, from its bottom-left tile. It bears him up;
     // with the Wyrm's wind it carries him under. key 'tide': the Pump moves it (RULE.tide, 0 its floor to 1 its top)
     if (m.type === 'water') waters.push({ x0: m.x * T, y0: m.y * T, x1: (m.x + (m.w || 4)) * T, y1: (m.y + (m.h || 4)) * T, key: m.key || '', lo: (m.y + (m.up || 0)) * T, deep: !!m.deep, gain: m.gain || 1, held: m.held || '' });   // held: the gate (by its key) that holds this water at the height it had when the gate came down   // lo: where the Pump's water stands at its lowest (`up` rows over its bottom)
