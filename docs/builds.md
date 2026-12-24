@@ -55,7 +55,7 @@ The plain summary for a reader is in `CHANGELOG.md`.
 
 | Build | Day | Commit | What it is | Save | On the itch page |
 |---|---|---|---|---|---|
-| 138 | 24 Dec 2026 | `@@HASH@@` | Phase 21, the fourth miniboss: the Lookout, on a new deck off the Tempest's crossing. He points at whatever moves fastest, and the bolt comes there; the Lookout's Pin (rising air lifts you faster); a fallen mast as a way back up the crossing | no (follows) | yes (now) |
+| 138 | 24 Dec 2026 | `b00d705` | Phase 21, the fourth miniboss: the Lookout, on a new deck off the Tempest's crossing. He points at whatever moves fastest, and the bolt comes there; the Lookout's Pin (rising air lifts you faster); a fallen mast as a way back up the crossing | no (follows) | yes (now) |
 | 137 | 24 Dec 2026 | `4038038` | Phase 21, the third miniboss: the Roped, three climbers on one rope, on the Spires' rope bridge, rebuilt; the Climbers' Stake (the first spikes after a rest put you back, unhurt); their rope a way up from the shelf | no (follows) | yes |
 | 136 | 23 Dec 2026 | `42bb59f` | Phase 21, the second miniboss: the Precentor and his four, in the Chapter-house off the Cloister's bell tower; the Precentor's Pipe (ember powers cost 8); words cut in a wall no longer run under the touch buttons | no (follows) | yes |
 | 135 | 23 Dec 2026 | `559d3b8` | Phase 21, the first miniboss: the Hauler, in an arena of his own under the Roots' well (the Draw-house); the Hauler's Pad; the well's bucket goes when he has fallen; the lore book's long pages split, its long lines wrapped | no (follows) | yes |
