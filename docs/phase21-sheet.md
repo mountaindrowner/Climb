@@ -28,7 +28,7 @@ changes when it falls; what it leaves; its Annals line; a hint; its art; and how
 | The Roots | **The Hauler** | the well's floor (`well`) | His buckets swing, and their weight carries him on past where he turned | A drawing; yoke and buckets in code |
 | The Cloister | **The Precentor** | the cloister walk (`cloister`) | Four strike as one, on his beat, and only on it | A drawing |
 | The Spires | **The Roped** (was the Rope-team) | the broken rope bridge (`ropeway`) | Three on one rope: one over the edge is hauled back; two at once take the third | A drawing |
-| The Tempest | **The Weathercock** | the crossing, on its last pillar (`crossing`) | It points at whatever moves fastest, and the bolt comes where it points | Code |
+| The Tempest | **The Lookout** (was the Weathercock) | his own deck, east of the crossing | He points at whatever moves fastest, and the bolt comes where he points | Code |
 | The Gardens | **The Topiary** | the canopy (`canopy`) | Cut back, it is small and quick; left alone, it grows to fill the room | Code |
 | The Firmament | **The Night-Lantern** (was the Orrery) | a new room, the dark room (`darkroom`), off the gnomon | Every star on it burns; the one stopped with lead is the only dark, and it moves | Code |
 | The Workings | **The Shift-boss** | the long level (`long`) | He rides the last cart, and the cart goes where the points send it | A drawing; the cart in code |
@@ -64,7 +64,7 @@ rebuilt, because the bridge is the fight. Where this and the entries below disag
 | **The Hauler** (Roots; **built, 135**) | **The Draw-house:** a long low vault where the Well's water was drawn, its floor falling from both ends to a channel in the middle, a draw-hatch at each end, a chain over the roof from one hatch's lid to the other's | Under the well, by a hatch in its floor | 2 1/4 x 1 | **Along,** back and forth | **The slope.** Turned downhill, his buckets carry him nearly twice as far, and his back is open as long. Uphill, hardly at all | The buckets are slopped out: he is quick, and goes to a hatch to draw. **Strike the hatch's lid shut** and he has to cross the room to the other |
 | **The Precentor** (Cloister) | **The Chapter-house:** the hall the house met in, stone benches in tiers up both sides, his desk at the far end | Past the belfry, east | 2 x 1 | **Round:** his four walk down one side and up the other | **The benches.** High ground, out of the maces' reach for one beat. Then that beat breaks the bench | He stops keeping the bell's time: he lifts the staff and **holds** it |
 | **The Roped** (Spires) | **The rope bridge, rebuilt:** three spans and two gaps over the drop, and the pass's wind | The bridge itself | 1 x 1, and the sky over it | **Outward,** to the edges | **The gust.** It comes down the pass with a warning (the snow lies flat first). With it, a blow carries a man over; against it, nothing does | They spread out and draw the rope **taut** between them, at his knees |
-| **The Weathercock** (Tempest) | **The Vane deck:** a railed platform on the tops of four masts, open to the storm, the vane on its spindle in the middle | East of the crossing | 2 x 1 | **About the middle** | **The chains** on the four masts. Struck, one swings, and the vane turns to it. A mast the bolt has hit stays live a while | A second bolt, **behind it,** where its tail points |
+| **The Lookout** (Tempest; **drawn**) | **The Lookout's deck:** a railed platform on the tops of four masts, open to the storm, his spindle in the middle | East of the crossing | 2 x 1 | **About the middle** | **The chains** on the four masts. Struck, one swings, and he turns to it. A mast the bolt has hit stays live a while | The storm strikes him. A second bolt, **behind him,** where his tail is |
 | **The Topiary** (Gardens) | **The walled garden:** clipped yews in rows (an urn, a bird, a chair, a bishop) between brick walls with walks along their tops | West of the sundial's hall | 2 x 2 | **Up and down:** large, it has the floor and he has the walls; small, it is in under the hedges | **The yews.** It grows **by eating them.** Cut one down first and there is less for it to grow from | Its frame is bent: it eats twice as fast, and takes the big ones first |
 | **The Shot-firer** (Hollow) | **The powder-room:** a round cut chamber, ruts deep enough to crouch in, three timber props holding its roof | The west end of the circles, under the roof's foot | 1 x 1 | **Down,** under the blast | **The props.** A charge that goes off beside one brings down that third of the roof: on him, if he is under it | **Two fuses** at once, one each way |
 | **The Hoistman** (Great Shaft) | **The winding-shaft:** a shaft of its own beside the drop, its wheel at the top, his stage under the wheel, the kibble on its rope down the middle | East of the drop | 1 x 2 | **Up** | **The kibble:** the only way to him, and it can be cut loose under him when he leans out over it | He **swings** it from wall to wall as it comes up |
@@ -84,7 +84,7 @@ how it will be painted). The drawings, beside the hero: `docs/phase21-art/the-dr
   horn for a head and the shift's lamp hung from it; the Lid; and the Topiary at its four sizes.
 - **Turned down by the standing rules:** two Precentors and two Hoistmen that were plain men in coats; six hounds turned
   at an angle; three Lids that came out as fish.
-- **Made in code and not drawn yet:** the Weathercock, the Geode, the Night-Lantern; the Precentor's staff, the Hauler's
+- **Made in code and not drawn yet:** the Geode, the Night-Lantern; the Precentor's staff, the Hauler's
   buckets, the Topiary's shears (its drawings have teeth), the cart, the kibble, the ropes and the fuses.
 - **The weakest is the Lid:** a skin with arms, but stiff. It gets its life from its arms moving, or it is drawn again.
 
@@ -106,7 +106,7 @@ like; none of them goes into the game. Where an entry below says "one drawing", 
 | **The Hauler** (made) | Yoke in three, bending with its load; two buckets on ropes, their water tilting and slopping; jaw, brow, eye; back plates; three fingers and a thumb a hand; ten joints of rag; moss |
 | **The Precentor** (made) | The bell that is his body swings over his legs, its clapper under it, its crack lit when he sounds; a wheel of six little bells behind the mask, turning at each beat; the mask's brow, eye, round mouth and chin; a neck of seven bones; the staff and its own bell; three candles, a stole, a veil, five rags; and he can let the bell down over himself |
 | **The Roped** (made) | Three rigs on one real rope: it sags, drags on the planks, runs over an edge, and is straight when a weight is on it. **The Lead:** long and thin, slit goggles of bone with a light behind them, a face of ice with a jaw, an axe that goes on his back when he hauls. **The Middle:** low and broad, two lights far back in a hood, a pack taller than he is with nine things tied to it that swing. **The Last:** bent double, a skull seen through ice, its jaw, three blades of ice grown out of his back, an iron stake. Five plates of ice on each, which come off one by one and grow back; icicles; hems and scarves the wind takes; and hands that haul a rope one over the other |
-| The Weathercock | Spindle, arrow, tail, the cock's neck, comb, wings and feathers of copper sheet; four chains |
+| **The Lookout** (made) | He turns on his spindle, a true turn and not a flip: his head first, then his body, the pointer after it, the tail last, each going a little too far and coming back, his coat flying out. A spyglass in three draws that slides out and snaps shut, a glass that is blue when he looks and yellow when he has you, its shutter down to a slit, and the light it throws; brow, jaw, a beard in six ropes; a sou'wester that jumps when he is struck; six panels of coat; a coil in his chest that beats; the far hand, that shades the glass; the pointer, its winding, its prongs that open and spark; a tail of five copper sheets that spreads; a red tell-tale, a wind-gauge of three cups that runs up as the storm comes to him; a coil of wire, a storm-glass, a hook and a whistle on his belt; four iron letters |
 | The Topiary | A wire hound inside, and clumps of leaf hung on it that come off when cut and grow when it eats: one rig at every size |
 | The Shot-firer | Helmet and its slit, match cord burning down, powder sticks taken one by one off his belt, cracks that glow as he heats |
 | The Hoistman | The drum that turns with his arm, the rope paid out from it, the long neck, the hook, the kibble |
@@ -178,8 +178,8 @@ not have yet.
 - **The Rope-team is renamed the Roped.** "Rope-team" and "Rimeback" share a first sound and a length, on the same
   map (`docs/writing.md`, names, rule 4). The Spires' own already have names of this shape: the Stopped, the Turned,
   the Seated.
-- **The Weathercock: the masthead to the crossing.** The masthead is one screen of cave with the last shrine in it.
-  The Weathercock stands on the crossing's last pillar, which is the mast that room is named for, over the room it
+- **The Lookout: the masthead to the crossing.** The masthead is one screen of cave with the last shrine in it.
+  He was to stand on the crossing's last pillar, which is the mast that room is named for, over the room it
   looks across.
 - **The Topiary: the sundial to the canopy.** The sundial is a hall with the last shrine. The canopy is the garden
   itself, the room before it, with the garden wall across it.
@@ -314,31 +314,42 @@ watch, `docs/phase21-art/roped.html`.*
   after; the hanging rope makes it a climb that needs only the one. And a man hauling goes over whichever side he is
   struck from: asked to get behind him, on a rope, with his friend in the way, was asking too much.
 
-## 4. The Tempest: the Weathercock
+## 4. The Tempest: the Lookout
 
-- **Where.** The crossing (`crossing`), two screens by two: pillar to pillar over the old deck. It stands on the head
-  of the last pillar, under the masthead's door.
-- **What it is.** The Wrights' great iron vane, set on the works' tallest mast to tell them where the storm would come
-  from. The storm took the works apart and left the vane. It turns to whatever moves, and the lightning follows it.
-- **Its one idea.** It points at whatever is moving fastest in its sight. When it settles, a bolt comes down where it
-  points. So give it something faster than him to point at.
-- **Shown first.** From the sill of the flue's door, before he is on the pillars: the vane swings to a ball of
-  lightning bouncing on the deck, settles, and a bolt comes down on it. Then to a Nimbus. Then to him.
-- **The fight.** Chains hang from the pillars' heads; struck, a chain swings for a few seconds, faster than he moves.
-  1. It settles (the warning: it stops and its tail shudders, 0.8 seconds) and the bolt comes where it points. Strike
-     a chain and it turns to the chain; ride the air up the last pillar while the bolts fall there. It can be hurt
-     only while it turns: settled, a blow rings off it. So he strikes it as it swings from one thing to the next.
-  2. From half, a second bolt comes down behind it, where its tail points. Behind it is not safe any more.
+*24 Dec 2026: he was the Weathercock, a great iron vane. You: "Lets pick a better name or idea behind weathercock lol."
+The vane had no one in it. The Hauler, the Precentor and the Roped each had work and never stopped; now so has he. The
+arena, the chains and the fight are the ones planned for the vane. Drawn and moving (`docs/phase21-art/lookout.html`,
+`lookout-moves.png`); his arena and his fight are not built.*
+
+- **Where.** His own deck, east of the crossing ("Each its own arena").
+- **What he is.** The Wrights put him at the top of the tallest mast to watch for the storm, and point to where it was
+  coming from. The storm came. The rest of them left. He is still pointing.
+- **How he looks.** Yellow oilskins and a sou'wester on a body gone to driftwood. No legs to walk on: they have grown
+  round each other, boots and all, down to an iron spindle, and he turns on it. A brass spyglass is screwed in where his
+  eye was. One arm is a copper pointer nearly as long as he is, and there is a tail of torn copper sheet on his back that the
+  wind has hold of. Under him are the four arms of the compass and their letters.
+- **His one idea.** He points at whatever is moving fastest in his sight. When he settles, a bolt comes down where he
+  points. So give him something faster than you to point at.
+- **Shown first.** From the door of the deck, before you are on it: he swings to a ball of lightning bouncing on the
+  planks, settles, and a bolt comes down on it. Then to a Nimbus. Then to you.
+- **The fight.** Chains hang on the masts; struck, a chain swings for a few seconds, faster than you move.
+  1. He settles (the warning, 0.8 seconds: his glass goes from blue to yellow and closes to a slit, the tail spreads,
+     the prongs of the arrow open and spark) and the bolt comes where he points. Strike a chain and he turns to the
+     chain. He can be hurt only while he turns: settled, a blow rings off him, and he looks down to see what it was. So
+     strike him as he swings from one thing to the next, when his coat is flying and nothing is braced.
+  2. At half, the storm strikes **him.** He goes round and round, and stops, lit. From then a second bolt comes down
+     behind him, where his tail is. Behind him is not safe any more.
 - **How strong.** About 20 blows.
-- **When it falls.** It comes off its spindle and lies across the last gap, from the third pillar to the last: a walk
-  to the masthead's door. The top of the crossing can be crossed without the air.
-- **What it leaves.** *The Wrights' Vane-pin.* **Rising air lifts you faster.**
-- **Annals.** *The Wrights' vane. It turns to whatever moves, and the storm comes where it points.*
-- **The hint.** Mirel, on the gantry: *There is a vane on the last pillar. It never points into the wind. It points
+- **When he falls.** The spindle shears. He hangs over, all but out; then the glass opens once more and the arm comes up,
+  and what he points out is the way up the mountain. Then it goes dark. The mast he stood on comes down across the
+  crossing's last gap: the top of the crossing can be crossed without the air.
+- **What he leaves.** *The Lookout's Pin.* **Rising air lifts you faster.**
+- **Annals.** *The Wrights' lookout. He was told to point at the storm. Now it comes where he points.*
+- **The hint.** Mirel, on the gantry: *There is someone still at the masthead. He never points into the wind. He points
   at me.*
-- **Art.** In code: the vane, its spindle, the chains, the bolts. $0.
-- **Checked.** It always points at the fastest thing in sight; the bolt lands where it settled, after its warning; a
-  swinging chain draws it off him; a blow while it is settled does nothing, a blow while it turns counts; once it has
+- **Art.** In code, as all of them: 110 pieces, about 130 on screen. $0.
+- **Checked.** He always points at the fastest thing in sight; the bolt lands where he settled, after its warning; a
+  swinging chain draws him off you; a blow while he is settled does nothing, a blow while he turns counts; once he has
   fallen the masthead's door is reached by walking from the third pillar.
 
 ## 5. The Gardens: the Topiary
@@ -565,7 +576,7 @@ None of the eleven shares a way of fighting with another, or with a keeper or a 
 | The Hauler | The Toll (a swing) | The Toll is struck lying on the stage. The Hauler is struck while his own swing carries him |
 | The Precentor | The Almanac (an hour struck late); the house's doors on the bell | The beat is honest. The trap is the hold |
 | The Roped | The Turned (lets no one up past him) | Not a guard to get round: three to put off an edge, two at once |
-| The Weathercock | The Thunderhead's rods; the Oculus's line | He chooses where the bolt comes, by what he sets moving |
+| The Lookout | The Thunderhead's rods; the Oculus's line | He chooses where the bolt comes, by what he sets moving |
 | The Topiary | The Seated (the more he is freed, the more a blow counts) | Its size is his to choose by cutting, and it trades reach for speed |
 | The Night-Lantern | The Corrector's line across the room; Mother Thorn's marks | The safe place moves, and he has to go with it |
 | The Shift-boss | The Cracked Bell (rolls to the wall, lies spent) | He chooses where it runs: the points |
@@ -586,7 +597,7 @@ order:
 | 1 | The Roots | The Hauler | his drawing |
 | 2 | The Cloister | The Precentor | his drawing |
 | 3 | The Spires | The Roped | their drawing |
-| 4 | The Tempest | The Weathercock | nothing |
+| 4 | The Tempest | The Lookout | nothing |
 | 5 | The Gardens | The Topiary | nothing |
 | 6 | The Hollow | The Shot-firer | his drawing |
 | 7 | The Great Shaft | The Hoistman | his drawing |
@@ -606,7 +617,7 @@ order:
 | | |
 |---|---|
 | Drawings (seven) | The Hauler, the Precentor, the Roped, the Shift-boss, the Lid, the Hoistman, the Shot-firer. Each one drawing, flat, at its size in the game, with its moves made from it. About $0.06 to $0.12 each: **about $0.60 in all**, as the roadmap guessed |
-| In code (four, and the parts) | The Weathercock, the Topiary, the Night-Lantern, the Geode; and the yoke and buckets, the rope, the cart and points, the kibble, the fuses |
+| In code (four, and the parts) | The Lookout, the Topiary, the Night-Lantern, the Geode; and the yoke and buckets, the rope, the cart and points, the kibble, the fuses |
 
 Each drawing is shown to you before it goes in.
 
@@ -648,7 +659,7 @@ Besides each one's own checks above, every one of them:
    floor. Either the ruts are cut deeper, or the blast goes over a crouch.
 10. **The dark room's place:** the column west of the gnomon is open sky, under the foot of the Shard's underside.
     Whether a dome two screens tall fits there without touching the underside is for its build.
-11. **Eleven new relics,** where there are twenty-three. Some are near others (the Vane-pin and A Breath of the Eye
+11. **Eleven new relics,** where there are twenty-three. Some are near others (the Lookout's Pin and A Breath of the Eye
     are both about air). They are the first thing to change.
 12. **The Hoistman's runback.** On the way up after the throw, the nearest water behind him is the Hollow's, under the
     Shaft's floor. If that is too far, a leak at the drop's foot.
@@ -668,7 +679,7 @@ Besides each one's own checks above, every one of them:
    the throw the Shaft is climbed on the way out, not glided down in quiet. The drop's head and the Adit stay empty.
 5. **What each leaves:** a relic in a prize chest, as the wings' do (eleven new relics); or a chest of shards and the
    change alone? *A relic each.*
-6. **The changes to the roadmap's six:** the Precentor to the cloister walk, the Weathercock to the crossing's last
+6. **The changes to the roadmap's six:** the Precentor to the cloister walk, the Lookout to the crossing's last
    pillar, the Topiary to the canopy, the Rope-team named the Roped. *As proposed.*
 7. **How each comes in:** its name and a beat of quiet when it wakes, no seal; or a keeper's entrance, shorter? *The
    name and a beat of quiet.*
@@ -682,7 +693,7 @@ Besides each one's own checks above, every one of them:
 2. **The order he meets them.**
 3. **Yes:** the Geode and the Lid are fights of their own, between those levels' creatures and their keepers.
 4. **The Hoistman.** The drop's head and the Adit stay empty.
-5. **A relic each,** in a prize chest. The near ones (the Vane-pin and A Breath of the Eye) are made unlike each other before they go in.
+5. **A relic each,** in a prize chest. The near ones (the Lookout's Pin and A Breath of the Eye) are made unlike each other before they go in.
 6. **As proposed.**
 7. **The name and a beat of quiet.**
 8. **Yes, the drawings in one batch, first;** with the Topiary drawn too, at its four sizes (about $0.25), not made in code.
