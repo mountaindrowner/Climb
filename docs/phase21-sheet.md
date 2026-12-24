@@ -34,7 +34,7 @@ changes when it falls; what it leaves; its Annals line; a hint; its art; and how
 | The Workings | **The Shift-boss** | the long level (`long`) | He rides the last cart, and the cart goes where the points send it | A drawing; the cart in code |
 | The Vein | **The Geode** | the knot (`knot`) | It runs from him, and will not pass a lamp he has lit | Code |
 | The Flooded Levels | **The Lid** | the pockets (`pockets`) | It takes whatever comes up through the water it lies on | A drawing |
-| The Great Shaft | **The Hoistman** | the drop, half-way (`drop`) | The only way to him is in the kibble he hauls, and he lets it fall | A drawing; the kibble in code |
+| The Great Shaft | **The Hoistman** | the drop, half-way (`drop`) | The only way to him is in the kibble he hauls, and he lets it fall | Code |
 | The Hollow | **The Shot-firer** | the powder-room, west of the circles | His charges go off at the end of a burning fuse: cut it, or be down in a rut | Code |
 
 *(As first written. Each now has an arena of its own: the next section.)*
@@ -109,7 +109,7 @@ like; none of them goes into the game. Where an entry below says "one drawing", 
 | **The Lookout** (made) | He turns on his spindle, a true turn and not a flip: his head first, then his body, the pointer after it, the tail last, each going a little too far and coming back, his coat flying out. A spyglass in three draws that slides out and snaps shut, a glass that is blue when he looks and yellow when he has you, its shutter down to a slit, and the light it throws; brow, jaw, a beard in six ropes; a sou'wester that jumps when he is struck; six panels of coat; a coil in his chest that beats; the far hand, that shades the glass; the pointer, its winding, its prongs that open and spark; a tail of five copper sheets that spreads; a red tell-tale, a wind-gauge of three cups that runs up as the storm comes to him; a coil of wire, a storm-glass, a hook and a whistle on his belt; four iron letters |
 | **The Topiary** (made) | A hound of iron wire at four sizes, with a clay pot in its ribs and the yew that all its leaf grew from; the frame is painted at each size and a clump of leaf at eight widths, so no picture is stretched. The gardeners' shears for its jaws, their handles working behind its cheeks; two ears, a pane of glass for an eye (blue at rest, amber when it has you) and a brow; three pruning hooks to a foot; a tail of five joints with a clipped ball at its end; a collar, a plant label and a length of broken chain that swing. Up to 88 clumps of leaf, each on its own spring, that stand on end before it grows and are thrown off one by one when it is cut; shoots, thorns, roses and ivy where it has not clipped itself. 219 pictures: 64 pieces on screen when it is smallest, about 270 when it is largest |
 | **The Shot-firer** (made) | A body of slag in stones, every one painted cold and at four heats, so the glow starts at the coal in his chest and spreads out through his cracks to his fingers; an iron helmet that sits up off his head, jumps when he is struck, and shuts down on his iron collar before a blast; brow, jaw, teeth and two eyes that blink and go wide; seven lengths of slow match hung lit round the brim, each on its own swing; a lamp on the front of it; six red sticks on a sash, taken one by one; a copper rod with a rammer at one end and a claw for the match at the other; a reel of fuse that turns and empties; a powder keg with the guild's mark, and off its crook a cage with a white bird, which looks about, tucks its head in before a blast, and flies; two hands with every finger; mail, an apron that folds over his knee, two leather flaps and a red rag; a horn, a tin, a pricker and six brass checks, five of them holed. 196 pictures; about 160 on screen at once |
-| The Hoistman | The drum that turns with his arm, the rope paid out from it, the long neck, the hook, the kibble |
+| **The Hoistman** (made) | He is the crane. His trunk is the winding drum, on two iron legs: it turns as the rope goes, its ratchet ticking, and the rope on it is in five coils that go one by one, until his ribs and the cold light inside them show. A neck of nine oak blocks, each with a roller the rope runs over, arched out over the shaft; a pulley block for a head, one great eye in its wheel, lids and a brow; his jaws are the brake, and the kibble hangs from his teeth on a real rope, tipping and swinging. The near hand turns the crank, and takes it off to hit with; the far hand is a docker's hook, that tips the kibble so he can see in. Rope lashed round every limb, which bursts at half and whips about after. On his back a tally board with a brass check for each one he let down; two weights on chains, a bell on a spring, a grease horn, an oil can, and rags |
 | The Geode | A rind in plates that open; crystals inside that light in turn; six short legs |
 | The Lid | A skin of a dozen joints that ripples with the water; ten arms of five joints; the mouth |
 | The Shift-boss | The horn that swells, the lamp on its rim, rows of number tags, the shovel, the cart and its wheels |
@@ -544,10 +544,25 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
 - **What he leaves.** *The Hoistman's Hook.* **Cold air lifts you, as rising air does.**
 - **Annals.** *He let the camp down the shaft. He is still at the windlass, to haul it up.*
 - **The hint.** None. The Shaft has nobody in it to say one.
-- **Art.** One drawing, at the windlass and with the crank: about $0.07. The kibble, the rope, the wheel and the
-  windlass in code.
+- **Art.** In code, of 140 pieces, 180 to 240 on screen at once with the kibble and its rope (0.39).
 - **Checked.** He hauls whatever is in the kibble; the let-go warns; his stage is reached only in the kibble; a fall
   with it lands in the water unhurt; the lift runs foot to head after he falls.
+
+*24 Dec 2026: drawn and shown moving (`docs/phase21-art/hoistman.html`, `hoistman-moves.png`). Not in the game yet.*
+
+**What drawing him decided, for the fight**
+
+- **The windlass is him.** There is none on the stage for him to go back to: the drum is his body and the brake is his
+  teeth. The warning before the kibble drops is his mouth opening above you (0.8 seconds).
+- **The rope is his cover.** While it is wound on him a blow lands on rope and counts half. With the kibble dropped and
+  all the rope out, his light shows, and a blow counts whole. He hauls to cover himself again, and that takes time.
+- **How you are put off his stage.** He draws the kibble back behind him (0.9 seconds of warning) and sends it out along the
+  stage: be hit and you are in the shaft, and the kibble has to be ridden again. He has the crank for close work: one
+  blow down, one back up; the second goes over you if you are down.
+- **At half** every lashing on him bursts, and from then he swings the kibble with you in it.
+- **His end.** All his rope is out. He goes down on his knees and rings his own bell, which nobody had rung, three times;
+  hauls one last load, with its lamp lit; and holds it. You get in, and it does not fall. The board on the wall, that said
+  12 down and 0 up, says 1. That is the lift.
 
 ## 11. The Hollow: the Shot-firer (built: build 140)
 
