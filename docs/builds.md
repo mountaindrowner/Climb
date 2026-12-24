@@ -204,7 +204,7 @@ can reach you on the wall, or the wall would have been the whole of the fight.
 - The full suite, all 69 files: 716 checks in 79 parts, every one passed. One line changed while it ran (the words by the garden's
   gate were moved along the floor, out of the hound's picture; nothing touches them). Eight parts had begun by then. The five
   quick ones were run again after it, with seven more that read the room, and passed; the three long ones (the edges, the
-  playthrough and the Drowned Quarter) were not.
+  playthrough and the Drowned Galleries) were not.
 - Sixteen checks of its own, with his real moves and no screen: leaf and frame take the blows they should at each size; the
   bite reaches further and the hound goes slower the larger it is, and every bite is told first; it eats after its warning,
   and grows two sizes for a large yew; a felled yew is not eaten; a drop from the wall takes a size and a jump does not; it
