@@ -55,7 +55,8 @@ The plain summary for a reader is in `CHANGELOG.md`.
 
 | Build | Day | Commit | What it is | Save | On the itch page |
 |---|---|---|---|---|---|
-| 136 | 23 Dec 2026 | `42bb59f` | Phase 21, the second miniboss: the Precentor and his four, in the Chapter-house off the Cloister's bell tower; the Precentor's Pipe (ember powers cost 8); words cut in a wall no longer run under the touch buttons | no (follows) | yes (now) |
+| 137 | 24 Dec 2026 | `COMMIT` | Phase 21, the third miniboss: the Roped, three climbers on one rope, on the Spires' rope bridge, rebuilt; the Climbers' Stake (the first spikes after a rest put you back, unhurt); their rope a way up from the shelf | no (follows) | yes (now) |
+| 136 | 23 Dec 2026 | `42bb59f` | Phase 21, the second miniboss: the Precentor and his four, in the Chapter-house off the Cloister's bell tower; the Precentor's Pipe (ember powers cost 8); words cut in a wall no longer run under the touch buttons | no (follows) | yes |
 | 135 | 23 Dec 2026 | `559d3b8` | Phase 21, the first miniboss: the Hauler, in an arena of his own under the Roots' well (the Draw-house); the Hauler's Pad; the well's bucket goes when he has fallen; the lore book's long pages split, its long lines wrapped | no (follows) | yes |
 | 134 | 30 Nov 2026 | `90c4a49` | A fault since build 89: the itch.io package left out all 94 of his weapon drawings (the hammer, tooth, clapper, bow, thorns, and each on his back), so every weapon was swung with the sword's. The package now takes them by name; a check guards it | no | yes (now) |
 | 133 | 28 Nov 2026 | `153c435` | Phase 19, build 3: the Deep's five pieces, made in code, and its air made as it plays; under the water all the music muffled; at the Source the tune whole | no | yes (now) |
@@ -152,6 +153,65 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 137: the Roped, on the rope bridge
+
+*Phase 21, the third of eleven (the sheet: `docs/phase21-sheet.md` 3, now as built). You, to building it: "Sure, do it."
+Pictures: `docs/roped-build137.png` (desktop) and `docs/roped-phone-build137.png`.*
+
+**For the player**
+
+- **The rope bridge in the Spires is rebuilt:** a short span at each side, a long one between, open at both ends over the
+  drop. Three climbers stand on the long one, on one rope. The first time you come out of the spire, a hawk strikes the
+  last of them off, and you see the other two haul him back.
+- **They cannot be cut down, only put off.** Strike one and he gives ground. Strike him until he loses his feet, and the
+  next blow carries him a long way. Off an end, he hangs, and the other two stop fighting and haul.
+- **Two at once is what does it.** While one hangs, strike one of the two hauling until he goes too. The third drives in
+  what he carries and is dragged along the planks after them.
+- **What they do:** an axe, an iron stake, and a shove that takes no heart but can put you off the bridge. Off it is not
+  the end: planks and a shelf are under you, and a way back up.
+- **The wind** comes down the pass, one way and then the other. The snow lies flat first. With it, a blow carries a man
+  twice as far; against it, nowhere.
+- **Once one has been hauled back** they run out along the bridge and draw the rope straight at your knees, three times.
+  It frosts white first. Jump.
+- **When they fall** the rope catches on the stake and hangs to the shelf, a way up. They sit down under the bridge.
+- **The Climbers' Stake,** in the chest on the west span: after you rest at a pool, the first spikes you land on do not hurt
+  you, and you are put back where you last stood.
+- **To try:** wait and watch the hawk. Put one over and leave him: they have him up. Put one over, then turn on the
+  nearer of the two hauling. Strike with the wind behind you. Let the Middle shove you off, and climb back.
+
+**What changed**
+
+- **Their bodies** (`roped-rig.js`; pieces from `tools/roped-parts.py`): 115 pictures in one atlas, three puppets and the rope.
+- **The bridge** (`src/side/regions/ropebridge.js`, `level.js`): the ropeway's planks, on into the spire's room, and what is
+  left of the first bridge under them. A High Hawk that nested over the bridge is gone, and one of the Stopped stands
+  higher in the spire, so nothing else is in the fight.
+- **The Wyrm's wind** no longer bears down on the bridge itself (`soft`, `seams.js`): the pass has a wind of its own there.
+  After the Wyrm falls it lifts there as it does all the way up.
+- **A save** keeps which end they went over by and which of them the stake holds.
+
+**Changed from the sheet, and why.** The straight rope comes from the first haul back, not the second, or few would see
+it. A man hauling goes over whichever side he is struck from. With the second jump you can climb back from below before
+they fall as well as after; their rope makes it a climb that needs only one.
+
+**What it does to a save.** A save from before loads as it did. No room is moved or added.
+
+**Checked**
+
+- The full suite, all 67 files: 76 of its 77 parts passed. The one that did not was right: the bridge's long span had been
+  drawn with its ropes parted at both ends, so nothing held it up. The ropes now run on over both gaps, and only the
+  boards are gone. That check knows this bridge's two gaps, and it and the Roped's own were run again: both pass.
+- Eleven checks of their own, with the real moves and no screen: one over is hauled back every time, at either end,
+  whichever he is; two over take the third; the one hanging can be kept down for a while and not for ever; a block or the
+  Hauler's Pad takes most of the shove; there is a way back up from below at both ends; the relic works once a rest.
+- Two hundred and forty fights by machine. One that only swings always loses, in about 14 seconds. The five that read the
+  moves always win, in 30 to 47 seconds, and lose almost nothing: a person will be slower, and be hit more.
+- What the fights found, now mended: struck over in the half second before the rope pulled tight, the last of them left all
+  three hanging with no one holding, and the fight never ended. And the one hanging could not be reached from the
+  bridge, which the sheet promised.
+- In the browser, desktop and phone size: the hawk, each move, the wind, the straight rope, the haul, the third dragged
+  off, the three sat under the bridge. No errors.
+- Not checked: on a real phone, and by a person's hands.
 
 ### Build 136: the Precentor, and his four
 

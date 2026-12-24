@@ -46,7 +46,7 @@ export const SCRIPT = {
   lamplighter: [
     ['You fell from the top. The water brought you back. It always will.', 'The way up is through these caves. The Warden guards the top of them.', INTRO.lamplighter],   // who he is (teach.js): said the first time he is met, wherever that is
     ['This house rang its bell for the flame. The bell still rings.', 'The doors in this house keep to the bell. I never learned its count. Listen to it.', 'The Toll hangs in the chapel at the top. Shards, if you have them.'],
-    ['The pass is above us. The Wyrm coils on it.', 'The wind on the open faces is not steady. Something in it comes and goes. Watch it a while.', 'Shards, if you have them.'],
+    ['The pass is above us. The Wyrm coils on it.', 'The wind on the open faces is not steady. Something in it comes and goes. Watch it a while.', 'Three went up past my lamp, roped together. I saw them on the bridge after. They had not moved on.', 'Shards, if you have them.'],
     ['The storm is above us. The Thunderhead turns in the middle of it.', 'The air goes up in places here. I never could ride it. I always wanted to do the carrying.', 'Shards, if you have them.'],
     ['Sun. I had forgotten it has a smell.', 'Mother Thorn grows at the top of this garden. The summit is past her.', 'Shards, if you have them.'],
     ['This is my last lamp. The summit is just above us.', 'What waits there looks like you. It holds a lamp, and will not put it down.', 'Go up. You are expected.'],

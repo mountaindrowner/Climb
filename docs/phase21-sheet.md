@@ -104,8 +104,8 @@ like; none of them goes into the game. Where an entry below says "one drawing", 
 | | What moves on its own |
 |---|---|
 | **The Hauler** (made) | Yoke in three, bending with its load; two buckets on ropes, their water tilting and slopping; jaw, brow, eye; back plates; three fingers and a thumb a hand; ten joints of rag; moss |
-| **The Precentor** (made; not in the game yet) | The bell that is his body swings over his legs, its clapper under it, its crack lit when he sounds; a wheel of six little bells behind the mask, turning at each beat; the mask's brow, eye, round mouth and chin; a neck of seven bones; the staff and its own bell; three candles, a stole, a veil, five rags; and he can let the bell down over himself |
-| **The Roped** (made; not in the game yet) | Three rigs on one real rope: it sags, drags on the planks, runs over an edge, and is straight when a weight is on it. **The Lead:** long and thin, slit goggles of bone with a light behind them, a face of ice with a jaw, an axe that goes on his back when he hauls. **The Middle:** low and broad, two lights far back in a hood, a pack taller than he is with nine things tied to it that swing. **The Last:** bent double, a skull seen through ice, its jaw, three blades of ice grown out of his back, an iron stake. Five plates of ice on each, which come off one by one and grow back; icicles; hems and scarves the wind takes; and hands that haul a rope one over the other |
+| **The Precentor** (made) | The bell that is his body swings over his legs, its clapper under it, its crack lit when he sounds; a wheel of six little bells behind the mask, turning at each beat; the mask's brow, eye, round mouth and chin; a neck of seven bones; the staff and its own bell; three candles, a stole, a veil, five rags; and he can let the bell down over himself |
+| **The Roped** (made) | Three rigs on one real rope: it sags, drags on the planks, runs over an edge, and is straight when a weight is on it. **The Lead:** long and thin, slit goggles of bone with a light behind them, a face of ice with a jaw, an axe that goes on his back when he hauls. **The Middle:** low and broad, two lights far back in a hood, a pack taller than he is with nine things tied to it that swing. **The Last:** bent double, a skull seen through ice, its jaw, three blades of ice grown out of his back, an iron stake. Five plates of ice on each, which come off one by one and grow back; icicles; hems and scarves the wind takes; and hands that haul a rope one over the other |
 | The Weathercock | Spindle, arrow, tail, the cock's neck, comb, wings and feathers of copper sheet; four chains |
 | The Topiary | A wire hound inside, and clumps of leaf hung on it that come off when cut and grow when it eats: one rig at every size |
 | The Shot-firer | Helmet and its slit, match cord burning down, powder sticks taken one by one off his belt, cracks that glow as he heats |
@@ -271,41 +271,48 @@ The Hauler stays at the well, as proposed.
   Their maces are long hammers, which can be seen going up from across the hall. And his four were to be the acolytes
   already in the game; they are made new, to stand by him.
 
-## 3. The Spires: the Roped
+## 3. The Spires: the Roped (built: build 137)
 
-*Drawn and moving, 24 Dec 2026: `docs/phase21-art/roped-moves.png`, and to watch, `docs/phase21-art/roped.html` (pieces:
-`tools/roped-parts.py`; rig and rope: `src/side/roped-rig.js`; the moves shown: `docs/phase21-art/roped-show.js`). The
-arena and the fight are not built.*
+*As built. What the first sheet had different is at the end. Drawn and moving: `docs/phase21-art/roped-moves.png`, and to
+watch, `docs/phase21-art/roped.html`.*
 
-- **Where.** The broken rope bridge (`ropeway`), between the spire and the shrine's cave (`hollow`): one screen of
-  planks over the drop, on the way up. A fall from it lands on the shelf under it (`nest`), and the way back is the
-  climb he came by.
+- **Where.** The rope bridge (`ropeway`), rebuilt: a short span, a gap, the long span, a gap, a short span at the spire. Its
+  ropes run on over the gaps; only the boards are gone. The drop is under all of it, with the planks of the first bridge, that fell, hung out under the east end. A fall lands on them
+  or on the shelf, and there is a way back up from both. The code: the bridge is `src/side/regions/ropebridge.js`, the
+  fight `roped.js`, their bodies and the rope `roped-rig.js`, what is drawn `roped-draw.js`.
 - **What they are.** Three climbers who roped up together for the pass the night the Wyrm came. They stopped on the
   bridge to wait for it to go. They never untied. The cold kept them: rimed over, hooded, faces gone under the ice,
   the rope between them stiff with it.
-- **Their one idea.** They are one line. Whoever goes over the edge is held by the other two, who dig in and haul him
+- **Their one idea.** They are one line. Whoever goes over an end is held by the other two, who dig in and haul him
   back. Two over at once, and the last cannot hold them: the rope takes all three.
-- **Shown first.** As he comes out of the spire's gap onto the bridge, a High Hawk strikes the last of them. He goes
-  over; the other two set their feet and haul him back up.
-- **The fight.**
-  1. They come along the bridge in a line, the first with an axe: a cut, and a shove that can put him off the
-     bridge. Knock one over the edge (the hammer knocks back; any blow at a gap will do). The other two stop to haul:
-     they do not fight while they haul, and the one hanging can be struck.
-  2. While one hangs, put a second over. The last digs in, is dragged to the edge, and goes.
-  From the second time one is hauled back, they spread out along the bridge and the rope is drawn taut between them
-  at the height of his knees: jumped, or it trips him toward the edge.
-- **How strong.** They cannot be cut down, only put off: each is about 6 blows to stagger at an edge.
-- **When they fall.** The rope catches on the bridge's last stake and hangs down to the shelf below. From then on a
-  fall from the bridge is a climb of the rope, not the long way round.
-- **What they leave.** *The Climbers' Stake.* **Once per rest, a fall onto spikes puts you back where you stood,
-  unhurt.**
+- **Shown first.** As he comes out of the spire on to the bridge, a High Hawk strikes the last of them. He goes over; the
+  other two set their feet and haul him back up.
+- **The fight.** They cannot be cut down. Each has his footing, and a blow takes some of it and sends him back a little.
+  With none left he reels, and the next blow sends him a long way. Left alone he finds his feet again.
+  1. They come along the bridge in a line, one at a time: the Lead's axe, the Middle's shove, the Last's stake. The shove
+     takes no heart: it puts him off his feet, and off the bridge if he is near an end.
+  2. One over an end, and the other two do nothing but haul, for seven seconds or so the first time. The one hanging can
+     be struck, from the end of the planks or from below, and the rope runs out again; each time less.
+  3. While he hangs, strike one of the two hauling until he loses his feet. Whichever side he is struck from, the weight on
+     the rope takes him over. The third drives in what he carries, is dragged along the planks, and goes.
+  4. **The gust.** Every so often the pass's wind comes down one way, then the other. The snow lies flat for over a
+     second first. They brace. With it a blow carries a man twice as far; against it, nowhere.
+  5. **The rope drawn straight.** From the first time one is hauled back they run out along the bridge and pull it straight at
+     knee height, three times. It goes white with frost first. Be off the planks when it comes up.
+- **How strong.** A man hauling digs in harder than a man standing, but less each time it is asked of him. Fought by
+  machine, two hundred times: 30 to 50 seconds for one that reads their moves, one time hauled back or two.
+- **When they fall.** The rope catches on the stake at that end, and they come down to the shelf under the bridge and sit, and
+  their lights go out. The rope hangs there with two knots in it, a way up a jump at a time.
+- **What they leave.** *The Climbers' Stake.* **After you rest, the first spikes you land on do not hurt you, and you are put
+  back where you stood.** In a chest on the bridge's west span.
 - **Annals.** *Three who roped up for the pass, and stopped on the bridge to wait. They never untied.*
 - **The hint.** Ordric, at the Bell Road's gate: *Three went up past my lamp, roped together. I saw them on the
   bridge after. They had not moved on.*
-- **Art.** One drawing, used for all three, with what each carries drawn in code (an axe, a coil, a pack): about
-  $0.07, or $0.15 if they want a drawing each. The rope in code.
-- **Checked.** With two standing, one over the edge is hauled back, every time; two over takes the third; he can be
-  shoved off and climbs back from the shelf; the rope is a way between the shelf and the bridge only after they fall.
+- **Their bodies.** 115 pictures of our own; 125 pieces and more at once for the three, and a real rope between them.
+- **Changed from the first sheet.** The rope is drawn straight from the first time one is hauled back, not the second: most
+  would never have seen it. Off the bridge he can get back up from either end with the second jump, before they fall as
+  after; the hanging rope makes it a climb that needs only the one. And a man hauling goes over whichever side he is
+  struck from: asked to get behind him, on a rope, with his friend in the way, was asking too much.
 
 ## 4. The Tempest: the Weathercock
 

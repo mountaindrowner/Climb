@@ -5,6 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadLevel, LEVELS } from '../src/side/level.js';
+import { BRIDGE } from '../src/side/regions/ropebridge.js';
 import { ORG115 } from '../src/side/state.js';
 import { tally, islands, platforms } from './helpers/platforms.mjs';
 
@@ -22,12 +23,14 @@ const BUDGET = {
   'The Great Shaft':    [3, 0, 0, true],    // (build 106: six of its eight stages are ledges of the shaft's rock; two are planks still, off the bank's wall and off a rib of the head's shelf)
   'The Hollow':         [6, 2, 0, true],    // (build 106: 13 became 6)
 };
+const ropedRow = (name, L) => { const r = name === 'The Spires' && L.rooms.find(q => q.name === 'ropeway'); return r ? r.ty0 + BRIDGE.row : -1; };
 // a rope bridge: boards along one row, no gap between one and the next wider than three tiles, its two ends on rock
 // (rock beside the end board, no more than three tiles off along the row, or right under it). Each board of it is
-// held, by the rope, from the rock at the ends
-function bridged(all, p, tiles, W){
+// held, by the rope, from the rock at the ends. (The Roped's bridge, build 137, has two gaps of five: its boards are gone
+// there and its ropes are not, roped-draw.js)
+function bridged(all, p, tiles, W, gap = 3){
   const row = all.filter(q => q.y === p.y).sort((a, b) => a.x0 - b.x0), k = row.indexOf(p);
-  let a = k, b = k; while (a > 0 && row[a].x0 - row[a - 1].x1 - 1 <= 3) a--; while (b < row.length - 1 && row[b + 1].x0 - row[b].x1 - 1 <= 3) b++;
+  let a = k, b = k; while (a > 0 && row[a].x0 - row[a - 1].x1 - 1 <= gap) a--; while (b < row.length - 1 && row[b + 1].x0 - row[b].x1 - 1 <= gap) b++;
   if (a === b) return false;
   const rock = i => tiles[p.y * W + i] === 1, under = i => tiles[(p.y - 1) * W + i] === 1, near = (i, d) => [1, 2, 3, 4].some(k => rock(i + d * k));
   const left = near(row[a].x0, -1) || under(row[a].x0), right = near(row[b].x1, 1) || under(row[b].x1);
@@ -53,7 +56,7 @@ for (let N = 0; N < LEVELS.length; N++){ const name = LEVELS[N].name, B = BUDGET
     // what is left is a rung (set from wall to wall), a step off a wall, a staging on posts, or a board of a rope
     // bridge: never bare in the air
     const LN = loadLevel(N), GREW = [(LN.X0 || 0) - ORG115[N][0], (LN.Y0 || 0) - ORG115[N][1]], { W, tiles } = { ...LN }, rockUnder = (i, j) => { for (let d = 1; d <= 8; d++){ const v = tiles[(j - d) * W + i]; if (v === 1) return true; if (v !== 0) return false; } return false; };
-    const all = platforms(N), held = p => p.kind !== 'free' || rockUnder(p.x0, p.y) && rockUnder(p.x1, p.y) || bridged(all, p, tiles, W) || ALLOWED.some(a => a.level === name && a.x0 + GREW[0] === p.x0 && a.y + GREW[1] === p.y);
+    const all = platforms(N), held = p => p.kind !== 'free' || rockUnder(p.x0, p.y) && rockUnder(p.x1, p.y) || bridged(all, p, tiles, W, p.y === ropedRow(name, LN) ? 5 : 3) || ALLOWED.some(a => a.level === name && a.x0 + GREW[0] === p.x0 && a.y + GREW[1] === p.y);
     for (const p of all) assert.ok(held(p), `the platform at ${p.x0}-${p.x1}, ${p.y} stands on nothing (a post needs ground within eight tiles under each end)`);
   });
 }

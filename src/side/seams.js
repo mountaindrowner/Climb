@@ -304,7 +304,8 @@ export const RULES = {
   // then, and the scarf rides them), and the arch from the hall has planks let into it over the last: the quick way,
   // straight up from the saddle to the keeper's hall. A red strand is tied where each begins
   2: X => { const { HOLD, GIVEN, ROCK } = X.tile, sad = X.roomOf('saddle'), sp = X.roomOf('spire'), te = X.roomOf('teeth'), span = X.roomOf('span'); if (!sad || !sp || !te || !span) return;
-    const faces = [{ x: sp.tx0 + 5, y: sad.ty0 + 9, w: 8, h: sp.ty0 - sad.ty0 - 9 + 23 }, { x: sp.tx0 + 5, y: sp.ty0 + 26, w: 8, h: sp.ty1 - sp.ty0 - 26 + 31 }, { x: te.tx0 + 19, y: te.ty0 + 29, w: 8, h: te.ty1 - te.ty0 - 29 }, { x: te.tx0 + 19, y: span.ty0 + 8, w: 8, h: 14 }];
+    const faces = [{ x: sp.tx0 + 5, y: sad.ty0 + 9, w: 8, h: sp.ty0 - sad.ty0 - 9 + 12 }, { x: sp.tx0 + 5, y: sp.ty0 + 12, w: 8, h: 11, soft: true }, { x: sp.tx0 + 5, y: sp.ty0 + 26, w: 8, h: 13, soft: true }, { x: sp.tx0 + 5, y: sp.ty0 + 39, w: 8, h: sp.ty1 - sp.ty0 - 39 + 31 },   // (soft: at the rope bridge it does not bear down: the pass has a wind of its own there, roped.js. Turned, it lifts there as it does all the way)
+      { x: te.tx0 + 19, y: te.ty0 + 29, w: 8, h: te.ty1 - te.ty0 - 29 }, { x: te.tx0 + 19, y: span.ty0 + 8, w: 8, h: 14 }];
     for (const F of faces) X.marks.push({ type: 'gust', ...F });
     // the planks in the arch, over the last face: rock while the Wyrm stands
     for (let x = te.tx0 + 21; x <= te.tx0 + 24; x++){ let top = -1; for (let y = span.ty1 - 5; y <= span.ty1 + 3; y++) if (X.at(x, y) === ROCK){ X.set(x, y, HOLD); top = y; } if (top >= 0) X.set(x, top, GIVEN); }

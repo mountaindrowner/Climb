@@ -402,7 +402,7 @@ Corwen on the saddle.
 
 **Underneath.** The fear of falling: height and exposure.
 
-**Rooms.** mouth · saddle · nest · spire · hollow · ropeway · chimney · icecave (*the Glacier Galleries open off it*) ·
+**Rooms.** mouth · saddle · nest · spire · hollow · ropeway (*the rope bridge: the Roped*) · chimney · icecave (*the Glacier Galleries open off it*) ·
 teeth · eyrie · span · crown · *the cairn-field* (new: the way to the Cairns).
 
 ### The Pilgrims' Cairns

@@ -547,7 +547,7 @@ generations, two takes of each); then each section's music, recorded, with the o
 
 ## Phase 21: a miniboss in every level
 
-*28 Nov 2026: its sheet is written (`docs/phase21-sheet.md`), for your yes. It proposes eleven, and the Night-Lantern in place of the Orrery.* **23 Dec 2026: begun. Each has its own arena now (0.38); the drawings are made and shown first (`docs/phase21-art/`). The first is in the game: the Hauler (build 135). You, of how he is made: "That's exactly what I want. That kind of detail... Take that as a great sign and direction." The other ten follow to the same standard, one build each. The second is in: the Precentor and his four, in the Chapter-house (build 136). To come: the Roped, the Weathercock, the Topiary, the Shot-firer, the Hoistman, the Geode, the Lid, the Shift-boss, the Night-Lantern.**
+*28 Nov 2026: its sheet is written (`docs/phase21-sheet.md`), for your yes. It proposes eleven, and the Night-Lantern in place of the Orrery.* **23 Dec 2026: begun. Each has its own arena now (0.38); the drawings are made and shown first (`docs/phase21-art/`). The first is in the game: the Hauler (build 135). You, of how he is made: "That's exactly what I want. That kind of detail... Take that as a great sign and direction." The other ten follow to the same standard, one build each. The second is in: the Precentor and his four, in the Chapter-house (build 136). The third: the Roped, on the rope bridge in the Spires (build 137). To come: the Weathercock, the Topiary, the Shot-firer, the Hoistman, the Geode, the Lid, the Shift-boss, the Night-Lantern.**
 
 *Added 2026-11-18, on your word: "interesting minibosses to every level, each unique and contextually designed".*
 

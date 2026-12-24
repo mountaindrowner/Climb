@@ -44,6 +44,7 @@ in the room to use against it, one turn at half. Each is a puppet of many pieces
 |---|---|---|---|
 | Roots | The Hauler | The last of the Well's keepers, a yoke grown into his back, still carrying the water. A light under a hood, no face | Be past him when his buckets go: they drag him on, and his back is open. Shut a hatch's lid and he has to cross the vault to draw |
 | Cloister | The Precentor | He gave the beat for the hours. A cracked bell on two thin legs, a mask on a long neck, a staff with its own bell; and four of the house, hooded, who strike only when it comes down | Be where no hammer reaches when the staff comes down, and strike him between beats. From half he holds the staff up, short or long: watch it, not the clock |
+| Spires | The Roped | Three climbers on one rope, stopped on the bridge to wait for the Wyrm to go, and kept by the cold: the Lead, thin, with goggles of bone; the Middle, broad, under a pack taller than he is; the Last, bent double, blades of ice grown out of his back | They cannot be cut down, only put off the bridge. One over, the other two haul him back. Put a second over while he hangs, and the third cannot hold them |
 
 ## The creatures
 

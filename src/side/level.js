@@ -28,7 +28,7 @@ import * as ORRERY from './regions/orrery.js';
 import * as DROWNED from './regions/drowned.js';
 import * as ROOTSFAR from './regions/rootsfar.js';
 import * as DRAWHOUSE from './regions/drawhouse.js';
-import * as CHAPTERHOUSE from './regions/chapterhouse.js';
+import * as CHAPTERHOUSE from './regions/chapterhouse.js'; import * as ROPEBRIDGE from './regions/ropebridge.js';
 import * as CLOISTERFAR from './regions/cloisterfar.js';
 import * as SPIRESFAR from './regions/spiresfar.js';
 import * as TEMPESTFAR from './regions/tempestfar.js';
@@ -46,7 +46,7 @@ import * as HOLLOWFAR from './regions/hollowfar.js';
 const WINGS = { 0: [DROWNED.wing, OSSUARY.after], 1: [SCRIPTORIUM.wing, FOUNDRY.wing, REFECTORY.wing], 2: [CAIRNS.wing, GLACIER.wing], 3: [WORKS.wing, EYE.wing], 4: [AQUEDUCTS.wing, HOUSES.wing], 5: [ORRERY.wing] };   // a region's wings: each `left` columns added west of it or `right` columns east, and what it builds there
 // (build 116) what is built past a wing's far end, or under or over a region, in the rows the lift left for it (docs/edges-sheet.md).
 // Built last, after the keeper's rule, so that the rooms there were keep their order (a save keeps the rooms he has seen by it)
-const EDGES = { 0: [ROOTSFAR.far, DRAWHOUSE.far], 1: [CLOISTERFAR.far, FACES.far, CHAPTERHOUSE.far], 2: [SPIRESFAR.far, FACES.far, FACES.cliffs], 3: [TEMPESTFAR.far, FACES.far, FACES.cliffs], 4: [GARDENSFAR.far, FACES.far], 5: [FIRMAMENTFAR.far, FACES.far, SHARD.far], 6: [WORKINGSFAR.far], 7: [VEINFAR.far], 8: [FLOODEDFAR.far], 9: [SHAFTFAR.far], 10: [HOLLOWFAR.far] };
+const EDGES = { 0: [ROOTSFAR.far, DRAWHOUSE.far], 1: [CLOISTERFAR.far, FACES.far, CHAPTERHOUSE.far], 2: [SPIRESFAR.far, FACES.far, FACES.cliffs, ROPEBRIDGE.far], 3: [TEMPESTFAR.far, FACES.far, FACES.cliffs], 4: [GARDENSFAR.far, FACES.far], 5: [FIRMAMENTFAR.far, FACES.far, SHARD.far], 6: [WORKINGSFAR.far], 7: [VEINFAR.far], 8: [FLOODEDFAR.far], 9: [SHAFTFAR.far], 10: [HOLLOWFAR.far] };
 export { T, ROOM, EMPTY, ROCK, LEDGE, SPIKES, CRACKED, GLASS_A, GLASS_B, HOLD, DOOR, GIVEN, LIVE, VELLUM, SHUTTER, STILLED, FACED, MELT, IRON_A, IRON_B, CALM, KEPT, ROUGH, TIER_A, TIER_B, SLUICE };
 
 // ---- the first region: up from the bottom of the mountain
@@ -336,14 +336,15 @@ function spire(){
   const r = open(1, 2);
   rect(r, 14, 0, 17, 45); rect(r, 26, 0, 39, 34); rect(r, 30, 35, 33, 45); rect(r, 36, 35, 39, 45);   // the needle; the tower; the two teeth that rise from its top
   ledge(r, 18, 21, 2); ledge(r, 22, 25, 6); ledge(r, 18, 21, 10); ledge(r, 22, 25, 14); ledge(r, 18, 21, 18); ledge(r, 22, 25, 22);
-  rect(r, 14, 25, 17, 30, EMPTY); ledge(r, 0, 17, 24);            // a gap through the needle: the rope bridge leaves here
+  rect(r, 14, 25, 17, 30, EMPTY); ledge(r, 0, 2, 24); ledge(r, 8, 17, 24); ledge(r, 0, 13, 11);   // a gap through the needle: the rope bridge leaves here (the end of its long span, and the short one); under it, what is left of the first one
   ledge(r, 18, 25, 26); ledge(r, 22, 25, 30);                     // and on, to the top of the tower (the first reaching the tower since the map pass: the needle is cut through beside it)
-  mark(r, 'harpy', 20, 40); mark(r, 'wraith', 8, 30); mark(r, 'crystal', 27, 35); mark(r, 'crystal', 34, 35); mark(r, 'torch', 12, 28);
+  mark(r, 'harpy', 20, 40); mark(r, 'wraith', 8, 42); mark(r, 'crystal', 27, 35); mark(r, 'crystal', 34, 35); mark(r, 'torch', 12, 28);
   return r;
 }
 function nest(){
   const r = open();
   rect(r, 0, 0, 5, 22); rect(r, 6, 8, 30, 11);                    // the mountain's face; a shelf out of it, under the bridge
+  ledge(r, 31, 39, 11);                                           // the first bridge, that fell, out from the shelf to the needle
   stone(r, 6, 10, 16); ledge(r, 6, 10, 20);                       // back up to the bridge (the first a step of the shelf since the map pass)
   mark(r, 'harpy', 18, 16); mark(r, 'yeti', 24, 12); mark(r, 'crystal', 26, 12); mark(r, 'crystal', 12, 12);
   mark(r, 'npc', 16, 12, { who: 'wren' });
@@ -352,8 +353,8 @@ function nest(){
 function ropeway(){
   const r = open();
   rect(r, 0, 0, 3, 1); rect(r, 0, 8, 2, 22);                      // the sill of the hollow's door, the face above it
-  ledge(r, 4, 8, 1); ledge(r, 11, 16, 1); ledge(r, 19, 24, 1); ledge(r, 27, 32, 1); ledge(r, 35, 39, 1);   // the bridge, broken
-  mark(r, 'harpy', 14, 6); mark(r, 'torch', 2, 4);
+  ledge(r, 4, 9, 1); ledge(r, 15, 39, 1);                         // the bridge, broken: a short span, and most of the long one (since build 137: regions/ropebridge.js, the Roped's)
+  mark(r, 'torch', 2, 4);
   return r;
 }
 function hollow(){
@@ -718,7 +719,7 @@ function finish(L){
     if (m.type === 'water') waters.push({ x0: m.x * T, y0: m.y * T, x1: (m.x + (m.w || 4)) * T, y1: (m.y + (m.h || 4)) * T, key: m.key || '', lo: (m.y + (m.up || 0)) * T, deep: !!m.deep, gain: m.gain || 1, held: m.held || '' });   // held: the gate (by its key) that holds this water at the height it had when the gate came down   // lo: where the Pump's water stands at its lowest (`up` rows over its bottom)
     // a raft (the Flooded Levels): planks on the water. Stood on, it goes down under him; left, it comes back up
     if (m.type === 'raft') movers.push({ kind: 'raft', cx: (m.x + 0.5) * T, cy: m.y * T, r: 0, ax: 0, ay: 0, period: 1, ph: 0, dir: 1, w: (m.w || 5) * T, x: 0, y: 0, px: 0, py: 0, at: -1, sink: 0, load: 0, deep: (m.deep || 7) * T });
-    if (m.type === 'gust') gusts.push({ x0: m.x * T, y0: m.y * T, x1: (m.x + (m.w || 4)) * T, y1: (m.y + (m.h || 12)) * T });   // the wind the Wyrm holds: it bears down there in beats; when the Wyrm falls it turns, and lifts
+    if (m.type === 'gust') gusts.push({ x0: m.x * T, y0: m.y * T, x1: (m.x + (m.w || 4)) * T, y1: (m.y + (m.h || 12)) * T, soft: !!m.soft });   // the wind the Wyrm holds: it bears down there in beats; when the Wyrm falls it turns, and lifts
   }
   // ice a fire melts: each tile of it answers to the brazier nearest it in its own room (meltOf: tile -> the brazier's
   // place, 'x,y'); and what is frozen in it (a creature marked `ice`) to the same
@@ -1040,7 +1041,7 @@ export const flowAt = (x, y) => { for (const f of LEVEL.flows || []) if (!f.soft
 export const updraftAt = (x, y) => { for (const u of LEVEL.updrafts) if (x >= u.x0 && x < u.x1 && y >= u.y0 && y < u.y1 && (!u.wall || RULE.walls.has(u.wall))) return u; if (RULE.fallen) for (const u of LEVEL.gusts || []) if (x >= u.x0 && x < u.x1 && y >= u.y0 && y < u.y1) return u; return null; };
 // the wind's beat while the Wyrm holds it: it blows a while, drops a while (in a test, always: the worst of it)
 export const gustOn = () => PHASE.all || (PHASE.t % 4.4) < 2.6;
-export const gustAt = (x, y) => { if (RULE.fallen || !gustOn()) return null; for (const u of LEVEL.gusts || []) if (x >= u.x0 && x < u.x1 && y >= u.y0 && y < u.y1) return u; return null; };
+export const gustAt = (x, y) => { if (RULE.fallen || !gustOn()) return null; for (const u of LEVEL.gusts || []) if (!u.soft && x >= u.x0 && x < u.x1 && y >= u.y0 && y < u.y1) return u; return null; };
 export const tileOf = (x, y) => tileAt(Math.floor(x / T), Math.floor(y / T));
 export const solidAt = (x, y) => tileOf(x, y) === ROCK;
 export const roomAt = (x, y) => LEVEL.rooms.find(r => x >= r.x0 && x < r.x1 && y >= r.y0 && y < r.y1) || null;

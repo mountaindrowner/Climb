@@ -37,7 +37,7 @@ const MV = TUNE.move;
 // Where the game is, set with every build: the build's number, the day, which phase of the plan (docs/roadmap.md) it
 // is in, and the last thing built. Shown on the title and the opening (top right), over the pause screen, and (the
 // number alone) in the corner in play, so a stale copy is easy to spot
-const VERSION = { build: 136, date: '23 DEC 2026', phase: 21, phases: 22, last: 'THE PRECENTOR, AND HIS FOUR' };
+const VERSION = { build: 137, date: '24 DEC 2026', phase: 21, phases: 22, last: 'THE ROPED, ON THE ROPE BRIDGE' };
 const BUILD = 'SIDE ' + VERSION.build, VERSION_LINES = [`BUILD ${VERSION.build} - ${VERSION.date}`, `PHASE ${VERSION.phase} OF ${VERSION.phases} - ${VERSION.last}`];
 
 const canvas = document.getElementById('gl'), hud = document.getElementById('hud'), hx = hud.getContext('2d');
@@ -1057,7 +1057,7 @@ function frame(ts){
   // at the water: mended, the flask filled. The first time at each, what it is: the raising pool gives him back after a
   // fall; a leak only mends
   for (const S of SHRINES) if (Math.abs(P.x - S.x) < S.half && Math.abs(P.y - S.y) < 1.5 && P.hp > 0 && !DISS && (!TOUCHED.has(S) || P.flask < P.flaskMax || P.hp < P.maxHp)){
-    const first = !TOUCHED.has(S); TOUCHED.add(S); found(S); if (G.lampNew){ G.lampNew = 0; banner('The lamp', 'Ordric left this lamp for you. It lights dark places and never runs out.', 7); } P.flask = P.flaskMax; P.hp = P.maxHp; SIDE.leaf = has('blankleaf'); SIDE.hour = has('lastpage'); SIDE.tally = has('tallysend'); if (first) sfx.shrine(); else sfx.drink(); store(); fx.ring({ x: P.x, y: S.y + 0.6 }, 0x9fe8ff); R.glint(P.x, S.y + 1, 0x9fe8ff, 0.8, 6, 0.8);
+    const first = !TOUCHED.has(S); TOUCHED.add(S); found(S); if (G.lampNew){ G.lampNew = 0; banner('The lamp', 'Ordric left this lamp for you. It lights dark places and never runs out.', 7); } P.flask = P.flaskMax; P.hp = P.maxHp; SIDE.leaf = has('blankleaf'); SIDE.hour = has('lastpage'); SIDE.tally = has('tallysend'); SIDE.stake = has('stake'); if (first) sfx.shrine(); else sfx.drink(); store(); fx.ring({ x: P.x, y: S.y + 0.6 }, 0x9fe8ff); R.glint(P.x, S.y + 1, 0x9fe8ff, 0.8, 6, 0.8);
     if (first) (BANNER ? f => LATER.push({ t: 4, f }) : f => f())(() => banner(S.raise ? 'Checkpoint pool' : 'A spring', S.raise ? 'If you die, you come back here. Stand in it to heal and refill your flask.' : 'It heals you and refills your flask. It is not a checkpoint.', 4));   // after the place's own name, if that is up
   }
 
@@ -1389,7 +1389,7 @@ const POOL_LINES = ['The water brings you back.', 'Again.', 'You did not earn th
 let RISEN = null;   // the word over him as he comes up: { t, line, n }
 function raise(){
   const s = RAISE ? { x: RAISE.x, y: RAISE.y } : spawnPoint(), keep = EMBER.n, n = G.falls || 1;
-  P = born(s.x, s.y); refill(); if (BOSS) BOSS.reset(); if (MINI) MINI.reset(); ENT.reset(); EMBER.n = keep; SIDE.leaf = has('blankleaf'); SIDE.hour = has('lastpage'); SIDE.tally = has('tallysend'); SCF.reset(s.x, s.y + 1.8); TRAIL.length = 0; CAM.x = s.x; CAM.y = s.y + 2; CAM.lead = 0; FX2.ghosts.forEach(G2 => { G2.life = 0; }); store();
+  P = born(s.x, s.y); refill(); if (BOSS) BOSS.reset(); if (MINI) MINI.reset(); ENT.reset(); EMBER.n = keep; SIDE.leaf = has('blankleaf'); SIDE.hour = has('lastpage'); SIDE.tally = has('tallysend'); SIDE.stake = has('stake'); SCF.reset(s.x, s.y + 1.8); TRAIL.length = 0; CAM.x = s.x; CAM.y = s.y + 2; CAM.lead = 0; FX2.ghosts.forEach(G2 => { G2.life = 0; }); store();
   WAKE = 1.1; RISEN = { t: 0, line: POOL_LINES[(n - 1) % POOL_LINES.length], n }; if (RAISE) TOUCHED.add(RAISE);   // raised in it: it needs no telling
   splash(s.x, s.y); sfx.shrine();
 }
@@ -1576,8 +1576,22 @@ function onEvent(e){
     case 'miniTink': if (e.d < 12) sfx.tink(0.05 + 0.08 * (1 - e.d / 12)); break;
     case 'miniBench': sfx.crack(); sfx.slam(); fx.burst(e.at, 22, 0x8b9bb4); fx.dust({ x: e.at.x, y: MINI.floor }, 18, 3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.3); break;
     case 'miniStone': sfx.crack(); sfx.clang(); fx.burst(e.at, 8, 0x8b9bb4); break;
+    // the Roped (roped.js): one over the end; his weight on the rope; the heave of it; the shove; the axe or the stake in the planks; the rope drawn straight; the wind
+    case 'miniOver': sfx.whoosh(); sfx.creak(); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.16); fx.burst({ x: e.at.x, y: MINI.floor }, 8, 0xffffff); break;
+    case 'miniJerk': sfx.slam(); sfx.creak(); buzz(0.4, 0.4, 140); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.24); fx.dust({ x: MINI.cx + MINI.side * 6.4, y: MINI.floor }, 8, 2); break;
+    case 'miniHeave': if (near1(e.at, 20) > 0) sfx.creak(); break;
+    case 'miniScrape': if (Math.random() < 0.3) fx.dust(e.at, Math.min(6, e.n || 1), 1.2); if (e.score) fx.burst(e.at, 1, 0xb86f50); break;
+    case 'miniIce': if (!e.low){ sfx.glass(); fx.burst(e.at, 5, 0xc0e8ff); } else fx.burst(e.at, 3, 0xc0e8ff); break;
+    case 'miniShove': sfx.impact(true); if (e.met) sfx.block(); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.26); buzz(0.6, 0.4, 160); fx.burst(e.at, 9, 0xffffff); break;
+    case 'miniBite': sfx.crack(); sfx.slam(); fx.burst(e.at, 8, 0xb86f50); fx.dust(e.at, 8, 2.2); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.18); break;
+    case 'miniSnap': sfx.snap(); sfx.tink(0.16); sfx.swing(true); for (let k = -5; k <= 5; k++) fx.burst({ x: e.at.x + k, y: e.at.y }, 1, 0xffffff); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.14); break;
+    case 'miniFlat': sfx.gust(); break;
+    case 'miniGust': sfx.gust(); sfx.whoosh(); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.12); break;
+    case 'miniHawk': beast('harpy', 'attack', 1); break;
+    case 'miniLand': sfx.slam(); fx.dust(e.at, 14, 2.6); fx.burst(e.at, 8, 0xc0e8ff); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.2); break;
+    case 'staked': sfx.relic(); fx.burst({ x: e.from.x, y: e.from.y + 0.6 }, 12, 0x8fd3ff); fx.ring({ x: P.x, y: P.y + 1.2 }, 0x8fd3ff); banner('', 'The Climbers\' Stake held you.', 2.4); break;
     case 'miniDie': buzz(0.8, 0.7, 420); sfx.roar(); sfx.crack(); FEEL_FX.hitstop = 0.22; FEEL_FX.shake = 0.5; SLOW = 0.8; FLASH = Math.max(FLASH, 0.3); fx.burst(e.at, 30, 0x8b9bb4); (G.slain = G.slain || {})[e.mini.id] = 1; break;
-    case 'miniDead': { const id = e.mini.id; (G.mini = G.mini || {})[id] = 1; RULE[id] = true; ITEMS.spill(e.at.x, e.at.y + 1, 40); banner(e.mini.dead[0], e.mini.dead[1], 5);
+    case 'miniDead': { const id = e.mini.id; (G.mini = G.mini || {})[id] = e.mini.mark || 1; RULE[id] = true; ITEMS.spill(e.at.x, e.at.y + 1, 40); banner(e.mini.dead[0], e.mini.dead[1], 5);
       // what it kept from going goes (a mover on its key: the well's own bucket), and stays going (level.js setGates)
       if (LEVEL.marks.some(m => m.type === 'mover' && m.key === id) && !RULE.gates.has(id)){ RULE.gates.add(id); keyRun(id, true); ((G.gates = G.gates || {})[LEVEL.index] = G.gates[LEVEL.index] || {})[id] = 1; LATER.push({ t: 1.2, f: () => { sfx.rumble(); sfx.creak(); } }); }
       store(); break; }

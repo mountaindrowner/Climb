@@ -27,6 +27,7 @@ export const ANNALS = [
   { region: 'The Spires', keeper: { theme: 'spires', art: 'wyrm/head', name: 'The Rime Wyrm', line: 'It coils on the pass, and lets none by.' },
     creatures: [
       { type: 'yeti', name: 'Rimeback', art: 'px_yeti', line: 'Patient as the ice. It throws it at whatever climbs.' },
+      { type: 'roped', name: 'The Roped', art: 'px_roped/face', line: 'Three who roped up for the pass, and stopped on the bridge to wait. They never untied.' },
       { type: 'cairn', name: 'Cairn', art: 'px_cairn', line: 'A reason to turn back, in stones. It follows whoever will not look at it.' },
       { type: 'turned', name: 'The Turned', art: 'px_turned', line: 'He turned back, and stayed. He lets no one up past him.' },
       { type: 'seated', name: 'The Seated', art: 'px_seated', line: 'He sat down to rest. The ice took him slowly. A fire brings him back, and not kindly.' },

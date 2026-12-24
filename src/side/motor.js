@@ -328,7 +328,10 @@ export function stepPlayer(P, dt){
     if (d) tryMantle(P, d);
     if (!P.mantle) tryPlank(P);
   }
-  if (P.grounded && spikesUnder(P)) hurt(P, 1, P.x - P.face, 'Spikes');
+  // where he last stood with both feet on something that stays; and the Climbers' Stake, which puts him back there (once a rest)
+  if (P.grounded && !P.ride && P.roll <= 0 && !spikesUnder(P)){ const j = ty(P.y - 0.02), firm = x => { const t = tileAt(tx(x), j); return t === ROCK || t === LEDGE; }; if (firm(P.x - BODY.hw - 0.2) && firm(P.x + BODY.hw + 0.2) && !liveUnder(P)) P.stoodAt = { x: P.x, y: P.y }; }
+  if (P.grounded && spikesUnder(P) && SIDE.stake && P.stoodAt && P.inv <= 0 && P.hp > 0){ SIDE.stake = false; const from = { x: P.x, y: P.y }; P.x = P.stoodAt.x; P.y = P.stoodAt.y; P.vx = 0; P.vy = 0; P.airTop = P.y; P.inv = 0.8; P.atk = null; P.dive = null; ev(P, 'staked', { from }); }
+  else if (P.grounded && spikesUnder(P)) hurt(P, 1, P.x - P.face, 'Spikes');
   else if (P.grounded && liveUnder(P)) hurt(P, 1, P.x - P.face, 'Shocked');   // a gantry the storm still runs through
   // footfalls
   if (P.grounded && Math.abs(P.vx) > 0.4 && P.roll <= 0){ const b = Math.sin(P.runPhase); P.runPhase += Math.abs(P.vx) * dt * 2.6; if (Math.sign(Math.sin(P.runPhase)) !== Math.sign(b)) ev(P, 'step'); }
@@ -481,7 +484,7 @@ export const weaponOf = P => ARMS[P.weapon] || BLADE;
 // the tooth's dive has met something: he is thrown back up, with his second jump and his dash to use again
 export function pogo(P){ P.dive = null; P.atk = null; P.plant = 0; P.vy = launchSpeed(POGO.height, MV.launch.ground); P.launch = MV.launch.ground; P.jumpT = 0; P.grounded = false; P.bounce = true; P.flip = 0; P.airTop = P.y; P.airJumps = FEEL.doubleJump ? 1 : 0; P.airDash = 1; ev(P, 'pogo'); }
 export const swingOf = (P, A) => A.special ? weaponOf(P)[A.special] : weaponOf(P).combo[A.i];
-export const SIDE = { fallSafe: 9, feather: false, watching: false, leaf: false, stone: false, pad: false, pipe: false, boots: false, calm: false, hour: false, bell: false, rope: false, tally: false };   // calm: a Breath of the Eye is worn: under the glide he sinks more slowly
+export const SIDE = { fallSafe: 9, feather: false, watching: false, leaf: false, stone: false, pad: false, pipe: false, stake: false, boots: false, calm: false, hour: false, bell: false, rope: false, tally: false };   // calm: a Breath of the Eye is worn: under the glide he sinks more slowly
 //   // boots: the Wright's Boots are worn: live iron does not shock him
 //   // stone: the Pilgrim's Stone is worn: after a blow nothing can hurt him for longer
 //   // leaf: the Copyist's Blank Leaf is unspent: the next blow that lands does no harm
