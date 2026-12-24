@@ -55,7 +55,8 @@ The plain summary for a reader is in `CHANGELOG.md`.
 
 | Build | Day | Commit | What it is | Save | On the itch page |
 |---|---|---|---|---|---|
-| 135 | 23 Dec 2026 | `559d3b8` | Phase 21, the first miniboss: the Hauler, in an arena of his own under the Roots' well (the Draw-house); the Hauler's Pad; the well's bucket goes when he has fallen; the lore book's long pages split, its long lines wrapped | no (follows) | yes (now) |
+| 136 | 23 Dec 2026 | `42bb59f` | Phase 21, the second miniboss: the Precentor and his four, in the Chapter-house off the Cloister's bell tower; the Precentor's Pipe (ember powers cost 8); words cut in a wall no longer run under the touch buttons | no (follows) | yes (now) |
+| 135 | 23 Dec 2026 | `559d3b8` | Phase 21, the first miniboss: the Hauler, in an arena of his own under the Roots' well (the Draw-house); the Hauler's Pad; the well's bucket goes when he has fallen; the lore book's long pages split, its long lines wrapped | no (follows) | yes |
 | 134 | 30 Nov 2026 | `90c4a49` | A fault since build 89: the itch.io package left out all 94 of his weapon drawings (the hammer, tooth, clapper, bow, thorns, and each on his back), so every weapon was swung with the sword's. The package now takes them by name; a check guards it | no | yes (now) |
 | 133 | 28 Nov 2026 | `153c435` | Phase 19, build 3: the Deep's five pieces, made in code, and its air made as it plays; under the water all the music muffled; at the Source the tune whole | no | yes (now) |
 | 132 | 28 Nov 2026 | `4405c72` | Phase 19, build 2, the pilot: the Scriptorium as the Cloister's piece through a wall, with a harpsichord figure that starts over before its end; the other way (made whole in code) in Listen | no | yes (now) |
@@ -151,6 +152,61 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 136: the Precentor, and his four
+
+*Phase 21, the second of eleven (decisions 0.38 and 0.39; the sheet: `docs/phase21-sheet.md` 2, now as built). You, of him
+and the Hauler: "Do it. Those are fantastic creations." Pictures: `docs/precentor-build136.png` (desktop: from the
+gallery, the staff down, the bell let down, the song, his fall, the four in stone) and
+`docs/precentor-phone-build136.png`.*
+
+**For the player**
+
+- **A door in the bell tower's east wall,** in the Cloister, off the stair. Behind it a gallery over the Chapter-house, and
+  in the hall the monk who gave the beat for the hours, still giving it, with four hooded brothers going round him.
+  Nothing shuts you in, and you can leave him be.
+- **The fight.** His staff goes up and four hammers go up with it. It comes down and they all strike at once, and at no
+  other time. Between beats, get in and strike him. He keeps the Toll's time: two strokes, and the third let go by. One of
+  the four, struck, kneels and misses a beat. A bench is out of their reach for one beat; that beat breaks it. Struck
+  five times running he lets the bell down over himself, and it throws you back.
+- **At half** he sings, the four close in and strike, and they go round the other way. From then on he holds the staff
+  up, short or long. Watch the staff, not the bell.
+- **When he falls** the four turn to stone with their hammers up, each higher than the last: the way up to his chest.
+- **The Precentor's Pipe:** ember powers cost 8 embers, not 10.
+- **On a phone,** words cut in a wall no longer run under the flask and embers buttons, anywhere in the game.
+- **To try:** watch a round from the gallery first. Stand between two of the four as the staff comes down. Stay on a
+  bench for two beats. After half, wait out a long hold. Then climb the hammers: from the third or the fourth, jump
+  twice.
+
+**What changed**
+
+- **Their bodies** (`precentor-rig.js`, `acolyte-rig.js`): 97 pictures of our own in one atlas, five puppets drawn from it.
+  Each of the four is painted twice, in cloth and in stone.
+- **The arena** (`src/side/regions/chapterhouse.js`): 80 by 29 tiles in rock that held nothing, east of the bell tower.
+- **The bell's clock is shared** (`RULE.toll`, `RULE.strokes`, from `props.js`), so his beat is the Toll's own.
+- **A new kind of standing place** (`still`, `level.js`): one that is there or is not. The benches, and the hammers once
+  he has fallen.
+- **A torch can stand behind whoever walks by it** (`back`, `render.js`).
+
+**Changed from the sheet, and why.** He was to lead the four in a line through the cloister walk. From the side that was
+four bodies in a heap, and in a room everyone must cross. They go round him instead, before the screen and behind it.
+
+**What it does to a save.** A save from before loads as it did; the Chapter-house is added after every room it knows.
+
+**Checked**
+
+- The full suite, all 66 files. It found one thing, now mended: a torch by the hall's door hung where the doorway had been
+  cut, with no wall behind it. It is a tile higher, and the six files that look at the room were run again.
+- Fifteen checks of his own, fought with the real moves and no screen: nothing touches you between beats, wherever you
+  stand, in either half; every blow lands within a tenth of a second of the staff; at every beat there is somewhere safe
+  within a second's walk; the hold is 0.6 to 1.5 seconds; a bench holds for one beat. They found that the chest could be
+  jumped to from the last bench without beating him: the shelf is higher now, and only the last two hammers reach it.
+- Bots, thirty fights each: one that only swings loses three of its five hearts; one that minds the staff loses none to
+  two, by how late it moves. A fight is 20 to 35 seconds without a mistake.
+- In the browser, desktop and phone: the way in, each of his moves, his fall, the leap from the last hammer with real
+  keys, the chest, the relic, his page in the lore book.
+
+**Not checked:** on a real phone, and by a person's hands: how hard he is for someone meeting him with five hearts.
 
 ### Build 135: the Hauler, under the well
 
