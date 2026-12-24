@@ -5,6 +5,7 @@
 //             ledges, down. At its foot the water gathers: the raising water
 //   camp      two screens: the guild's last camp. Tents, a fire long out, the last page of the tally. Echoes
 //   circles   three screens: the Hollow's floor, torn in rings by the engine going round. Echoes
+//             (its west wall opens on the powder-room, and the Shot-firer: powderroom.js, set beside it by level.js)
 //   bore      four screens, two by two: the keeper's hall. A pit of three floors; the upper two are the bore's own
 //             tiles (TIER_A, TIER_B), which the Auger bores away. Its east wall is rough rock
 //   source    two screens, past the pit: the spring, and the flame beside it
@@ -22,7 +23,7 @@ function roof(){
   const r = mass(1, 2); rect(r, 4, 4, 35, 43, EMPTY); door(r, 'top', 16, 21); door(r, 'right', 4, 9); rect(r, 36, 4, 37, 9, EMPTY);
   mark(r, 'pass', 16, 37, { w: 6, h: 9, to: 9, at: 'floor' }); mark(r, 'arrive', 18, 35, { name: 'top' });
   // the roof's broken ledges, down
-  for (const [x0, x1, y] of [[4, 25, 34], [24, 35, 28], [4, 17, 23], [22, 35, 18], [4, 19, 13]]) rect(r, x0, y, x1, y); ledge(r, 20, 27, 9);   // (out of one wall and the other, since the map pass: five of them hung in the air. The lowest is a staging still)
+  for (const [x0, x1, y] of [[4, 25, 34], [24, 35, 28], [4, 17, 23], [22, 35, 18], [4, 19, 13]]) rect(r, x0, y, x1, y); ledge(r, 17, 24, 9);   // (out of one wall and the other, since the map pass: five of them hung in the air. The lowest is a staging still: it stands clear of cols 25 to 29, where the Shot-firer's hole comes up, powderroom.js)
   // the water from above, in threads; where it gathers: the level's raising water
   for (const x of [9, 30, 34]) mark(r, 'flow', x, 4, { w: 1, h: 38, dir: 'd', key: 'fall', soft: true });
   rect(r, 16, 3, 23, 3, EMPTY); mark(r, 'pool', 16, 3, { w: 8, look: 'spout' }); mark(r, 'spawn', 10, 4);

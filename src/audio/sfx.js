@@ -113,6 +113,10 @@ const SYNTH = {
   dash(){ noise(0.24, 0.12, 2800); tone(260, 0.18, 'sawtooth', 0.035, -180); },
   crackbell(big){ tone(big ? 196 : 392, big ? 0.9 : 0.5, 'triangle', 0.1, -8); tone(big ? 277 : 554, 0.5, 'square', 0.025, -14); noise(0.1, 0.04, 3000); },
   snap(){ noise(0.08, 0.1, 3200); tone(300, 0.08, 'square', 0.05, -150); },
+  // the Shot-firer's (build 140): a charge going off in a shut room, the crack of it and then the weight; a fuse, spitting, sharper as it comes to its end; a pit bird
+  boom(n = 1){ if (n <= 0.02) return; noise(0.05, 0.3 * n, 5200); noise(0.9, 0.34 * n, 420); noise(1.8, 0.12 * n, 170); tone(78, 1.1, 'sine', 0.5 * n, -52); tone(150, 0.16, 'square', 0.12 * n, -110); },
+  fizz(n = 1, left = 2){ noise(0.12, 0.035 * n, left < 0.9 ? 8200 : 6200); noise(0.02, 0.05 * n, 9000); if (left < 0.9) tone(1500 + 900 * (0.9 - left), 0.03, 'square', 0.012 * n, 200); },
+  chirp(){ for (const [t, f] of [[0, 3100], [90, 3700], [170, 3300]]) setTimeout(() => tone(f, 0.06, 'sine', 0.045, 700), t); },
   // the Rime Wyrm's ice (build 99; the recordings are tools/ice-sounds.py's)
   iceInhale(){ noise(0.8, 0.04, 3000); },
   iceBreath(){ noise(2.6, 0.08, 2600); noise(2.6, 0.06, 260); },

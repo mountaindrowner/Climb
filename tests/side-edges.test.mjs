@@ -615,7 +615,7 @@ test('the Hollow: a column further east, four screens, the last in the row over 
   const ff = room10('farfoot'), fw = room10('farwall'), ci = room10('circles'), F = HF.FARWALL, at = (r, x, y) => L10.tiles[(r.ty0 + y) * L10.W + r.tx0 + x];
   for (const r of [ff, fw]){ assert.ok(r && r.far && r.wing); assert.equal(r.title, 'THE FAR WALL'); } assert.equal(ff.gate, '', 'its foot is open: he sees it on his way to the Auger'); assert.equal(fw.gate, 'grip', 'the face is climbed with the grip');
   assert.equal([ff, fw].reduce((n, r) => n + (r.tx1 - r.tx0) * (r.ty1 - r.ty0) / (ROOM.w * ROOM.h), 0), 4);
-  assert.equal(ff.tx0, ci.tx1, 'east of the circles'); assert.equal(ff.ty0, ci.ty0); assert.equal(fw.ty0, ff.ty1); assert.equal(fw.ty1, L10.H, 'up into the row over the level'); assert.equal(fw.tx1, L10.W); assert.equal(L10.X0, ST.ORG115[10][0], 'the Hollow is not moved');
+  assert.equal(ff.tx0, ci.tx1, 'east of the circles'); assert.equal(ff.ty0, ci.ty0); assert.equal(fw.ty0, ff.ty1); assert.equal(fw.ty1, L10.H, 'up into the row over the level'); assert.equal(fw.tx1, L10.W); assert.equal(L10.X0 - ST.ORG115[10][0], ROOM.w, 'the Hollow is a column wider to the west, for the powder-room (build 140): a save follows');
   for (let y = F.foot; y <= F.foot + 5; y++) for (const x of [ci.tx1 - 2, ci.tx1 - 1, ff.tx0, ff.tx0 + 1]) assert.equal(L10.tiles[(ff.ty0 + y) * L10.W + x], LV.EMPTY, 'in off the circles\' east end');
   // the face: one column of rough rock, the east wall of the shaft, unbroken from the chamber's floor to over the head
   const [s0, s1] = F.shaft; for (let y = F.foot + 2; y < ROOM.h; y++) assert.equal(at(ff, s1 + 1, y), LV.ROUGH); for (let y = 0; y <= F.head + 5; y++) assert.equal(at(fw, s1 + 1, y), LV.ROUGH, 'rough at ' + y);

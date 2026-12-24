@@ -55,7 +55,8 @@ The plain summary for a reader is in `CHANGELOG.md`.
 
 | Build | Day | Commit | What it is | Save | On the itch page |
 |---|---|---|---|---|---|
-| 139 | 24 Dec 2026 | `c180055` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes (now) |
+| 140 | 24 Dec 2026 | `pending` | Phase 21, the sixth miniboss: the Shot-firer, in the new powder-room at the west end of the Hollow's circles. He sets a charge, lights the fuse and backs off: cut the fuse, or crouch in a rut while the blast goes over; his own roof can come down on him; the Shot-firer's Tin (cracked stone you break hurts what is close to it); a way up from the circles to the roof's water | no (follows) | yes (now) |
+| 139 | 24 Dec 2026 | `c180055` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes |
 | 138 | 24 Dec 2026 | `b00d705` | Phase 21, the fourth miniboss: the Lookout, on a new deck off the Tempest's crossing. He points at whatever moves fastest, and the bolt comes there; the Lookout's Pin (rising air lifts you faster); a fallen mast as a way back up the crossing | no (follows) | yes |
 | 137 | 24 Dec 2026 | `4038038` | Phase 21, the third miniboss: the Roped, three climbers on one rope, on the Spires' rope bridge, rebuilt; the Climbers' Stake (the first spikes after a rest put you back, unhurt); their rope a way up from the shelf | no (follows) | yes |
 | 136 | 23 Dec 2026 | `42bb59f` | Phase 21, the second miniboss: the Precentor and his four, in the Chapter-house off the Cloister's bell tower; the Precentor's Pipe (ember powers cost 8); words cut in a wall no longer run under the touch buttons | no (follows) | yes |
@@ -155,6 +156,76 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 140: the Shot-firer, in the powder-room
+
+*Phase 21, the sixth of eleven (the sheet: `docs/phase21-sheet.md` 11, now as built). You: "Yes pleazd."
+Pictures: `docs/shotfirer-build140.png` (desktop) and `docs/shotfirer-phone-build140.png`.*
+
+**For the player**
+
+- **You see his work before you see him.** Come down into the circles from the guild's camp and a fuse is burning along the
+  floor. It runs to a stick in a heap of rock, and the heap goes up. The blast goes out level, low over the ground.
+- **A new room:** the powder-room, through the circles' west wall. A round cut vault, kegs along the wall, a board that says
+  SET 6, FIRED 5, two ruts worn deep in the floor, and three timber props holding up the roof.
+- **He is doing his job.** He takes a stick off his sash, kneels and rams it into the rock, backs away paying out the fuse,
+  lights it, shuts his helmet, and it goes off. The bird on his back tucks its head in just before.
+- **The blast takes two hearts,** from wall to wall, whoever is standing. Two ways not to be hit: **cut the fuse** ahead of the
+  spark (a blow, an arrow or a plunge), or **get down in a rut and crouch**.
+- **Cut a fuse** and he stops, and cannot think why. Then he walks over, kneels, and takes the stick back. Both are time to
+  strike him, and there he takes the whole of a blow. While he is watching for you, half of it. With his helmet shut, none.
+- **The props.** A charge that goes off beside a prop brings down that third of the roof. Under it, he is hurt more than by any
+  blow, and has to heave the rock off. Strike him as he backs away and he lights the fuse where he stands.
+- **He keeps the sixth stick.** When five are gone he comes for you with his copper rod: crouch, it goes over. Crowd him and he puts
+  both hands down hard: jump.
+- **At half** the coal in his chest catches in every crack of him. He slings the rod, and lays two charges, one each way, and
+  lights both with his bare hands. They do not go off together.
+- **When he falls** he opens the cage first, and the bird goes. Then he lights the sixth at his own hat and holds it up to the
+  roof. Light comes in, and water, and after a while the bird comes back and sits on his helmet.
+- **The way up.** The hole goes up to the raising water at the foot of the Hollow's roof: a short way back down to the Auger.
+- **The Shot-firer's Tin,** in the chest at the west end: cracked stone you break bursts outward, and hits any creature close to it.
+- The last page of the tally, in the camp, has his entry. He is in the inventory's list of creatures.
+- **To try:** stand still in the circles and watch the first fuse. Crouch in a rut while one goes over. Cut one close to the spark.
+  Strike him as he backs away, near a prop. Let him fire all five. Then break cracked stone with a creature beside it.
+
+**What changed**
+
+- **His fight** (`src/side/shotfirer.js`), **what is drawn** (`shotfirer-draw.js`), **the room** (`regions/powderroom.js`,
+  `level.js`). His body was made in the last turn: 196 pictures, about 160 on screen at once. He has one move more than he was
+  shown with: kneeling to take a stick back.
+- **The Tin** (`main.js`, where cracked stone breaks): 3 damage within four and a half paces.
+- **Three new sounds,** made in code: a charge, a fuse, the bird. The fuse's hiss climbs as the time runs out.
+- **The hero is lit a little more in the powder-room,** or he was a black shape against the lit wall.
+
+**Changed from the sheet, and why.** The sheet had him in the circles; each has its own room now (0.38). It gave him about 26
+blows; he has twice that, because the first version could be beaten by standing and swinging, before he had lit one fuse. And a
+blow counts half when he is not at his work, so the fuse is the fight.
+
+**What it does to a save.** A save from before loads as it did. The Hollow is a screen wider to the west for the new
+room, and a save follows it: all twelve things to collect there were checked against build 139, and each is where a save says.
+
+**Checked**
+
+- The full suite, all 70 files: 734 checks, every one passed, in two runs. The first was cut off at its hour with 44 files done
+  and three failures, all mended (two are under "found" below; the third was a check that held the Hollow's old width). The
+  second ran the 26 files left, the three mended, and those that read the Hollow. Files that had passed in the first run and do
+  not read the Hollow were not all run again after the mending.
+- Eighteen checks of his own, with his real moves and no screen: a cut fuse stops its charge, and one cut behind the spark
+  does not; the blast hits whoever stands and passes over a rut; no fuse is shorter than a second and a half; five are used
+  and the sixth is kept; each charge takes its own prop and no other; the rod goes over a croucher and his hands miss a
+  jumper, and both are told half a second before; at half, two fuses, and not together; he keeps in his room; the way up can
+  be climbed with plain jumps after he falls, and is not there before.
+- Forty-eight fights by machine. Standing and swinging lost all 8. Cutting the fuses won 15 of 16, in about 36 seconds, and
+  lost four hearts of six. Sitting out the blasts in the ruts won 13 of 16, in about 58. Only keeping close to him won 3 of 8.
+- What looking and checking found, now mended: two of the gaps on the way up were a little taller than a jump, so nobody could
+  have climbed it without the double jump; the hole came up under one leg of an old staging in the roof's room, which has been
+  moved three tiles clear of it; someone who stayed in a rut could hold him walking to and fro for good; the room was
+  so dark that nothing in it could be seen; a guild lamp hung in front of the board.
+- The Tin, in the browser: the same cracked wall broken with a creature beside it, with the Tin and without. With: it died. Without:
+  it was not touched.
+- In the browser, desktop and phone size: the first fuse, each move, the blast, the roof coming down, the turn at half, the end, and
+  the way up. No errors.
+- Not checked: on a real phone, and by a person's hands.
 
 ### Build 139: the Topiary, in the walled garden
 

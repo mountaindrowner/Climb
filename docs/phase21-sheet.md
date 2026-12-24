@@ -35,7 +35,7 @@ changes when it falls; what it leaves; its Annals line; a hint; its art; and how
 | The Vein | **The Geode** | the knot (`knot`) | It runs from him, and will not pass a lamp he has lit | Code |
 | The Flooded Levels | **The Lid** | the pockets (`pockets`) | It takes whatever comes up through the water it lies on | A drawing |
 | The Great Shaft | **The Hoistman** | the drop, half-way (`drop`) | The only way to him is in the kibble he hauls, and he lets it fall | A drawing; the kibble in code |
-| The Hollow | **The Shot-firer** | the circles (`circles`) | His charges go off at the end of a burning fuse: cut it, or be down in a rut | Code (drawn) |
+| The Hollow | **The Shot-firer** | the powder-room, west of the circles | His charges go off at the end of a burning fuse: cut it, or be down in a rut | Code |
 
 *(As first written. Each now has an arena of its own: the next section.)*
 
@@ -549,30 +549,34 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
 - **Checked.** He hauls whatever is in the kibble; the let-go warns; his stage is reached only in the kibble; a fall
   with it lands in the water unhurt; the lift runs foot to head after he falls.
 
-## 11. The Hollow: the Shot-firer
+## 11. The Hollow: the Shot-firer (built: build 140)
 
-- **Where.** The circles (`circles`): three screens of the Hollow's floor, torn into ruts and ridges by the Auger
-  going round, between the guild's last camp and the Auger's pit.
+*24 Dec 2026: drawn and shown moving, then built on your word ("Yes pleazd"). What follows is as built.*
+
+- **Where.** The powder-room, his own room, through the circles' west wall ("Each its own arena"): a round cut vault fifty paces
+  long, two ruts deep enough to crouch in, four heaps of rock for his charges, and three timber props holding the roof.
 - **What he is.** At every level the guild went down, he blew the way open ahead of them. In the Hollow there was
-  nothing left to blow: the Auger had gone through the floor. He goes on setting charges in the Hollow's floor,
-  deeper, because that was the order.
+  nothing left to blow: the Auger had gone through the floor. He goes on setting charges, because that was the order.
 - **His one idea.** His charges go off at the end of a burning fuse. The fuse is the warning, and its length is the
-  time. Cut it (a blow, or an arrow from across the floor) and the charge does not go off; or be down in a rut when it
-  does, under the blast, which goes out level across the floor.
+  time. Cut it (a blow, an arrow, a plunge) and the charge does not go off; or be crouched in a rut when it
+  does, under the blast, which goes out level from wall to wall and takes two hearts.
 - **Shown first.** As he comes down into the circles from the camp, a fuse is already burning along the floor to a
-  ridge. The ridge goes up, and the rock flies level over the ruts.
+  ridge, and the ridge goes up. Until he has met him, it is there each time.
 - **The fight.**
-  1. He sets a charge in a ridge (kneeling: strike him then), lights it and backs off. Cut the fuse, or get down into
-     a rut. Every charge that goes off takes a ridge away.
-  2. From half, he lights two at once, a fuse running each way from him.
-  If he fires all of them, the ridges are gone and the floor is flat: only the ruts are left to get down into.
-- **How strong.** About 26 blows.
-- **When he falls.** His last charge goes off where he set it, at the circles' west end, and blows a way through the
-  rock up into the foot of the roof, where the Hollow's water is. The walk from that water to the Auger is a third of
-  what it was.
-- **What he leaves.** *The Shot-firer's Tin.* **Cracked stone you break bursts outward and strikes what is near.**
-- **Annals.** *He blew the way open ahead of the guild. At the bottom, he has not stopped.*
-- **The hint.** On the last page of the tally, in the camp: *CHARGES SET 6. FIRED 5.*
+  1. He takes a stick, kneels, rams it home, backs off, lights it, shuts his helmet. Each fuse burns a little quicker than the
+     last (2.8 seconds, and never under 1.5).
+  2. Cut, he stands and thinks; then he goes and takes the stick back, on his knees. Those, and ramming, and under his roof, are when
+     a blow tells in full. While he is watching for you it tells by half. Shut, not at all.
+  3. A charge beside a prop brings down that third of the roof: on him if he is under it (5, and he has to heave it off).
+     Struck as he backs off he lights the fuse where he is.
+  4. Five gone, he keeps the sixth, and comes himself: the rod (crouch) and both hands on the floor (jump).
+  At half the coal catches all of him. Two charges, one each way, lit together, and a second apart at the ends.
+- **How strong.** 56.
+- **When he falls.** He opens the cage, lights the sixth at his own brim and holds it up to the roof. The hole comes up at the raising
+  water, at the foot of the Hollow's roof, with his timbers across it to climb by.
+- **What he leaves.** *The Shot-firer's Tin.* **Cracked stone you break bursts outward, and hits any creature close to it.**
+- **Annals.** *He blew the way open ahead of the guild. There is no way left to open, and he is still at it.*
+- **The hint.** On the last page of the tally, in the camp: *SHOT-FIRER. CHARGES SET, 6. FIRED, 5.*
 - **Art: drawn (24 Dec 2026), and shown moving before the fight is built** (`docs/phase21-art/shotfirer.html`,
   `shotfirer-moves.png`, `shotfirer-pieces.png`; the pieces are `tools/shotfirer-parts.py`, the rig
   `src/side/shotfirer-rig.js`). In code, in pieces (decision 0.39), not the one drawing first planned. $0. What the
@@ -586,8 +590,8 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
     bare hands.
   - **His end.** He opens the cage first. Then he lights the sixth at his own brim and holds it up to the roof. It opens,
     the light and the water come in on him, and the bird comes back to sit on his helmet.
-- **Checked.** A cut fuse stops its charge; the blast hits whatever stands and passes over a rut; no fuse is shorter
-  than a second; the way from the roof's foot to the circles is there after he falls, and not before.
+- **Checked.** A cut fuse stops its charge; the blast hits whoever stands and passes over a rut; no fuse is shorter
+  than a second and a half; the way from the roof's foot is there after he falls, and not before.
 
 ---
 
@@ -623,7 +627,7 @@ order:
 | 3 | The Spires | The Roped | their drawing |
 | 4 | The Tempest | The Lookout | nothing |
 | 5 | The Gardens | The Topiary | nothing |
-| 6 | The Hollow | The Shot-firer | nothing (drawn, 24 Dec) |
+| 6 | The Hollow | The Shot-firer | nothing |
 | 7 | The Great Shaft | The Hoistman | his drawing |
 | 8 | The Vein | The Geode | nothing |
 | 9 | The Flooded Levels | The Lid | its drawing |

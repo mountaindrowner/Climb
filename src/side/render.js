@@ -38,7 +38,7 @@ export const LOW = { on: false };
 // and stretched, not at the screen's size. 2: and no glow round bright things. 3: and thirty frames a second (main.js)
 export const DRAW = { step: 0 };
 // the mood of the moment (entrance.js): dark dims the region's ambient and its lights; flicker makes the lights stutter
-export const MOOD = { dark: 0, flicker: 0, calm: 0 };   // calm: the storm has broken (the Tempest, its keeper fallen): no rain, and more of the sky's light
+export const MOOD = { dark: 0, flicker: 0, calm: 0, near: 0 };   // near: he stands in a room lit by its own (the powder-room), and is lit as it is; asked for each frame, and gone when it is not. calm: the storm has broken (the Tempest, its keeper fallen): no rain, and more of the sky's light
 const PAINTED = new Map(), ASKED = new Map(), keep = () => LOW.on ? 1 : 3;
 let LOADS = 0, READY = false, WK = null, WK_OK = null;
 function worker(){
@@ -408,7 +408,7 @@ export function makeRenderer(canvas){
       for (const f of flames){ const k = f.slow ? 0.06 : 0.12; f.m.scale.setScalar(1 + Math.sin(t * (f.slow ? 2 : 13) + f.ph) * k + (f.slow ? 0 : Math.sin(t * 7.3 + f.ph) * 0.06)); }
       const near = lights.filter(l => !l.off).map(l => ({ l, d: Math.hypot(l.x - cam.x, l.y - cam.y) })).sort((a, b) => a.d - b.d);
       pool.forEach((L, k) => { const n = near[k]; if (!n || n.d > 16){ L.intensity = 0; return; } L.position.set(n.l.x, n.l.y, LIGHT_Z); L.color.setHex(n.l.color); L.distance = n.l.range * 1.15; L.intensity = n.l.power * LIGHT_GAIN * (1 + Math.sin(t * 11 + n.l.ph) * 0.06); });
-      if (hero) heroLight.position.set(hero.x, hero.y + 2.4, 1.4);
+      if (hero) heroLight.position.set(hero.x, hero.y + 2.4, 1.4); heroLight.intensity = 0.5 + 2.4 * MOOD.near; MOOD.near = MOOD.near > 0.02 ? MOOD.near * 0.9 : 0;
       // flames: four frames, each torch a little out of step with the next
       flameTexs.forEach((ft, k) => ft.offset.set(Math.floor(t * 9 + k * 1.3) % 4 / 4, 0));
       // mist and the near shapes slide at their own rates (and the mist drifts), a whole pixel at a time

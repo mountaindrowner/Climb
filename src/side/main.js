@@ -37,7 +37,7 @@ const MV = TUNE.move;
 // Where the game is, set with every build: the build's number, the day, which phase of the plan (docs/roadmap.md) it
 // is in, and the last thing built. Shown on the title and the opening (top right), over the pause screen, and (the
 // number alone) in the corner in play, so a stale copy is easy to spot
-const VERSION = { build: 139, date: '24 DEC 2026', phase: 21, phases: 22, last: 'THE TOPIARY, IN THE WALLED GARDEN' };
+const VERSION = { build: 140, date: '24 DEC 2026', phase: 21, phases: 22, last: 'THE SHOT-FIRER, IN THE POWDER-ROOM' };
 const BUILD = 'SIDE ' + VERSION.build, VERSION_LINES = [`BUILD ${VERSION.build} - ${VERSION.date}`, `PHASE ${VERSION.phase} OF ${VERSION.phases} - ${VERSION.last}`];
 
 const canvas = document.getElementById('gl'), hud = document.getElementById('hud'), hx = hud.getContext('2d');
@@ -103,7 +103,7 @@ function learn(){
   if ((b(4) || (DEV && LEVEL.index > 4)) && !armed('thorns') && !GIFTING){ (G.arms = G.arms || []).push('thorns'); swapButton(); }   // Mother Thorn's are the thorns (build 94)
   if ((b(3) || (DEV && LEVEL.index > 3)) && !armed('bow') && !GIFTING){ (G.arms = G.arms || []).push('bow'); swapButton(); }   // the Thunderhead's is the bow (build 93)
   if ((b(2) || (DEV && LEVEL.index > 2)) && !armed('tooth') && !GIFTING){ (G.arms = G.arms || []).push('tooth'); swapButton(); }   // the Wyrm's is the tooth (build 91; a save whose Wyrm had fallen has it now)
-  SIDE.feather = has('featherfall'); SIDE.stone = has('turnstone'); SIDE.pad = has('pad'); SIDE.pipe = has('pipe'); SIDE.pin = has('pin'); SIDE.shears = has('shears'); SIDE.boots = has('boots'); SIDE.calm = has('stillair'); SIDE.bell = has('shiftbell'); SIDE.rope = has('lastrope'); if (CAN.breaker && !G.lamp){ G.lamp = 1; G.lampNew = 1; } if (P){ P.flaskMax = maxFlask(); P.flask = Math.min(P.flask, P.flaskMax); const mh = maxHearts(); if (mh > P.maxHp) P.hp += mh - P.maxHp; P.maxHp = mh; P.hp = Math.min(P.hp, mh); }
+  SIDE.feather = has('featherfall'); SIDE.stone = has('turnstone'); SIDE.pad = has('pad'); SIDE.pipe = has('pipe'); SIDE.pin = has('pin'); SIDE.shears = has('shears'); SIDE.tin = has('tin'); SIDE.boots = has('boots'); SIDE.calm = has('stillair'); SIDE.bell = has('shiftbell'); SIDE.rope = has('lastrope'); if (CAN.breaker && !G.lamp){ G.lamp = 1; G.lampNew = 1; } if (P){ P.flaskMax = maxFlask(); P.flask = Math.min(P.flask, P.flaskMax); const mh = maxHearts(); if (mh > P.maxHp) P.hp += mh - P.maxHp; P.maxHp = mh; P.hp = Math.min(P.hp, mh); }
   // (the yoke, the second place: worn or taken off; then the Gardener's Seed. This last statement has twice been found
   // inside a comment, doing nothing: builds 49 to 66, and 69 to 77. tests/side-swallowed.test.mjs now looks for that)
 }
@@ -260,7 +260,7 @@ function wingStep(dt){
     if (dark) for (const m of LEVEL.marks) if (m.type === 'deco' && m.kind === 'breach' && Math.abs(m.x * T - P.x) < 18 && Math.abs(m.y * T - P.y) < 9){ R.glint(m.x * T, m.y * T + 0.4, 0xffb060, 1.05 + 0.08 * Math.sin(time * 1.7), 7, 0); if (!G.floorSeen && P.grounded && Math.abs(m.x * T - P.x) < 7){ G.floorSeen = 1; store(); banner('The floor of the Shaft', 'Light comes up through the hole in the floor. You can drop down it.', 7); } }
     // the Hollow: the last page of the tally, on the camp's table; and the Source
     if (dark && P.grounded) for (const m of LEVEL.marks){ if (m.type !== 'deco') continue; const near = Math.abs((m.x + 0.5) * T - P.x) < 2.2 && Math.abs(m.y * T - P.y) < 2;
-      if (m.kind === 'tally' && near && !G.tallySeen){ G.tallySeen = 1; store(); banner('The last page of the tally', 'The guild\'s last entry: a depth, and under it one word.', 8); }
+      if (m.kind === 'tally' && near && !G.tallySeen){ G.tallySeen = 1; store(); banner('The last page of the tally', 'The guild\'s last entries: SHOT-FIRER. CHARGES SET, 6. FIRED, 5. Then a depth, and under it one word.', 8); }
       if (m.kind === 'sourceflame'){ R.glint((m.x + 0.5) * T, m.y * T + 0.7, 0xff9a40, 1.9 + 0.15 * Math.sin(time * 2.1), 13, 0); if (Math.abs((m.x + 0.5) * T - P.x) < 16 && Math.random() < 0.08) fx.burst({ x: (m.x + 0.5) * T + (Math.random() - 0.5) * 0.3, y: m.y * T + 1 }, 1, 0xfee761);
         if (Math.abs((m.x + 0.5) * T - P.x) < 6 && !G.source){ G.source = 1; G.flasks = (G.flasks || 0) + 1; P.flaskMax = maxFlask(); P.flask = P.flaskMax; P.hp = P.maxHp; store(); sfx.shrine(); fx.ring({ x: P.x, y: P.y + 1 }, 0xffd9a0); R.glint(P.x, P.y + 1.2, 0xfff0d0, 1.4, 10, 1.5);
           card({ head: 'THE BOTTOM OF THE MOUNTAIN', title: 'The Source', icon: 'flask', does: 'Your flask now holds one more drink, for good.', how: ['This is a pool: you can rest here and travel from here.'], lore: 'A spring rises here. Beside it burns a small flame that no one tends. All the water in the mountain comes up from this place.' }); } } }
@@ -1346,6 +1346,7 @@ function stepArts(dt){
     fx.kick({ x: w.x, y: w.y }, w.dir, 3, 3); R.glint(w.x, w.y + 0.4, 0xffd27a, 0.5, 3); }
   for (const o of out){ o.art = true; onEvent(o); }
 }
+const TIN = { reach: 4.5, dmg: 3 };   // how far past the stone, and how hard
 function breakRock(x, y, r, dig = false){
   if (!PROPS.nearCrack(x, y, Math.max(r, 1.3))) return;
   // only the spade breaks stone (decision 0.3): the blade rings off it, and he is told what it wants
@@ -1354,6 +1355,8 @@ function breakRock(x, y, r, dig = false){
   for (const C of PROPS.breakAt(x, y, r)){
     sfx.break(); fx.dust({ x: C.x, y: C.y - C.h / 2 }, 30, 5); fx.burst({ x: C.x, y: C.y }, 26, 0xc0cbdc); R.shock(C.x, C.y, true); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.4);
     (G.broke[LEVEL.index] = G.broke[LEVEL.index] || []).push(C.id); store();
+    // the Shot-firer's Tin: it goes outward, and strikes what is near (never him)
+    if (SIDE.tin){ const out = [], w = C.w / 2 + TIN.reach, h = C.h / 2 + TIN.reach; hitBox(E, C.x - w, C.x + w, C.y - h, C.y + h, TIN.dmg, out, new Set(), C.x); sfx.boom(near1(C, 30)); R.shock(C.x, C.y, true); R.glint(C.x, C.y, 0xffd27a, 1.6, 9, 0.4); fx.burst({ x: C.x, y: C.y }, 22, 0xfeae34); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.5); for (const o of out) onEvent(o); }
   }
 }
 // someone is spoken to: all they have to say here the first time, the last of it after; the Scribe counts what is unfound,
@@ -1618,6 +1621,20 @@ function onEvent(e){
     case 'miniPad': if (near1(e.at, 20) > 0){ sfx.step(); fx.puff(e.at, 6, 1.6); } break;
     case 'miniShears': sfx.clang(); sfx.tink(0.2); fx.burst(e.at, 8, 0xc0cbdc); break;
     case 'miniBloom': sfx.bloom(); fx.burst(e.at, 18, 0xf6757a); fx.burst(e.at, 12, 0x63c74d); break;
+    // the Shot-firer (shotfirer.js): a stick out of the tray; rammed home; a fuse lit, and burning; one cut; his visor down; chips off him; a charge; the roof down; his hands on the floor; the coal of him blown open; the rock heaved off; the bird out
+    case 'miniTake': if (near1(e.at, 22) > 0) sfx.tink(0.1); break;
+    case 'miniRam': { const n = near1(e.at, 24); if (n > 0){ sfx.step(); sfx.block(); fx.dust(e.at, 4, 1.4); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.06 * n); } break; }
+    case 'miniLight': sfx.fizz(1); sfx.tink(0.14); fx.burst(e.at, 8, 0xfee761); R.glint(e.at.x, e.at.y, 0xffd27a, 1, 6, 0.3); buzz(0.25, 0.2, 60); break;
+    case 'miniFizz': { const n = near1(e.at, 24); if (n > 0){ sfx.fizz(n * (e.left < 0.9 ? 1 : 0.5), e.left); fx.burst(e.at, 1, 0xfeae34); } break; }
+    case 'miniSnip': sfx.snap(); sfx.tink(0.18); fx.burst(e.at, 9, 0xe43b44); fx.burst(e.at, 5, 0xffffff); FEEL_FX.hitstop = 0.05; buzz(0.4, 0.3, 80); break;
+    case 'miniVisor': if (near1(e.at, 26) > 0){ sfx.clang(); sfx.block(); } break;
+    case 'miniChip': fx.burst(e.at, e.cold ? 3 : 7, e.cold ? 0x5a6988 : 0x8b9bb4); if (e.cold) sfx.block(); else { sfx.crack(); fx.burst(e.at, 3, 0xfeae34); } break;
+    case 'miniBlast': { const n = near1(e.at, 44); sfx.boom(n); FLASH = Math.max(FLASH, e.last ? 0.45 : 0.32 * n); FEEL_FX.hitstop = e.last ? 0.12 : 0.05; FEEL_FX.shake = Math.max(FEEL_FX.shake, (e.last ? 0.9 : 0.6) * n); buzz(n, 0.8 * n, e.last ? 480 : 260); R.shock(e.at.x, e.at.y, true); fx.dust({ x: e.at.x, y: e.at.y - 0.6 }, 26, 6); fx.burst(e.at, 26, 0xfeae34); fx.burst(e.at, 16, 0x8b9bb4); break; }
+    case 'miniRoof': sfx.crack(); LATER.push({ t: 0.22, f: () => { sfx.slam(); sfx.rumble(); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.45); fx.dust({ x: e.at.x, y: MINI ? MINI.floor : e.at.y }, 24, 4); } }); if (e.on) FEEL_FX.hitstop = 0.1; break;
+    case 'miniSlap': sfx.slam(); sfx.impact(true); fx.dust(e.at, 18, 3.6); R.shock(e.at.x, e.at.y + 0.3, false); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.3); buzz(0.6, 0.5, 150); break;
+    case 'miniBurst': sfx.crack(); sfx.boom(0.4); fx.burst(e.at, 30, 0xf77622); fx.burst(e.at, 20, 0x8b9bb4); FLASH = Math.max(FLASH, 0.2); break;
+    case 'miniHeft': sfx.roar(); sfx.crack(); fx.dust(e.at, 20, 4); fx.burst(e.at, 14, 0x8b9bb4); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.3); break;
+    case 'miniBird': sfx.chirp && sfx.chirp(); break;
     case 'miniDie': buzz(0.8, 0.7, 420); sfx.roar(); sfx.crack(); FEEL_FX.hitstop = 0.22; FEEL_FX.shake = 0.5; SLOW = 0.8; FLASH = Math.max(FLASH, 0.3); fx.burst(e.at, 30, 0x8b9bb4); (G.slain = G.slain || {})[e.mini.id] = 1; break;
     case 'miniDead': { const id = e.mini.id; (G.mini = G.mini || {})[id] = e.mini.mark || 1; RULE[id] = true; ITEMS.spill(e.at.x, e.at.y + 1, 40); banner(e.mini.dead[0], e.mini.dead[1], 5);
       // what it kept from going goes (a mover on its key: the well's own bucket), and stays going (level.js setGates)
@@ -1756,7 +1773,7 @@ function drawHud(dt){
   HUD.end();
   const pips = document.getElementById('pips'), pv = '●'.repeat(P.flask) + '○'.repeat(Math.max(0, P.flaskMax - P.flask)); if (pips && pips.textContent !== pv) pips.textContent = pv;
 }
-window.__side = { get MINI(){ return MINI; }, TRYING, DRAW, LISTEN, listenMenu, options, copySave, pasteSave, FPS, get arrows(){ return ARROWS; }, knotMenu, tryMenu, tryStart, TRIES, MOMENTS, TRY, waterMenu, goUnder, waterList, get under(){ return UNDER; }, set atWater(v){ ATWATER = v; }, get shrines(){ return SHRINES; }, giftStart, get gift(){ return GIFT; }, teach: TEACHER, card, carryScreen, onEvent: e => onEvent(e), get music(){ return MUSIC; }, get GO(){ return GO; }, get ENT(){ return ENT; }, low: LOW, entered: ENTERED, crossed: CROSSED, gate: GATE, annals, score: SCORE, get P(){ return P; }, set P(v){ P = v; }, R, LEVEL, RULE, VERSION, CAN, PHASE, G, OPT, get props(){ return PROPS; }, get items(){ return ITEMS; }, talk: TALK, shop, pause, learn, get note(){ return NOTE; }, weapons: null, CAM, input: null, get E(){ return E; }, get BOSS(){ return BOSS; }, capture: CAPTURE, go, enter, story: STORY, title, get scarf(){ return SCF; }, ember: EMBER };
+window.__side = { get MINI(){ return MINI; }, get PROPS(){ return PROPS; }, TRYING, DRAW, LISTEN, listenMenu, options, copySave, pasteSave, FPS, get arrows(){ return ARROWS; }, knotMenu, tryMenu, tryStart, TRIES, MOMENTS, TRY, waterMenu, goUnder, waterList, get under(){ return UNDER; }, set atWater(v){ ATWATER = v; }, get shrines(){ return SHRINES; }, giftStart, get gift(){ return GIFT; }, teach: TEACHER, card, carryScreen, onEvent: e => onEvent(e), get music(){ return MUSIC; }, get GO(){ return GO; }, get ENT(){ return ENT; }, low: LOW, entered: ENTERED, crossed: CROSSED, gate: GATE, annals, score: SCORE, get P(){ return P; }, set P(v){ P = v; }, R, LEVEL, RULE, VERSION, CAN, PHASE, G, OPT, get props(){ return PROPS; }, get items(){ return ITEMS; }, talk: TALK, shop, pause, learn, get note(){ return NOTE; }, weapons: null, CAM, input: null, get E(){ return E; }, get BOSS(){ return BOSS; }, capture: CAPTURE, go, enter, story: STORY, title, get scarf(){ return SCF; }, ember: EMBER };
 import('../core/input.js').then(m => { window.__side.input = m; });
 import('../config/weapons.js').then(m => { window.__side.weapons = m.WEAPONS.sword; });
 addEventListener('pointerdown', () => ac(), { once: true });

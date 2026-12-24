@@ -240,7 +240,7 @@ years ago. Its order was *deeper*. It fights by tearing up the floor: where he s
 getting onto it and breaking its bit when it bites in. It leaves him its grip: he can cling to rock and climb it.
 
 **Rooms.** *the roof* (where the Shaft comes out, under the falling water) · *the guild's last camp* (tents, a fire long
-out, the last page of the tally) · *the circles* (where the Auger has torn the floor) · *the bore* (the keeper's arena:
+out, the last page of the tally) · *the circles* (where the Auger has torn the floor; the powder-room, and the Shot-firer, open off its west wall) · *the bore* (the keeper's arena:
 a floor that drops in stages as the fight goes on) · **the Source** (the end: a spring rising in the floor of the
 Hollow, and beside it a flame burning low, kept by no one he can see; it lights his flask to the brim, and the water runs
 up from here to the pool, to the Well, under the whole mountain). After the Source the grip opens a climb straight back up
