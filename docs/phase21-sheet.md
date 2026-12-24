@@ -107,7 +107,7 @@ like; none of them goes into the game. Where an entry below says "one drawing", 
 | **The Precentor** (made) | The bell that is his body swings over his legs, its clapper under it, its crack lit when he sounds; a wheel of six little bells behind the mask, turning at each beat; the mask's brow, eye, round mouth and chin; a neck of seven bones; the staff and its own bell; three candles, a stole, a veil, five rags; and he can let the bell down over himself |
 | **The Roped** (made) | Three rigs on one real rope: it sags, drags on the planks, runs over an edge, and is straight when a weight is on it. **The Lead:** long and thin, slit goggles of bone with a light behind them, a face of ice with a jaw, an axe that goes on his back when he hauls. **The Middle:** low and broad, two lights far back in a hood, a pack taller than he is with nine things tied to it that swing. **The Last:** bent double, a skull seen through ice, its jaw, three blades of ice grown out of his back, an iron stake. Five plates of ice on each, which come off one by one and grow back; icicles; hems and scarves the wind takes; and hands that haul a rope one over the other |
 | **The Lookout** (made) | He turns on his spindle, a true turn and not a flip: his head first, then his body, the pointer after it, the tail last, each going a little too far and coming back, his coat flying out. A spyglass in three draws that slides out and snaps shut, a glass that is blue when he looks and yellow when he has you, its shutter down to a slit, and the light it throws; brow, jaw, a beard in six ropes; a sou'wester that jumps when he is struck; six panels of coat; a coil in his chest that beats; the far hand, that shades the glass; the pointer, its winding, its prongs that open and spark; a tail of five copper sheets that spreads; a red tell-tale, a wind-gauge of three cups that runs up as the storm comes to him; a coil of wire, a storm-glass, a hook and a whistle on his belt; four iron letters |
-| The Topiary | A wire hound inside, and clumps of leaf hung on it that come off when cut and grow when it eats: one rig at every size |
+| **The Topiary** (drawn) | A hound of iron wire at four sizes, with a clay pot in its ribs and the yew that all its leaf grew from; the frame is painted at each size and a clump of leaf at eight widths, so no picture is stretched. The gardeners' shears for its jaws, their handles working behind its cheeks; two ears, a pane of glass for an eye (blue at rest, amber when it has you) and a brow; three pruning hooks to a foot; a tail of five joints with a clipped ball at its end; a collar, a plant label and a length of broken chain that swing. Up to 88 clumps of leaf, each on its own spring, that stand on end before it grows and are thrown off one by one when it is cut; shoots, thorns, roses and ivy where it has not clipped itself. 219 pictures: 64 pieces on screen when it is smallest, about 270 when it is largest |
 | The Shot-firer | Helmet and its slit, match cord burning down, powder sticks taken one by one off his belt, cracks that glow as he heats |
 | The Hoistman | The drum that turns with his arm, the rope paid out from it, the long neck, the hook, the kibble |
 | The Geode | A rind in plates that open; crystals inside that light in turn; six short legs |
@@ -381,8 +381,13 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
 - **What it leaves.** *The Topiarist's Shears.* **The first hit you land on any creature does double damage.**
 - **Annals.** *The gardeners clipped it into a hound. It has kept its shape by clipping everything else.*
 - **The hint.** Mirel, at the cascade: *The gardeners' hound is on the far walk. It was smaller this morning.*
-- **Art.** In code, in pieces of leaf on its frame. It grows and shrinks, and a drawing may not be scaled
-  (`docs/cast.md`, rule 2). $0.
+- **Art: drawn (24 Dec 2026), and shown moving first** (`docs/phase21-art/topiary.html`, `topiary-moves.png`,
+  `topiary-pieces.png`; the pieces are `tools/topiary-parts.py`, the rig `src/side/topiary-rig.js`). In code, in pieces of
+  leaf on its frame, at four sizes, none of them stretched (`docs/cast.md`, rule 2). $0. What the drawing settled:
+  - **Its jaws are the gardeners' shears.** It clips, as they did; it is what it does all day, its own paw included.
+  - **What can be hurt is the pot in its ribs,** cracked at half, with a light in it that beats. Large, it is out of sight.
+  - **Its end:** it sits, as it was clipped to; the shears drop out of it (they are what it leaves); and the yew grows
+    over the wire, a muzzle and all, and flowers. After that it is a hedge.
 - **Checked.** Each size's speed and reach; it grows on its own clock when it is not cut, each time after its warning;
   only the frame takes damage, and only when it is small; the hedge on the wall is a way after it falls, and not
   before.
