@@ -1,0 +1,6 @@
+run run.png
+crouch crouch.png
+cut attack1.png
+duck crouch_walk.png
+hurt hurt.png
+air air.png

@@ -35,7 +35,7 @@ changes when it falls; what it leaves; its Annals line; a hint; its art; and how
 | The Vein | **The Geode** | the knot (`knot`) | It runs from him, and will not pass a lamp he has lit | Code |
 | The Flooded Levels | **The Lid** | the pockets (`pockets`) | It takes whatever comes up through the water it lies on | A drawing |
 | The Great Shaft | **The Hoistman** | the drop, half-way (`drop`) | The only way to him is in the kibble he hauls, and he lets it fall | A drawing; the kibble in code |
-| The Hollow | **The Shot-firer** | the circles (`circles`) | His charges go off at the end of a burning fuse: cut it, or be down in a rut | A drawing |
+| The Hollow | **The Shot-firer** | the circles (`circles`) | His charges go off at the end of a burning fuse: cut it, or be down in a rut | Code (drawn) |
 
 *(As first written. Each now has an arena of its own: the next section.)*
 
@@ -108,7 +108,7 @@ like; none of them goes into the game. Where an entry below says "one drawing", 
 | **The Roped** (made) | Three rigs on one real rope: it sags, drags on the planks, runs over an edge, and is straight when a weight is on it. **The Lead:** long and thin, slit goggles of bone with a light behind them, a face of ice with a jaw, an axe that goes on his back when he hauls. **The Middle:** low and broad, two lights far back in a hood, a pack taller than he is with nine things tied to it that swing. **The Last:** bent double, a skull seen through ice, its jaw, three blades of ice grown out of his back, an iron stake. Five plates of ice on each, which come off one by one and grow back; icicles; hems and scarves the wind takes; and hands that haul a rope one over the other |
 | **The Lookout** (made) | He turns on his spindle, a true turn and not a flip: his head first, then his body, the pointer after it, the tail last, each going a little too far and coming back, his coat flying out. A spyglass in three draws that slides out and snaps shut, a glass that is blue when he looks and yellow when he has you, its shutter down to a slit, and the light it throws; brow, jaw, a beard in six ropes; a sou'wester that jumps when he is struck; six panels of coat; a coil in his chest that beats; the far hand, that shades the glass; the pointer, its winding, its prongs that open and spark; a tail of five copper sheets that spreads; a red tell-tale, a wind-gauge of three cups that runs up as the storm comes to him; a coil of wire, a storm-glass, a hook and a whistle on his belt; four iron letters |
 | **The Topiary** (made) | A hound of iron wire at four sizes, with a clay pot in its ribs and the yew that all its leaf grew from; the frame is painted at each size and a clump of leaf at eight widths, so no picture is stretched. The gardeners' shears for its jaws, their handles working behind its cheeks; two ears, a pane of glass for an eye (blue at rest, amber when it has you) and a brow; three pruning hooks to a foot; a tail of five joints with a clipped ball at its end; a collar, a plant label and a length of broken chain that swing. Up to 88 clumps of leaf, each on its own spring, that stand on end before it grows and are thrown off one by one when it is cut; shoots, thorns, roses and ivy where it has not clipped itself. 219 pictures: 64 pieces on screen when it is smallest, about 270 when it is largest |
-| The Shot-firer | Helmet and its slit, match cord burning down, powder sticks taken one by one off his belt, cracks that glow as he heats |
+| **The Shot-firer** (made) | A body of slag in stones, every one painted cold and at four heats, so the glow starts at the coal in his chest and spreads out through his cracks to his fingers; an iron helmet that sits up off his head, jumps when he is struck, and shuts down on his iron collar before a blast; brow, jaw, teeth and two eyes that blink and go wide; seven lengths of slow match hung lit round the brim, each on its own swing; a lamp on the front of it; six red sticks on a sash, taken one by one; a copper rod with a rammer at one end and a claw for the match at the other; a reel of fuse that turns and empties; a powder keg with the guild's mark, and off its crook a cage with a white bird, which looks about, tucks its head in before a blast, and flies; two hands with every finger; mail, an apron that folds over his knee, two leather flaps and a red rag; a horn, a tin, a pricker and six brass checks, five of them holed. 196 pictures; about 160 on screen at once |
 | The Hoistman | The drum that turns with his arm, the rope paid out from it, the long neck, the hook, the kibble |
 | The Geode | A rind in plates that open; crystals inside that light in turn; six short legs |
 | The Lid | A skin of a dozen joints that ripples with the water; ten arms of five joints; the mouth |
@@ -573,8 +573,19 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
 - **What he leaves.** *The Shot-firer's Tin.* **Cracked stone you break bursts outward and strikes what is near.**
 - **Annals.** *He blew the way open ahead of the guild. At the bottom, he has not stopped.*
 - **The hint.** On the last page of the tally, in the camp: *CHARGES SET 6. FIRED 5.*
-- **Art.** One drawing, kneeling to set a charge and standing: about $0.07. The fuses, the charges and the blasts in
-  code.
+- **Art: drawn (24 Dec 2026), and shown moving before the fight is built** (`docs/phase21-art/shotfirer.html`,
+  `shotfirer-moves.png`, `shotfirer-pieces.png`; the pieces are `tools/shotfirer-parts.py`, the rig
+  `src/side/shotfirer-rig.js`). In code, in pieces (decision 0.39), not the one drawing first planned. $0. What the
+  drawing settled:
+  - **When to strike.** Kneeling to ram a charge home, his face is out and a blow tells. Before a blast he shuts his
+    helmet down on his collar, and a blow rings off.
+  - **The bird tells the time.** It tucks its head in before a charge goes off. A second warning, beside the fuse.
+  - **He has six, as the tally says.** They are on his sash, to be counted. Five are for the fight; he keeps the sixth.
+    So **he can run out in the open**: the build has to say what he does when a fuse is cut (he takes the stick back).
+  - **At half** the coal in his chest catches every crack in him. He puts the rod away and lights both fuses with his
+    bare hands.
+  - **His end.** He opens the cage first. Then he lights the sixth at his own brim and holds it up to the roof. It opens,
+    the light and the water come in on him, and the bird comes back to sit on his helmet.
 - **Checked.** A cut fuse stops its charge; the blast hits whatever stands and passes over a rut; no fuse is shorter
   than a second; the way from the roof's foot to the circles is there after he falls, and not before.
 
@@ -612,7 +623,7 @@ order:
 | 3 | The Spires | The Roped | their drawing |
 | 4 | The Tempest | The Lookout | nothing |
 | 5 | The Gardens | The Topiary | nothing |
-| 6 | The Hollow | The Shot-firer | his drawing |
+| 6 | The Hollow | The Shot-firer | nothing (drawn, 24 Dec) |
 | 7 | The Great Shaft | The Hoistman | his drawing |
 | 8 | The Vein | The Geode | nothing |
 | 9 | The Flooded Levels | The Lid | its drawing |
