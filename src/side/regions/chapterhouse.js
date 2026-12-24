@@ -24,7 +24,7 @@ function chapterhouse(){
   mark(r, 'chest', 74, HALL.shelf[1], { holds: 'relic:pipe', prize: 'precentor' });
   HALL.benches.forEach((x, k) => mark(r, 'mover', x + HALL.bench.w / 2 - 0.5, HALL.floor + HALL.bench.up, { kind: 'still', w: HALL.bench.w, look: 'bench', n: k }));
   for (let k = 0; k < 4; k++){ const s = step(k); mark(r, 'mover', s.x, s.y, { kind: 'still', w: 2.6, look: 'hammer', key: 'precentor', n: k }); }
-  for (const [x, y] of [[3, HALL.land + 5], [16, 12], [28, 12], [40, 12], [52, 12], [64, 12], [76, HALL.shelf[1] + 2]]) mark(r, 'torch', x, y, y === 12 ? { back: 0.0166 } : {});
+  for (const [x, y] of [[3, HALL.land + 6], [16, 12], [28, 12], [40, 12], [52, 12], [64, 12], [76, HALL.shelf[1] + 2]]) mark(r, 'torch', x, y, y === 12 ? { back: 0.0166 } : {});
   // (those of the hall stand on the posts of the screen: precentor-draw.js)
   mark(r, 'crystal', 12, HALL.floor); mark(r, 'crystal', 76, HALL.floor);
   r.title = 'THE CHAPTER-HOUSE'; return r;
