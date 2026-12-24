@@ -55,7 +55,7 @@ The plain summary for a reader is in `CHANGELOG.md`.
 
 | Build | Day | Commit | What it is | Save | On the itch page |
 |---|---|---|---|---|---|
-| 139 | 24 Dec 2026 | `pending` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes (now) |
+| 139 | 24 Dec 2026 | `c180055` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes (now) |
 | 138 | 24 Dec 2026 | `b00d705` | Phase 21, the fourth miniboss: the Lookout, on a new deck off the Tempest's crossing. He points at whatever moves fastest, and the bolt comes there; the Lookout's Pin (rising air lifts you faster); a fallen mast as a way back up the crossing | no (follows) | yes |
 | 137 | 24 Dec 2026 | `4038038` | Phase 21, the third miniboss: the Roped, three climbers on one rope, on the Spires' rope bridge, rebuilt; the Climbers' Stake (the first spikes after a rest put you back, unhurt); their rope a way up from the shelf | no (follows) | yes |
 | 136 | 23 Dec 2026 | `42bb59f` | Phase 21, the second miniboss: the Precentor and his four, in the Chapter-house off the Cloister's bell tower; the Precentor's Pipe (ember powers cost 8); words cut in a wall no longer run under the touch buttons | no (follows) | yes |
