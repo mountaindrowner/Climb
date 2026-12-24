@@ -29,7 +29,7 @@ changes when it falls; what it leaves; its Annals line; a hint; its art; and how
 | The Cloister | **The Precentor** | the cloister walk (`cloister`) | Four strike as one, on his beat, and only on it | A drawing |
 | The Spires | **The Roped** (was the Rope-team) | the broken rope bridge (`ropeway`) | Three on one rope: one over the edge is hauled back; two at once take the third | A drawing |
 | The Tempest | **The Lookout** (was the Weathercock) | his own deck, east of the crossing | He points at whatever moves fastest, and the bolt comes where he points | Code |
-| The Gardens | **The Topiary** | the canopy (`canopy`) | Cut back, it is small and quick; left alone, it grows to fill the room | Code |
+| The Gardens | **The Topiary** | the walled garden, west of the sundial | Cut back, it is small and quick; left alone, it grows to fill the room | Code |
 | The Firmament | **The Night-Lantern** (was the Orrery) | a new room, the dark room (`darkroom`), off the gnomon | Every star on it burns; the one stopped with lead is the only dark, and it moves | Code |
 | The Workings | **The Shift-boss** | the long level (`long`) | He rides the last cart, and the cart goes where the points send it | A drawing; the cart in code |
 | The Vein | **The Geode** | the knot (`knot`) | It runs from him, and will not pass a lamp he has lit | Code |
@@ -107,7 +107,7 @@ like; none of them goes into the game. Where an entry below says "one drawing", 
 | **The Precentor** (made) | The bell that is his body swings over his legs, its clapper under it, its crack lit when he sounds; a wheel of six little bells behind the mask, turning at each beat; the mask's brow, eye, round mouth and chin; a neck of seven bones; the staff and its own bell; three candles, a stole, a veil, five rags; and he can let the bell down over himself |
 | **The Roped** (made) | Three rigs on one real rope: it sags, drags on the planks, runs over an edge, and is straight when a weight is on it. **The Lead:** long and thin, slit goggles of bone with a light behind them, a face of ice with a jaw, an axe that goes on his back when he hauls. **The Middle:** low and broad, two lights far back in a hood, a pack taller than he is with nine things tied to it that swing. **The Last:** bent double, a skull seen through ice, its jaw, three blades of ice grown out of his back, an iron stake. Five plates of ice on each, which come off one by one and grow back; icicles; hems and scarves the wind takes; and hands that haul a rope one over the other |
 | **The Lookout** (made) | He turns on his spindle, a true turn and not a flip: his head first, then his body, the pointer after it, the tail last, each going a little too far and coming back, his coat flying out. A spyglass in three draws that slides out and snaps shut, a glass that is blue when he looks and yellow when he has you, its shutter down to a slit, and the light it throws; brow, jaw, a beard in six ropes; a sou'wester that jumps when he is struck; six panels of coat; a coil in his chest that beats; the far hand, that shades the glass; the pointer, its winding, its prongs that open and spark; a tail of five copper sheets that spreads; a red tell-tale, a wind-gauge of three cups that runs up as the storm comes to him; a coil of wire, a storm-glass, a hook and a whistle on his belt; four iron letters |
-| **The Topiary** (drawn) | A hound of iron wire at four sizes, with a clay pot in its ribs and the yew that all its leaf grew from; the frame is painted at each size and a clump of leaf at eight widths, so no picture is stretched. The gardeners' shears for its jaws, their handles working behind its cheeks; two ears, a pane of glass for an eye (blue at rest, amber when it has you) and a brow; three pruning hooks to a foot; a tail of five joints with a clipped ball at its end; a collar, a plant label and a length of broken chain that swing. Up to 88 clumps of leaf, each on its own spring, that stand on end before it grows and are thrown off one by one when it is cut; shoots, thorns, roses and ivy where it has not clipped itself. 219 pictures: 64 pieces on screen when it is smallest, about 270 when it is largest |
+| **The Topiary** (made) | A hound of iron wire at four sizes, with a clay pot in its ribs and the yew that all its leaf grew from; the frame is painted at each size and a clump of leaf at eight widths, so no picture is stretched. The gardeners' shears for its jaws, their handles working behind its cheeks; two ears, a pane of glass for an eye (blue at rest, amber when it has you) and a brow; three pruning hooks to a foot; a tail of five joints with a clipped ball at its end; a collar, a plant label and a length of broken chain that swing. Up to 88 clumps of leaf, each on its own spring, that stand on end before it grows and are thrown off one by one when it is cut; shoots, thorns, roses and ivy where it has not clipped itself. 219 pictures: 64 pieces on screen when it is smallest, about 270 when it is largest |
 | The Shot-firer | Helmet and its slit, match cord burning down, powder sticks taken one by one off his belt, cracks that glow as he heats |
 | The Hoistman | The drum that turns with his arm, the rope paid out from it, the long neck, the hook, the kibble |
 | The Geode | A rind in plates that open; crystals inside that light in turn; six short legs |
@@ -357,27 +357,30 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
   swinging chain draws him off you; a blow while he is settled does nothing, a blow while he turns counts; once he has
   fallen the old deck is climbed to the last plank with single jumps, and not before.
 
-## 5. The Gardens: the Topiary
+## 5. The Gardens: the Topiary (built: build 139)
 
-- **Where.** The canopy (`canopy`): one screen of open garden between the cascade and the last shrine's hall, with
-  the garden wall across it that only the bloom clears. On the way up.
-- **What it is.** The gardeners clipped a hedge into a hound, to sit by the wall. When they left, nobody clipped it.
-  It kept its shape the only way it could: by clipping everything round it. The canopy is bare wherever it goes.
-- **Its one idea.** It is only as large as it has grown. Cut back, it is small and quick. Left alone, it grows, slow
-  and heavy, until it fills the room. Inside it is the gardeners' frame of iron wire: the frame shows only when it is
-  cut small, and the frame is the only thing that hurts it.
-- **Shown first.** From the cascade's upper walk, across the wall: the hound lies against the garden wall, and as he
-  comes nearer it grows a size, with a rustle, while he watches. A Rot-pod drifts into it and is clipped out of the
-  air.
+*24 Dec 2026: drawn and shown moving, then built on your word ("Do it."). What follows is as built.*
+
+- **Where.** The walled garden, its own room, west of the sundial's hall ("Each its own arena"): a gate, a yard, a brick stair
+  over the wall, then a lawn of fifty paces between two brick walls with walks along their tops, and four yews in lead tubs.
+- **What it is.** The gardeners clipped a hedge into a hound. When they left, nobody clipped it. It kept its shape the only
+  way it could: by clipping everything round it.
+- **Its one idea.** It is only as large as it has grown, and it has four sizes. Large, it is slow and has the floor. Small, it is
+  quick, and the gardeners' frame of iron wire shows. The frame is the only thing that hurts it.
+- **Shown first.** From the top of the wall: a Rot-pod drifts in, is clipped out of the air, and the hound grows a size, with a
+  rustle, while you watch. It wakes when you come down on to the lawn, or strike it.
 - **The fight.**
-  1. Large, it paws and bites with a long reach, and fills half the floor. Each cut takes it down a size, and each
-     size is quicker. The bloom throws him clear when it is too big.
-  2. Small, it darts, and its frame shows: strike the frame. Leave it too long and it grows again (the warning: it
-     swells with a rustle before each size).
-  From half (the frame bent) it grows twice as fast.
-- **How strong.** About 10 blows to the frame; cutting it down to the frame takes four sizes.
-- **When it falls.** Nothing clips the canopy any more. The hedge it kept down grows up the garden wall at once,
-  thick enough to climb: a way over the wall, both ways, without the bloom.
+  1. Large, it bites (the warning, over half a second: its eye goes amber, the shears open) and puts a paw down on whoever is under
+     it. Blows take leaf: seven from the largest size, then six, then five, and each time a size comes off.
+  2. Small, it darts. Three blows on the frame and it breaks away, over your head, and goes to eat.
+  3. It eats a yew (or, with none left, swells slowly) and is a size larger, or two for a large yew. Before every size its leaves
+     stand on end and rustle. Strike its frame, or fell the yew it is at, and it stops.
+  4. The wall. A plunge from the walk takes a whole size at once. From its larger two sizes it stands up against the wall and
+     bites along the walk, so the wall is a place to strike from and not a place to stay.
+  At half its frame is bent: it comes up two sizes, is hungry in about half the time, and goes to the large yews first.
+- **How strong.** 18 blows to the frame.
+- **When it falls.** It sits, as it was clipped to, and flowers. The hedge it kept down grows up both sides of the canopy's wall:
+  a way over, both ways, without the bloom.
 - **What it leaves.** *The Topiarist's Shears.* **The first hit you land on any creature does double damage.**
 - **Annals.** *The gardeners clipped it into a hound. It has kept its shape by clipping everything else.*
 - **The hint.** Mirel, at the cascade: *The gardeners' hound is on the far walk. It was smaller this morning.*
@@ -389,8 +392,8 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
   - **Its end:** it sits, as it was clipped to; the shears drop out of it (they are what it leaves); and the yew grows
     over the wire, a muzzle and all, and flowers. After that it is a hedge.
 - **Checked.** Each size's speed and reach; it grows on its own clock when it is not cut, each time after its warning;
-  only the frame takes damage, and only when it is small; the hedge on the wall is a way after it falls, and not
-  before.
+  only the frame takes damage, and only when it is small; a felled yew is not eaten; the hedge on the wall is a way after it
+  falls, and not before.
 
 ## 6. The Firmament: the Night-Lantern
 

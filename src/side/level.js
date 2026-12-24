@@ -28,7 +28,7 @@ import * as ORRERY from './regions/orrery.js';
 import * as DROWNED from './regions/drowned.js';
 import * as ROOTSFAR from './regions/rootsfar.js';
 import * as DRAWHOUSE from './regions/drawhouse.js';
-import * as CHAPTERHOUSE from './regions/chapterhouse.js'; import * as ROPEBRIDGE from './regions/ropebridge.js'; import * as LOOKDECK from './regions/lookdeck.js';
+import * as CHAPTERHOUSE from './regions/chapterhouse.js'; import * as ROPEBRIDGE from './regions/ropebridge.js'; import * as LOOKDECK from './regions/lookdeck.js'; import * as WALLEDGARDEN from './regions/walledgarden.js';
 import * as CLOISTERFAR from './regions/cloisterfar.js';
 import * as SPIRESFAR from './regions/spiresfar.js';
 import * as TEMPESTFAR from './regions/tempestfar.js';
@@ -46,7 +46,7 @@ import * as HOLLOWFAR from './regions/hollowfar.js';
 const WINGS = { 0: [DROWNED.wing, OSSUARY.after], 1: [SCRIPTORIUM.wing, FOUNDRY.wing, REFECTORY.wing], 2: [CAIRNS.wing, GLACIER.wing], 3: [WORKS.wing, EYE.wing], 4: [AQUEDUCTS.wing, HOUSES.wing], 5: [ORRERY.wing] };   // a region's wings: each `left` columns added west of it or `right` columns east, and what it builds there
 // (build 116) what is built past a wing's far end, or under or over a region, in the rows the lift left for it (docs/edges-sheet.md).
 // Built last, after the keeper's rule, so that the rooms there were keep their order (a save keeps the rooms he has seen by it)
-const EDGES = { 0: [ROOTSFAR.far, DRAWHOUSE.far], 1: [CLOISTERFAR.far, FACES.far, CHAPTERHOUSE.far], 2: [SPIRESFAR.far, FACES.far, FACES.cliffs, ROPEBRIDGE.far], 3: [TEMPESTFAR.far, FACES.far, FACES.cliffs, LOOKDECK.far], 4: [GARDENSFAR.far, FACES.far], 5: [FIRMAMENTFAR.far, FACES.far, SHARD.far], 6: [WORKINGSFAR.far], 7: [VEINFAR.far], 8: [FLOODEDFAR.far], 9: [SHAFTFAR.far], 10: [HOLLOWFAR.far] };
+const EDGES = { 0: [ROOTSFAR.far, DRAWHOUSE.far], 1: [CLOISTERFAR.far, FACES.far, CHAPTERHOUSE.far], 2: [SPIRESFAR.far, FACES.far, FACES.cliffs, ROPEBRIDGE.far], 3: [TEMPESTFAR.far, FACES.far, FACES.cliffs, LOOKDECK.far], 4: [GARDENSFAR.far, FACES.far, WALLEDGARDEN.far], 5: [FIRMAMENTFAR.far, FACES.far, SHARD.far], 6: [WORKINGSFAR.far], 7: [VEINFAR.far], 8: [FLOODEDFAR.far], 9: [SHAFTFAR.far], 10: [HOLLOWFAR.far] };
 export { T, ROOM, EMPTY, ROCK, LEDGE, SPIKES, CRACKED, GLASS_A, GLASS_B, HOLD, DOOR, GIVEN, LIVE, VELLUM, SHUTTER, STILLED, FACED, MELT, IRON_A, IRON_B, CALM, KEPT, ROUGH, TIER_A, TIER_B, SLUICE };
 
 // ---- the first region: up from the bottom of the mountain

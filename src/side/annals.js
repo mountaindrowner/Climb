@@ -43,6 +43,7 @@ export const ANNALS = [
       { type: 'spark', name: 'Ball Lightning', art: 'px_spark', line: 'Lightning that will not finish falling.' } ] },
   { region: 'The Gardens', keeper: { theme: 'gardens', art: 'mother/heart', name: 'Mother Thorn', line: 'What the garden grew, untended.' },
     creatures: [
+      { type: 'topiary', name: 'The Topiary', art: 'px_topiary/face', line: 'The gardeners clipped it into a hound. It has kept its shape by clipping everything else.' },
       { type: 'moth', name: 'Moth', art: 'px_housemoth', line: 'It sleeps by a lamp that is trimmed every evening, for no one.' },
       { type: 'housekeeper', name: 'The Housekeeper', art: 'px_housekeeper', line: 'It lays every table and makes every bed. They are not coming.' },
       { type: 'sluicer', name: 'Sluice-keeper', art: 'px_sluicer', line: 'A servant of the house, in stone. It puts each wheel back as it was left.' },

@@ -14,6 +14,8 @@ import { makeRoped } from './roped.js';
 import { drawRoped } from './roped-draw.js';
 import { makeLookout } from './lookout.js';
 import { drawLookout } from './lookout-draw.js';
+import { makeTopiary } from './topiary.js';
+import { drawTopiary } from './topiary-draw.js';
 export const MINIS = { 0: (scene, R) => makeHauler(scene, R, drawHauler), 1: (scene, R) => makePrecentor(scene, R, drawPrecentor), 2: (scene, R) => makeRoped(scene, R, drawRoped),
-  3: (scene, R) => makeLookout(scene, R, drawLookout) };
-export const MINI_IDS = ['hauler', 'precentor', 'roped', 'lookout'];
+  3: (scene, R) => makeLookout(scene, R, drawLookout), 4: (scene, R) => makeTopiary(scene, R, drawTopiary) };
+export const MINI_IDS = ['hauler', 'precentor', 'roped', 'lookout', 'topiary'];

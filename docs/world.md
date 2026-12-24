@@ -542,7 +542,7 @@ put the pack down and does not know what to do with her hands), Corwen on the te
 **Underneath.** Worry left to grow; and rest.
 
 **Rooms.** stormdoor · terraces · wellspring (*the Aqueducts open below it*) · brambles · arbor · orangery · cascade ·
-sundial · canopy · bower · *the gardeners' gate* (new: the way to the Keepers' Houses).
+sundial (*the walled garden, and the Topiary, open off its west wall*) · canopy · bower · *the gardeners' gate* (new: the way to the Keepers' Houses).
 
 ### The Aqueducts
 *Gardens, west and below · 9 screens (built, build 68) · open*

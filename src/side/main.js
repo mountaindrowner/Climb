@@ -37,7 +37,7 @@ const MV = TUNE.move;
 // Where the game is, set with every build: the build's number, the day, which phase of the plan (docs/roadmap.md) it
 // is in, and the last thing built. Shown on the title and the opening (top right), over the pause screen, and (the
 // number alone) in the corner in play, so a stale copy is easy to spot
-const VERSION = { build: 138, date: '24 DEC 2026', phase: 21, phases: 22, last: 'THE LOOKOUT, ON HIS DECK' };
+const VERSION = { build: 139, date: '24 DEC 2026', phase: 21, phases: 22, last: 'THE TOPIARY, IN THE WALLED GARDEN' };
 const BUILD = 'SIDE ' + VERSION.build, VERSION_LINES = [`BUILD ${VERSION.build} - ${VERSION.date}`, `PHASE ${VERSION.phase} OF ${VERSION.phases} - ${VERSION.last}`];
 
 const canvas = document.getElementById('gl'), hud = document.getElementById('hud'), hx = hud.getContext('2d');
@@ -103,7 +103,7 @@ function learn(){
   if ((b(4) || (DEV && LEVEL.index > 4)) && !armed('thorns') && !GIFTING){ (G.arms = G.arms || []).push('thorns'); swapButton(); }   // Mother Thorn's are the thorns (build 94)
   if ((b(3) || (DEV && LEVEL.index > 3)) && !armed('bow') && !GIFTING){ (G.arms = G.arms || []).push('bow'); swapButton(); }   // the Thunderhead's is the bow (build 93)
   if ((b(2) || (DEV && LEVEL.index > 2)) && !armed('tooth') && !GIFTING){ (G.arms = G.arms || []).push('tooth'); swapButton(); }   // the Wyrm's is the tooth (build 91; a save whose Wyrm had fallen has it now)
-  SIDE.feather = has('featherfall'); SIDE.stone = has('turnstone'); SIDE.pad = has('pad'); SIDE.pipe = has('pipe'); SIDE.pin = has('pin'); SIDE.boots = has('boots'); SIDE.calm = has('stillair'); SIDE.bell = has('shiftbell'); SIDE.rope = has('lastrope'); if (CAN.breaker && !G.lamp){ G.lamp = 1; G.lampNew = 1; } if (P){ P.flaskMax = maxFlask(); P.flask = Math.min(P.flask, P.flaskMax); const mh = maxHearts(); if (mh > P.maxHp) P.hp += mh - P.maxHp; P.maxHp = mh; P.hp = Math.min(P.hp, mh); }
+  SIDE.feather = has('featherfall'); SIDE.stone = has('turnstone'); SIDE.pad = has('pad'); SIDE.pipe = has('pipe'); SIDE.pin = has('pin'); SIDE.shears = has('shears'); SIDE.boots = has('boots'); SIDE.calm = has('stillair'); SIDE.bell = has('shiftbell'); SIDE.rope = has('lastrope'); if (CAN.breaker && !G.lamp){ G.lamp = 1; G.lampNew = 1; } if (P){ P.flaskMax = maxFlask(); P.flask = Math.min(P.flask, P.flaskMax); const mh = maxHearts(); if (mh > P.maxHp) P.hp += mh - P.maxHp; P.maxHp = mh; P.hp = Math.min(P.hp, mh); }
   // (the yoke, the second place: worn or taken off; then the Gardener's Seed. This last statement has twice been found
   // inside a comment, doing nothing: builds 49 to 66, and 69 to 77. tests/side-swallowed.test.mjs now looks for that)
 }
@@ -1086,7 +1086,7 @@ function frame(ts){
   if (FLIGHT){ wantX = FLIGHT.x; wantY = FLIGHT.y + 0.6; }   // the view goes back with him
   if (fight) wantY = Math.max(wantY, BOSS.stageY + 4.6);   // the stage near the bottom, the Warden's head near the top
   if (MINI && MINI.active() && MINI.near(P)) wantY = Math.max(wantY, MINI.room.y0 + (MINI.view || 6.2)), wantX = P.x + Math.max(-6, Math.min(6, (MINI.x - P.x) * 0.5));   // all of a miniboss in the picture, its floor under it, and the view between the two of them
-  { const q = MINI && MINI.peek && P.grounded && MINI.peek(P); if (q){ wantX = q.x; wantY = q.y; } }   // (the Lookout's landing: the view goes down to his deck)
+  { const q = MINI && MINI.peek && P.grounded && MINI.peek(P); if (q){ wantX = q.x; wantY = q.y; } }   // (the Lookout's landing, the garden wall: the view goes down to who is at work there)
   if (ENT.cam){ wantX = ENT.cam.x; wantY = ENT.cam.y; }   // the entrance: to the slab coming down, then to where it will rise
   CAM.x += (wantX - CAM.x) * Math.min(1, dt * (FLIGHT ? 16 : ENT.cam ? 2.6 : 5)); CAM.y += (wantY - CAM.y) * Math.min(1, dt * (FLIGHT ? 16 : P.grounded ? 4 : 6));
   const halfH = VIEW_H / 2 * CAM.zoom, halfW = halfH * (R.size().w / R.size().h);
@@ -1603,6 +1603,21 @@ function onEvent(e){
     case 'miniShear': sfx.crack(); sfx.snap(); sfx.slam(); fx.burst(e.at, 20, 0x8b9bb4); fx.dust({ x: e.at.x, y: MINI.floor }, 14, 3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.4); break;
     case 'miniWay': sfx.creak(); sfx.tink(0.14); break;
     case 'miniOut': sfx.crackbell(false); fx.burst(e.at, 6, 0x5a6988); break;
+    // the Topiary (topiary.js): its shears close; it rustles, and is a size larger; leaf struck off it, and a whole size; its frame, struck; a yew, cut or eaten; its paw; its frame bent; it goes to eat; it lands; the shears drop out of it; it flowers
+    case 'miniClip': { const n = near1(e.at, 26); if (n <= 0) break; sfx.snap(); if (!e.soft){ sfx.clang(); sfx.swing(e.n > 1); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.05 + 0.05 * (e.n || 0)); } break; }
+    case 'miniRustle': { const n = near1(e.at, 28); if (n > 0){ beast('lasher', 'notice', n); beast('lasher', 'attack', n); fx.burst(e.at, 4 + 3 * (e.n || 0), 0x3e8948); } break; }
+    case 'miniGrow': { const n = near1(e.at, 28); if (n <= 0) break; sfx.whoosh(); sfx.creak(); beast('lasher', 'attack', 1); fx.burst(e.at, 16 + 8 * e.n, 0x63c74d); fx.dust({ x: e.at.x, y: MINI.floor }, 6 + 4 * e.n, 2.4); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.08 + 0.06 * e.n); break; }
+    case 'miniLeaf': beast('puff', 'notice', 1); fx.burst(e.at, 7, 0x3e8948); break;
+    case 'miniCut': sfx.crack(); sfx.impact(true); beast('lasher', 'death', 1); FEEL_FX.hitstop = 0.07; FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.26); buzz(0.5, 0.4, 130); fx.burst(e.at, 26, 0x63c74d); fx.burst(e.at, 14, 0x265c42); if (e.bare){ sfx.crackbell(true); fx.ring(e.at, 0xfeae34); } break;
+    case 'miniWire': sfx.clang(); sfx.tink(0.16); fx.burst(e.at, 6, 0xfeae34); break;
+    case 'miniYew': beast('lasher', 'attack', 1); fx.burst(e.at, e.down ? 22 : 8, 0x3e8948); if (e.down){ sfx.crack(); fx.dust({ x: e.at.x, y: MINI.floor }, 8, 2); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.1); } break;
+    case 'miniChew': sfx.snap(); fx.burst(e.at, 9, 0x3e8948); break;
+    case 'miniPaw': { const n = near1(e.at, 26); if (n <= 0) break; if (e.n > 1) sfx.slam(); else sfx.step(); fx.dust(e.at, 6 + 4 * e.n, 2 + e.n * 0.4); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.08 * (1 + e.n)); if (e.n > 1) R.shock(e.at.x, e.at.y + 0.3, false); break; }
+    case 'miniBent': sfx.crack(); sfx.crackbell(false); fx.burst(e.at, 22, 0x8b9bb4); FEEL_FX.hitstop = 0.1; FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.4); buzz(0.8, 0.6, 240); break;
+    case 'miniHungry': sfx.whoosh(); break;
+    case 'miniPad': if (near1(e.at, 20) > 0){ sfx.step(); fx.puff(e.at, 6, 1.6); } break;
+    case 'miniShears': sfx.clang(); sfx.tink(0.2); fx.burst(e.at, 8, 0xc0cbdc); break;
+    case 'miniBloom': sfx.bloom(); fx.burst(e.at, 18, 0xf6757a); fx.burst(e.at, 12, 0x63c74d); break;
     case 'miniDie': buzz(0.8, 0.7, 420); sfx.roar(); sfx.crack(); FEEL_FX.hitstop = 0.22; FEEL_FX.shake = 0.5; SLOW = 0.8; FLASH = Math.max(FLASH, 0.3); fx.burst(e.at, 30, 0x8b9bb4); (G.slain = G.slain || {})[e.mini.id] = 1; break;
     case 'miniDead': { const id = e.mini.id; (G.mini = G.mini || {})[id] = e.mini.mark || 1; RULE[id] = true; ITEMS.spill(e.at.x, e.at.y + 1, 40); banner(e.mini.dead[0], e.mini.dead[1], 5);
       // what it kept from going goes (a mover on its key: the well's own bucket), and stays going (level.js setGates)

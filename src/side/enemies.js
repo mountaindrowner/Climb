@@ -358,6 +358,8 @@ export function stepEnemies(E, P, dt, fx, events){
     if (e.sprite) e.sprite.mat.emissive.setHex(e.flash > 0 ? 0xffffff : (e.st === 'windup' || e.st === 'charge' || e.st === 'rise' || e.st === 'swat' || e.warn) && Math.sin(e.tm * 40) > 0 ? 0x601010 : (e.glow != null ? e.glow : e.d.glow || 0));
   }
 }
+// the Topiarist's Shears (build 139): the first blow that lands on a creature counts twice
+const first = (e, dmg) => { if (e.met) return dmg; e.met = true; return SIDE.shears ? dmg * 2 : dmg; };
 function killEnemy(e, events){ e.alive = false; e.dead = 0; if (e.d.onKill) e.d.onKill(e); events.push({ type: 'kill', e, at: { x: e.x, y: e.y + e.d.h / 2 } }); if (e.sprite) e.sprite.g.visible = false; e.stand.visible = false; }
 // a sword cut: everything in front of the blade, within its reach and his height
 export function strikeEnemies(E, P, reach, dmg, events, up = false, heavy = null){   // up: struck upward: what is over him, not what is in front. heavy: the hammer ({ wide, knock, stagger }): a wider arc, and what it hits is knocked back and stopped a breath
@@ -374,12 +376,12 @@ export function strikeEnemies(E, P, reach, dmg, events, up = false, heavy = null
       while (moved < heavy.knock){ const nx = e.x + dir * 0.1; if (solidAt(nx + dir * e.d.w / 2, e.y + (e.d.fly ? 0 : 0.3)) || (!e.d.fly && !solidAt(nx, e.y - 0.2))) break; e.x = nx; moved += 0.1; }
       e.vx = 0; e.stilled = Math.max(e.stilled || 0, heavy.stagger || 0); }
     if (heavy && heavy.ring && (e.d.hp || 0) < 12 && !e.d.own){ e.stilled = Math.max(e.stilled || 0, heavy.ring); events.push({ type: 'rang', at: { x: e.x, y: e.y + e.d.h * 0.6 } }); }   // the clapper's blow rings: what is small stands stopped a breath
-    any = true; e.hp -= dmg; e.flash = 0.12; if (WALK[e.d.ai] && RESTING.has(e.st)){ e.st = WALK[e.d.ai]; e.tm = 0; e.unseen = 0; } if (e.d.onHit) e.d.onHit(e, dmg, P);
+    any = true; const deal = first(e, dmg); e.hp -= deal; e.flash = 0.12; if (WALK[e.d.ai] && RESTING.has(e.st)){ e.st = WALK[e.d.ai]; e.tm = 0; e.unseen = 0; } if (e.d.onHit) e.d.onHit(e, dmg, P);
     if ((e.d.ai === 'crawler' && (e.st === 'windup' || e.st === 'chase')) || (e.d.ai === 'thrower' && e.st !== 'stunned')){ e.st = 'stunned'; e.tm = 0; e.stun = e.d.ai === 'thrower' ? 0.4 : 0.5; }
     if (e.d.ai === 'wraith' && e.st !== 'rush'){ e.st = 'spent'; e.tm = Math.max(0, e.d.recover - 0.5); }
     if (e.d.perch && e.st === 'idle'){ e.st = 'circle'; e.tm = 0; e.left = 1; }
     e.x += P.face * (e.d.fly ? 0.6 : 0.35);
-    events.push({ type: 'hit', e, at: { x: e.x, y: e.y + e.d.h / 2 }, heavy: dmg >= 2 });
+    events.push({ type: 'hit', e, at: { x: e.x, y: e.y + e.d.h / 2 }, heavy: deal >= 2 });
     if (e.hp <= 0) killEnemy(e, events);
   }
   return any;
@@ -391,7 +393,7 @@ export function hitBox(E, x0, x1, y0, y1, dmg, events, seen, fromX, lift = 0){
     if (!e.alive || e.d.harmless || seen.has(e) || (e.d.ai === 'burrower' && !(e.st === 'rise' || e.st === 'up'))) continue;
     const top = e.y + e.d.h, bottom = e.d.fly ? e.y - e.d.h / 2 : e.y;
     if (e.x + e.d.w < x0 || e.x - e.d.w > x1 || top < y0 || bottom > y1) continue;
-    seen.add(e); e.hp -= dmg; e.flash = 0.15; if (WALK[e.d.ai] && RESTING.has(e.st)){ e.st = WALK[e.d.ai]; e.tm = 0; e.unseen = 0; } e.x += Math.sign(e.x - fromX || 1) * 0.8; if (lift && e.d.fly) e.y += lift; if (e.d.onHit) e.d.onHit(e, dmg, { x: fromX, y: y0, face: Math.sign(e.x - fromX) || 1 }, true);
+    seen.add(e); e.hp -= first(e, dmg); e.flash = 0.15; if (WALK[e.d.ai] && RESTING.has(e.st)){ e.st = WALK[e.d.ai]; e.tm = 0; e.unseen = 0; } e.x += Math.sign(e.x - fromX || 1) * 0.8; if (lift && e.d.fly) e.y += lift; if (e.d.onHit) e.d.onHit(e, dmg, { x: fromX, y: y0, face: Math.sign(e.x - fromX) || 1 }, true);
     if (e.d.ai === 'crawler' || e.d.ai === 'thrower'){ e.st = 'stunned'; e.tm = 0; e.stun = 0.9; }
     events.push({ type: 'hit', e, at: { x: e.x, y: e.y + e.d.h / 2 }, heavy: true, art: true });
     if (e.hp <= 0) killEnemy(e, events);
@@ -402,7 +404,7 @@ export function slamEnemies(E, P, radius, dmg, events){
   for (const e of E.list){
     if (!e.alive || e.d.harmless || (e.d.ai === 'burrower' && !(e.st === 'rise' || e.st === 'up'))) continue;
     if (Math.abs(e.x - P.x) > radius + e.d.w || e.y > P.y + 1.2 || e.y + e.d.h < P.y - 0.8) continue;
-    e.hp -= dmg; e.flash = 0.12; e.x += Math.sign(e.x - P.x || 1) * 0.5; if (e.d.onHit) e.d.onHit(e, dmg, P, true);
+    e.hp -= first(e, dmg); e.flash = 0.12; e.x += Math.sign(e.x - P.x || 1) * 0.5; if (e.d.onHit) e.d.onHit(e, dmg, P, true);
     if (e.d.ai === 'crawler' || e.d.ai === 'thrower'){ e.st = 'stunned'; e.tm = 0; e.stun = 0.8; }
     events.push({ type: 'hit', e, at: { x: e.x, y: e.y + e.d.h / 2 }, heavy: true });
     if (e.hp <= 0) killEnemy(e, events);

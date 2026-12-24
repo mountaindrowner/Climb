@@ -55,7 +55,8 @@ The plain summary for a reader is in `CHANGELOG.md`.
 
 | Build | Day | Commit | What it is | Save | On the itch page |
 |---|---|---|---|---|---|
-| 138 | 24 Dec 2026 | `b00d705` | Phase 21, the fourth miniboss: the Lookout, on a new deck off the Tempest's crossing. He points at whatever moves fastest, and the bolt comes there; the Lookout's Pin (rising air lifts you faster); a fallen mast as a way back up the crossing | no (follows) | yes (now) |
+| 139 | 24 Dec 2026 | `pending` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes (now) |
+| 138 | 24 Dec 2026 | `b00d705` | Phase 21, the fourth miniboss: the Lookout, on a new deck off the Tempest's crossing. He points at whatever moves fastest, and the bolt comes there; the Lookout's Pin (rising air lifts you faster); a fallen mast as a way back up the crossing | no (follows) | yes |
 | 137 | 24 Dec 2026 | `4038038` | Phase 21, the third miniboss: the Roped, three climbers on one rope, on the Spires' rope bridge, rebuilt; the Climbers' Stake (the first spikes after a rest put you back, unhurt); their rope a way up from the shelf | no (follows) | yes |
 | 136 | 23 Dec 2026 | `42bb59f` | Phase 21, the second miniboss: the Precentor and his four, in the Chapter-house off the Cloister's bell tower; the Precentor's Pipe (ember powers cost 8); words cut in a wall no longer run under the touch buttons | no (follows) | yes |
 | 135 | 23 Dec 2026 | `559d3b8` | Phase 21, the first miniboss: the Hauler, in an arena of his own under the Roots' well (the Draw-house); the Hauler's Pad; the well's bucket goes when he has fallen; the lore book's long pages split, its long lines wrapped | no (follows) | yes |
@@ -154,6 +155,70 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 139: the Topiary, in the walled garden
+
+*Phase 21, the fifth of eleven (the sheet: `docs/phase21-sheet.md` 5, now as built). You: "Do it."
+Pictures: `docs/topiary-build139.png` (desktop) and `docs/topiary-phone-build139.png`.*
+
+**For the player**
+
+- **A new room in the Gardens:** a gate in the west wall of the sundial's hall, a brick stair, and from the top of the
+  garden wall you look down on a long lawn with four clipped yews on it (an urn, a chair, a bird, a bishop), and a hound.
+- **You see what it does before it sees you.** A Rot-pod drifts in over the wall. It is clipped out of the air; and the
+  hound rustles, every leaf on end, and is a size larger.
+- **It is only as large as it has grown.** At its largest it fills half the floor, with a long bite, and a paw for whoever
+  is under it. Cut leaf off it and it drops a size, and each size down is quicker and reaches less far. It has four.
+- **Only its frame can be hurt,** and the frame shows only when it is cut right down: iron wire, with a cracked pot in its
+  ribs. Three blows, and it leaps away and goes to eat.
+- **It grows by eating the yews.** A small one is a size. The bird and the bishop are two. So cut them down first: a yew you
+  have felled is one it cannot eat. With none left it swells by itself, but slowly, and you can stop it.
+- **The garden wall.** Climb it, drop through the walk and strike downward, and a whole size comes off at once. But when it
+  is large it stands up against the wall and bites at you there.
+- **At half** its frame is bent. It comes back up two sizes, hungry sooner, and goes for the large yews first.
+- **When it falls** it sits, as it was clipped to. The shears drop out of its jaws, and it grows over, and flowers.
+- **The canopy's wall** has a hedge up both sides of it from then on: a way over without the flower, both ways.
+- **The Topiarist's Shears,** in the chest at the far end of the garden wall: the first hit you land on any creature does
+  double damage.
+- **Mirel** has a line about it, at the cascade. It is in the inventory's list of creatures.
+- **To try:** wait on the wall and watch the Rot-pod. Fell the two large yews before anything else. Get behind it when it is
+  large. Stay on the wall until it stands up. Drop through the walk on to its back. Then go over the canopy's wall by the hedge.
+
+**What changed**
+
+- **Its fight** (`src/side/topiary.js`), **what is drawn** (`topiary-draw.js`), **the room** (`regions/walledgarden.js`,
+  `level.js`). Its body was made in the last turn: 219 pictures in one atlas, about 270 pieces on screen at its largest. It
+  has one move more than it was shown with: standing up against the wall.
+- **The Shears** (`enemies.js`): each creature remembers whether it has been struck. Keepers and minibosses are not
+  creatures, and are not doubled.
+- **The Gardens' budget of planks** goes from 46 to 48: the two walks on the garden wall, each held by brick at its end.
+
+**Changed from the sheet, and why.** The sheet had it in the canopy; each has its own room now (0.38), so it has the walled
+garden, and the canopy keeps the hedge. The frame takes 18 blows and not about 10: with 10 it was over in one visit. And it
+can reach you on the wall, or the wall would have been the whole of the fight.
+
+**What it does to a save.** A save from before loads as it did. One room is added, in what was solid rock.
+
+**Checked**
+
+- The full suite, all 69 files: 716 checks in 79 parts, every one passed. One line changed while it ran (the words by the garden's
+  gate were moved along the floor, out of the hound's picture; nothing touches them). Eight parts had begun by then. The five
+  quick ones were run again after it, with seven more that read the room, and passed; the three long ones (the edges, the
+  playthrough and the Drowned Quarter) were not.
+- Sixteen checks of its own, with his real moves and no screen: leaf and frame take the blows they should at each size; the
+  bite reaches further and the hound goes slower the larger it is, and every bite is told first; it eats after its warning,
+  and grows two sizes for a large yew; a felled yew is not eaten; a drop from the wall takes a size and a jump does not; it
+  reaches the wall from its larger two sizes only; the turn at half; it keeps between the walls; the hedge can be climbed
+  from both sides with single jumps, and is not there before; the Shears double the first blow and no other.
+- Forty-two fights by machine. One that stands and swings lost all 12, in about 21 seconds. Two that get behind it, or fell the
+  yews first, won all 12 each, in 27 to 32 seconds. One that drops from the wall won all 6, in 37. A person will be
+  slower, and be hit more.
+- What looking found, now mended: cut small it was lost against the brick; its yews were as bright as it was; the stairs were
+  plain rock in a brick wall; the words cut by the gate came up over it as you watched from the wall; and the hedge's far
+  side grew under the lip of the canopy's wall, where you struck your head.
+- In the browser, desktop and phone size: the wall, each move, each size, the yews, the turn at half, the end, and the hedge.
+  No errors.
+- Not checked: on a real phone, and by a person's hands.
 
 ### Build 138: the Lookout, on his deck
 
