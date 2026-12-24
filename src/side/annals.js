@@ -35,6 +35,7 @@ export const ANNALS = [
       { type: 'wraith', name: 'The Stopped', art: 'px_wraith', line: 'A climber who sat down to rest. The cold kept the rest.' } ] },
   { region: 'The Tempest', keeper: { theme: 'tempest', art: 'thunderhead/mask', name: 'The Thunderhead', line: 'It came when the flame went dark. It is all the sky has left.' },
     creatures: [
+      { type: 'lookout', name: 'The Lookout', art: 'px_lookout/face', line: 'The Wrights\' lookout. He was told to point at the storm. Now it comes where he points.' },
       { type: 'squall', name: 'Squall Knight', art: 'px_squall', line: 'The storm took his name and left him his shield.' },
       { type: 'nimbus', name: 'Nimbus', art: 'px_nimbus', line: 'A piece of the storm, wearing its mask.' },
       { type: 'hush', name: 'The Hush', art: 'px_hush', line: 'It does not move while he moves. It comes when he stands still.' },

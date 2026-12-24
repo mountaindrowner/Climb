@@ -314,14 +314,15 @@ watch, `docs/phase21-art/roped.html`.*
   after; the hanging rope makes it a climb that needs only the one. And a man hauling goes over whichever side he is
   struck from: asked to get behind him, on a rope, with his friend in the way, was asking too much.
 
-## 4. The Tempest: the Lookout
+## 4. The Tempest: the Lookout (built: build 138)
 
 *24 Dec 2026: he was the Weathercock, a great iron vane. You: "Lets pick a better name or idea behind weathercock lol."
 The vane had no one in it. The Hauler, the Precentor and the Roped each had work and never stopped; now so has he. The
 arena, the chains and the fight are the ones planned for the vane. Drawn and moving (`docs/phase21-art/lookout.html`,
-`lookout-moves.png`); his arena and his fight are not built.*
+`lookout-moves.png`), then built on your word: "Build the Lookout." What follows is as built.*
 
-- **Where.** His own deck, east of the crossing ("Each its own arena").
+- **Where.** His own deck, east of the crossing ("Each its own arena"): a door off the crossing's last plank, a landing,
+  rock steps down, and a railed deck on four masts with a chain on each. Under the planks, the masts' feet and a way back up.
 - **What he is.** The Wrights put him at the top of the tallest mast to watch for the storm, and point to where it was
   coming from. The storm came. The rest of them left. He is still pointing.
 - **How he looks.** Yellow oilskins and a sou'wester on a body gone to driftwood. No legs to walk on: they have grown
@@ -331,18 +332,22 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
 - **His one idea.** He points at whatever is moving fastest in his sight. When he settles, a bolt comes down where he
   points. So give him something faster than you to point at.
 - **Shown first.** From the door of the deck, before you are on it: he swings to a ball of lightning bouncing on the
-  planks, settles, and a bolt comes down on it. Then to a Nimbus. Then to you.
+  planks, settles, and a bolt comes down on it. Then to a Nimbus. Then to you. The view goes down to him from the landing.
 - **The fight.** Chains hang on the masts; struck, a chain swings for a few seconds, faster than you move.
   1. He settles (the warning, 0.8 seconds: his glass goes from blue to yellow and closes to a slit, the tail spreads,
      the prongs of the arrow open and spark) and the bolt comes where he points. Strike a chain and he turns to the
      chain. He can be hurt only while he turns: settled, a blow rings off him, and he looks down to see what it was. So
-     strike him as he swings from one thing to the next, when his coat is flying and nothing is braced.
+     strike him as he swings from one thing to the next, when his coat is flying and nothing is braced. Turning to you he
+     is quick: a blow or two. Turning to a chain he has to wait for it to slow: up to six, and then he braces.
+     The bolt goes down through him to the iron at his feet too, so standing against him is not safe. A chain it has come
+     down on is live for 7 seconds: struck then, it shocks.
   2. At half, the storm strikes **him.** He goes round and round, and stops, lit. From then a second bolt comes down
      behind him, where his tail is. Behind him is not safe any more.
 - **How strong.** About 20 blows.
 - **When he falls.** The spindle shears. He hangs over, all but out; then the glass opens once more and the arm comes up,
-  and what he points out is the way up the mountain. Then it goes dark. The mast he stood on comes down across the
-  crossing's last gap: the top of the crossing can be crossed without the air.
+  and what he points out is the way up the mountain. Then it goes dark. A mast comes down in the crossing's last gap, from
+  the old deck at the bottom to the last plank, and its spars are a way back up: a fall there no longer means going round.
+  (The sheet had it make the top of the crossing passable without the air. It already was: a second jump does it.)
 - **What he leaves.** *The Lookout's Pin.* **Rising air lifts you faster.**
 - **Annals.** *The Wrights' lookout. He was told to point at the storm. Now it comes where he points.*
 - **The hint.** Mirel, on the gantry: *There is someone still at the masthead. He never points into the wind. He points
@@ -350,7 +355,7 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
 - **Art.** In code, as all of them: 110 pieces, about 130 on screen. $0.
 - **Checked.** He always points at the fastest thing in sight; the bolt lands where he settled, after its warning; a
   swinging chain draws him off you; a blow while he is settled does nothing, a blow while he turns counts; once he has
-  fallen the masthead's door is reached by walking from the third pillar.
+  fallen the old deck is climbed to the last plank with single jumps, and not before.
 
 ## 5. The Gardens: the Topiary
 

@@ -127,6 +127,7 @@ export const ICONS = {
   tally: ['', '.kkkkkkkkkkkkk', '.kWWWWWWWWWWWk', '.kWcWcWcWcWWWk', '.kWcWcWcWcWWWk', '.kWcWcWcWcWWWk', '.kuuuuuuuuuuuk', '.kkkkkkkkkkkkk'],
   felt: ['', '.....kkkkkk', '....kllllllk', '...klpllllllk', '...kllllllllk', '...kkkkkkkkkk', '...kWuWuWuWuk', '...kllllllllk', '...kllllllmmk', '....kllllmmk', '.....kkkkkk'],
   pad: ['', '', '....kkkkkkk', '..kkuuuuuuukk', '.kuuyuuyuuyuuk', '.kuWuuWuuWuuWk', 'kuuuuuuuuuuuuuk', 'kWuWuuWuuWuuWuWk', 'kWWkkkkkkkkkkWWk', '.kpk........kpk', '.klk........klk', '..k..........k'],
+  pin: ['', '.....kkkkkk', '....kyYyyook', '....kyyyyook', '.....kkllkk', '......klmk', '......klmk', '.....kkllkk', '.....kbbbbk', '.....kkllkk', '......klmk', '......klmk', '.......kk'],
   stake: ['', '...kkkkkkk', '..kwpppppwk', '..kllllllmk', '...kkklmkk', '....kklmk', '...kuuuuuk', '...kWuWuWk', '....klmk', '....klmk', '....klmk', '.....kmk', '.....kmk', '......k'],
   pipe: ['', '.............kk', '............kyk', '...........kuYk', '..........kuyk', '.........kukk', '........kuyk', '......kkkyk', '.....kyuyk', '....kWYyk', '....kWWk', '.....kk'],
   turnstone: ['', '', '....kkkkkkkk', '...kpppppllk', '..kpplllllmmk', '..kplkklkklmk', '..klllllllmmk', '...kmmmmmmmk', '....kkkkkkk'],

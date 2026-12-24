@@ -473,8 +473,8 @@ gantry (her pack left behind: she cannot carry it here), Corwen in the stacks.
 
 **Underneath.** Dread: the storm always about to break. And the answer is in the storm itself: the rising air carries him.
 
-**Rooms.** landing · rigging · anchorage · stacks · watch · gantry (*the Wreck opens off it*) · flue · crossing ·
-masthead (*the Eye's way opens above it*) · gale.
+**Rooms.** landing · rigging · anchorage · stacks · watch · gantry (*the Wreck opens off it*) · flue · crossing (*the Lookout's deck
+opens off its last plank*) · masthead (*the Eye's way opens above it*) · gale.
 
 ### The Wreck of the Works
 *Tempest, west · 9 screens · open · built (build 66, `docs/phase12-sheet.md`)*

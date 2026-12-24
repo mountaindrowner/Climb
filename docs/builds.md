@@ -55,7 +55,8 @@ The plain summary for a reader is in `CHANGELOG.md`.
 
 | Build | Day | Commit | What it is | Save | On the itch page |
 |---|---|---|---|---|---|
-| 137 | 24 Dec 2026 | `4038038` | Phase 21, the third miniboss: the Roped, three climbers on one rope, on the Spires' rope bridge, rebuilt; the Climbers' Stake (the first spikes after a rest put you back, unhurt); their rope a way up from the shelf | no (follows) | yes (now) |
+| 138 | 24 Dec 2026 | `@@HASH@@` | Phase 21, the fourth miniboss: the Lookout, on a new deck off the Tempest's crossing. He points at whatever moves fastest, and the bolt comes there; the Lookout's Pin (rising air lifts you faster); a fallen mast as a way back up the crossing | no (follows) | yes (now) |
+| 137 | 24 Dec 2026 | `4038038` | Phase 21, the third miniboss: the Roped, three climbers on one rope, on the Spires' rope bridge, rebuilt; the Climbers' Stake (the first spikes after a rest put you back, unhurt); their rope a way up from the shelf | no (follows) | yes |
 | 136 | 23 Dec 2026 | `42bb59f` | Phase 21, the second miniboss: the Precentor and his four, in the Chapter-house off the Cloister's bell tower; the Precentor's Pipe (ember powers cost 8); words cut in a wall no longer run under the touch buttons | no (follows) | yes |
 | 135 | 23 Dec 2026 | `559d3b8` | Phase 21, the first miniboss: the Hauler, in an arena of his own under the Roots' well (the Draw-house); the Hauler's Pad; the well's bucket goes when he has fallen; the lore book's long pages split, its long lines wrapped | no (follows) | yes |
 | 134 | 30 Nov 2026 | `90c4a49` | A fault since build 89: the itch.io package left out all 94 of his weapon drawings (the hammer, tooth, clapper, bow, thorns, and each on his back), so every weapon was swung with the sword's. The package now takes them by name; a check guards it | no | yes (now) |
@@ -153,6 +154,62 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 138: the Lookout, on his deck
+
+*Phase 21, the fourth of eleven (the sheet: `docs/phase21-sheet.md` 4, now as built). You: "Build the Lookout."
+Pictures: `docs/lookout-build138.png` (desktop) and `docs/lookout-phone-build138.png`.*
+
+**For the player**
+
+- **A new room in the Tempest:** a door off the crossing's last plank opens on a landing, and below it a long railed deck
+  on the tops of four masts, under the storm. In the middle, on a spindle, stands the man the Wrights left to point at it.
+- **You see what he does before he sees you.** From the landing the view goes down to him. Ball lightning comes bouncing
+  along the planks: he turns, settles, and a bolt takes it. Then a Nimbus. Then he looks at you.
+- **He points at whatever is moving fastest, and the bolt comes down where he points.** His glass goes yellow, the planks
+  spark where it will land, and then you have a little over half a second.
+- **The four chains.** Strike one and it swings faster than you can run. He turns to it instead, and the bolt goes there.
+- **He can be hurt only while he turns.** Settled, a blow rings off. Turning to you he is quick, and there is time for one
+  or two. Turning to a chain he has to wait for it to slow, and there is time for up to six.
+- **Do not stand against him.** Every bolt goes down through him to the iron at his feet. A chain the bolt has struck is
+  live for seven seconds.
+- **At half** the storm strikes him. From then two bolts come at once: where he points, and behind him, where his tail is.
+- **When he falls** he lifts his arm once more. A mast comes down in the crossing's last gap, and its spars are a stair
+  from the old deck at the bottom to the last plank. A fall there no longer sends you all the way round.
+- **The Lookout's Pin,** in the chest at the far end of the deck: rising air lifts you faster.
+- **Mirel** has a line about him, on the gantry. He is in the inventory's list of creatures.
+- **To try:** wait on the landing and watch. Strike the chain on his far side, then get behind him. Stand at his feet when
+  he settles, once. Strike a chain while it sparks. Drop through the planks and climb back. Then go down the fallen mast.
+
+**What changed**
+
+- **His fight** (`src/side/lookout.js`), **what is drawn** (`lookout-draw.js`), **the room** (`regions/lookdeck.js`,
+  `level.js`). His body was made in the last turn: 110 pictures in one atlas, about 130 pieces on screen.
+- **The view** can be asked to look somewhere while a miniboss is still at its work (`peek`, `main.js`).
+- **The Tempest's budget of planks** goes from 50 to 51: his deck is one, held by rock at both ends and four masts.
+
+**Changed from the sheet, and why.** The fallen mast was to make the top of the crossing passable without the rising air.
+Checked, it already was: a second jump reaches the masthead. What costs you there is a fall, so the mast stands where a
+fall lands. And the iron at his feet is live with every bolt, or the safest place would have been against him.
+
+**What it does to a save.** A save from before loads as it did. One room is added, in what was solid rock.
+
+**Checked**
+
+- The full suite, all 68 files: 700 checks in 78 parts, every one passed. One line changed while it ran (nothing else comes
+  into his room); the quick files that read it were run again, and pass.
+- Thirteen checks of his own, with his real moves and no screen: he always points at the fastest thing in sight; the bolt
+  lands where he settled, after its warning, and does not follow; a chain draws him off you and he comes back to you when
+  it slows; blows count only while he turns; a live chain shocks and then cools; the second bolt is behind him; the deck
+  has a way back up from below at both ends; the fallen mast can be climbed with single jumps, and is not there before.
+- Forty-eight fights by machine. One that stands and swings always loses, in 15 seconds. Two that dodge and strike as he
+  turns win nearly always, in 41 to 48 seconds. Two that use the chains win in 33 and are never hit: a person will be
+  slower, and be hit more.
+- What looking found, now mended: the ball lightning did not show, and was struck out of the landing's view; and one of the
+  Stopped followed you in from the crossing and struck you while you watched. Nothing else comes into his room now.
+- In the browser, desktop and phone size: the landing, each move, the storm on him, the two bolts, the fall, the mast, and
+  under the deck. No errors.
+- Not checked: on a real phone, and by a person's hands.
 
 ### Build 137: the Roped, on the rope bridge
 

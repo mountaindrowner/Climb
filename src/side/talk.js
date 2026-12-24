@@ -55,7 +55,7 @@ export const SCRIPT = {
     [INTRO.wren, 'I count every fall. I mean to arrive deserving it.', 'Break the urns you find. There are shards inside.'],
     ['Forty falls. I keep the count so it can be held against me at the top.', 'Look in the high places. Red threads are caught there. Three make a new heart.', 'Mine is grey. I do not know why you were given red.'],
     ['My hands have stopped working. I will not rest. Resting is how the count goes up.', 'There is a crack in the rock near here, with a draught through it. Something is behind it.'],
-    ['I cannot carry my shell through this storm. I have tried.', 'Each time I fall, the water brings me back, and the shell is waiting on the bank.', 'I have not earned that. It keeps happening.'],
+    ['I cannot carry my shell through this storm. I have tried.', 'Each time I fall, the water brings me back, and the shell is waiting on the bank.', 'I have not earned that. It keeps happening.', 'There is someone still at the masthead. He never points into the wind. He points at me.'],
     ['I put the shell down. Over there, in the flowers.', 'I went back for it twice. It was never mine. I found it on a shore.', 'I have stopped counting. I do not know what to do with my hands.'],
     ['This is as far as I go, for now. I can see the top from here.', 'What is up there is yours to face.', 'Go on. I will follow. There is no hurry any more.'],
   ],

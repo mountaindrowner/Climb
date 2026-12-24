@@ -35,7 +35,7 @@ export const GRIP = { up: 4.4, down: 6.5, off: 6.6, again: 0.28 };
 // leap out of it from its top (how high), `out`: how long that leap is its own before the water can have him back
 export const SWIM = { in: 0.9, float: 1.5, speed: 5.2, top: 4.2, rise: 5.4, sink: 5.4, drift: 0.45, accel: 7, grip: 16, hop: 1.9, out: 0.34, wade: 0.62, bell: 1.25 };
 export const FLOW = { push: 6, grip: 40, fall: 9, carry: 1.2, air: 5 };   // running water: how fast a channel carries him (his run is 7.6), how hard it takes hold, how fast a fall of it bears him down
-export const GLIDE = { fall: 2.3, rise: 8.5, accel: 5, run: 0.88, cold: 0.62 }, AIRDASH = { time: 0.22, speed: 1.4 }, BLOOM = { height: 7 };
+export const GLIDE = { fall: 2.3, rise: 8.5, accel: 5, run: 0.88, cold: 0.62, pin: 1.4 }, AIRDASH = { time: 0.22, speed: 1.4 }, BLOOM = { height: 7 };
 
 // ---- tiles under, beside and over a box
 const tx = x => Math.floor(x / T), ty = y => Math.floor(y / T);
@@ -283,7 +283,7 @@ export function stepPlayer(P, dt){
     else if (P.dashT > 0 || (P.art && P.art.k === 'cleave')) P.vy = 0;
     else if (P.glide && (up || P.vy <= 0)){
       if (up && up.cold) P.vy += (-GLIDE.fall * GLIDE.cold - P.vy) * Math.min(1, dt * 9);   // cold air coming up (the Great Shaft): it does not lift him, it holds him back
-      else if (up) P.vy += (GLIDE.rise - P.vy) * Math.min(1, dt * GLIDE.accel);
+      else if (up) P.vy += ((SIDE.pin && P.y + 1 < up.y1 - 3.5 ? GLIDE.rise * GLIDE.pin : GLIDE.rise) - P.vy) * Math.min(1, dt * GLIDE.accel);
       else P.vy += (-GLIDE.fall * (SIDE.calm ? 0.6 : 1) - P.vy) * Math.min(1, dt * 9);
       P.airTop = P.y; P.flip = 0;   // however far he came down under it, it was not a fall
     }
@@ -484,7 +484,7 @@ export const weaponOf = P => ARMS[P.weapon] || BLADE;
 // the tooth's dive has met something: he is thrown back up, with his second jump and his dash to use again
 export function pogo(P){ P.dive = null; P.atk = null; P.plant = 0; P.vy = launchSpeed(POGO.height, MV.launch.ground); P.launch = MV.launch.ground; P.jumpT = 0; P.grounded = false; P.bounce = true; P.flip = 0; P.airTop = P.y; P.airJumps = FEEL.doubleJump ? 1 : 0; P.airDash = 1; ev(P, 'pogo'); }
 export const swingOf = (P, A) => A.special ? weaponOf(P)[A.special] : weaponOf(P).combo[A.i];
-export const SIDE = { fallSafe: 9, feather: false, watching: false, leaf: false, stone: false, pad: false, pipe: false, stake: false, boots: false, calm: false, hour: false, bell: false, rope: false, tally: false };   // calm: a Breath of the Eye is worn: under the glide he sinks more slowly
+export const SIDE = { fallSafe: 9, feather: false, watching: false, leaf: false, stone: false, pad: false, pipe: false, stake: false, pin: false, boots: false, calm: false, hour: false, bell: false, rope: false, tally: false };   // calm: a Breath of the Eye is worn: under the glide he sinks more slowly
 //   // boots: the Wright's Boots are worn: live iron does not shock him
 //   // stone: the Pilgrim's Stone is worn: after a blow nothing can hurt him for longer
 //   // leaf: the Copyist's Blank Leaf is unspent: the next blow that lands does no harm
