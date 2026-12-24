@@ -105,7 +105,7 @@ like; none of them goes into the game. Where an entry below says "one drawing", 
 |---|---|
 | **The Hauler** (made) | Yoke in three, bending with its load; two buckets on ropes, their water tilting and slopping; jaw, brow, eye; back plates; three fingers and a thumb a hand; ten joints of rag; moss |
 | **The Precentor** (made; not in the game yet) | The bell that is his body swings over his legs, its clapper under it, its crack lit when he sounds; a wheel of six little bells behind the mask, turning at each beat; the mask's brow, eye, round mouth and chin; a neck of seven bones; the staff and its own bell; three candles, a stole, a veil, five rags; and he can let the bell down over himself |
-| The Roped | Three rigs on one real rope; ice that breaks off them, plate by plate, as they are struck; hoods, packs, icicles |
+| **The Roped** (made; not in the game yet) | Three rigs on one real rope: it sags, drags on the planks, runs over an edge, and is straight when a weight is on it. **The Lead:** long and thin, slit goggles of bone with a light behind them, a face of ice with a jaw, an axe that goes on his back when he hauls. **The Middle:** low and broad, two lights far back in a hood, a pack taller than he is with nine things tied to it that swing. **The Last:** bent double, a skull seen through ice, its jaw, three blades of ice grown out of his back, an iron stake. Five plates of ice on each, which come off one by one and grow back; icicles; hems and scarves the wind takes; and hands that haul a rope one over the other |
 | The Weathercock | Spindle, arrow, tail, the cock's neck, comb, wings and feathers of copper sheet; four chains |
 | The Topiary | A wire hound inside, and clumps of leaf hung on it that come off when cut and grow when it eats: one rig at every size |
 | The Shot-firer | Helmet and its slit, match cord burning down, powder sticks taken one by one off his belt, cracks that glow as he heats |
@@ -272,6 +272,10 @@ The Hauler stays at the well, as proposed.
   already in the game; they are made new, to stand by him.
 
 ## 3. The Spires: the Roped
+
+*Drawn and moving, 24 Dec 2026: `docs/phase21-art/roped-moves.png`, and to watch, `docs/phase21-art/roped.html` (pieces:
+`tools/roped-parts.py`; rig and rope: `src/side/roped-rig.js`; the moves shown: `docs/phase21-art/roped-show.js`). The
+arena and the fight are not built.*
 
 - **Where.** The broken rope bridge (`ropeway`), between the spire and the shrine's cave (`hollow`): one screen of
   planks over the drop, on the way up. A fall from it lands on the shelf under it (`nest`), and the way back is the
