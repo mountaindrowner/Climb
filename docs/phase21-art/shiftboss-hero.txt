@@ -1,0 +1,7 @@
+run run.png
+crouch crouch.png
+cut attack1.png
+hurt hurt.png
+air air.png
+fall fall.png
+roll roll2_px.png

@@ -70,7 +70,7 @@ rebuilt, because the bridge is the fight. Where this and the entries below disag
 | **The Hoistman** (Great Shaft) | **The winding-shaft:** a shaft of its own beside the drop, its wheel at the top, his stage under the wheel, the kibble on its rope down the middle | East of the drop | 1 x 2 | **Up** | **The kibble:** the only way to him, and it can be cut loose under him when he leans out over it | He **swings** it from wall to wall as it comes up |
 | **The Geode** (Vein) | **The ring:** two galleries joined round at both ends, an island between them, staging up through it, three lamps *(as built; it was to be two loops and six lamps)* | East of the knot | 2 x 2 | **Away:** it runs | **The lamps.** It will not pass a lit one. With any one lit it can always be caught (this answers doubt 13) | Its rind splits: it goes once right round **through** every lit lamp, and each goes out |
 | **The Lid** (Flooded Levels; **built, 143**) | **The great dome:** one wide dome of trapped air over deep water, a ledge at each side, three drowned lamps on the bottom | Over the pockets | 2 x 2 (it was 2 x 1: its arms need the depth) | **Under, then over** | **The lamps on the bottom.** Struck, one flares, and it draws back from the light: that is where he can come up | It **lets go** and sinks: now the water is its, and the air is his |
-| **The Shift-boss** (Workings) | **The shunting yard:** two tracks one over the other, a ramp between, two sets of points, a spur with buffers, a pit | Under the long level's east end, the level made one column wider | 2 x 1 | **On rails** | **The points.** He goes where they send him: into the buffers, or the pit | He **throws the points himself** as he passes. The lever moves first |
+| **The Shift-boss** (Workings) | **The shunting yard:** two tracks one over the other, a ramp between, two sets of points, a spur with buffers, a pit | Under the long level's east end, the level made one column wider | 2 x 2 (was 2 x 1: he stands four fifths of a screen tall in his cart, and the upper line goes over him) | **On rails** | **The points.** He goes where they send him: into the buffers, or the pit | He **throws the points himself** as he passes. The lever moves first |
 | **The Night-Lantern** (Firmament) | **The dark room:** the astronomers' dome, a stair of ledges round its inside | West of the gnomon | 2 x 2 (it was 1 x 2) | **With the turn** | **The dark place** where the stopped star is, and the lamp's little door, which faces it | The globe is let down and **turns the other way** |
 
 *Sketched to scale, each miniboss and the hero stood in it: `docs/phase21-art/the-arenas.png` (a plan of the space, not
@@ -112,7 +112,7 @@ like; none of them goes into the game. Where an entry below says "one drawing", 
 | **The Hoistman** (made) | He is the crane. His trunk is the winding drum, on two iron legs: it turns as the rope goes, its ratchet ticking, and the rope on it is in five coils that go one by one, until his ribs and the cold light inside them show. A neck of nine oak blocks, each with a roller the rope runs over, arched out over the shaft; a pulley block for a head, one great eye in its wheel, lids and a brow; his jaws are the brake, and the kibble hangs from his teeth on a real rope, tipping and swinging. The near hand turns the crank, and takes it off to hit with; the far hand is a docker's hook, that tips the kibble so he can see in. Rope lashed round every limb, which bursts at half and whips about after. On his back a tally board with a brass check for each one he let down; two weights on chains, a bell on a spring, a grease horn, an oil can, and rags |
 | **The Geode** (made) | The guild's bearer, a great rock crab, in the stone that grew round it. The stone is a ball of eight rim plates and five scutes with the crystal showing in every seam, lit in eight parts that go round it one after another, and it truly rolls: the bearer goes in at the door in its front, the door slides shut, and the ball rides up over its own studs as it turns. Two plates at its back are a lid, which lifts on a hinge to let out a crown of six crystal blades, each at five lights, lit one after another before it flares, and needles all round it when it does. A bar turns freely on the boss at its side, so it stays level however the stone rolls, and swings right over the top when the stone turns about: on its fore end a crook with its own dead lamp on a chain, before its eyes; on its hind end the rope the shift held, twelve lengths with two hand-loops and a frayed end, trailing on the floor. The bearer: a plated head with the guild's iron collar; two eyes on stalks of two joints, which need not look the same way, with lids of shell (shut, half, open, wide); two feelers of three joints with beads of crystal, held up toward the lamp; mouthparts that work; a great claw with an iron band, a vein of crystal in it and crystal grown on it, whose thumb opens; a small claw on the far side that fidgets; four walking legs of four pieces each, which step in turn and fold under it. A brass check on a chain, a ring, a broken pick left in a plate, glints. At half a plate breaks off its rim, one scute breaks and one cracks. At its end the blades shatter one by one, the lid and the door fall and lie where they land, the bar comes down with the lamp, and the ball splits in two. 182 pictures; about 105 on screen when it is out, 62 when it is shut |
 | **The Lid** (made) | A soft thing as wide as its water, wearing the guild's iron hatch for a hat. The hatch: a wheel on a spindle that turns by itself as it moves, a white board that says KEEP SHUT, a padlock, and three lengths of chain each with the lump of rock it was torn out of. The iron lifts and tips, and there are five gold eyes under it, each with its own lid, shut, half, open or wide, and a barred pupil that thins to a slit and shrinks to a point; they shut one after another. A skin of seven joints a side that lies on the waves and moves with every ring in the water, frilled along its edge, with stinging threads that trail; it can roll up on one side, or fold round it like a cloak. Eight arms of seven joints with suckers down one side, and two long ones of eight with hands: four fingers of two joints and a thumb, clawed, that open, shut and take hold. Blue rings over all of it, at five lights, that run down whichever arm is about to come. Under it a bud of five petals, a beak, and a heart that beats at five heats. Two breathing pipes; barnacles that put out feathers and pull them in; weed. In its arms, what it kept of the shift: five lamps, a boot, a pail, a pick; and a helmet afloat on its skin. 155 pictures; about 300 pieces on screen at once |
-| The Shift-boss | The horn that swells, the lamp on its rim, rows of number tags, the shovel, the cart and its wheels |
+| The Shift-boss | *Drawn, about 250 pieces.* The horn that opens in leaves, the watch that is his eye, the bellows that is his chest, thirty-one tags, the signal on his back, his hat, the shovel, the cart and all that is loose in it |
 | The Night-Lantern | The globe in rings that turn against each other, its shutters, its door, the chains it hangs by |
 
 **What that changes below**
@@ -428,7 +428,9 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
   the dark place all the way round; the turn's warning; the new room is added after every room there is now, so a
   save's rooms keep their order.
 
-## 7. The Workings: the Shift-boss
+## 7. The Workings: the Shift-boss (drawn, for your yes)
+
+*25 Dec 2026: drawn and shown moving (`docs/phase21-art/shiftboss.html`, `shiftboss-moves.png`). Not built. The plan comes first below, and what drawing him decided after it; where they differ, the drawing is right.*
 
 - **Where.** The long level (`long`): three screens, the rail line the whole width of the Workings, its carts, and the
   gap where the floor went. On the way between the cage and the cistern, going down or coming up.
@@ -458,6 +460,35 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
   already run on rails).
 - **Checked.** The cart follows the points every time; the buffers throw him off; each lever warns before it moves;
   the cart in the gap is a floor he can walk; the run back from the tally-house's water is short.
+
+**What drawing it decided**
+
+- **He has work he never stopped doing (0.40).** Thirty-one went down on the night shift. He calls them up at the end
+  of every shift, and they do not come. He has called for so long that he is what he called with: his chest is a
+  bellows, and his head is the guild's speaking-horn.
+- **His face is a watch.** The eye is the shift's watch, with a lid over it. The hands show how near he is to calling:
+  when both stand at twelve, he calls. That is the warning, and it takes one second.
+- **Everything he does is a breath.** The bellows fills, light shows between its folds, and it empties. Full, he
+  is about to do something. Empty, he can be hurt.
+- **All thirty-one are on him.** Each has a brass tag with its number: one row across his chest, two at his belt, one
+  down his back. The cart still has their hats, picks, rope and a rolled coat in it, and every joint in the line
+  shakes them.
+- **The points are a length of rail on a hinge.** One lifts, onto the spur that ends at the buffers. The other is two
+  lengths over the pit, and lets down. Each has a lever, and a lamp by it that is red or green.
+- **At the buffers** the cart goes back from under him and he comes down on his hands. He is out of breath: strike
+  him then. He gets up, puts his shovel under the cart, and heaves it back onto the line.
+- **In his cart he cannot be hurt.** It only rings.
+- **On the upper line he can reach you.** He puts the shovel up between the sleepers. His horn follows you first.
+- **The signal on his back is the turn.** At half his bellows bursts a fold, its strap flies, and his signal goes up
+  on its post. From then its arm drops and its lamp goes green before he throws the points himself.
+- **The pit** takes the cart, with its rim level with the floor, so it can be walked over. He is thrown clear and comes
+  on with the shovel: down, then up and over with what it dug.
+- **The end.** Beaten, he climbs into the cart in the pit. His watch comes to twelve. He sends his signal clear and
+  calls once more, long and quiet, with his horn up: the shift is over. He listens. On the way down behind him a
+  lamp shows, and one of his tags rings; then another, until there are thirty-one. He takes off his hat. Then the
+  watch shuts.
+- **Still to settle in the build:** how he comes down the ramp from the upper line, and what "crouch or block" does
+  against the shovel as he passes (on the page the hero rolls through).
 
 ## 8. The Vein: the Geode (built: build 142)
 
@@ -688,7 +719,7 @@ order:
 | 7 | The Great Shaft | The Hoistman | nothing |
 | 8 | The Vein | The Geode | nothing |
 | 9 | The Flooded Levels | The Lid | nothing (built, 143) |
-| 10 | The Workings | The Shift-boss | his drawing |
+| 10 | The Workings | The Shift-boss | his drawing (*done, 25 Dec: waits for your yes*) |
 | 11 | The Firmament | The Night-Lantern | nothing |
 
 - **The first build also makes what all of them share:** the short coming, the bar, the prize chest's rule for them,
