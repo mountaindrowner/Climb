@@ -99,7 +99,7 @@ test('the relics: the Shift Bell (faster under water), the Last Rope (up onto an
 });
 test('the Great Shaft: four screens, nobody in it; cold air under the scarf holds him back; whoever falls it falls into water, unhurt; its floor is under that water', () => {
   const L = { ...R.loadLevel(NS) }, dr = L.rooms.find(r => r.name === 'drop'), fl = L.rooms.find(r => r.name === 'floor'); assert.ok(dr && fl && fl.needs === 'glide' && SH.empty && SH.dark);
-  assert.equal([dr, fl].reduce((n, r) => n + (r.tx1 - r.tx0) * (r.ty1 - r.ty0) / (40 * 23), 0), 4); assert.ok(!L.marks.some(m => m.type === 'npc' || m.type === 'glamp' || FL.enemies[m.type]), 'nobody, and no lamp but his');
+  assert.equal([dr, fl].reduce((n, r) => n + (r.tx1 - r.tx0) * (r.ty1 - r.ty0) / (40 * 23), 0), 4); const ws = L.rooms.find(r => r.mini === 'hoistman'), his = m => m.x >= ws.tx0 && m.x < ws.tx1 && m.y >= ws.ty0 && m.y < ws.ty1; assert.ok(!L.marks.some(m => m.type === 'npc' || (m.type === 'glamp' && !his(m)) || FL.enemies[m.type]), 'nobody, and no lamp but his own (and the Hoistman\'s, in the winding-shaft: build 141)');
   assert.ok(L.updrafts.some(u => u.cold)); assert.ok(R.loadLevel(VN).marks.some(m => m.type === 'pass' && m.to === NS && m.gate)); R.loadLevel(NS);
   const x = dr.x0 + 10.2, top = dr.y0 + 21, fell = play(false, x, dr.y0 + 20, 6, () => {}); assert.ok(fell.P.swim, 'into the water'); assert.equal(fell.hurt, 0, 'unhurt');
   const g = play(true, x, top, 2, (t, I) => { if (Math.abs(t - 0.1) < 0.009) I.tap('jump'); I.hold('jump', t > 0.05); }, { airJumps: 0 }); assert.ok(g.P.glide, 'under the scarf'); assert.ok(Math.abs(g.P.vy + M.GLIDE.fall * M.GLIDE.cold) < 0.2, `he comes down at ${(-g.P.vy).toFixed(2)}`);

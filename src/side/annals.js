@@ -75,7 +75,9 @@ export const ANNALS = [
       { type: 'sunk', name: 'The Sunk', art: 'px_sunk', line: 'They were on the shift the water took. They rise at whoever passes over them.' },
       { type: 'eel', name: 'Blind Eel', art: 'px_eel', line: 'It cannot see him. It feels the water move.' },
       { type: 'pump', name: 'The Pump', art: 'px_pump', line: 'Two hundred years at it. It has never been behind, and never ahead.' } ] },
-  { region: 'The Great Shaft', keeper: { theme: 'shaft', art: 'px_mole/stand', name: 'The Auger', line: 'Its hole. It went straight down, and through.' }, creatures: [] },
+  { region: 'The Great Shaft', keeper: { theme: 'shaft', art: 'px_mole/stand', name: 'The Auger', line: 'Its hole. It went straight down, and through.' },
+    creatures: [
+      { type: 'hoistman', name: 'The Hoistman', art: 'px_hoistman/face', line: 'He let the camp down the shaft. He is still at the winding, to haul it up.' } ] },
   { region: 'The Hollow', keeper: { theme: 'hollow', art: 'px_auger/stand', name: 'The Auger', line: 'The guild\'s engine. Its order was: deeper. There is no deeper.' },
     creatures: [
       { type: 'shotfirer', name: 'The Shot-firer', art: 'px_shotfirer/face', line: 'He blew the way open ahead of the guild. There is no way left to open, and he is still at it.' } ] },

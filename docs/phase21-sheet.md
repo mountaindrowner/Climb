@@ -34,7 +34,7 @@ changes when it falls; what it leaves; its Annals line; a hint; its art; and how
 | The Workings | **The Shift-boss** | the long level (`long`) | He rides the last cart, and the cart goes where the points send it | A drawing; the cart in code |
 | The Vein | **The Geode** | the knot (`knot`) | It runs from him, and will not pass a lamp he has lit | Code |
 | The Flooded Levels | **The Lid** | the pockets (`pockets`) | It takes whatever comes up through the water it lies on | A drawing |
-| The Great Shaft | **The Hoistman** | the drop, half-way (`drop`) | The only way to him is in the kibble he hauls, and he lets it fall | Code |
+| The Great Shaft | **The Hoistman** | the winding-shaft, beside the drop | The only way to him is in the kibble he hauls, and he lets it fall | Code |
 | The Hollow | **The Shot-firer** | the powder-room, west of the circles | His charges go off at the end of a burning fuse: cut it, or be down in a rut | Code |
 
 *(As first written. Each now has an arena of its own: the next section.)*
@@ -517,52 +517,40 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
 - **Checked.** Coming up through the surface under it is struck, after its warning; under the water he is struck only
   by a warned arm; its sinking and rising each warn; the domes are lit after it falls.
 
-## 10. The Great Shaft: the Hoistman
+## 10. The Great Shaft: the Hoistman (built: build 141)
 
-- **Where.** The drop (`drop`), half-way up: the camp's widest stage, beside the mouth of the Adit, where the camp's
-  windlass is. The kibble's rope runs down the middle of the shaft, from the wheel under the head to the water at the
-  foot. On the way up out of the Deep.
+*24 Dec 2026: drawn and shown moving; 25 Dec 2026: built on your word ("Build"). What follows is as built.*
+
+- **Where.** The winding-shaft, his own room, in the rock beside the drop ("Each its own arena"): a square shaft lined with
+  logs, two screens tall, with deep water in the foot of it and his planks high over the bank, further than anybody can jump. The way in at the foot is off one of the
+  camp's stages. A second door, higher, is shut until he falls.
 - **What he is.** The guild let its last camp down the shaft a load at a time, in a kibble: an iron bucket on the
-  hoist rope. He stayed at the windlass to haul them back up. Nobody rang for it. He lets the kibble down and hauls
-  it up empty, and lets it down again.
-- **His one idea.** The stages under his stage stop short of it: the only way to him is in the kibble. He hauls up
+  hoist rope. He stayed to haul them back up. Nobody rang for it. He lets the kibble down and hauls
+  it up empty, and lets it down again. There is no windlass: the drum is his body, and the brake is his teeth.
+- **His one idea.** His stage cannot be climbed to: the only way to him is in the kibble. He hauls up
   whatever is in it, and at the top he looks in and lets go what he does not want.
-- **Shown first.** Coming up out of the water at the foot: the kibble comes down out of the dark and stops at the
-  water; it goes up, slowly, empty; and a while after it is let go above, and comes down past him the whole height
-  of the shaft into the water.
+- **Shown first.** From the bank: the kibble comes down out of the dark and stops at the water; it goes up, empty; he looks
+  in; and every other time he only lets it go, and it comes down the whole height into the water.
 - **The fight.**
-  1. Get in at the foot, or step in from a stage as it passes up, and it carries him up. At the top the Hoistman
-     leans out to look (the warning: his hand on the brake, the wheel ticking, 0.8 seconds): leap out onto his stage
-     before he lets go. On the stage, strike him. He fights with the windlass's crank (two short blows), and after a
-     few blows he gets back to the windlass and lets the kibble fall. Then he has to be ridden to again.
-  2. From half, he swings the kibble on its rope as it comes up, from wall to wall: the leap out has to be made at
-     the top of its swing.
-  Falling with the kibble is not a death: the shaft's foot is deep water, as it always was.
-- **How strong.** About 20 blows.
-- **When he falls.** The kibble stays at his stage with the brake off. From then on it is a lift: get in at the foot
-  and it rises to the head. The drop is one ride.
-- **What he leaves.** *The Hoistman's Hook.* **Cold air lifts you, as rising air does.**
-- **Annals.** *He let the camp down the shaft. He is still at the windlass, to haul it up.*
-- **The hint.** None. The Shaft has nobody in it to say one.
-- **Art.** In code, of 140 pieces, 180 to 240 on screen at once with the kibble and its rope (0.39).
+  1. Get in, and he carries you up. He looks in, sees who it is, and his mouth comes open above you (0.8 seconds): leap out onto
+     his stage before he lets go. Stay in, and you go down with it into the water, unhurt.
+  2. **The rope is his cover.** Wound on him, it takes four fifths of a blow. When the kibble has gone and all the rope is out,
+     his light shows, and a blow tells in full. He hauls, to cover himself again, and that takes time.
+  3. Wound, with somebody on his stage: the crank, twice (one blow down, which a roll or a block meets; one back up, which goes over you if
+     you are down). Then he draws the kibble in behind him (0.9 seconds) and sends it out along the stage: standing, two hearts, and you
+     are in the shaft. Down, it goes over you, and it takes all his rope out with it.
+  At half every lashing on him bursts and puts you over the edge, and from then he swings the kibble with you in it, from wall to wall.
+- **How strong.** 44. By machine, reading him wins every fight in about 77 seconds; standing and swinging wins one in eight.
+- **When he falls.** He goes down on his knees and rings his own bell three times, which nobody had; hauls one last load with its lamp
+  lit; and holds it. Get in, and it does not fall. The board that said 12 down and 0 up says 1. From then on it is a lift, foot
+  to stage and back, and his upper door is open on to the camp.
+- **What he leaves.** *The Hoistman's Hook.* **Cold air lifts you, as rising air does.** It needs the wind, the gift you glide with. The drop's own cold
+  air then carries you up it.
+- **Annals.** *He let the camp down the shaft. He is still at the winding, to haul it up.*
+- **The hint.** Chalked by the water: *RING THREE TIMES AND HE WILL BRING YOU UP.*
+- **Art.** In code, of 140 pieces, about 240 on screen at once with the kibble and its rope (0.39).
 - **Checked.** He hauls whatever is in the kibble; the let-go warns; his stage is reached only in the kibble; a fall
-  with it lands in the water unhurt; the lift runs foot to head after he falls.
-
-*24 Dec 2026: drawn and shown moving (`docs/phase21-art/hoistman.html`, `hoistman-moves.png`). Not in the game yet.*
-
-**What drawing him decided, for the fight**
-
-- **The windlass is him.** There is none on the stage for him to go back to: the drum is his body and the brake is his
-  teeth. The warning before the kibble drops is his mouth opening above you (0.8 seconds).
-- **The rope is his cover.** While it is wound on him a blow lands on rope and counts half. With the kibble dropped and
-  all the rope out, his light shows, and a blow counts whole. He hauls to cover himself again, and that takes time.
-- **How you are put off his stage.** He draws the kibble back behind him (0.9 seconds of warning) and sends it out along the
-  stage: be hit and you are in the shaft, and the kibble has to be ridden again. He has the crank for close work: one
-  blow down, one back up; the second goes over you if you are down.
-- **At half** every lashing on him bursts, and from then he swings the kibble with you in it.
-- **His end.** All his rope is out. He goes down on his knees and rings his own bell, which nobody had rung, three times;
-  hauls one last load, with its lamp lit; and holds it. You get in, and it does not fall. The board on the wall, that said
-  12 down and 0 up, says 1. That is the lift.
+  with it lands in the water unhurt; the lift runs both ways after he falls.
 
 ## 11. The Hollow: the Shot-firer (built: build 140)
 
@@ -643,7 +631,7 @@ order:
 | 4 | The Tempest | The Lookout | nothing |
 | 5 | The Gardens | The Topiary | nothing |
 | 6 | The Hollow | The Shot-firer | nothing |
-| 7 | The Great Shaft | The Hoistman | his drawing |
+| 7 | The Great Shaft | The Hoistman | nothing |
 | 8 | The Vein | The Geode | nothing |
 | 9 | The Flooded Levels | The Lid | its drawing |
 | 10 | The Workings | The Shift-boss | his drawing |

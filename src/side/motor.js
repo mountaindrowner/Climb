@@ -265,7 +265,7 @@ export function stepPlayer(P, dt){
     P.jumpBuf = 0; P.coyote = 0; takeOff(P, false); ev(P, 'jump');
   }
   // the scarf: held open while jump is held; in rising air it opens of itself
-  const up = CAN.glide && !P.grounded ? updraftAt(P.x, P.y + 1) : null;
+  const up0 = CAN.glide && !P.grounded ? updraftAt(P.x, P.y + 1) : null, up = up0 && up0.cold && SIDE.hook ? { ...up0, cold: false } : up0;   // (the Hoistman's Hook: cold air lifts him, as rising air does)
   // the wind on the Spires' faces while the Wyrm holds it (level.js gustAt): in its beats it bears down on him in the air
   if (!P.grounded && !P.dive && gustAt(P.x, P.y + 1)){ P.vy -= 34 * dt; P.gusted = 0.2; } else if (P.gusted > 0) P.gusted -= dt;
   if (P.glide && (!H.jump || P.grounded || P.dive || stunned)) P.glide = false;
@@ -484,7 +484,7 @@ export const weaponOf = P => ARMS[P.weapon] || BLADE;
 // the tooth's dive has met something: he is thrown back up, with his second jump and his dash to use again
 export function pogo(P){ P.dive = null; P.atk = null; P.plant = 0; P.vy = launchSpeed(POGO.height, MV.launch.ground); P.launch = MV.launch.ground; P.jumpT = 0; P.grounded = false; P.bounce = true; P.flip = 0; P.airTop = P.y; P.airJumps = FEEL.doubleJump ? 1 : 0; P.airDash = 1; ev(P, 'pogo'); }
 export const swingOf = (P, A) => A.special ? weaponOf(P)[A.special] : weaponOf(P).combo[A.i];
-export const SIDE = { fallSafe: 9, feather: false, watching: false, leaf: false, stone: false, pad: false, pipe: false, stake: false, pin: false, shears: false, tin: false, boots: false, calm: false, hour: false, bell: false, rope: false, tally: false };   // calm: a Breath of the Eye is worn: under the glide he sinks more slowly
+export const SIDE = { fallSafe: 9, feather: false, watching: false, leaf: false, stone: false, pad: false, pipe: false, stake: false, pin: false, shears: false, tin: false, hook: false, boots: false, calm: false, hour: false, bell: false, rope: false, tally: false };   // calm: a Breath of the Eye is worn: under the glide he sinks more slowly
 //   // boots: the Wright's Boots are worn: live iron does not shock him
 //   // stone: the Pilgrim's Stone is worn: after a blow nothing can hurt him for longer
 //   // leaf: the Copyist's Blank Leaf is unspent: the next blow that lands does no harm

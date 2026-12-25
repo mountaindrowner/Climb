@@ -215,7 +215,7 @@ walls the guild's last camp hangs on ropes, and their last marks: depth, date, a
 **Underneath.** Going all the way down to the thing you are afraid of. It is the longest glide in the game and the
 quietest place.
 
-**Rooms.** *the drop* (three screens of shaft, the hanging camp in it) · *the floor* (where he lands, and sees the light).
+**Rooms.** *the drop* (three screens of shaft, the hanging camp in it; the winding-shaft, and the Hoistman, open off its east wall) · *the floor* (where he lands, and sees the light).
 
 ### The Hollow
 *−2,900 to −3,100 m · 14 screens (built, build 74) · the Auger is here; past it, the Source*

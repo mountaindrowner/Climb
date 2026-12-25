@@ -55,7 +55,8 @@ The plain summary for a reader is in `CHANGELOG.md`.
 
 | Build | Day | Commit | What it is | Save | On the itch page |
 |---|---|---|---|---|---|
-| 140 | 24 Dec 2026 | `cb5295f` | Phase 21, the sixth miniboss: the Shot-firer, in the new powder-room at the west end of the Hollow's circles. He sets a charge, lights the fuse and backs off: cut the fuse, or crouch in a rut while the blast goes over; his own roof can come down on him; the Shot-firer's Tin (cracked stone you break hurts what is close to it); a way up from the circles to the roof's water | no (follows) | yes (now) |
+| 141 | 25 Dec 2026 | `pending` | Phase 21, the seventh miniboss: the Hoistman, in the new winding-shaft beside the Great Shaft's drop. The only way to him is in the kibble he hauls, and he lets go of what he finds in it; the rope on him is his cover; from half he swings it from wall to wall; afterwards it is a lift; the Hoistman's Hook (cold air lifts you) | no (as it was) | yes (now) |
+| 140 | 24 Dec 2026 | `cb5295f` | Phase 21, the sixth miniboss: the Shot-firer, in the new powder-room at the west end of the Hollow's circles. He sets a charge, lights the fuse and backs off: cut the fuse, or crouch in a rut while the blast goes over; his own roof can come down on him; the Shot-firer's Tin (cracked stone you break hurts what is close to it); a way up from the circles to the roof's water | no (follows) | yes |
 | 139 | 24 Dec 2026 | `c180055` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes |
 | 138 | 24 Dec 2026 | `b00d705` | Phase 21, the fourth miniboss: the Lookout, on a new deck off the Tempest's crossing. He points at whatever moves fastest, and the bolt comes there; the Lookout's Pin (rising air lifts you faster); a fallen mast as a way back up the crossing | no (follows) | yes |
 | 137 | 24 Dec 2026 | `4038038` | Phase 21, the third miniboss: the Roped, three climbers on one rope, on the Spires' rope bridge, rebuilt; the Climbers' Stake (the first spikes after a rest put you back, unhurt); their rope a way up from the shelf | no (follows) | yes |
@@ -156,6 +157,66 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 141: the Hoistman, in the winding-shaft
+
+*Phase 21, the seventh of eleven (the sheet: `docs/phase21-sheet.md` 10, now as built). You: "Build."
+Pictures: `docs/hoistman-build141.png` (desktop) and `docs/hoistman-phone-build141.png`.*
+
+**For the player**
+
+- **A new room:** the winding-shaft, through the east wall of the Great Shaft's drop, off one of the camp's stages. A square
+  shaft lined with logs, a bank, deep water, and his planks far overhead. Chalked by the water: RING THREE TIMES AND HE WILL BRING YOU UP.
+- **You see his work before you meet him.** An iron bucket comes down to the water, waits, and goes up empty. He looks in.
+  Every other time he only lets it go, and it comes down the whole height.
+- **The only way to him is in the kibble.** Get in from the bank, or swim to it. He hauls you up and looks in, and his one eye
+  goes wide. Then his jaws come open. Jump for his stage before they do; stay in and you go down with it into the water, unhurt.
+- **The rope is his cover.** Wound round him, it takes most of a blow. With the kibble gone and all the rope out, the cold light
+  inside him shows through the drum, and a blow tells in full. He hauls, to cover himself again.
+- **On his stage:** his crank, down and then back up. Roll through or block the first, crouch under the second. Then he draws the
+  kibble in behind him and sends it out along the planks. Crouch and it goes over, and takes all his rope with it. Stand
+  and it costs two hearts, and you are in the water.
+- **At half** every lashing on him bursts and throws you off. From then on he swings the kibble with you in it, wall to wall.
+- **When he falls** he goes down on his knees and rings his own bell, three times. He hauls one last load with its lamp lit, and
+  holds it. Get in. It does not fall, and the board that said 12 down and 0 up says 1.
+- **A lift** from then on, between the bank and his stage, and his upper door opens on to the camp.
+- **The Hoistman's Hook,** in his chest: cold air lifts you, as rising air does. The drop itself is full of cold air.
+- He is in the inventory's list of creatures.
+- **To try:** wait on the bank and watch it come down twice. Stay in the first time he looks in. Then jump early. Crouch when he draws the
+  kibble back. After he falls, get in and go up and down. Then put the Hook on and open the wind in the drop.
+
+**What changed**
+
+- **His fight** (`src/side/hoistman.js`), **what is drawn** (`hoistman-draw.js`), **the room** (`regions/windingshaft.js`,
+  `level.js`). His body was made in the last turn: 140 pictures, 180 to 240 on screen at once.
+- **The kibble is a real thing on a real rope.** You stand in it, between its near side and its far side, and your scarf lies in it.
+- **The view** in his room takes in the whole shaft and sits a little to the east, so that neither his face nor the kibble is
+  under the corner map or a thumb.
+- **The Hook** (`motor.js`).
+
+**Changed from the sheet, and why.** The sheet had him on a stage of the drop, with a windlass to get back to; he has his own room (0.38), and
+since he was drawn the windlass is his own body. The rope as his cover came out of drawing him.
+
+**What it does to a save.** Nothing: the Great Shaft keeps its corner and its size. All five things to collect there were checked
+against build 140, and each is where a save says.
+
+**Checked**
+
+- The full suite, all 71 files: 752 checks, every one passed. Three failed at first: a marker set inside one of his planks, now moved;
+  a check that the Shaft has no lamp in it, which now leaves out his room; and one of his own, written before the rope was made to cover
+  more. Those three files were run again. The level's tiles were the same before and after, so the rest were not.
+- Eighteen checks of his own, with his real moves and no screen: his stage is out of reach of both jumps; he hauls whoever is
+  in the kibble; the let-go is told seven tenths of a second before; a fall with it is into water, unhurt, with the wind and without; the rope's
+  cover; he cannot be held for good by blow on blow; the crank and the kibble are told, and miss whoever is down; the swing never meets the wall or his planks; one
+  end, three rings; the lift both ways; the door shut before and open after; leaving ends it; the Hook in cold air.
+- Twenty-four fights by machine. Reading him won 16 of 16, in about 77 seconds, with plain jumps only and with every gift.
+  Standing and swinging won 1 of 8.
+- What looking and checking found, now mended: standing and swinging won 8 of 8 at first, with no need of the ride, so the rope covers more and
+  the kibble hits harder; when the kibble missed, half the rope stayed on him, so crouching earned nothing; at the end his head sank so low that the lift
+  stopped a man's height under the stage; a swimmer bobbed under the kibble and could not get in; the roof behind his upper door was too low to walk back out
+  through; the hero's scarf hung out through the bottom of the kibble; his face was under the corner map.
+- In the browser, desktop and phone size: each move, the ride, the turn at half, the end, the lift, both doors, the chest and the Hook's card. No errors.
+- Not checked: on a real phone, and by a person's hands.
 
 ### Build 140: the Shot-firer, in the powder-room
 
