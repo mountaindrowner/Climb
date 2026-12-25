@@ -8,5 +8,5 @@ if os.path.exists(f'{H}/{key}-hero.txt'):   # his moves too, for a page where he
         if l.strip(): n, f = l.split(); pics['H_' + n] = b(f'{H}/../../assets/side/mask_tall_c/{f}')
 js = lambda f: re.sub(r'^import .*$', '', open(f'{H}/{f}').read(), flags=re.M).replace('export ', '')
 own = lambda f, d: f if os.path.exists(f'{H}/{f}') else d
-t = open(f'{H}/' + own(key + '-page.html', 'page.html')).read().replace('/*PICS*/', 'const PICS = ' + json.dumps(pics) + ';').replace('/*RIG*/', js('../../src/side/rig.js') + js('../../src/side/' + key + '-rig.js') + (js(key + '-show.js') if own(key + '-show.js', '') else '') + f'\nconst makeRig = () => new {cls}();').replace('{{NAME}}', name)
+t = open(f'{H}/' + own(key + '-page.html', 'page.html')).read().replace('/*PICS*/', 'const PICS = ' + json.dumps(pics) + ';').replace('/*RIG*/', js('../../src/side/rig.js') + (js('../../src/side/' + key + '-marks.js') if os.path.exists(f'{H}/../../src/side/{key}-marks.js') else '') + js('../../src/side/' + key + '-rig.js') + (js(key + '-show.js') if own(key + '-show.js', '') else '') + f'\nconst makeRig = () => new {cls}();').replace('{{NAME}}', name)
 open(f'{H}/{key}.html', 'w').write(t); print(key + '.html', len(t) // 1024, 'KB', len(pics) - 1, 'pictures')

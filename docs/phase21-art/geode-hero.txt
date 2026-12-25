@@ -1,0 +1,6 @@
+run run.png
+crouch crouch.png
+cut attack1.png
+hurt hurt.png
+roll roll2_px.png
+glim ../px_glimmer_c/walk.png

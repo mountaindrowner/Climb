@@ -110,7 +110,7 @@ like; none of them goes into the game. Where an entry below says "one drawing", 
 | **The Topiary** (made) | A hound of iron wire at four sizes, with a clay pot in its ribs and the yew that all its leaf grew from; the frame is painted at each size and a clump of leaf at eight widths, so no picture is stretched. The gardeners' shears for its jaws, their handles working behind its cheeks; two ears, a pane of glass for an eye (blue at rest, amber when it has you) and a brow; three pruning hooks to a foot; a tail of five joints with a clipped ball at its end; a collar, a plant label and a length of broken chain that swing. Up to 88 clumps of leaf, each on its own spring, that stand on end before it grows and are thrown off one by one when it is cut; shoots, thorns, roses and ivy where it has not clipped itself. 219 pictures: 64 pieces on screen when it is smallest, about 270 when it is largest |
 | **The Shot-firer** (made) | A body of slag in stones, every one painted cold and at four heats, so the glow starts at the coal in his chest and spreads out through his cracks to his fingers; an iron helmet that sits up off his head, jumps when he is struck, and shuts down on his iron collar before a blast; brow, jaw, teeth and two eyes that blink and go wide; seven lengths of slow match hung lit round the brim, each on its own swing; a lamp on the front of it; six red sticks on a sash, taken one by one; a copper rod with a rammer at one end and a claw for the match at the other; a reel of fuse that turns and empties; a powder keg with the guild's mark, and off its crook a cage with a white bird, which looks about, tucks its head in before a blast, and flies; two hands with every finger; mail, an apron that folds over his knee, two leather flaps and a red rag; a horn, a tin, a pricker and six brass checks, five of them holed. 196 pictures; about 160 on screen at once |
 | **The Hoistman** (made) | He is the crane. His trunk is the winding drum, on two iron legs: it turns as the rope goes, its ratchet ticking, and the rope on it is in five coils that go one by one, until his ribs and the cold light inside them show. A neck of nine oak blocks, each with a roller the rope runs over, arched out over the shaft; a pulley block for a head, one great eye in its wheel, lids and a brow; his jaws are the brake, and the kibble hangs from his teeth on a real rope, tipping and swinging. The near hand turns the crank, and takes it off to hit with; the far hand is a docker's hook, that tips the kibble so he can see in. Rope lashed round every limb, which bursts at half and whips about after. On his back a tally board with a brass check for each one he let down; two weights on chains, a bell on a spring, a grease horn, an oil can, and rags |
-| The Geode | A rind in plates that open; crystals inside that light in turn; six short legs |
+| **The Geode** (made) | The guild's bearer, a great rock crab, in the stone that grew round it. The stone is a ball of eight rim plates and five scutes with the crystal showing in every seam, lit in eight parts that go round it one after another, and it truly rolls: the bearer goes in at the door in its front, the door slides shut, and the ball rides up over its own studs as it turns. Two plates at its back are a lid, which lifts on a hinge to let out a crown of six crystal blades, each at five lights, lit one after another before it flares, and needles all round it when it does. A bar turns freely on the boss at its side, so it stays level however the stone rolls, and swings right over the top when the stone turns about: on its fore end a crook with its own dead lamp on a chain, before its eyes; on its hind end the rope the shift held, twelve lengths with two hand-loops and a frayed end, trailing on the floor. The bearer: a plated head with the guild's iron collar; two eyes on stalks of two joints, which need not look the same way, with lids of shell (shut, half, open, wide); two feelers of three joints with beads of crystal, held up toward the lamp; mouthparts that work; a great claw with an iron band, a vein of crystal in it and crystal grown on it, whose thumb opens; a small claw on the far side that fidgets; four walking legs of four pieces each, which step in turn and fold under it. A brass check on a chain, a ring, a broken pick left in a plate, glints. At half a plate breaks off its rim, one scute breaks and one cracks. At its end the blades shatter one by one, the lid and the door fall and lie where they land, the bar comes down with the lamp, and the ball splits in two. 182 pictures; about 105 on screen when it is out, 62 when it is shut |
 | The Lid | A skin of a dozen joints that ripples with the water; ten arms of five joints; the mouth |
 | The Shift-boss | The horn that swells, the lamp on its rim, rows of number tags, the shovel, the cart and its wheels |
 | The Night-Lantern | The globe in rings that turn against each other, its shutters, its door, the chains it hangs by |
@@ -463,9 +463,9 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
 
 - **Where.** The knot (`knot`): four screens, three galleries one over another, joined by shafts, a lamp at every
   joining, an Echo. In the middle of the Vein, before the Assayer.
-- **What it is.** A stone with the vein inside it: lampstone grown into a ball of crystal, in a rind of rock. It came
-  loose when the guild opened these levels again, and it has kept ahead of everyone since, as the glitter does. It
-  does not fight unless it is caught.
+- **What it is.** A stone with the vein inside it: lampstone grown into a ball of crystal, in a rind of rock, which
+  has kept ahead of everyone since the guild opened these levels again, as the glitter does. It does not fight unless
+  it is caught. *As drawn (below), there is someone in the stone: the guild's bearer.*
 - **Its one idea.** It runs from him, always by the way that keeps it furthest off, and it will not pass a lamp he has
   lit. Every lamp he lights shuts one of its ways, and in the Vein a lamp he lights stays lit.
 - **Shown first.** In the glitter, the gallery before the knot: it is seen ahead, rolling, and when he lights the lamp
@@ -483,9 +483,39 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
 - **What it leaves.** *The Split Geode.* **Breaking an urn or a crystal gives you 3 embers.**
 - **Annals.** *A stone with the vein inside it. It keeps a little further on.*
 - **The hint.** Hob, at the seal: *Something bright runs in the knot. I have never seen it stop.*
-- **Art.** In code: rock outside, crystal in. It is round, and a round thing has no side to draw. $0.
+- **Art.** In code, of 182 pictures, about 105 on screen at once when it is out of its stone (0.39). $0.
 - **Checked.** It always takes the furthest way; it never passes a lit lamp; with the knot's lamps lit, it is always
   caught somewhere (no loop is left that it can run round for ever); the knot lit and its Echo gone after.
+
+*25 Dec 2026: drawn and shown moving (`docs/phase21-art/geode.html`, `geode-moves.png`). Not in the game yet.*
+
+**What drawing it decided**
+
+- **It is someone (0.40).** A stone that came loose was a thing, as the vane on its pole was. It is **the guild's
+  bearer:** the great one of the glimmers' kind, a rock crab the guild kept to carry the lampstone out ahead of the
+  shift. It wears the stone as a hermit crab wears a shell, and the lampstone it carried has grown round it. The guild
+  hung a lamp on a crook before its eyes for it to follow, and a rope behind it for the shift to hold. The lamp went
+  out long ago, and it is still following it: that is why it keeps a little further on. **A lit guild lamp was the
+  guild's sign for it to stand,** and that is why it will not pass one. The names stay (the Geode; *The Split Geode*),
+  and so do the Annals line and Hob's hint: they say what is seen.
+- **Shut, it cannot be hurt.** Rolling, it is rind all round. A blow is a thud and counts nothing.
+- **Caught, its back is to you.** It stops short of the lamp, so you are behind it. It hunkers, holds its claw up
+  before its eyes, and the lid of two plates at its back lifts: a crown of six crystal blades fans out toward you. The
+  crown is the only place a blow tells. Each blow that tells knocks a glimmer off it (the game's own), which comes
+  after you.
+- **Its one blow is its light.** The blades light one after another, 1.2 seconds: that is the warning. Then all of it
+  at once, with needles out all round it, 74 px from its middle (about four and a half units). Get back, or roll.
+- **Breaking loose.** It shuts plate by plate (1 second: the lid, its head, the door), turns about, and goes back
+  through where you stand. Roll through it.
+- **At half** a plate breaks off its rim and its side cracks, and the crystal shows through. From then, once, it goes
+  through a lit lamp, and that lamp goes out.
+- **Its end.** The blades shatter one by one, the lid and the door fall, the bar comes down so that its lamp stands on
+  the floor before it, and the stone splits in two. The half that falls away is *The Split Geode*. It keeps the other
+  half on its back, stands up, looks round, and its own lamp lights: with it, every lamp in the knot. It stays by its
+  lamp. It is not killed. It has stopped.
+- **Its room.** It stands 79 px (twice his height) and is 126 px long with its lamp before it; 92 with its lid up, 98
+  when it flares; and when it turns about, its lamp swings over the top of it, to 106. The knot's galleries are 13
+  tiles (104 px): the ring's are to be **14 tiles** high wherever it can be caught or can turn.
 
 ## 9. The Flooded Levels: the Lid
 
