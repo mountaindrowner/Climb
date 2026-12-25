@@ -18,7 +18,7 @@ const BUDGET = {
   'The Gardens':        [48, 3, 7, true],   // (build 139: the two walks on the walled garden's wall, each held by the brick at its end. build 104, its pass: 117 planks became 46, in 47 screens; bare in the air, 85 became none. The seven pieces of rock in the air are the hanging gardens' own terraces and the aqueduct's spans: docs/map-pass-sheet.md, "The Gardens, room by room")
   'The Firmament':      [30, 6, 0, true],   // (build 105, its pass: 68 planks became 30, in 40 screens; bare in the air, 24 became none. The star-glass is not planks and is as it was)
   'The Workings':       [11, 4, 0, true],   // (build 106, the Deep's pass: 47 planks became 11, in 14 screens)
-  'The Vein':           [9, 0, 2, true],    // (build 106: 43 became 9, in 12 screens. The two pieces of rock in the air are the knot's two floors, each cut through by its shafts)
+  'The Vein':           [14, 2, 4, true],   // (build 142: the ring's staging, of three decks on posts from its floor, and the boards over its way in and over the cut in its island. The island itself is two pieces of rock, cut through by the staging, and propped from below)   // (build 106: 43 became 9, in 12 screens. The two pieces of rock in the air are the knot's two floors, each cut through by its shafts)
   'The Flooded Levels': [10, 7, 0, true],   // (build 106: one plank in the air made a step off a pillar; the rest stood on posts already)
   'The Great Shaft':    [3, 0, 0, true],    // (build 106: six of its eight stages are ledges of the shaft's rock; two are planks still, off the bank's wall and off a rib of the head's shelf)
   'The Hollow':         [6, 2, 0, true],    // (build 106: 13 became 6)
@@ -37,7 +37,7 @@ function bridged(all, p, tiles, W, gap = 3){
   return left && right;
 }
 // one board in the air, by design and approved: the Wyrm's slab over the broken pass (docs/wyrm-sheet.md)
-const ALLOWED = [{ level: 'The Spires', x0: 153, y: 336 }];   // (290 before every level was lifted 46 rows, build 115. x0 as build 115 had the level: what it has grown west by since is added, state.js ORG115)
+const ALLOWED = [{ level: 'The Spires', x0: 153, y: 336 }, { level: 'The Vein', x0: 118, y: 111 }];   // (290 before every level was lifted 46 rows, build 115. x0 as build 115 had the level: what it has grown west by since is added, state.js ORG115) (The Vein's: the second deck of the ring's staging, whose posts go down past the first to the floor, eight tiles under it: build 142)
 const screens = N => { const { rooms } = { ...loadLevel(N) }; let s = 0; for (const r of rooms) s += Math.round((r.tx1 - r.tx0) / 40) * Math.round((r.ty1 - r.ty0) / 23); return s; };
 
 for (let N = 0; N < LEVELS.length; N++){ const name = LEVELS[N].name, B = BUDGET[name];

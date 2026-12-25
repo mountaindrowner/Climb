@@ -102,7 +102,7 @@ export class GeodeRig {
     if (e === 'hit' || e === 'break' || e === 'split') this.stir(14); else if (e === 'thud' || e === 'thump' || e === 'clack' || e === 'flare') this.stir(6);
     if (e === 'break' && !this.split){ this.split = true; this.shed('rim6y', 202.5, 27, -60, 100, 2.03); this.shed('scute2y', 162, 15, -40, 70, 3.6); }
     if (e === 'shatter') this.gone = Math.min(6, this.gone + 1);
-    if (e === 'lid' && this.lids){ const i = this.lids === 2 ? 5 : 4; this.lids--; this.drop('rim' + i, i, -40 - 50 * (i - 4), 150, 5, 2.3); }
+    if (e === 'lid' && this.lids){ const i = this.lids === 2 ? 5 : 4; this.lids--; this.drop('rim' + i, i, -40 - 50 * (i - 4), 122, 5, 2.3); }
     if (e === 'door' && this.door){ this.door = false; this.drop('rim1', 1, 60, 90, -4, 3.3); }
     if (e === 'split' && !this.broken){ this.broken = true; this.halfT = 0; SCU.forEach((a, k) => this.shed(this.split && k === 2 ? 'scute2x' : this.split && k === 1 ? 'scute1x' : 'scute' + k, a, 14, dir(a)[0] * 70 + (Math.random() - .5) * 30, 90 + dir(a)[1] * 60, 3.5 + k * .001)); this.shed('hub', 0, 0, -20, 120, 3.9); this.shed('tag', -90, 14, 15, 60, 4.1); } }
   // a piece of the ball comes off it: from where it sits, or from its plate's frame

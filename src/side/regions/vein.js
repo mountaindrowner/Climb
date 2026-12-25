@@ -156,6 +156,7 @@ const ai = {
   echo(e, P, dt, c){
     // (the Tally's End, a relic of the Hollow: once each rest, an Echo that catches him does not hurt him)
     const m = e.mk || {}; e.st = 'idle';
+    if (c.RULE && c.RULE.geode && c.T && (c.rooms || []).some(r => r.name === 'knot' && e.home.x >= r.x0 && e.home.x < r.x1 && e.home.y >= r.y0 && e.home.y < r.y1)){ e.alive = false; e.shown = false; if (e.g) e.g.visible = false; return; }   // (build 142: the bearer's lamp is lit, and so is the knot. Nothing goes after him there now)
     if (!e.rm) e.rm = (c.rooms || []).find(r => e.home.x >= r.x0 && e.home.x < r.x1 && e.home.y >= r.y0 && e.home.y < r.y1) || { x0: -1e9, x1: 1e9, y0: -1e9, y1: 1e9 };
     const here = P.x > e.rm.x0 && P.x < e.rm.x1 && P.y > e.rm.y0 - 0.5 && P.y < e.rm.y1, late = m.late && !((c.E && c.E.list) || []).some(q => q.type === 'assayer' && q.alive && q.stage >= 2);
     if (!here || late){ e.trail = null; e.shown = false; }

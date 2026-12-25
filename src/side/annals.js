@@ -69,7 +69,8 @@ export const ANNALS = [
       { type: 'prospector', name: 'Prospector', art: 'px_prospector', line: 'His face to the glitter. It is always a little further on.' },
       { type: 'glimmer', name: 'Glimmer', art: 'px_glimmer_c', line: 'Ore, until it is touched.' },
       { type: 'echo', name: 'The Echo', art: 'px_echo', line: 'It goes where he went, and strikes where he was.' },
-      { type: 'assayer', name: 'The Assayer', art: 'px_assayer', line: 'It weighs what is brought to it, and finds it light.' } ] },
+      { type: 'assayer', name: 'The Assayer', art: 'px_assayer', line: 'It weighs what is brought to it, and finds it light.' },
+      { type: 'geode', name: 'The Geode', art: 'px_geode/face', line: 'A stone with the vein inside it. It keeps a little further on.' } ] },
   { region: 'The Flooded Levels', keeper: { theme: 'flooded', art: 'px_mole/stand', name: 'The Auger', line: 'The water came in over its track. It was already below.' },
     creatures: [
       { type: 'sunk', name: 'The Sunk', art: 'px_sunk', line: 'They were on the shift the water took. They rise at whoever passes over them.' },

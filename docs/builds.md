@@ -55,7 +55,8 @@ The plain summary for a reader is in `CHANGELOG.md`.
 
 | Build | Day | Commit | What it is | Save | On the itch page |
 |---|---|---|---|---|---|
-| 141 | 25 Dec 2026 | `a9339cb` | Phase 21, the seventh miniboss: the Hoistman, in the new winding-shaft beside the Great Shaft's drop. The only way to him is in the kibble he hauls, and he lets go of what he finds in it; the rope on him is his cover; from half he swings it from wall to wall; afterwards it is a lift; the Hoistman's Hook (cold air lifts you) | no (as it was) | yes (now) |
+| 142 | 25 Dec 2026 | `pending` | Phase 21, the eighth miniboss: the Geode, in the new ring east of the Vein's knot. It runs from you round a ring with no end, and will not pass a lit lamp: light one, drive it up against the light, and strike the crystal at its back; at half it puts every lamp out; the Split Geode (breaking an urn gives you 3 embers); the knot lit, and its Echo gone | no (as it was) | yes (now) |
+| 141 | 25 Dec 2026 | `a9339cb` | Phase 21, the seventh miniboss: the Hoistman, in the new winding-shaft beside the Great Shaft's drop. The only way to him is in the kibble he hauls, and he lets go of what he finds in it; the rope on him is his cover; from half he swings it from wall to wall; afterwards it is a lift; the Hoistman's Hook (cold air lifts you) | no (as it was) | yes |
 | 140 | 24 Dec 2026 | `cb5295f` | Phase 21, the sixth miniboss: the Shot-firer, in the new powder-room at the west end of the Hollow's circles. He sets a charge, lights the fuse and backs off: cut the fuse, or crouch in a rut while the blast goes over; his own roof can come down on him; the Shot-firer's Tin (cracked stone you break hurts what is close to it); a way up from the circles to the roof's water | no (follows) | yes |
 | 139 | 24 Dec 2026 | `c180055` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes |
 | 138 | 24 Dec 2026 | `b00d705` | Phase 21, the fourth miniboss: the Lookout, on a new deck off the Tempest's crossing. He points at whatever moves fastest, and the bolt comes there; the Lookout's Pin (rising air lifts you faster); a fallen mast as a way back up the crossing | no (follows) | yes |
@@ -157,6 +158,60 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 142: the Geode, in the ring
+
+*Phase 21, the eighth of eleven (the sheet: `docs/phase21-sheet.md` 8, now as built). You, of its drawing: "Your execution of geode is masterful, keep going."
+Pictures: `docs/geode-build142.png` (desktop) and `docs/geode-phone-build142.png`.*
+
+**For the player**
+
+- **A new room:** the ring, through the east wall at the foot of the Vein's knot. A low passage, then up through a boarded hole into two galleries,
+  one over the other, joined round at both ends. The guild's staging climbs through the island in the middle. Three of the guild's lamps, dark.
+- **You see it before you meet it.** From the passage it goes by over your head, round and round, its rope behind it.
+- **It runs from you,** always the long way, and nearly twice as fast as you can. With the lamps dark you will never have it.
+- **It will not pass a lit lamp.** Walk under one with your own lamp and it lights. Then drive it up against the light.
+- **Shut, it is stone.** Caught, it comes out to look, with its back to you, and its back opens on a crown of crystal. Strike the crystal.
+- **Its light:** the blades light one after another, a little over a second. Get back, or roll. It costs two hearts.
+- **It breaks loose** back through where you stand. You see it shut, plate by plate. Roll through it. That costs two hearts as well.
+- **At half** its rind breaks, and it goes right round the ring and puts out every lamp you lit. From then it puts one out each time it breaks loose.
+- **When it falls** the stone comes in two. It stands up with half of it on its back and looks round, and its own lamp lights, and every lamp in the ring and
+  the knot. It stays where it stopped. Nothing goes after you in the knot any more.
+- **The Split Geode,** in the chest on the island: breaking an urn gives you 3 embers.
+- It is in the inventory's list of creatures, and Hob has one more thing to say.
+- **To try:** chase it with every lamp dark. Then light one of the lower lamps and chase it again. Go up the staging and meet it instead of following it.
+  Step off the end of the island when its blades light. Let it break loose without rolling, once. After half, light the lamps again. Then go back through the knot.
+
+**What changed**
+
+- **Its fight** (`src/side/geode.js`), **the way round** (`geode-loop.js`), **what is drawn** (`geode-draw.js`), **the room** (`regions/ring.js`, `level.js`).
+  Its body was made in the last turn: 182 pictures, about 105 on screen when it is out of its stone.
+- **It truly goes round.** The way round the ring is one line, and the ball rolls on it, up the ends and over, its bar level and its rope lying along the way it came.
+- **The view** sits between the two of you, and keeps your floor clear of its bar at the foot of the picture. The corner map marks where it is.
+- **The relic** (`main.js`), and **the knot after it** (`regions/vein.js`): its lamps lit, its Echo gone.
+
+**Changed from the sheet, and why.** One ring and not two loops, so that you can see where it is going. Three lamps and not six: with six there was
+no room left for it to stand and open. At half it goes the whole way round. Its glimmers run away and do not come after you. The relic works on urns only,
+since no crystal can be broken. The sheet says more.
+
+**What it does to a save.** Nothing: the Vein keeps its corner and its size. Every room, chest, lamp and urn there was compared with build 141:
+each is where it was, and only the ring is new.
+
+**Checked**
+
+- The full suite, all 72 files: 769 checks, every one passed. The four longest (the playthrough, getting stuck, the edges, the rule) were begun before the last
+  changes to its fight and its drawing; the level's tiles did not change after that. Two checks were changed on purpose: the Vein's count of platforms, for the ring's
+  staging and boards, and its count of relics, now two.
+- Seventeen checks of its own, with no screen: he can go in, up through the floor, up the staging and out again with his own legs; with every lamp dark, ninety
+  seconds of chasing never catches it; it never passes a lit lamp, from either side; with any one lamp lit it is always caught; shut, a blow is nothing; its light is told more than a
+  second before, and can be walked out of; breaking loose is told, and a roll off the real button goes through it, begun any time in a third of a second; blow on blow does not hold it; the lap at half puts out every
+  lamp; its end lights the ring and the knot; it lies where it stopped when he comes again; leaving makes it whole and its lamps dark; the Echo.
+- 144 fights by machine. Reading it won 44 of 48, in about a minute and a half and four or five catches. Never rolling won none of 48. Standing and swinging won none of 48.
+- What looking and checking found, now mended: the roll through it had to be begun within a tenth of a second, which was not fair; blow on blow held it open for good; it could stop a hair inside an end of the ring, where it could not be caught; it
+  took nine catches, which is too many for one of these; the bar at the foot of the picture hid him on the lower floor; the ring was too dark to see it
+  run; the staging's boards were not drawn; its room's wall covered the guild's board in the passage; its mark on the corner map stayed on the lower floor.
+- In the browser, desktop and phone size: the chase, both ends, a lamp lit by walking under it, each move, the lap at half, the end, the chest and the relic's card, the knot after. No errors.
+- Not checked: on a real phone, and by a person's hands.
 
 ### Build 141: the Hoistman, in the winding-shaft
 

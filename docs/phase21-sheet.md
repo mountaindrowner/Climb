@@ -32,7 +32,7 @@ changes when it falls; what it leaves; its Annals line; a hint; its art; and how
 | The Gardens | **The Topiary** | the walled garden, west of the sundial | Cut back, it is small and quick; left alone, it grows to fill the room | Code |
 | The Firmament | **The Night-Lantern** (was the Orrery) | a new room, the dark room (`darkroom`), off the gnomon | Every star on it burns; the one stopped with lead is the only dark, and it moves | Code |
 | The Workings | **The Shift-boss** | the long level (`long`) | He rides the last cart, and the cart goes where the points send it | A drawing; the cart in code |
-| The Vein | **The Geode** | the knot (`knot`) | It runs from him, and will not pass a lamp he has lit | Code |
+| The Vein | **The Geode** | the ring, east of the knot | It runs from him, and will not pass a lamp he has lit | Code |
 | The Flooded Levels | **The Lid** | the pockets (`pockets`) | It takes whatever comes up through the water it lies on | A drawing |
 | The Great Shaft | **The Hoistman** | the winding-shaft, beside the drop | The only way to him is in the kibble he hauls, and he lets it fall | Code |
 | The Hollow | **The Shot-firer** | the powder-room, west of the circles | His charges go off at the end of a burning fuse: cut it, or be down in a rut | Code |
@@ -68,7 +68,7 @@ rebuilt, because the bridge is the fight. Where this and the entries below disag
 | **The Topiary** (Gardens) | **The walled garden:** clipped yews in rows (an urn, a bird, a chair, a bishop) between brick walls with walks along their tops | West of the sundial's hall | 2 x 2 | **Up and down:** large, it has the floor and he has the walls; small, it is in under the hedges | **The yews.** It grows **by eating them.** Cut one down first and there is less for it to grow from | Its frame is bent: it eats twice as fast, and takes the big ones first |
 | **The Shot-firer** (Hollow) | **The powder-room:** a round cut chamber, ruts deep enough to crouch in, three timber props holding its roof | The west end of the circles, under the roof's foot | 1 x 1 | **Down,** under the blast | **The props.** A charge that goes off beside one brings down that third of the roof: on him, if he is under it | **Two fuses** at once, one each way |
 | **The Hoistman** (Great Shaft) | **The winding-shaft:** a shaft of its own beside the drop, its wheel at the top, his stage under the wheel, the kibble on its rope down the middle | East of the drop | 1 x 2 | **Up** | **The kibble:** the only way to him, and it can be cut loose under him when he leans out over it | He **swings** it from wall to wall as it comes up |
-| **The Geode** (Vein) | **The ring:** galleries in two loops, one inside the other, a lamp at each of six joinings | East of the knot | 2 x 2 | **Away:** it runs | **The lamps.** It will not pass a lit one. Built so that six lamps lit always leave it one gallery (this answers doubt 13) | Its rind splits: it can go **through** one lamp's light, once, and the lamp goes out |
+| **The Geode** (Vein) | **The ring:** two galleries joined round at both ends, an island between them, staging up through it, three lamps *(as built; it was to be two loops and six lamps)* | East of the knot | 2 x 2 | **Away:** it runs | **The lamps.** It will not pass a lit one. With any one lit it can always be caught (this answers doubt 13) | Its rind splits: it goes once right round **through** every lit lamp, and each goes out |
 | **The Lid** (Flooded Levels) | **The great dome:** one wide dome of trapped air over deep water, a ledge at each side, drowned lamps on the bottom | Over the pockets | 2 x 1 | **Under, then over** | **The lamps on the bottom.** Struck, one flares, and it draws back from the light: that is where he can come up | It **lets go** and sinks: now the water is its, and the air is his |
 | **The Shift-boss** (Workings) | **The shunting yard:** two tracks one over the other, a ramp between, two sets of points, a spur with buffers, a pit | Under the long level's east end, the level made one column wider | 2 x 1 | **On rails** | **The points.** He goes where they send him: into the buffers, or the pit | He **throws the points himself** as he passes. The lever moves first |
 | **The Night-Lantern** (Firmament) | **The dark room:** the astronomers' dome, a stair of ledges round its inside | West of the gnomon | 2 x 2 (it was 1 x 2) | **With the turn** | **The dark place** where the stopped star is, and the lamp's little door, which faces it | The globe is let down and **turns the other way** |
@@ -84,7 +84,7 @@ how it will be painted). The drawings, beside the hero: `docs/phase21-art/the-dr
   horn for a head and the shift's lamp hung from it; the Lid; and the Topiary at its four sizes.
 - **Turned down by the standing rules:** two Precentors and two Hoistmen that were plain men in coats; six hounds turned
   at an angle; three Lids that came out as fish.
-- **Made in code and not drawn yet:** the Geode, the Night-Lantern; the Precentor's staff, the Hauler's
+- **Made in code and not drawn yet:** the Night-Lantern; the Precentor's staff, the Hauler's
   buckets, the Topiary's shears (its drawings have teeth), the cart, the kibble, the ropes and the fuses.
 - **The weakest is the Lid:** a skin with arms, but stiff. It gets its life from its arms moving, or it is drawn again.
 
@@ -459,64 +459,55 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
 - **Checked.** The cart follows the points every time; the buffers throw him off; each lever warns before it moves;
   the cart in the gap is a floor he can walk; the run back from the tally-house's water is short.
 
-## 8. The Vein: the Geode
+## 8. The Vein: the Geode (built: build 142)
 
-- **Where.** The knot (`knot`): four screens, three galleries one over another, joined by shafts, a lamp at every
-  joining, an Echo. In the middle of the Vein, before the Assayer.
-- **What it is.** A stone with the vein inside it: lampstone grown into a ball of crystal, in a rind of rock, which
-  has kept ahead of everyone since the guild opened these levels again, as the glitter does. It does not fight unless
-  it is caught. *As drawn (below), there is someone in the stone: the guild's bearer.*
-- **Its one idea.** It runs from him, always by the way that keeps it furthest off, and it will not pass a lamp he has
-  lit. Every lamp he lights shuts one of its ways, and in the Vein a lamp he lights stays lit.
-- **Shown first.** In the glitter, the gallery before the knot: it is seen ahead, rolling, and when he lights the lamp
-  it is making for, it stops short of the light and goes back.
+*25 Dec 2026: drawn and shown moving; the same day built on your word ("keep going"). What follows is as built.*
+
+- **Where.** The ring, its own room, two screens by two, in the rock east of the knot: one gallery over another with an island of
+  rock between them, and round at both ends, so that it is one road with no end to it. The guild's staging goes up through the
+  middle of the island. The way in is a low passage off the foot of the knot, under the ring, and up through a boarded hole in its floor.
+- **What it is.** The guild's bearer: a great rock crab, of the glimmers' kind, that the guild kept to carry the lampstone out ahead of
+  the shift. It wears the stone as a hermit crab wears a shell, and the lampstone it carried has grown round it. The guild hung a
+  lamp on a crook before its eyes for it to follow, and a rope behind it for the shift to hold. The lamp went out long ago, and it is
+  still following it: that is why it keeps a little further on. **A lit guild lamp was the guild's sign for it to stand,** and
+  that is why it will not pass one.
+- **Its one idea.** It runs, always by the way that keeps it furthest off, and nearly twice as fast as he can. With every
+  lamp dark he will never have it. It will not pass a lamp he has lit: one lit lamp cuts the ring, and then it can be driven up against the light.
+  Every other lamp he lights makes the stretch it has shorter.
+- **Shown first.** From the passage, before he is up in the ring: it goes by over his head, round and round, its rope behind it.
 - **The fight.**
-  1. The chase. It takes the long way round the galleries; he can take the shafts. Each lamp he lights closes a way,
-     until it is in a gallery with a lit lamp at each end. The knot's Echo still goes where he went: a wrong guess
-     that sends him back over his own way costs him.
-  2. Caught, it splits its rind and fights where it is: each blow knocks a glimmer off it, which comes after him.
-     Struck enough, it breaks loose past him and runs again, up the shafts as well this time, and the next corner is
-     harder to make.
-- **How strong.** About 20 blows, in two or three catches.
-- **When it falls.** It breaks open, and its light runs along the vein: every lamp in the knot is lit at once, and the
-  knot's Echo is gone. The knot is the first bright place in the Vein.
-- **What it leaves.** *The Split Geode.* **Breaking an urn or a crystal gives you 3 embers.**
+  1. **The chase.** Three lamps: two along the bottom, one over the middle of the top. He lights one by passing under it with his own. Rolling,
+     it is rind all round: a blow counts nothing, and to be rolled over is one heart.
+  2. **Caught,** it stops short of the light, comes out of its stone and looks, with its back to him. The lid at its back lifts on a crown of six crystal
+     blades, and the crown is the only place a blow tells. Each blow knocks a glimmer off it, and the glimmers run off into the dark.
+  3. **Its one blow is its light.** The blades light one after another, 1.2 seconds. Then all of it at once, with needles out all round it, about four and
+     a half units: two hearts. Get back, or roll.
+  4. **It breaks loose,** when it has taken enough or been open for seven seconds: it shuts plate by plate (a second), turns about, and goes
+     back through where he stands: two hearts. Roll through it.
+  At half its rind breaks, and it goes once right round the ring through every lamp that is lit, and each goes out. From then on, each time it breaks loose
+  it goes on as far as the first lit lamp that way, and through it, and that lamp goes out.
+- **How strong.** 30, in four or five catches. By machine, reading it wins 44 fights of 48 in about a minute and a half; never rolling
+  wins none; standing and swinging wins none.
+- **When it falls.** The blades shatter one by one, the lid and the door fall, the bar comes down so that its lamp stands on the floor
+  before it, and the stone splits in two. It keeps one half on its back, stands up, looks round, and its own lamp lights: with it, every lamp in the
+  ring and in the knot. The knot's Echo is gone. It stays by its lamp, wherever in the ring that was. It is not killed. It has stopped.
+- **What it leaves.** *The Split Geode,* the half that fell away. **Breaking an urn gives you 3 embers.**
 - **Annals.** *A stone with the vein inside it. It keeps a little further on.*
-- **The hint.** Hob, at the seal: *Something bright runs in the knot. I have never seen it stop.*
+- **The hints.** Hob: *Something bright runs in the knot. I have never seen it stop.* Chalked in the passage:
+  *HOLD THE ROPE. IT FOLLOWS ITS LAMP. WE LIGHT OURS WHERE WE STOP.*
 - **Art.** In code, of 182 pictures, about 105 on screen at once when it is out of its stone (0.39). $0.
-- **Checked.** It always takes the furthest way; it never passes a lit lamp; with the knot's lamps lit, it is always
-  caught somewhere (no loop is left that it can run round for ever); the knot lit and its Echo gone after.
+- **Checked.** It always takes the furthest way; it never passes a lit lamp before half; with any one lamp lit it can always be caught, and with none it
+  never is (doubt 13).
 
-*25 Dec 2026: drawn and shown moving (`docs/phase21-art/geode.html`, `geode-moves.png`). Not in the game yet.*
+**Changed from the sheet, and why**
 
-**What drawing it decided**
-
-- **It is someone (0.40).** A stone that came loose was a thing, as the vane on its pole was. It is **the guild's
-  bearer:** the great one of the glimmers' kind, a rock crab the guild kept to carry the lampstone out ahead of the
-  shift. It wears the stone as a hermit crab wears a shell, and the lampstone it carried has grown round it. The guild
-  hung a lamp on a crook before its eyes for it to follow, and a rope behind it for the shift to hold. The lamp went
-  out long ago, and it is still following it: that is why it keeps a little further on. **A lit guild lamp was the
-  guild's sign for it to stand,** and that is why it will not pass one. The names stay (the Geode; *The Split Geode*),
-  and so do the Annals line and Hob's hint: they say what is seen.
-- **Shut, it cannot be hurt.** Rolling, it is rind all round. A blow is a thud and counts nothing.
-- **Caught, its back is to you.** It stops short of the lamp, so you are behind it. It hunkers, holds its claw up
-  before its eyes, and the lid of two plates at its back lifts: a crown of six crystal blades fans out toward you. The
-  crown is the only place a blow tells. Each blow that tells knocks a glimmer off it (the game's own), which comes
-  after you.
-- **Its one blow is its light.** The blades light one after another, 1.2 seconds: that is the warning. Then all of it
-  at once, with needles out all round it, 74 px from its middle (about four and a half units). Get back, or roll.
-- **Breaking loose.** It shuts plate by plate (1 second: the lid, its head, the door), turns about, and goes back
-  through where you stand. Roll through it.
-- **At half** a plate breaks off its rim and its side cracks, and the crystal shows through. From then, once, it goes
-  through a lit lamp, and that lamp goes out.
-- **Its end.** The blades shatter one by one, the lid and the door fall, the bar comes down so that its lamp stands on
-  the floor before it, and the stone splits in two. The half that falls away is *The Split Geode*. It keeps the other
-  half on its back, stands up, looks round, and its own lamp lights: with it, every lamp in the knot. It stays by its
-  lamp. It is not killed. It has stopped.
-- **Its room.** It stands 79 px (twice his height) and is 126 px long with its lamp before it; 92 with its lid up, 98
-  when it flares; and when it turns about, its lamp swings over the top of it, to 106. The knot's galleries are 13
-  tiles (104 px): the ring's are to be **14 tiles** high wherever it can be caught or can turn. At its end its lid is
-  thrown up to 118 px: the build lowers that throw to fit under the roof.
+- **One ring, not two loops one inside the other.** Two loops need a hall four screens wide to turn a stone of its size in, and he would
+  lose sight of it. In one ring he sees where it is going, and the choice is his: chase it, or go up the staging and meet it.
+- **Three lamps, not six.** It stops about six units short of a light and needs as much room again to open. With six there was nowhere left for it to stand.
+- **At half it goes the whole way round,** and not once through one lamp: all the light he has made goes out in five seconds, and he sees it go.
+- **Its glimmers do not come after him.** They run. There was enough to watch, and they were never its soldiers.
+- **Urns only,** for the relic: no crystal in the game can be broken.
+- **Its room.** The galleries are 14 tiles high, because its lamp swings over the top of it when it turns. At its end its lid is thrown lower than it was drawn, to stay under the roof.
 
 ## 9. The Flooded Levels: the Lid
 
@@ -726,7 +717,7 @@ Besides each one's own checks above, every one of them:
 12. **The Hoistman's runback.** On the way up after the throw, the nearest water behind him is the Hollow's, under the
     Shaft's floor. If that is too far, a leak at the drop's foot.
 13. **The Geode must always be catchable.** The knot's three galleries and their shafts may leave a loop it can run
-    round for ever. Its build has to show it cannot.
+    round for ever. Its build has to show it cannot. *Answered (build 142): with any one lamp lit it is always caught.*
 
 ## To decide
 

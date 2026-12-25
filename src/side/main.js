@@ -37,7 +37,7 @@ const MV = TUNE.move;
 // Where the game is, set with every build: the build's number, the day, which phase of the plan (docs/roadmap.md) it
 // is in, and the last thing built. Shown on the title and the opening (top right), over the pause screen, and (the
 // number alone) in the corner in play, so a stale copy is easy to spot
-const VERSION = { build: 141, date: '25 DEC 2026', phase: 21, phases: 22, last: 'THE HOISTMAN, IN THE WINDING-SHAFT' };
+const VERSION = { build: 142, date: '25 DEC 2026', phase: 21, phases: 22, last: 'THE GEODE, IN THE RING' };
 const BUILD = 'SIDE ' + VERSION.build, VERSION_LINES = [`BUILD ${VERSION.build} - ${VERSION.date}`, `PHASE ${VERSION.phase} OF ${VERSION.phases} - ${VERSION.last}`];
 
 const canvas = document.getElementById('gl'), hud = document.getElementById('hud'), hx = hud.getContext('2d');
@@ -103,7 +103,7 @@ function learn(){
   if ((b(4) || (DEV && LEVEL.index > 4)) && !armed('thorns') && !GIFTING){ (G.arms = G.arms || []).push('thorns'); swapButton(); }   // Mother Thorn's are the thorns (build 94)
   if ((b(3) || (DEV && LEVEL.index > 3)) && !armed('bow') && !GIFTING){ (G.arms = G.arms || []).push('bow'); swapButton(); }   // the Thunderhead's is the bow (build 93)
   if ((b(2) || (DEV && LEVEL.index > 2)) && !armed('tooth') && !GIFTING){ (G.arms = G.arms || []).push('tooth'); swapButton(); }   // the Wyrm's is the tooth (build 91; a save whose Wyrm had fallen has it now)
-  SIDE.feather = has('featherfall'); SIDE.stone = has('turnstone'); SIDE.pad = has('pad'); SIDE.pipe = has('pipe'); SIDE.pin = has('pin'); SIDE.shears = has('shears'); SIDE.tin = has('tin'); SIDE.hook = has('hook'); SIDE.boots = has('boots'); SIDE.calm = has('stillair'); SIDE.bell = has('shiftbell'); SIDE.rope = has('lastrope'); if (CAN.breaker && !G.lamp){ G.lamp = 1; G.lampNew = 1; } if (P){ P.flaskMax = maxFlask(); P.flask = Math.min(P.flask, P.flaskMax); const mh = maxHearts(); if (mh > P.maxHp) P.hp += mh - P.maxHp; P.maxHp = mh; P.hp = Math.min(P.hp, mh); }
+  SIDE.feather = has('featherfall'); SIDE.stone = has('turnstone'); SIDE.pad = has('pad'); SIDE.pipe = has('pipe'); SIDE.pin = has('pin'); SIDE.shears = has('shears'); SIDE.tin = has('tin'); SIDE.hook = has('hook'); SIDE.geode = has('geode'); SIDE.boots = has('boots'); SIDE.calm = has('stillair'); SIDE.bell = has('shiftbell'); SIDE.rope = has('lastrope'); if (CAN.breaker && !G.lamp){ G.lamp = 1; G.lampNew = 1; } if (P){ P.flaskMax = maxFlask(); P.flask = Math.min(P.flask, P.flaskMax); const mh = maxHearts(); if (mh > P.maxHp) P.hp += mh - P.maxHp; P.maxHp = mh; P.hp = Math.min(P.hp, mh); }
   // (the yoke, the second place: worn or taken off; then the Gardener's Seed. This last statement has twice been found
   // inside a comment, doing nothing: builds 49 to 66, and 69 to 77. tests/side-swallowed.test.mjs now looks for that)
 }
@@ -540,7 +540,7 @@ function pageFull(){ const L = ITEMS.left(); return L.threads + L.chests === 0 &
 function sealPage(){ const n = LEVEL.index; if ((G.sealed = G.sealed || {})[n] || !corwenMet() || !pageFull()) return; G.sealed[n] = 1; store(); sfx.relic(); banner('Region complete', `You have found everything in ${LEVEL.name}.`, 4.5); }
 function mapDots(){
   const dots = SHRINES.filter(S => MAP.seen.has(S.room)).map(S => ({ x: S.x, y: S.y + 0.5, c: '#0099db', r: S.raise ? 1 : 0 }));   // the water: the raising pool larger
-  if (MINI && MAP.seen.has(MINI.room)) dots.push({ x: MINI.st === 'fight' ? MINI.x : MINI.cx, y: MINI.stageY + 1, c: MINI.st === 'dead' ? '#5a6988' : '#e43b44', r: 1 });
+  if (MINI && MAP.seen.has(MINI.room)) dots.push({ x: MINI.st === 'fight' ? MINI.x : MINI.cx, y: MINI.st === 'fight' && MINI.mapY !== undefined ? MINI.mapY : MINI.stageY + 1, c: MINI.st === 'dead' ? '#5a6988' : '#e43b44', r: 1 });
   if (BOSS && MAP.seen.has(BOSS.room)) dots.push({ x: BOSS.cx, y: BOSS.stageY + 1, c: BOSS.st === 'dead' ? '#5a6988' : '#e43b44', r: 1 });
   for (const N of ITEMS.people) if (MAP.seen.has(roomAt(N.x, N.y + 0.5))) dots.push({ x: N.x, y: N.y + 0.5, c: { lamplighter: '#feae34', wren: '#63c74d', scribe: '#2ce8f5' }[N.who] });   // the stations he has found
   if (has('starcompass')) for (const it of ITEMS.left().all) dots.push({ x: it.x, y: it.y + 0.5, c: '#f6757a', find: true });   // what is still to be found
@@ -1085,7 +1085,7 @@ function frame(ts){
   let wantX = P.x + CAM.lead, wantY = P.y + 1.8 + (P.grounded ? 0 : Math.min(0, P.vy) * 0.08) + (LOOKT > 0.3 ? 3.4 : 0);
   if (FLIGHT){ wantX = FLIGHT.x; wantY = FLIGHT.y + 0.6; }   // the view goes back with him
   if (fight) wantY = Math.max(wantY, BOSS.stageY + 4.6);   // the stage near the bottom, the Warden's head near the top
-  if (MINI && MINI.near(P) && (MINI.framed ? MINI.framed(P) : MINI.active())) wantY = Math.max(wantY, MINI.room.y0 + (MINI.view || 6.2)), wantX = MINI.midX !== undefined ? MINI.midX : P.x + Math.max(-6, Math.min(6, (MINI.x - P.x) * 0.5));   // all of a miniboss in the picture, its floor under it, and the view between the two of them
+  if (MINI && MINI.near(P) && (MINI.framed ? MINI.framed(P) : MINI.active())) wantY = MINI.midY !== undefined ? MINI.midY : Math.max(wantY, MINI.room.y0 + (MINI.view || 6.2)), wantX = MINI.midX !== undefined ? MINI.midX : P.x + Math.max(-6, Math.min(6, (MINI.x - P.x) * 0.5));   // all of a miniboss in the picture, its floor under it, and the view between the two of them
   { const q = MINI && MINI.peek && P.grounded && MINI.peek(P); if (q){ wantX = q.x; wantY = q.y; } }   // (the Lookout's landing, the garden wall: the view goes down to who is at work there)
   if (ENT.cam){ wantX = ENT.cam.x; wantY = ENT.cam.y; }   // the entrance: to the slab coming down, then to where it will rise
   CAM.x += (wantX - CAM.x) * Math.min(1, dt * (FLIGHT ? 16 : ENT.cam ? 2.6 : 5)); CAM.y += (wantY - CAM.y) * Math.min(1, dt * (FLIGHT ? 16 : P.grounded ? 4 : 6));
@@ -1645,6 +1645,27 @@ function onEvent(e){
     case 'miniLash': sfx.crack(); sfx.snap(); LATER.push({ t: 0.12, f: () => sfx.snap() }); fx.burst(e.at, 34, 0xe4a672); fx.burst(e.at, 20, 0x733e39); fx.burst(e.at, 14, 0x2ce8f5); FLASH = Math.max(FLASH, 0.2); break;
     case 'miniDing': sfx.bell(0.5); fx.burst(e.at, 8, 0xfee761); R.glint(e.at.x, e.at.y, 0xfee761, 1.1, 8, 0.6); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.06); break;
     case 'miniUp': sfx.relic(); fx.burst(e.at, 14, 0xfee761); break;
+    // the Geode (geode.js): rolling by; its plates shut, or fall; it comes down; its feet; it turns, or stops; a lit lamp before it; a blow on the rind; its back opens; its cry; its blades light, one after another, and then all of it; a small one off it; loose; the lap; the stone splits, and its blades go; a lamp put out, and one lit
+    case 'miniRumble': { const n = near1(e.at, 24); if (n > 0){ if (Math.random() < 0.5) sfx.step(); if (Math.random() < 0.18 * n + 0.05) sfx.rumble(); fx.dust(e.at, 2, 1.4); if (P.y < e.at.y - 1.5 && Math.abs(e.at.x - P.x) < 7) fx.dust({ x: e.at.x, y: e.at.y - 1.1 }, 3, 0.6); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.05 * n); } break; }
+    case 'miniPlate': if (near1(e.at, 24) > 0){ sfx.block(); if (e.off){ sfx.crack(); fx.burst(e.at, 8, 0x8b9bb4); } } break;
+    case 'miniPlump': { const n = near1(e.at, 26); if (n > 0){ sfx.slam(); fx.dust(e.at, 10, 2.6); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.16 * n); } break; }
+    case 'miniClaw': if (near1(e.at, 18) > 0) sfx.step(); break;
+    case 'miniSkid': if (near1(e.at, 24) > 0){ sfx.creak(); fx.dust(e.at, e.soft ? 5 : 12, 2.4); if (!e.soft) fx.burst(e.at, 6, 0xfee761); } break;
+    case 'miniShy': if (near1(e.at, 26) > 0) beast('crawler', 'notice', 1); break;
+    case 'miniRind': sfx.block(); fx.burst(e.at, 5, 0x8b9bb4); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.06); break;
+    case 'miniGape': sfx.crack(); fx.burst(e.at, 14, 0x2ce8f5); R.glint(e.at.x, e.at.y, 0x9fe8ff, 1.2, 8, 0.4); break;
+    case 'miniCry': beast('crawler', 'attack', 1); break;
+    case 'miniCount': sfx.tink(0.08 + 0.025 * e.n); break;
+    case 'miniFlare': sfx.glass(); sfx.zap(); FLASH = Math.max(FLASH, 0.14); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.32); buzz(0.7, 0.5, 200); fx.ring(e.at, 0x2ce8f5); fx.burst(e.at, 30, 0x9fe8ff); R.shock(e.at.x, e.at.y, false); break;
+    case 'miniShed': sfx.glass(); fx.burst(e.at, 9, 0x2ce8f5); fx.burst(e.at, 4, 0xffffff); break;
+    case 'miniBreak': sfx.whoosh(); sfx.slam(); fx.dust(e.at, 14, 3.4); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.22); break;
+    case 'miniMad': sfx.rumble(); break;
+    case 'miniOverrun': sfx.impact(true); fx.dust(e.at, 8, 2.4); break;
+    case 'miniSplit': sfx.crack(); sfx.boom(e.last ? 0.5 : 0.3); fx.burst(e.at, e.last ? 36 : 22, 0x8b9bb4); fx.burst(e.at, e.last ? 30 : 16, 0x2ce8f5); FLASH = Math.max(FLASH, e.last ? 0.3 : 0.18); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.4); break;
+    case 'miniShatter': sfx.glass(); fx.burst(e.at, 12, 0x2ce8f5); fx.burst(e.at, 5, 0xffffff); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.08); break;
+    case 'miniClatter': if (near1(e.at, 22) > 0){ sfx.tink(0.08); fx.dust(e.at, 3, 1); } break;
+    case 'miniSnuff': if (G.lit && G.lit[LEVEL.index]) G.lit[LEVEL.index] = G.lit[LEVEL.index].filter(q => q !== e.id); if (!e.still){ store(); sfx.crackbell(false); fx.burst(e.at, 10, 0x5a6988); fx.burst(e.at, 6, 0xfeae34); } break;
+    case 'miniKindle': { const ids = e.all ? LEVEL.marks.filter(m => m.type === 'glamp' && LEVEL.rooms.some(r => r.name === 'knot' && m.x >= r.tx0 && m.x < r.tx1 && m.y >= r.ty0 && m.y < r.ty1)).map(m => m.x + ',' + m.y) : [e.id]; for (const q of ids) RULE.lit.add(q); (G.lit = G.lit || {})[LEVEL.index] = [...RULE.lit]; fx.burst(e.at, 16, 0xffd9a0); R.glint(e.at.x, e.at.y, 0xffe2b0, 1.4, 10, 0.6); if (e.all){ sfx.relic(); store(); } break; }
     case 'miniDie': buzz(0.8, 0.7, 420); sfx.roar(); sfx.crack(); FEEL_FX.hitstop = 0.22; FEEL_FX.shake = 0.5; SLOW = 0.8; FLASH = Math.max(FLASH, 0.3); fx.burst(e.at, 30, 0x8b9bb4); (G.slain = G.slain || {})[e.mini.id] = 1; break;
     case 'miniDead': { const id = e.mini.id; (G.mini = G.mini || {})[id] = e.mini.mark || 1; RULE[id] = true; ITEMS.spill(e.at.x, e.at.y + 1, 40); banner(e.mini.dead[0], e.mini.dead[1], 5);
       // what it kept from going goes (a mover on its key: the well's own bucket), and stays going (level.js setGates)
@@ -1668,7 +1689,7 @@ function onEvent(e){
         if (t && t.name){ LATER.push({ t: 2.4, f: () => giftStart(t) }); } }   // what it leaves gathers out of it, and comes to him (decision 0.5)
       break; }
     case 'shard': G.shards += e.v; sfx.shard(); PURSE = 2.5; DIRTY = DIRTY > 0 ? DIRTY : 2; break;
-    case 'urn': sfx.urn(); fx.dust(e.at, 10, 3); fx.burst(e.at, 6, 0xd77643); break;
+    case 'urn': if (SIDE.geode && EMBER.n < EMBER.cap){ EMBER.n = Math.min(EMBER.cap, EMBER.n + 3); fx.burst(e.at, 6, 0x2ce8f5); } sfx.urn(); fx.dust(e.at, 10, 3); fx.burst(e.at, 6, 0xd77643); break;
     case 'chest': sfx.chest(); fx.ring(e.at, 0xffd27a); fx.burst(e.at, 16, 0xfee761); R.glint(e.at.x, e.at.y, 0xffd27a, 1, 5, 0.5); break;
     case 'thread': { G.threads++; sfx.thread(); fx.ring(e.at, 0xff5040); fx.burst(e.at, 18, 0xe43b44); R.glint(e.at.x, e.at.y, 0xff5040, 1, 5, 0.5); const k = G.threads % THREADS_A_HEART;
       if (k === 0){ const m = maxHearts(); if (m > P.maxHp){ P.maxHp = m; P.hp = m; } banner('New heart', 'Three red strands make a heart. You have one more.', 4); } else banner('A red strand', `${k} of ${THREADS_A_HEART}. Three make a new heart.`, 3.4);

@@ -65,5 +65,5 @@ test('the Assayer: its beam tips to his side and that pan comes down; under the 
 });
 test('in the cradle: Raw Lampstone. And the Vein keeps the rule of things to find: two threads, one relic', () => {
   assert.ok(L.marks.some(m => m.type === 'chest' && m.holds === 'relic:lampstone' && inRoom(m, room('cradle')))); assert.ok(ST.RELICS.lampstone && ST.RELICS.lampstone.line.length <= 110);
-  assert.equal(L.marks.filter(m => m.type === 'chest' && m.holds === 'thread').length, 2); assert.equal(L.marks.filter(m => m.type === 'chest' && m.holds.startsWith('relic')).length, 1); assert.ok(L.tiles.includes(LV.STILLED), 'the Assayer\'s hatch');
+  assert.equal(L.marks.filter(m => m.type === 'chest' && m.holds === 'thread').length, 2); assert.equal(L.marks.filter(m => m.type === 'chest' && m.holds.startsWith('relic')).length, 2, 'the lampstone, and what the Geode leaves (build 142)'); assert.ok(L.tiles.includes(LV.STILLED), 'the Assayer\'s hatch');
 });

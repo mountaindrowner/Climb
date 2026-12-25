@@ -197,7 +197,7 @@ strike where he was). Elite: *the Assayer*, who weighs what is brought to it and
 it again.
 
 **Rooms.** *the seal* (the guild's door, broken with the Warden's weight) · *the glitter* (the first crystal gallery) ·
-*the knot* (tunnels that loop through one another; the map is needed) · *the assay* (the elite) · *the Auger's cradle*
+*the knot* (tunnels that loop through one another; the map is needed) · *the ring* (off the foot of the knot, build 142: two galleries round an island, where the Geode runs) · *the assay* (the elite) · *the Auger's cradle*
 (the hall where the engine was built, empty, its track going down into a hole) · *the lip* (the edge of the Great Shaft).
 
 ### The Great Shaft
