@@ -69,7 +69,7 @@ rebuilt, because the bridge is the fight. Where this and the entries below disag
 | **The Shot-firer** (Hollow) | **The powder-room:** a round cut chamber, ruts deep enough to crouch in, three timber props holding its roof | The west end of the circles, under the roof's foot | 1 x 1 | **Down,** under the blast | **The props.** A charge that goes off beside one brings down that third of the roof: on him, if he is under it | **Two fuses** at once, one each way |
 | **The Hoistman** (Great Shaft) | **The winding-shaft:** a shaft of its own beside the drop, its wheel at the top, his stage under the wheel, the kibble on its rope down the middle | East of the drop | 1 x 2 | **Up** | **The kibble:** the only way to him, and it can be cut loose under him when he leans out over it | He **swings** it from wall to wall as it comes up |
 | **The Geode** (Vein) | **The ring:** two galleries joined round at both ends, an island between them, staging up through it, three lamps *(as built; it was to be two loops and six lamps)* | East of the knot | 2 x 2 | **Away:** it runs | **The lamps.** It will not pass a lit one. With any one lit it can always be caught (this answers doubt 13) | Its rind splits: it goes once right round **through** every lit lamp, and each goes out |
-| **The Lid** (Flooded Levels) | **The great dome:** one wide dome of trapped air over deep water, a ledge at each side, drowned lamps on the bottom | Over the pockets | 2 x 1 | **Under, then over** | **The lamps on the bottom.** Struck, one flares, and it draws back from the light: that is where he can come up | It **lets go** and sinks: now the water is its, and the air is his |
+| **The Lid** (Flooded Levels; **drawn**) | **The great dome:** one wide dome of trapped air over deep water, a ledge at each side, three drowned lamps on the bottom | Over the pockets | 2 x 2 (it was 2 x 1: its arms need the depth) | **Under, then over** | **The lamps on the bottom.** Struck, one flares, and it draws back from the light: that is where he can come up | It **lets go** and sinks: now the water is its, and the air is his |
 | **The Shift-boss** (Workings) | **The shunting yard:** two tracks one over the other, a ramp between, two sets of points, a spur with buffers, a pit | Under the long level's east end, the level made one column wider | 2 x 1 | **On rails** | **The points.** He goes where they send him: into the buffers, or the pit | He **throws the points himself** as he passes. The lever moves first |
 | **The Night-Lantern** (Firmament) | **The dark room:** the astronomers' dome, a stair of ledges round its inside | West of the gnomon | 2 x 2 (it was 1 x 2) | **With the turn** | **The dark place** where the stopped star is, and the lamp's little door, which faces it | The globe is let down and **turns the other way** |
 
@@ -86,7 +86,7 @@ how it will be painted). The drawings, beside the hero: `docs/phase21-art/the-dr
   at an angle; three Lids that came out as fish.
 - **Made in code and not drawn yet:** the Night-Lantern; the Precentor's staff, the Hauler's
   buckets, the Topiary's shears (its drawings have teeth), the cart, the kibble, the ropes and the fuses.
-- **The weakest is the Lid:** a skin with arms, but stiff. It gets its life from its arms moving, or it is drawn again.
+- **The weakest was the Lid:** a skin with arms, but stiff. *25 Dec 2026: it was drawn again, in code, from nothing (its section below).*
 
 **How each is made (23 Dec 2026, decision 0.39)**
 
@@ -111,7 +111,7 @@ like; none of them goes into the game. Where an entry below says "one drawing", 
 | **The Shot-firer** (made) | A body of slag in stones, every one painted cold and at four heats, so the glow starts at the coal in his chest and spreads out through his cracks to his fingers; an iron helmet that sits up off his head, jumps when he is struck, and shuts down on his iron collar before a blast; brow, jaw, teeth and two eyes that blink and go wide; seven lengths of slow match hung lit round the brim, each on its own swing; a lamp on the front of it; six red sticks on a sash, taken one by one; a copper rod with a rammer at one end and a claw for the match at the other; a reel of fuse that turns and empties; a powder keg with the guild's mark, and off its crook a cage with a white bird, which looks about, tucks its head in before a blast, and flies; two hands with every finger; mail, an apron that folds over his knee, two leather flaps and a red rag; a horn, a tin, a pricker and six brass checks, five of them holed. 196 pictures; about 160 on screen at once |
 | **The Hoistman** (made) | He is the crane. His trunk is the winding drum, on two iron legs: it turns as the rope goes, its ratchet ticking, and the rope on it is in five coils that go one by one, until his ribs and the cold light inside them show. A neck of nine oak blocks, each with a roller the rope runs over, arched out over the shaft; a pulley block for a head, one great eye in its wheel, lids and a brow; his jaws are the brake, and the kibble hangs from his teeth on a real rope, tipping and swinging. The near hand turns the crank, and takes it off to hit with; the far hand is a docker's hook, that tips the kibble so he can see in. Rope lashed round every limb, which bursts at half and whips about after. On his back a tally board with a brass check for each one he let down; two weights on chains, a bell on a spring, a grease horn, an oil can, and rags |
 | **The Geode** (made) | The guild's bearer, a great rock crab, in the stone that grew round it. The stone is a ball of eight rim plates and five scutes with the crystal showing in every seam, lit in eight parts that go round it one after another, and it truly rolls: the bearer goes in at the door in its front, the door slides shut, and the ball rides up over its own studs as it turns. Two plates at its back are a lid, which lifts on a hinge to let out a crown of six crystal blades, each at five lights, lit one after another before it flares, and needles all round it when it does. A bar turns freely on the boss at its side, so it stays level however the stone rolls, and swings right over the top when the stone turns about: on its fore end a crook with its own dead lamp on a chain, before its eyes; on its hind end the rope the shift held, twelve lengths with two hand-loops and a frayed end, trailing on the floor. The bearer: a plated head with the guild's iron collar; two eyes on stalks of two joints, which need not look the same way, with lids of shell (shut, half, open, wide); two feelers of three joints with beads of crystal, held up toward the lamp; mouthparts that work; a great claw with an iron band, a vein of crystal in it and crystal grown on it, whose thumb opens; a small claw on the far side that fidgets; four walking legs of four pieces each, which step in turn and fold under it. A brass check on a chain, a ring, a broken pick left in a plate, glints. At half a plate breaks off its rim, one scute breaks and one cracks. At its end the blades shatter one by one, the lid and the door fall and lie where they land, the bar comes down with the lamp, and the ball splits in two. 182 pictures; about 105 on screen when it is out, 62 when it is shut |
-| The Lid | A skin of a dozen joints that ripples with the water; ten arms of five joints; the mouth |
+| **The Lid** (made) | A soft thing as wide as its water, wearing the guild's iron hatch for a hat. The hatch: a wheel on a spindle that turns by itself as it moves, a white board that says KEEP SHUT, a padlock, and three lengths of chain each with the lump of rock it was torn out of. The iron lifts and tips, and there are five gold eyes under it, each with its own lid, shut, half, open or wide, and a barred pupil that thins to a slit and shrinks to a point; they shut one after another. A skin of seven joints a side that lies on the waves and moves with every ring in the water, frilled along its edge, with stinging threads that trail; it can roll up on one side, or fold round it like a cloak. Eight arms of seven joints with suckers down one side, and two long ones of eight with hands: four fingers of two joints and a thumb, clawed, that open, shut and take hold. Blue rings over all of it, at five lights, that run down whichever arm is about to come. Under it a bud of five petals, a beak, and a heart that beats at five heats. Two breathing pipes; barnacles that put out feathers and pull them in; weed. In its arms, what it kept of the shift: five lamps, a boot, a pail, a pick; and a helmet afloat on its skin. 155 pictures; about 300 pieces on screen at once |
 | The Shift-boss | The horn that swells, the lamp on its rim, rows of number tags, the shovel, the cart and its wheels |
 | The Night-Lantern | The globe in rings that turn against each other, its shutters, its door, the chains it hangs by |
 
@@ -513,9 +513,9 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
 
 - **Where.** The pockets (`pockets`): two screens of domes of trapped air, the water in the floor of each, joined
   under their walls. The first rooms past the sump, before the drowned level and the Pump.
-- **What it is.** Not a fish (your word, 27 Nov): a thing of the deep water, older than the guild. The night the guild
-  cut into the water it came up with it and lay out over the water in the pockets, flat as a skin, its arms hanging
-  down into the dark. The shift that went under there did not come up.
+- **What it is.** Not a fish (your word, 27 Nov): a thing of the deep water, older than the guild, flat on the water
+  as a skin, its arms hanging down into the dark. The shift that went under there did not come up. *As drawn (below):
+  its work is to keep the deep shut.*
 - **Its one idea.** It takes whatever comes up through the water it lies on. Under the water, with the wind, he is
   held, as everywhere in these levels. It is the surface that is shut.
 - **Shown first.** In the first dome, a Sunk rises at him from the bottom, breaks the surface under the Lid, and the
@@ -534,10 +534,38 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
 - **Annals.** *It lay over the water the night the levels went under. Nothing came up through it.*
 - **The hint.** Hob, at the stand-pipe: *Something lies on the water in the pockets. Nothing that went under there
   came up.*
-- **Art.** One drawing, side on: a skin on the water with arms hanging from it, made the way the Squid was (one
-  picture, its arms bent from it). About $0.06.
+- **Art.** In code, of 155 pictures, about 300 pieces on screen at once (0.39). $0.
 - **Checked.** Coming up through the surface under it is struck, after its warning; under the water he is struck only
   by a warned arm; its sinking and rising each warn; the domes are lit after it falls.
+
+*25 Dec 2026: drawn and shown moving (`docs/phase21-art/lid.html`, `lid-moves.png`). Not in the game yet.*
+
+**What drawing it decided**
+
+- **It is someone, with work it never stopped doing (0.40).** The deep always had a lid, and this is it. It lies over
+  the water so that what is under stays under. The guild cut through it to get at the levels below; then the water
+  came, and they bolted an iron hatch over the hole they had made, and hung a board on it: KEEP SHUT. It grew up round
+  the iron, and wears it. It is still doing what the board says.
+- **Seen from a ledge, it is a hatch.** Iron on black water, a wheel turning on its top. Then the iron lifts, and five
+  eyes look out from under it.
+- **Its rings are the warning.** Blue rings light all over it before it does anything, and run down the one arm that is
+  about to come: 0.8 seconds, as planned. They show in the dark and under the water, where a shadow would not.
+- **It puts things back.** What comes up, it takes, and sets down on the bottom again. It keeps what the shift
+  dropped, and it kept their lamps.
+- **The lamps on the bottom.** Struck, one flares, and its skin on that side rolls up off the water, away from the
+  light. That is the way up.
+- **Where it can be hurt.** Under it is a bud of five petals. When it has reached and missed, it rests, draws its arms
+  aside, and the bud opens on its heart. Strike that from below. Its iron only rings, and it shuts its eyes at it.
+- **At half** its chains burst, the board comes off, it lets go of the surface, folds its skin round it and sinks. Then
+  its hands come up out of the water after you on the ledges: strike the hands. When it goes up to lie on the water
+  again, the bud is open.
+- **Its end.** It opens its arms and lets go what it kept, one thing after another. The shift's five lamps go up through
+  the water, green, and burn gold when they reach the air: that is the first lit air in the Flooded Levels, and one of
+  them is *The Drowned Shift's Lamp*. It sinks to the bottom, lifts its iron once to look up at them, takes hold of the
+  rim with both hands, and pulls it down over its eyes. It is not killed. It has shut.
+- **Its room.** It is 250 px across lying flat, and its arms hang 110 px under the water; from the top of its wheel to
+  its hands, 160. The dome is to be **150 px deep** under the water and about 90 px high over it, with 276 px of open
+  water between the ledges. That is taller than one screen, so the room is 2 x 2.
 
 ## 10. The Great Shaft: the Hoistman (built: build 141)
 
@@ -655,7 +683,7 @@ order:
 | 6 | The Hollow | The Shot-firer | nothing |
 | 7 | The Great Shaft | The Hoistman | nothing |
 | 8 | The Vein | The Geode | nothing |
-| 9 | The Flooded Levels | The Lid | its drawing |
+| 9 | The Flooded Levels | The Lid | nothing (drawn, 25 Dec) |
 | 10 | The Workings | The Shift-boss | his drawing |
 | 11 | The Firmament | The Night-Lantern | nothing |
 

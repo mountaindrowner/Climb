@@ -1,0 +1,10 @@
+run run.png
+cut attack1.png
+hurt hurt.png
+roll roll2_px.png
+air air.png
+fall fall.png
+swim fall_dive.png
+plunge plunge_fall.png
+sunk ../px_sunk/walk.png
+sunkup ../px_sunk/attack.png
