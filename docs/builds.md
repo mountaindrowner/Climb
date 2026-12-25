@@ -55,7 +55,8 @@ The plain summary for a reader is in `CHANGELOG.md`.
 
 | Build | Day | Commit | What it is | Save | On the itch page |
 |---|---|---|---|---|---|
-| 142 | 25 Dec 2026 | `52d9f09` | Phase 21, the eighth miniboss: the Geode, in the new ring east of the Vein's knot. It runs from you round a ring with no end, and will not pass a lit lamp: light one, drive it up against the light, and strike the crystal at its back; at half it puts every lamp out; the Split Geode (breaking an urn gives you 3 embers); the knot lit, and its Echo gone | no (as it was) | yes (now) |
+| 142 | 25 Dec 2026 | `52d9f09` | Phase 21, the eighth miniboss: the Geode, in the new ring east of the Vein's knot. It runs from you round a ring with no end, and will not pass a lit lamp: light one, drive it up against the light, and strike the crystal at its back; at half it puts every lamp out; the Split Geode (breaking an urn gives you 3 embers); the knot lit, and its Echo gone | no (as it was) | yes |
+| 143 | 25 Dec 2026 | `COMMIT` | Phase 21, the ninth miniboss: the Lid, in the new great dome over the Flooded Levels' pockets. It lies on the water and nothing comes up through it: get out of the way of its arms, and strike the bud when it opens; strike a drowned lamp and it draws back from the light; at half it sinks, and its hands come up on the ledges; the Drowned Shift's Lamp (under water your lamp lights as far as it does in air); the dome and the pockets lit | no (as it was) | yes (now) |
 | 141 | 25 Dec 2026 | `a9339cb` | Phase 21, the seventh miniboss: the Hoistman, in the new winding-shaft beside the Great Shaft's drop. The only way to him is in the kibble he hauls, and he lets go of what he finds in it; the rope on him is his cover; from half he swings it from wall to wall; afterwards it is a lift; the Hoistman's Hook (cold air lifts you) | no (as it was) | yes |
 | 140 | 24 Dec 2026 | `cb5295f` | Phase 21, the sixth miniboss: the Shot-firer, in the new powder-room at the west end of the Hollow's circles. He sets a charge, lights the fuse and backs off: cut the fuse, or crouch in a rut while the blast goes over; his own roof can come down on him; the Shot-firer's Tin (cracked stone you break hurts what is close to it); a way up from the circles to the roof's water | no (follows) | yes |
 | 139 | 24 Dec 2026 | `c180055` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes |
@@ -158,6 +159,55 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 143: the Lid, in the great dome
+
+*Phase 21, the ninth of eleven (the sheet: `docs/phase21-sheet.md` 9, now as built). You: "Build the Lid."
+Pictures: `docs/lid-build143.png` (desktop) and `docs/lid-phone-build143.png`.*
+
+**For the player**
+
+- **A new room:** the great dome, over the pockets. The first wall in the pockets is hollow now: a flooded flue goes up inside it, with the guild's
+  drowned lamps along it. It lets you out on the bottom of a dome of trapped air, with a ledge at each side, high up. Chalked on the way: WE CUT THROUGH IT TO GET DOWN. THEN WE HUNG A DOOR ON IT.
+- **You see what it does before it does it to you.** One of the Sunk goes up ahead of you. Two arms take hold of it, and set it down on the bottom again.
+- **Nothing comes up through it.** It lies on the water from wall to wall. Push up against it and it takes hold of you and puts you back.
+- **Its rings are its warning.** They light all over it, and run down the one arm that is about to come. Swim on, or roll. Later two come at once, and the second goes where you are going.
+- **When it has reached twice it is tired.** It draws its arms aside and the bud under it opens. Strike that. Its iron only rings, and it shuts its eyes at it.
+- **The three lamps on the bottom.** Strike one and it flares, and the skin on that side rolls back from the light. That is the way up, and when it has done being afraid it is open.
+- **At half** its chains burst, the board comes off, and it sinks. Now the water is its. On the ledges only its hands can get at you: they come up out of the water and lie on the rock. Strike them there. Under them, and in its arms from now on, it is two hearts.
+- **Then it goes up** to lie on the water again, with its bud open, and sinks again. A lamp sends it up sooner.
+- **When it falls** it lets go of what it kept, one thing after another. The shift's five lamps go up through the water, and burn gold when they reach the air. It looks up at them, takes hold of its iron, and pulls it down over its eyes.
+- **The Drowned Shift's Lamp,** in the chest on the ledge: under water your lamp lights as far as it does in air.
+- The lamps in the flue and the pockets burn gold too, from then on. It is in the inventory's list of creatures, and Hob has one more thing to say.
+- **To try:** swim up against it and stay there. Then keep moving, and watch the rings. Strike a lamp and come up on that side, and look at it from the ledge. Drop on its iron.
+  After half, stand on a ledge and wait for its hands. Then try staying down in the water with it. When it is over, open the chest and go back down through the pockets.
+
+**What changed**
+
+- **Its fight** (`src/side/lid.js`), **what is drawn** (`lid-draw.js`), **the room** (`regions/dome.js`, `level.js`). Its body was made in the last turn: 155 pictures, about 300 pieces at once.
+- **The water is alive:** its top is a line that takes a ring from every arm, hand and lamp that goes through it, and the Lid lies on it and goes with it.
+- **The view** takes in everything from the bottom to its iron while you are under it, and lifts when you are up on a ledge.
+- **The relic** (`main.js`), and **the pockets after it** (`props.js`): the drowned lamps gold.
+
+**Changed from the sheet, and why.** One great dome of its own and not two small ones: it is 250 px across. Its arms are told by rings and not by a shadow, which would not show in
+the dark. The lamps are new, so that there is something in the room to use. The sheet says more.
+
+**What it does to a save.** Nothing: the Flooded Levels keep their corner and their size. Every mark in the level was compared with build 142: none is gone and none has moved. Only the
+pockets' first wall and the dome are new.
+
+**Checked**
+
+- The full suite, all 73 files: 791 checks, every one passed. The four longest (the playthrough, getting stuck, the edges, the rule) were begun before the last
+  change, which only keeps him from drifting out of the dome; the level's tiles did not change after that. No older check had to be changed.
+- Twenty-two checks of its own, with no screen: he can swim in from the pockets, and out again; with it gone he can get up on either ledge and to the chest; nothing comes up through it anywhere, and he is warned before it takes
+  hold; an arm is told most of a second before, costs one who stays, and misses one who swims on or rolls; of two, one leads him and needs the roll; a blow is nothing anywhere but the bud; blow on blow does not hold it
+  open; a lamp opens the way up on its own side; its iron throws him off; at half the way up is open; its hands are told, cost two hearts, and bleed; it rises after two; its end lights five lamps; it lies shut when he comes again;
+  leaving makes it whole; the pockets' lamps turn and no others do; the relic, the list and Hob.
+- 64 fights by machine. Reading it won 16 of 16 without a heart lost, in about 74 seconds. Missing one dodge in four won 13 of 16, and 16 of 16 when he used the ledges. Staying in one place and swinging won none of 16.
+- What looking and checking found, now mended: it could be struck so fast that it never shut; its hold came too soon to get out of; one who never dodged could still win, so from half an arm costs two hearts; if you kept still you drifted down
+  out of the dome before it had begun; the lamps' light lay over you as a coarse grid; the flare was drawn beside its lamp and not on it.
+- In the browser, desktop and phone size: in through the flue with real keys, the Sunk taken, each move, both ledges, the end, the chest and the relic's card, its page in the list, the pockets after. No errors.
+- Not checked: on a real phone, and by a person's hands.
 
 ### Build 142: the Geode, in the ring
 

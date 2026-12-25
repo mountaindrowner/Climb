@@ -128,6 +128,7 @@ export const ICONS = {
   felt: ['', '.....kkkkkk', '....kllllllk', '...klpllllllk', '...kllllllllk', '...kkkkkkkkkk', '...kWuWuWuWuk', '...kllllllllk', '...kllllllmmk', '....kllllmmk', '.....kkkkkk'],
   pad: ['', '', '....kkkkkkk', '..kkuuuuuuukk', '.kuuyuuyuuyuuk', '.kuWuuWuuWuuWk', 'kuuuuuuuuuuuuuk', 'kWuWuuWuuWuuWuWk', 'kWWkkkkkkkkkkWWk', '.kpk........kpk', '.klk........klk', '..k..........k'],
   shears: ['', '..kk.....kk', '.klmk...klmk', '.kllmk.kllmk', '..kllmkllmk', '...kllklmk', '....kkykk', '....klkmk', '..kkgk.kgkk', '.kggGk.kGggk', '.kgk.k.k.kgk', '.kggGk.kGggk', '..kkk...kkk'],
+  shiftslamp: ['.....kkk', '....k...k', '...kkkkkkk', '...kuuuuuk', '..kkkkkkkkk', '..kCwwwwwCk', '..kCwyyywCk', '..kCwyWywCk', '..kCwyyywCk', '..kkkkkkkkk', '...kuuuuuk', '...kkkkkkk'],
   geode: ['', '', '.....kkkkk', '...kkllpplkk', '..kllllllllpk', '..kmkCkkCkklk', '.kmkCwCCwCkmk', '.kmCCCwCCCCmk', '.kmmkCCCCkmmk', '..kmmkkkkmmk', '...kkmmmmkk', '.....kkkk'],
   hook: ['', '....kkkk', '...klppmk', '...klkklk', '...klkklk', '...kllllk', '....kllk', '....kllk', '....kllk....kk', '....kllk...kpk', '....kmllk.kllk', '.....kmlllllk', '......kmmmmk', '.......kkkk'],
   tin: ['', '....y..Y', '.....yo', '...kkkkkkkk', '..kpplllllmk', '..kkkkkkkkkk', '..klRklRklRk', '..klRklRklRk', '..klrklrklrk', '..kllllllllk', '..kpllllllmk', '..klmmmmmmmk', '...kkkkkkkk'],

@@ -154,7 +154,7 @@ boots, a hymn scratched on a beam, every verse numbered so none would be missed)
 the water came in; see the Flooded Levels).
 
 ### The Flooded Levels
-*−600 to −1,300 m · 12 screens (built, build 73) · needs the Wyrm's wind (under the water it carries him too)*
+*−600 to −1,300 m · 16 screens (built, build 73; the great dome, build 143) · needs the Wyrm's wind (under the water it carries him too)*
 
 **History.** At six hundred metres the guild cut into water. It was the same water as the pool above: it had been under
 the whole mountain all along. It rose and took four levels in a night. The guild built a great pump to drive it out, and
@@ -173,7 +173,8 @@ stopped (fought among its pistons and valves).
 holds him: the thread opens under the water as it does in rising air, and carries him. Nobody says so.
 
 **Rooms.** *the cistern* (shared with the Workings; where he first goes under, and the thread opens) · *drowned level* (a whole gallery under
-water, lamps still lit along it) · *air-pockets* (rooms of trapped air in a flooded level, one after the other) · *the
+water, lamps still lit along it) · *air-pockets* (rooms of trapped air in a flooded level, one after the other) · *the great dome*
+(over the pockets, by a flooded flue in their first wall, build 143: one wide dome of air on deep water, where the Lid lies) · *the
 pump-house* (the elite) · *the overflow* (where the water pours down a stair into the dark) · *the chapel of the shift*
 (a niche the miners carved, flooded to the altar; a guild lamp on it, still burning under the water).
 

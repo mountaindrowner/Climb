@@ -37,7 +37,7 @@ const MV = TUNE.move;
 // Where the game is, set with every build: the build's number, the day, which phase of the plan (docs/roadmap.md) it
 // is in, and the last thing built. Shown on the title and the opening (top right), over the pause screen, and (the
 // number alone) in the corner in play, so a stale copy is easy to spot
-const VERSION = { build: 142, date: '25 DEC 2026', phase: 21, phases: 22, last: 'THE GEODE, IN THE RING' };
+const VERSION = { build: 143, date: '25 DEC 2026', phase: 21, phases: 22, last: 'THE LID, IN THE GREAT DOME' };
 const BUILD = 'SIDE ' + VERSION.build, VERSION_LINES = [`BUILD ${VERSION.build} - ${VERSION.date}`, `PHASE ${VERSION.phase} OF ${VERSION.phases} - ${VERSION.last}`];
 
 const canvas = document.getElementById('gl'), hud = document.getElementById('hud'), hx = hud.getContext('2d');
@@ -103,7 +103,7 @@ function learn(){
   if ((b(4) || (DEV && LEVEL.index > 4)) && !armed('thorns') && !GIFTING){ (G.arms = G.arms || []).push('thorns'); swapButton(); }   // Mother Thorn's are the thorns (build 94)
   if ((b(3) || (DEV && LEVEL.index > 3)) && !armed('bow') && !GIFTING){ (G.arms = G.arms || []).push('bow'); swapButton(); }   // the Thunderhead's is the bow (build 93)
   if ((b(2) || (DEV && LEVEL.index > 2)) && !armed('tooth') && !GIFTING){ (G.arms = G.arms || []).push('tooth'); swapButton(); }   // the Wyrm's is the tooth (build 91; a save whose Wyrm had fallen has it now)
-  SIDE.feather = has('featherfall'); SIDE.stone = has('turnstone'); SIDE.pad = has('pad'); SIDE.pipe = has('pipe'); SIDE.pin = has('pin'); SIDE.shears = has('shears'); SIDE.tin = has('tin'); SIDE.hook = has('hook'); SIDE.geode = has('geode'); SIDE.boots = has('boots'); SIDE.calm = has('stillair'); SIDE.bell = has('shiftbell'); SIDE.rope = has('lastrope'); if (CAN.breaker && !G.lamp){ G.lamp = 1; G.lampNew = 1; } if (P){ P.flaskMax = maxFlask(); P.flask = Math.min(P.flask, P.flaskMax); const mh = maxHearts(); if (mh > P.maxHp) P.hp += mh - P.maxHp; P.maxHp = mh; P.hp = Math.min(P.hp, mh); }
+  SIDE.feather = has('featherfall'); SIDE.stone = has('turnstone'); SIDE.pad = has('pad'); SIDE.pipe = has('pipe'); SIDE.pin = has('pin'); SIDE.shears = has('shears'); SIDE.tin = has('tin'); SIDE.hook = has('hook'); SIDE.geode = has('geode'); SIDE.shiftslamp = has('shiftslamp'); SIDE.boots = has('boots'); SIDE.calm = has('stillair'); SIDE.bell = has('shiftbell'); SIDE.rope = has('lastrope'); if (CAN.breaker && !G.lamp){ G.lamp = 1; G.lampNew = 1; } if (P){ P.flaskMax = maxFlask(); P.flask = Math.min(P.flask, P.flaskMax); const mh = maxHearts(); if (mh > P.maxHp) P.hp += mh - P.maxHp; P.maxHp = mh; P.hp = Math.min(P.hp, mh); }
   // (the yoke, the second place: worn or taken off; then the Gardener's Seed. This last statement has twice been found
   // inside a comment, doing nothing: builds 49 to 66, and 69 to 77. tests/side-swallowed.test.mjs now looks for that)
 }
@@ -248,7 +248,7 @@ function wingStep(dt){
   // deep water, the first time: what it does with him (without the Wyrm's wind; and with it)
   if (P.swim && P.depth > 1.3){ if (!CAN.glide && !G.floatTold){ G.floatTold = 1; store(); banner('Deep water', 'You float, but you cannot dive yet. That takes a wind to carry you.', 5.5); } else if (CAN.glide && !G.swimTold){ G.swimTold = 1; store(); banner('Swimming', 'Jump: swim up. Down: dive. Let go to float in place.', 7); } }
   { const dark = !!REGION_DATA[LEVEL.index].dark;
-    if (dark && G.lamp) R.glint(P.x, P.y + 1.4, P.under ? 0xd8ffd0 : 0xffe2b0, 1.25, (has('lampstone') ? 11.5 : 8.5) * (P.under ? 0.8 : 1), 0);   // (under the water it reaches a little less far, and goes green)
+    if (dark && G.lamp) R.glint(P.x, P.y + 1.4, P.under ? 0xd8ffd0 : 0xffe2b0, 1.25, (has('lampstone') ? 11.5 : 8.5) * (P.under && !SIDE.shiftslamp ? 0.8 : 1), 0);   // (under the water it reaches a little less far, and goes green; but not with the drowned shift's lamp)
     if (G.lamp && PROPS.glamps.length) for (const Q of PROPS.glamps) if (!RULE.lit.has(Q.id) && Math.abs(Q.x - P.x) < 1.5 && Q.y > P.y - 0.5 && Q.y < P.y + 5.5){ RULE.lit.add(Q.id); (G.lit = G.lit || {})[LEVEL.index] = [...RULE.lit]; store(); sfx.relic(); fx.burst({ x: Q.x, y: Q.y }, 14, 0xffd9a0); R.glint(Q.x, Q.y, 0xffffff, 1.2, 7, 0.5);
       if (!G.glampTold){ G.glampTold = 1; store(); banner('A guild lamp', 'Lit from your lamp. It stays lit.', 5); } }
     if (dark){ if (!GLITTER.lv || GLITTER.lv !== LEVEL){ GLITTER.lv = LEVEL; GLITTER.at = LEVEL.marks.filter(m => m.type === 'crystal').map(m => [(m.x + 0.5) * T, m.y * T + 0.4]); }
@@ -1666,6 +1666,31 @@ function onEvent(e){
     case 'miniClatter': if (near1(e.at, 22) > 0){ sfx.tink(0.08); fx.dust(e.at, 3, 1); } break;
     case 'miniSnuff': if (G.lit && G.lit[LEVEL.index]) G.lit[LEVEL.index] = G.lit[LEVEL.index].filter(q => q !== e.id); if (!e.still){ store(); sfx.crackbell(false); fx.burst(e.at, 10, 0x5a6988); fx.burst(e.at, 6, 0xfeae34); } break;
     case 'miniKindle': { const ids = e.all ? LEVEL.marks.filter(m => m.type === 'glamp' && LEVEL.rooms.some(r => r.name === 'knot' && m.x >= r.tx0 && m.x < r.tx1 && m.y >= r.ty0 && m.y < r.ty1)).map(m => m.x + ',' + m.y) : [e.id]; for (const q of ids) RULE.lit.add(q); (G.lit = G.lit || {})[LEVEL.index] = [...RULE.lit]; fx.burst(e.at, 16, 0xffd9a0); R.glint(e.at.x, e.at.y, 0xffe2b0, 1.4, 10, 0.6); if (e.all){ sfx.relic(); store(); } break; }
+    // the Lid (lid.js): its iron; an arm sent, and there; hands on him; a lamp flares, and is itself again; its skin drawn back; a blow in the bud, and one on the rest of it; its chains; down, or up; it draws itself through the water; hands come up, and come down; and what it lets go
+    case 'miniCreak': if (near1(e.at, 26) > 0){ sfx.creak(); if (e.drip) sfx.drip(); } break;
+    case 'miniClank': { const n = near1(e.at, 28); if (n > 0){ sfx.block(); sfx.crackbell(false); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.14 * n); } break; }
+    case 'miniIron': sfx.block(); if (e.loud){ sfx.bell(0.3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.18); buzz(0.4, 0.3, 90); } break;
+    case 'miniSoft': sfx.step(); break;
+    case 'miniSend': sfx.whoosh(); break;
+    case 'miniArrive': sfx.snap(); break;
+    case 'miniHeld': sfx.splash(); buzz(0.4, 0.4, 120); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.14); break;
+    case 'miniFlash': sfx.glass(); sfx.relic(); fx.ring(e.at, 0x63c74d); R.glint(e.at.x, e.at.y, 0xe8ffd0, 2, 14, 0.7); FLASH = Math.max(FLASH, 0.1); break;
+    case 'miniRelit': if (near1(e.at, 18) > 0) sfx.tink(0.1); break;
+    case 'miniFlinch': sfx.splash(); beast('lamprey', 'notice', 1); break;
+    case 'miniLap': if (near1(e.at, 24) > 0) sfx.splash(); break;
+    case 'miniInk': sfx.splash(); beast('lamprey', 'hurt', 1); break;
+    case 'miniUnchain': sfx.snap(); sfx.crack(); sfx.slam(); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.4); buzz(0.7, 0.5, 220); break;
+    case 'miniCall': sfx.roar(); sfx.rumble(); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.24); break;
+    case 'miniUnder': sfx.splash(); sfx.boom(0.3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.3); break;
+    case 'miniPulse': if (near1(e.at, 22) > 0) sfx.whoosh(); break;
+    case 'miniBubble': sfx.drip(); LATER.push({ t: 0.12, f: () => sfx.drip() }, { t: 0.26, f: () => sfx.drip() }); break;
+    case 'miniBreach': sfx.splash(); break;
+    case 'miniSmack': { const n = near1(e.at, 24); if (n > 0){ sfx.slam(); sfx.splash(); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.2 * n); } break; }
+    case 'miniLetoff': sfx.drip(); break;
+    case 'miniBob': sfx.bell(0.16 + 0.05 * (e.n || 1)); R.glint(e.at.x, e.at.y, 0xffe2b0, 1.4, 10, 0.6); break;
+    case 'miniSinks': if (near1(e.at, 22) > 0) sfx.step(); break;
+    case 'miniThump': sfx.boom(0.4); sfx.rumble(); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.34); break;
+    case 'miniShiftUp': sfx.relic(); break;
     case 'miniDie': buzz(0.8, 0.7, 420); sfx.roar(); sfx.crack(); FEEL_FX.hitstop = 0.22; FEEL_FX.shake = 0.5; SLOW = 0.8; FLASH = Math.max(FLASH, 0.3); fx.burst(e.at, 30, 0x8b9bb4); (G.slain = G.slain || {})[e.mini.id] = 1; break;
     case 'miniDead': { const id = e.mini.id; (G.mini = G.mini || {})[id] = e.mini.mark || 1; RULE[id] = true; ITEMS.spill(e.at.x, e.at.y + 1, 40); banner(e.mini.dead[0], e.mini.dead[1], 5);
       // what it kept from going goes (a mover on its key: the well's own bucket), and stays going (level.js setGates)

@@ -33,7 +33,7 @@ changes when it falls; what it leaves; its Annals line; a hint; its art; and how
 | The Firmament | **The Night-Lantern** (was the Orrery) | a new room, the dark room (`darkroom`), off the gnomon | Every star on it burns; the one stopped with lead is the only dark, and it moves | Code |
 | The Workings | **The Shift-boss** | the long level (`long`) | He rides the last cart, and the cart goes where the points send it | A drawing; the cart in code |
 | The Vein | **The Geode** | the ring, east of the knot | It runs from him, and will not pass a lamp he has lit | Code |
-| The Flooded Levels | **The Lid** | the pockets (`pockets`) | It takes whatever comes up through the water it lies on | A drawing |
+| The Flooded Levels | **The Lid** | the great dome, over the pockets | It takes whatever comes up through the water it lies on | Code |
 | The Great Shaft | **The Hoistman** | the winding-shaft, beside the drop | The only way to him is in the kibble he hauls, and he lets it fall | Code |
 | The Hollow | **The Shot-firer** | the powder-room, west of the circles | His charges go off at the end of a burning fuse: cut it, or be down in a rut | Code |
 
@@ -69,7 +69,7 @@ rebuilt, because the bridge is the fight. Where this and the entries below disag
 | **The Shot-firer** (Hollow) | **The powder-room:** a round cut chamber, ruts deep enough to crouch in, three timber props holding its roof | The west end of the circles, under the roof's foot | 1 x 1 | **Down,** under the blast | **The props.** A charge that goes off beside one brings down that third of the roof: on him, if he is under it | **Two fuses** at once, one each way |
 | **The Hoistman** (Great Shaft) | **The winding-shaft:** a shaft of its own beside the drop, its wheel at the top, his stage under the wheel, the kibble on its rope down the middle | East of the drop | 1 x 2 | **Up** | **The kibble:** the only way to him, and it can be cut loose under him when he leans out over it | He **swings** it from wall to wall as it comes up |
 | **The Geode** (Vein) | **The ring:** two galleries joined round at both ends, an island between them, staging up through it, three lamps *(as built; it was to be two loops and six lamps)* | East of the knot | 2 x 2 | **Away:** it runs | **The lamps.** It will not pass a lit one. With any one lit it can always be caught (this answers doubt 13) | Its rind splits: it goes once right round **through** every lit lamp, and each goes out |
-| **The Lid** (Flooded Levels; **drawn**) | **The great dome:** one wide dome of trapped air over deep water, a ledge at each side, three drowned lamps on the bottom | Over the pockets | 2 x 2 (it was 2 x 1: its arms need the depth) | **Under, then over** | **The lamps on the bottom.** Struck, one flares, and it draws back from the light: that is where he can come up | It **lets go** and sinks: now the water is its, and the air is his |
+| **The Lid** (Flooded Levels; **built, 143**) | **The great dome:** one wide dome of trapped air over deep water, a ledge at each side, three drowned lamps on the bottom | Over the pockets | 2 x 2 (it was 2 x 1: its arms need the depth) | **Under, then over** | **The lamps on the bottom.** Struck, one flares, and it draws back from the light: that is where he can come up | It **lets go** and sinks: now the water is its, and the air is his |
 | **The Shift-boss** (Workings) | **The shunting yard:** two tracks one over the other, a ramp between, two sets of points, a spur with buffers, a pit | Under the long level's east end, the level made one column wider | 2 x 1 | **On rails** | **The points.** He goes where they send him: into the buffers, or the pit | He **throws the points himself** as he passes. The lever moves first |
 | **The Night-Lantern** (Firmament) | **The dark room:** the astronomers' dome, a stair of ledges round its inside | West of the gnomon | 2 x 2 (it was 1 x 2) | **With the turn** | **The dark place** where the stopped star is, and the lamp's little door, which faces it | The globe is let down and **turns the other way** |
 
@@ -509,36 +509,40 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
 - **Urns only,** for the relic: no crystal in the game can be broken.
 - **Its room.** The galleries are 14 tiles high, because its lamp swings over the top of it when it turns. At its end its lid is thrown lower than it was drawn, to stay under the roof.
 
-## 9. The Flooded Levels: the Lid
+## 9. The Flooded Levels: the Lid (built: build 143)
 
-- **Where.** The pockets (`pockets`): two screens of domes of trapped air, the water in the floor of each, joined
-  under their walls. The first rooms past the sump, before the drowned level and the Pump.
-- **What it is.** Not a fish (your word, 27 Nov): a thing of the deep water, older than the guild, flat on the water
-  as a skin, its arms hanging down into the dark. The shift that went under there did not come up. *As drawn (below):
-  its work is to keep the deep shut.*
-- **Its one idea.** It takes whatever comes up through the water it lies on. Under the water, with the wind, he is
-  held, as everywhere in these levels. It is the surface that is shut.
-- **Shown first.** In the first dome, a Sunk rises at him from the bottom, breaks the surface under the Lid, and the
-  arms take it. It does not come back up.
+*25 Dec 2026: drawn and shown moving; the same day built on your word ("Build the Lid"). What follows is as built.*
+
+- **Where.** The great dome, its own room, two screens by two, over the pockets. The way in is a flooded flue inside the pockets' first wall, lit by the guild's drowned
+  lamps, that comes up through the dome's floor. The water is 19 tiles deep. A ledge at each side, one tile over it; the chest is on the east one. Three lamps on posts on the bottom.
+- **What it is.** The lid the deep always had, so that what is under stays under. The guild cut through it to get down, and hung an iron door over the hole. It grew round the door, and wears it.
+- **Its one idea.** Anything may go down through it, and nothing comes up. He comes in from under it.
+- **Shown first.** One of the Sunk goes up ahead of him. Two arms take hold of it, and set it down on the bottom again. Only then does it look at him.
 - **The fight.**
-  1. It lies over one dome's water. Seen from under the water its body is pale, ringed with arms, lit by the drowned
-     lamps. From under the water, strike its middle. It drops an arm down at him (the warning: the arm's shadow on
-     the water, 0.8 seconds). He can come up for the dome's ledges in the other dome, where it is not.
-  2. From half, it lets go of the surface and sinks onto him. Now the water is its, and the air is the safe side: up
-     out of the water onto the ledges in the dark, and strike its arms as they come up after him. When it rises to
-     lie over the water again, its middle is open from under.
-- **How strong.** About 24 blows.
-- **When it falls.** It sinks to the bottom and stays there. The drowned lamps' light comes up through the open water
-  into the domes: the pockets are lit, the first lit air in the Flooded Levels.
+  1. **It reaches.** Its rings light and run down one long arm: a little under a second, and then the hand is where he was. One heart. Swim on, or roll. After its first opening the second reach is with both arms, and
+     one goes to where he is going: that one has to be rolled.
+  2. **It puts back.** If he stays up against its skin it takes hold of him and sets him on the bottom. One heart. He need only come away.
+  3. **Tired,** when it has reached twice, it draws its arms aside and the bud under it opens: 3.6 seconds, or seven blows. Nowhere else feels anything.
+  4. **A lamp,** struck, flares for 3.4 seconds. The skin on that side rolls up off the water: that is the way up to the ledge. Then it is open for 2.6. A lamp takes 20 seconds to come back.
+  5. **From above** he may drop through its skin. Its iron throws him off.
+  At half its chains burst, the board comes off, it lets go of the water and sinks. In the water its arms cost two hearts now, and it pushes the water at him as it swims. On the ledges he is safe from all but its hands: they come up over
+  the edge, bubbles first, and down on the rock. Two hearts; and then they lie there for a second, and can be struck. When it has reached twice, or a lamp flares, it goes up to lie on the water with its bud open (4.2 seconds), and then sinks again.
+- **How strong.** 28, in six or seven openings. By machine, reading it wins every time in about 74 seconds; missing one dodge in four wins 13 of 16; never dodging wins none.
+- **When it falls.** It opens its arms and lets go what it kept, one thing after another. The shift's five lamps go up through the water, green, and burn gold when they reach the air. It sinks, lifts its iron once to look at them,
+  and pulls it down over its eyes. The dome stays lit, and the lamps in the flue and the pockets burn gold. It is not killed. It has shut.
 - **What it leaves.** *The Drowned Shift's Lamp.* **Under water your lamp lights as far as it does in air.**
 - **Annals.** *It lay over the water the night the levels went under. Nothing came up through it.*
-- **The hint.** Hob, at the stand-pipe: *Something lies on the water in the pockets. Nothing that went under there
-  came up.*
+- **The hints.** Hob: *Something lies on the water in the pockets. Nothing that went under there came up.* Chalked on the dome's floor:
+  *WE CUT THROUGH IT TO GET DOWN. THEN WE HUNG A DOOR ON IT.*
 - **Art.** In code, of 155 pictures, about 300 pieces on screen at once (0.39). $0.
-- **Checked.** Coming up through the surface under it is struck, after its warning; under the water he is struck only
-  by a warned arm; its sinking and rising each warn; the domes are lit after it falls.
 
-*25 Dec 2026: drawn and shown moving (`docs/phase21-art/lid.html`, `lid-moves.png`). Not in the game yet.*
+**Changed from the sheet, and why**
+
+- **One great dome of its own,** not two of the pockets' small ones. It is 250 px across, and needs 150 px of water under it for its arms.
+- **He comes in from under it,** by the flue. The first plan had him look down at it from a ledge, and then he would have been on the safe side before it began.
+- **Rings, not a shadow,** for the warning: a shadow does not show in the dark or under the water.
+- **The lamps** are new since the first plan: one thing in the room to use (0.38).
+- **The hands and not the arms** are what he strikes from the ledges: they are what comes up on the rock, and they can be seen.
 
 **What drawing it decided**
 
@@ -564,7 +568,7 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
   them is *The Drowned Shift's Lamp*. It sinks to the bottom, lifts its iron once to look up at them, takes hold of the
   rim with both hands, and pulls it down over its eyes. It is not killed. It has shut.
 - **Its room.** It is 250 px across lying flat, and its arms hang 110 px under the water; from the top of its wheel to
-  its hands, 160. The dome is to be **150 px deep** under the water and about 90 px high over it, with 276 px of open
+  its hands, 160. The dome is **152 px deep** under the water and about 110 px high over it, with 272 px of open
   water between the ledges. That is taller than one screen, so the room is 2 x 2.
 
 ## 10. The Great Shaft: the Hoistman (built: build 141)
@@ -683,7 +687,7 @@ order:
 | 6 | The Hollow | The Shot-firer | nothing |
 | 7 | The Great Shaft | The Hoistman | nothing |
 | 8 | The Vein | The Geode | nothing |
-| 9 | The Flooded Levels | The Lid | nothing (drawn, 25 Dec) |
+| 9 | The Flooded Levels | The Lid | nothing (built, 143) |
 | 10 | The Workings | The Shift-boss | his drawing |
 | 11 | The Firmament | The Night-Lantern | nothing |
 

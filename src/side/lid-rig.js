@@ -19,6 +19,7 @@ export const KEEPS = [[0, 4, 'lamp'], [3, 5, 'lamp'], [4, 5, 'lamp'], [7, 6, 'la
 // after another, outward. spread: its arms, out; coil: their ends, curled; sway: how much they move. reach: the arms that are
 // sent (aim), 0 to 1; wind: those arms drawn up, ready. part: its arms drawn aside from the bud. hand: its hands, 0 shut, 1 open. puff: it breathes. shiver.
 export const BASE = { up: 0, dx: 0, dy: 0, fold: 0, rollL: 0, rollR: 0, curl: 0, lift: 0, tilt: 0, wheel: 0, eye: 1, ex: 0, ey: 0, apart: 0, pin: 0, bloom: 0, bite: 0, glow: 1, ring: 1, run: 0, spread: 1, coil: 0, sway: 1, reach: 0, wind: 0, hand: .35, puff: 1, shiver: 0, part: 0, slack: 0 };
+const SUNKEN = { ...BASE, fold: .95, ring: 1.5, ey: .8 };   // (once it is down in the water: what a move does not say otherwise)
 export const POSES = {
   lie: { name: 'It lies on the water', dur: 9, loop: true, keys: { apart: [[0, 1], [3, 1], [3.4, 0], [5, 0], [5.4, 1], [9, 1]], ey: [[0, -.4], [9, -.4]], lift: [[0, 0], [3.2, 0], [3.8, 2], [5, 2], [5.6, 0], [9, 0]], hand: [[0, .3], [4, .6], [9, .3]], up: [[0, 0], [2.2, 1.6], [4.5, 0], [6.7, 1.6], [9, 0]] } },
   peek: { name: 'The iron lifts, and it looks out', dur: 6.4, keys: { up: [[0, 0], [.7, 0], [1.7, 14], [5.1, 14], [5.7, 0]], lift: [[0, 0], [1.2, 0], [1.7, 9, 'back'], [5, 9], [5.25, -2, 'in'], [5.6, 0]], tilt: [[0, 0], [1.4, 0], [1.9, -5], [2.9, -5], [3.3, 5], [4.4, 4], [5.1, 0]], eye: [[0, 1], [.9, .2], [1.5, .2], [1.8, 1.5, 'back'], [2.4, 1.1], [4.9, 1.1], [5.2, 0], [5.9, 0], [6.3, 1]],
@@ -55,8 +56,9 @@ export class LidRig {
   stir(q){ const go = h => Array.isArray(h) ? h.forEach(go) : h.v += (Math.random() - .5) * q; Object.values(this.hangs).forEach(go); for (const a of this.arms) for (const s of a.st) s.v += (Math.random() - .5) * q * .9; }
   step(dt, emit = () => {}){
     const M = POSES[this.move], t0 = this.t; this.time += dt; this.t += dt * this.rate; if (this.t >= M.dur){ if (M.loop) this.t -= M.dur; else { this.t = M.dur; this.done = true; } }
-    this.mix = Math.min(1, this.mix + dt / .22); const C = pose(M, this.t, BASE), u = ease(this.mix); for (const k in C) if (k !== 'dx' && k !== 'dy') C[k] = lerp(this.from[k], C[k], u);
+    this.mix = Math.min(1, this.mix + dt / .22); const C = pose(M, this.t, this.sunk ? SUNKEN : BASE), u = ease(this.mix); for (const k in C) if (k !== 'dx' && k !== 'dy') C[k] = lerp(this.from[k], C[k], u);
     if (this.side < 0){ [C.rollL, C.rollR] = [C.rollR, C.rollL]; C.dx = -C.dx; C.ex = -C.ex; C.tilt = -C.tilt; }
+    if (this.eye){ const k = this.eye.k; C.ex = lerp(C.ex, this.eye.x, k); C.ey = lerp(C.ey, this.eye.y, k); C.apart *= 1 - k; }   // (it is looking at somebody)
     if (this.move === 'fall'){ const rest = this.floor + 61; C.dy = C.dy * (rest - this.y0); }
     this.x = this.x0 + C.dx; this.y = this.y0 + C.dy; this.C = C;
     for (const r of this.rings) r.t += dt; this.rings = this.rings.filter(r => r.t < 2.6);
@@ -132,7 +134,7 @@ export class LidRig {
     for (let i = 0; i < n; i++){ let t = i === 0 ? lean + H.r * .5 : s * (A.c * (1 + i * .3) - .05 * C.spread * i * .5 + C.part * (i ? .15 : .42) + C.coil * (.1 + i * .15) * (A.far ? -1 : 1) * (A.c > 0 ? 1 : -1)); t += Math.sin(T * (1.25 + (k % 3) * .17) - i * .75 + k * 1.9) * amp * (i ? .8 : .5) + wind * s * -(.25 + i * .12);
       const push = i < 3 ? (-this.vv[0] * .0022 - s * -this.vv[1] * .0016) * (1 - i * .2) : 0, q = A.st[i]; q.v += ((t + push - q.a) * (70 - i * 5) - q.v * (9 - i * .5)) * dt; q.a = clamp(q.a + q.v * dt, -2.2, 2.2); a += q.a; w.push(a); const o = pts[i]; pts.push({ x: o.x + Math.sin(a) * L, y: o.y - Math.cos(a) * L }); }
     // sent somewhere: its end goes there, and the rest of it follows (and it is longer when it reaches)
-    if (reach > .001){ const g = this.aim[k], e = pts[n], tg = { x: lerp(e.x, g.x, reach), y: lerp(e.y, g.y, reach) }, dist = Math.hypot(tg.x - root.x, tg.y - root.y), Ls = Math.max(L, Math.min(L * 1.42, dist / n * 1.02)); let hint = g.bow ?? .3;
+    if (reach > .001){ const g = this.aim[k], e = pts[n], tg = { x: lerp(e.x, g.x, reach), y: lerp(e.y, g.y, reach) }, dist = Math.hypot(tg.x - root.x, tg.y - root.y), Ls = Math.max(L, Math.min(L * (g.long || 1.42), dist / n * 1.02)); let hint = g.bow ?? .3;
       for (let i = 1; i < n; i++){ const u = i / n, nx = -(tg.y - root.y) / (dist || 1), ny = (tg.x - root.x) / (dist || 1), bow = Math.sin(u * Math.PI) * hint * Math.max(0, L * n - dist) * .6; pts[i].x = lerp(pts[i].x, lerp(root.x, tg.x, u) + nx * bow, reach * .85); pts[i].y = lerp(pts[i].y, lerp(root.y, tg.y, u) + ny * bow, reach * .85); }
       for (let it = 0; it < 8; it++){ pts[n].x = tg.x; pts[n].y = tg.y; for (let i = n - 1; i >= 0; i--) pull(pts[i], pts[i + 1], Ls); pts[0].x = root.x; pts[0].y = root.y; for (let i = 1; i <= n; i++) pull(pts[i], pts[i - 1], Ls); } }
     const lo = this.floor + 2; for (let i = 1; i <= n; i++) if (pts[i].y < lo + (A.hand ? 9 : 0)){ const o = pts[i - 1], y = lo + (A.hand ? 9 : 0), dy = Math.min(L, Math.abs(o.y - y)); pts[i] = { x: o.x + (pts[i].x >= o.x === (i < 2 || s > 0) || i > 2 ? Math.sign(pts[i].x - o.x || s) : s) * Math.sqrt(Math.max(4, L * L - dy * dy)), y }; }
