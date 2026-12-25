@@ -515,7 +515,8 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
   lamp. It is not killed. It has stopped.
 - **Its room.** It stands 79 px (twice his height) and is 126 px long with its lamp before it; 92 with its lid up, 98
   when it flares; and when it turns about, its lamp swings over the top of it, to 106. The knot's galleries are 13
-  tiles (104 px): the ring's are to be **14 tiles** high wherever it can be caught or can turn.
+  tiles (104 px): the ring's are to be **14 tiles** high wherever it can be caught or can turn. At its end its lid is
+  thrown up to 118 px: the build lowers that throw to fit under the roof.
 
 ## 9. The Flooded Levels: the Lid
 
