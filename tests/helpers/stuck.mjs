@@ -18,7 +18,7 @@ export function pockets(N){
   for (const k of seen){ if (!air[k]){ air[k] = 1; q.push(k); } }
   while (q.length){ const k = q.pop(), i = k % W, j = (k - i) / W; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]){ const ii = i + a, jj = j + b; if (ii < 0 || jj < 0 || ii >= W || jj >= H) continue; const kk = jj * W + ii; if (!air[kk] && !rock(ii, jj)){ air[kk] = 1; q.push(kk); } } }
   const fits = (x, y) => { for (let jj = Math.floor((y + 1e-4) / T); jj <= Math.floor((y + BODY.crouch - 1e-4) / T); jj++) for (let ii = Math.floor((x - BODY.hw + 1e-4) / T); ii <= Math.floor((x + BODY.hw - 1e-4) / T); ii++) if (at(ii, jj) === ROCK) return false; return true; };
-  const progs = PROGS.concat(DASH, (LEVEL.waters || []).length ? SWIMP : []), out = []; out.tried = 0; out.standable = 0;   // (where there is deep water, the ways through it too)
+  const progs = PROGS.concat(DASH, (LEVEL.waters || []).length ? SWIMP : []), out = [], shut = []; out.tried = 0; out.standable = 0;   // (where there is deep water, the ways through it too)
   for (let j = 1; j < H; j++) for (let i = 0; i < W; i++){
     const k = j * W + i; if (!air[k] || seen.has(k) || rock(i, j)) continue;
     if (!LEVEL.rooms.some(r => i >= r.tx0 && i < r.tx1 && j >= r.ty0 && j < r.ty1)) continue;   // only where he plays (not over the summit's roof)
@@ -39,6 +39,14 @@ export function pockets(N){
     // a perch he can only leave by a long drop: he lands sore, and is out all the same (build 77: he no longer takes
     // an edge on the way down, so such a drop is a drop)
     if (!ok) for (const p of progs.slice(0, 40)){ for (const [c] of run(x, y, p, 600, true)) if (seen.has(c)){ ok = true; break; } if (ok) break; }
+    if (!ok) shut.push({ k, x, y, i, j });
+  }
+  // what a miniboss keeps shut is behind a gate until it has fallen, and he cannot be there before: such a place is tried
+  // again with it fallen (and its gate up), and is a pocket only if he cannot leave it then (build 144)
+  const kept = shut.length && LEVEL.rooms.some(r => r.mini) ? graph(N, [...GIFTS, 'fallen']).seen : null;
+  for (const { k, x, y, i, j } of shut){
+    let ok = false; const r0 = LEVEL.rooms.find(r => i >= r.tx0 && i < r.tx1 && j >= r.ty0 && j < r.ty1);
+    if (kept && kept.has(k) && r0 && r0.mini) for (const p of progs){ for (const [c] of run(x, y, p, 400)) if (seen.has(c)){ ok = true; break; } if (ok) break; }
     if (!ok){ const r = LEVEL.rooms.find(r => i >= r.tx0 && i < r.tx1 && j >= r.ty0 && j < r.ty1); out.push({ x: i, y: j, room: r ? r.name : '?' }); }
   }
   return out;

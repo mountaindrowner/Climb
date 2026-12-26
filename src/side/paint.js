@@ -306,10 +306,12 @@ export function paintPlay(glows, TM){
       skip = 1 + Math.floor(r() * 4);
     }
   }
+  const swept = LEVEL.rooms.filter(q => q.swept), isSwept = (i, j) => swept.some(q => i >= q.tx0 && i < q.tx1 && j >= q.ty0 && j < q.ty1);   // a swept room (the shunting yard): nothing grows on its floor
   for (let j = 1; j < Hc - 1; j++){
     let skip = 0;
     for (let i = 1; i < Wc - 1; i++){
       if (skip > 0){ skip--; continue; }
+      if (swept.length && isSwept(i, j)) continue;
       if (!(isAir(i, j) && isRock(i, j - 1) && isRock(i - 1, j - 1) && isRock(i + 1, j - 1) && isAir(i, j + 1)) || marksNear(i, j, 2)) continue;
       const nearWall = isRock(i - 2, j) || isRock(i + 2, j) || isRock(i - 1, j + 1) || isRock(i + 1, j + 1);
       if (r() > (nearWall ? 0.55 : 0.18)) continue;

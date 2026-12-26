@@ -24,7 +24,9 @@ import { makeGeode } from './geode.js';
 import { drawGeode } from './geode-draw.js';
 import { makeLid } from './lid.js';
 import { drawLid } from './lid-draw.js';
+import { makeShiftboss } from './shiftboss.js';
+import { drawShiftboss } from './shiftboss-draw.js';
 export const MINIS = { 0: (scene, R) => makeHauler(scene, R, drawHauler), 1: (scene, R) => makePrecentor(scene, R, drawPrecentor), 2: (scene, R) => makeRoped(scene, R, drawRoped),
   3: (scene, R) => makeLookout(scene, R, drawLookout), 4: (scene, R) => makeTopiary(scene, R, drawTopiary),
-  7: (scene, R) => makeGeode(scene, R, drawGeode), 8: (scene, R) => makeLid(scene, R, drawLid), 9: (scene, R) => makeHoistman(scene, R, drawHoistman), 10: (scene, R) => makeShotfirer(scene, R, drawShotfirer) };
-export const MINI_IDS = ['hauler', 'precentor', 'roped', 'lookout', 'topiary', 'shotfirer', 'hoistman', 'geode', 'lid'];
+  6: (scene, R) => makeShiftboss(scene, R, drawShiftboss), 7: (scene, R) => makeGeode(scene, R, drawGeode), 8: (scene, R) => makeLid(scene, R, drawLid), 9: (scene, R) => makeHoistman(scene, R, drawHoistman), 10: (scene, R) => makeShotfirer(scene, R, drawShotfirer) };
+export const MINI_IDS = ['hauler', 'precentor', 'roped', 'lookout', 'topiary', 'shotfirer', 'hoistman', 'geode', 'lid', 'shiftboss'];

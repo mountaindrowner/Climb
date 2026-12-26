@@ -56,7 +56,8 @@ The plain summary for a reader is in `CHANGELOG.md`.
 | Build | Day | Commit | What it is | Save | On the itch page |
 |---|---|---|---|---|---|
 | 142 | 25 Dec 2026 | `52d9f09` | Phase 21, the eighth miniboss: the Geode, in the new ring east of the Vein's knot. It runs from you round a ring with no end, and will not pass a lit lamp: light one, drive it up against the light, and strike the crystal at its back; at half it puts every lamp out; the Split Geode (breaking an urn gives you 3 embers); the knot lit, and its Echo gone | no (as it was) | yes |
-| 143 | 25 Dec 2026 | `e840e3f` | Phase 21, the ninth miniboss: the Lid, in the new great dome over the Flooded Levels' pockets. It lies on the water and nothing comes up through it: get out of the way of its arms, and strike the bud when it opens; strike a drowned lamp and it draws back from the light; at half it sinks, and its hands come up on the ledges; the Drowned Shift's Lamp (under water your lamp lights as far as it does in air); the dome and the pockets lit | no (as it was) | yes (now) |
+| 143 | 25 Dec 2026 | `e840e3f` | Phase 21, the ninth miniboss: the Lid, in the new great dome over the Flooded Levels' pockets. It lies on the water and nothing comes up through it: get out of the way of its arms, and strike the bud when it opens; strike a drowned lamp and it draws back from the light; at half it sinks, and its hands come up on the ledges; the Drowned Shift's Lamp (under water your lamp lights as far as it does in air); the dome and the pockets lit | no (as it was) | yes |
+| 144 | 25 Dec 2026 | `COMMIT` | Phase 21, the tenth miniboss: the Shift-boss, in the new shunting yard past the Workings' long level. The cart goes where the points send it: into the buffers, and he is thrown out with no breath; from half he throws the points himself, and says so first with the arm on his back; into the pit, and he comes on, on foot; the Shift-boss's Lamp (guild lamps light as you come near them); the pit filled, and thirty-one lamps on the stair | no (as it was) | yes (now) |
 | 141 | 25 Dec 2026 | `a9339cb` | Phase 21, the seventh miniboss: the Hoistman, in the new winding-shaft beside the Great Shaft's drop. The only way to him is in the kibble he hauls, and he lets go of what he finds in it; the rope on him is his cover; from half he swings it from wall to wall; afterwards it is a lift; the Hoistman's Hook (cold air lifts you) | no (as it was) | yes |
 | 140 | 24 Dec 2026 | `cb5295f` | Phase 21, the sixth miniboss: the Shot-firer, in the new powder-room at the west end of the Hollow's circles. He sets a charge, lights the fuse and backs off: cut the fuse, or crouch in a rut while the blast goes over; his own roof can come down on him; the Shot-firer's Tin (cracked stone you break hurts what is close to it); a way up from the circles to the roof's water | no (follows) | yes |
 | 139 | 24 Dec 2026 | `c180055` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes |
@@ -159,6 +160,59 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 144: the Shift-boss, in his yard
+
+*Phase 21, the tenth of eleven (the sheet: `docs/phase21-sheet.md` 7, now as built). You: "Go."
+Pictures: `docs/shiftboss-build144.png` (desktop) and `docs/shiftboss-phone-build144.png`.*
+
+**For the player**
+
+- **A new room:** the shunting yard, past the east end of the long level. You come in along an upper line on a trestle. The yard is under you, with a line of rail from wall to wall. Walk off the end of
+  the upper line (it is a safe drop) or go down the manway by the door. Chalked at the foot of it: MIND THE POINTS. A CART GOES WHERE THEY SEND IT, WHOEVER IS IN IT.
+- **You hear him first,** from the long level. He calls the night shift up. On the wall is his board: NIGHT SHIFT, DOWN 31, UP, and nothing after it.
+- **You see what the points do before he comes.** He sends an empty cart down to them. It goes up the spur, hits the buffers, and goes over. The view goes with it.
+- **The cart runs down whoever is on the line.** Roll by the front of it. Once the front is past you, nothing on it hurts. In the cart no blow hurts him: it rings.
+- **The lever by the points.** Strike it. He goes up the spur, the buffers throw him out on his face, and he has no breath: strike him then, and while he lifts the cart back on the line. It will not go while a cart is on the points.
+- **The call.** His watch comes to twelve, his head goes back, and he shouts. In front of him it costs a heart and puts you back. Roll, or be behind him.
+- **On the upper line** the cart cannot reach you. He comes under you and reaches up through the rails with the shovel. Do not stay where you were.
+- **At half** his chest bursts, and a railway signal goes up on his back. It hurts nobody. The pin drops out of the second lever, by the pit.
+- **From then he throws the points himself** as he comes to them, and never looks which way they lie. If he means to, his signal drops and its lamp goes green before he sets off. So set them the other way, and he does the rest.
+- **The pit.** Open it, and the cart goes in and stays, level with the floor. He comes on, on foot: the shovel down (two hearts), then up with what it dug (one).
+- **When he falls** he goes back to his cart, wherever it is, and calls the shift over. Down the way they went, one after another, thirty-one lamps come up. He takes his hat off. His board says UP 31.
+- **The Shift-boss's Lamp,** in the chest behind the far door: guild lamps light as you come near them, and you need not stand under them.
+- He is in the inventory's list of creatures, and Hob has one more thing to say about the yard.
+- **To try:** stand on the upper line and only listen. Then stay on the rails when he comes. Send him into the buffers. Strike the cart. Stay up on the upper line and see what he does.
+  After half, watch his signal, and leave the points alone once when it goes green. Open the pit with yourself in it. When it is over, stand by the stair.
+
+**What changed**
+
+- **His fight** (`src/side/shiftboss.js`), **what is drawn** (`shiftboss-draw.js`), **the room** (`regions/shuntingyard.js`, `level.js`). His body was made in the last turn: 170 pictures, about 250 pieces at once. Two small things were
+  added to it (`shiftboss-rig.js`): his signal answers to the fight, and he can call on foot.
+- **Two new sounds** (`sfx.js`), made in code: his horn, two notes that do not agree; and a wheel over the join of two rails. The horn is quieter from further off.
+- **The light** (`render.js`): a room can ask for its dark to be lighter. The yard does: it has lamps of its own.
+- **The floor** (`paint.js`): a room can be marked as swept, and nothing grows on its floor. The mushrooms stood on his rails.
+- **The relic** (`main.js`). It does nothing in the room of a miniboss who has not fallen: the Geode is fought with the lamps of its own room.
+
+**Changed from the sheet, and why.** The cart cannot be jumped: he is four fifths of a screen tall in it. So it is rolled by, and only its front hurts. He shows with the signal on his back that he means to throw the points, and not with the lever: the lever
+is behind you when you need to know. The second set of points became a length of line that lets down over the pit. The sheet says more.
+
+**What it does to a save.** Nothing: the Workings keep their corner, and are three screens wider to the east. Every mark in all eleven levels was compared with build 143: none is gone and none has moved. Twelve tiles of the long
+level's east wall are the way in.
+
+**Checked**
+
+- The full suite, all 74 files: 809 checks, every one passed. Four failed the first time (below); they were mended, and every check that plays the Workings, or uses the helper that was mended, was run again after.
+- Eighteen checks of his own, with no screen: the way in, the manway down and up again, the drop; the empty cart; the front of his cart, once and from half; the roll by it, and for how long it is there to be done; the lever, both ways, and stuck; the buffers; so many
+  blows and he gets up; the call, and who it misses; the reach through the rails; the half, and the pin; his signal, true every time, whichever way the points lay; the pit, and whoever is in it; the shovel; his end from both places; him when you come again;
+  leaving makes him whole; every picture and every sound.
+- 64 fights by machine, with five hearts. Reading him won 16 of 16 without a heart lost, in about 55 seconds. Being slow to see won 8 of 16. Never rolling won none, and only striking won none.
+- What looking and checking found, now mended: the yard was too dark to see him in; the speckled light of his lamp lay over his detail; at first anybody who only struck could beat him in half a minute; the top step of the manway was under solid rock, with no room to
+  jump, and it was hard to get back up; the light on the stair hid the thirty-one lamps in it.
+- What the full suite found, now mended: the hole at the top of the manway is a tile wider, because the way up through it was tighter than any other in the game; and the wall between the yard and the manway stood over its own doorway on nothing, so there is a post under it.
+  Some of the checks were changed as well: the Workings' budget for planks and hanging rock (13 and 1, with the reasons); the stuck-finder tries what is behind a miniboss's gate with the miniboss fallen, because nobody is there before (and the helper that does so had been shutting the gate again a line later: `tests/helpers/reach.mjs`); and Hob has four lines in the Workings, so the check reads his last.
+- In the browser, desktop and phone size: in from the long level with real keys, the empty cart, each move, the pit, his end, the chest and the relic's card. No errors.
+- Not checked: on a real phone, and by a person's hands.
 
 ### Build 143: the Lid, in the great dome
 

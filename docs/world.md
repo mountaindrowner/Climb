@@ -127,7 +127,7 @@ down needs something he has learned, so the Deep is gone into three times across
 Its keeper is the Auger.
 
 ### The Workings
-*−100 to −600 m · 14 screens · open from the start, by the Pithead off the Roots' tunnel*
+*−100 to −600 m · 24 screens (the shunting yard is six of them, build 144) · open from the start, by the Pithead off the Roots' tunnel*
 
 **History.** The Lamp-guild's shallow mines, cut in the first years of the dark. The guild found a pale stone in the
 Roots' walls that gives light when it is broken, and called it lampstone. For a while the house was lit with it. The
@@ -139,7 +139,8 @@ halfway. Every wall is marked with a depth and a date, and the dates stop.
 
 **Who is here.** *Hob*, the last of the guild (new person; see below), on a ladder filling a lamp, counting his oil. Hewers (miners
 still at their faces, who swing at anything that moves in their light), lamp-moths (drawn to his light, burst in a
-flash), timber-creeps (rot in the props, which drop the roof). Elite: *the Shift-boss*, who still calls the shifts.
+flash), timber-creeps (rot in the props, which drop the roof). Elite: *the Shift-boss*, who still calls the shifts
+(built, build 144: in the *shunting yard*, past the long level's east end).
 
 **Light.** Warm and small: lampstone lamps, yellow-white, pooling, with real dark between them. The first place where
 the dark is something to cross.

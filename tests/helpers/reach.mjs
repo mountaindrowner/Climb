@@ -103,8 +103,8 @@ export function graph(N, gifts = []){
   // The tests' player turns every windlass he comes to, and goes round again with its gate up, until nothing more opens
   // ('shut': he turns none; 'gate:<key>': that one is up from the first)
   const raise = k => { RULE.gates.add(k); RULE.walls.add(k); delete RULE.held[k]; LEVEL.moverGhosts = null; };   // (and a chain or a lift on that key is going: he waits for it, as for all that turns)
-  if (has.has('fallen')) for (const r of LEVEL.rooms) if (r.mini) raise(r.mini);   // (a miniboss beaten: what it kept from going goes)
   setGates(); for (const g of has) if (g.startsWith('gate:')) raise(g.slice(5));
+  if (has.has('fallen')) for (const r of LEVEL.rooms) if (r.mini) raise(r.mini);   // (a miniboss beaten: what it kept from going goes. After setGates, which shuts them all: build 144)
   if (CACHE.has(key)){ const c = CACHE.get(key); for (const k of c.gates) raise(k); return { ...base, ...c }; }
   const windlasses = L.marks.filter(m => m.type === 'windlass' || m.type === 'ring' || m.type === 'bonestack' || m.type === 'windbreak' || m.type === 'ladder' || m.type === 'winch' || m.type === 'cage' /* (a ladder on a rail: sent, it is everywhere on its rail for the one who waits) */ /* a stack over a scale's pan: knocked into it, its slab is up for good. A wind-break: knocked down, its wind rises */); let found = null;
   // (a gate that goes up changes only what is near it, and the water it held: the places within forty-five tiles of either

@@ -117,6 +117,9 @@ const SYNTH = {
   boom(n = 1){ if (n <= 0.02) return; noise(0.05, 0.3 * n, 5200); noise(0.9, 0.34 * n, 420); noise(1.8, 0.12 * n, 170); tone(78, 1.1, 'sine', 0.5 * n, -52); tone(150, 0.16, 'square', 0.12 * n, -110); },
   fizz(n = 1, left = 2){ noise(0.12, 0.035 * n, left < 0.9 ? 8200 : 6200); noise(0.02, 0.05 * n, 9000); if (left < 0.9) tone(1500 + 900 * (0.9 - left), 0.03, 'square', 0.012 * n, 200); },
   chirp(){ for (const [t, f] of [[0, 3100], [90, 3700], [170, 3300]]) setTimeout(() => tone(f, 0.06, 'sine', 0.045, 700), t); },
+  // the Shift-boss's (build 144): what he calls with, a horn with no lips to it (two notes that do not agree, and the breath behind them); a wheel over the join of two rails
+  horn(n = 1){ if (n <= 0.02) return; tone(116, 1.15, 'sawtooth', 0.11 * n, -14); tone(175, 1.05, 'sawtooth', 0.06 * n, -22); tone(58, 1.3, 'square', 0.05 * n, -6); noise(1.1, 0.06 * n, 900); },
+  joint(n = 1){ for (const t of [0, 110]) setTimeout(() => { tone(150, 0.05, 'square', 0.05 * n, -80); noise(0.04, 0.08 * n, 1500); }, t); },
   // the Rime Wyrm's ice (build 99; the recordings are tools/ice-sounds.py's)
   iceInhale(){ noise(0.8, 0.04, 3000); },
   iceBreath(){ noise(2.6, 0.08, 2600); noise(2.6, 0.06, 260); },

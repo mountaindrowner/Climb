@@ -63,7 +63,8 @@ export const ANNALS = [
   { region: 'The Workings', keeper: { theme: 'workings', art: 'px_mole/stand', name: 'The Auger', line: 'The guild\'s engine. Its order was deeper. It is somewhere below, still at it.' },
     creatures: [
       { type: 'lamprey', name: 'Sump Lamprey', art: 'px_lamprey', line: 'It fastened to the roof when the levels flooded, and never let go.' },
-      { type: 'barnacle', name: 'Pit Barnacle', art: 'px_barn_a', line: 'It grew where the water rose, and stayed when the water went down.' } ] },
+      { type: 'barnacle', name: 'Pit Barnacle', art: 'px_barn_a', line: 'It grew where the water rose, and stayed when the water went down.' },
+      { type: 'shiftboss', name: 'The Shift-boss', art: 'px_shiftboss/face', line: 'Thirty-one went down. He has called them up at the end of every shift since.' } ] },
   { region: 'The Vein', keeper: { theme: 'vein', art: 'px_mole/stand', name: 'The Auger', line: 'It was built here. Its cradle is empty, and its track goes down.' },
     creatures: [
       { type: 'prospector', name: 'Prospector', art: 'px_prospector', line: 'His face to the glitter. It is always a little further on.' },

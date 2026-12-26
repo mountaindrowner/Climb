@@ -31,7 +31,7 @@ changes when it falls; what it leaves; its Annals line; a hint; its art; and how
 | The Tempest | **The Lookout** (was the Weathercock) | his own deck, east of the crossing | He points at whatever moves fastest, and the bolt comes where he points | Code |
 | The Gardens | **The Topiary** | the walled garden, west of the sundial | Cut back, it is small and quick; left alone, it grows to fill the room | Code |
 | The Firmament | **The Night-Lantern** (was the Orrery) | a new room, the dark room (`darkroom`), off the gnomon | Every star on it burns; the one stopped with lead is the only dark, and it moves | Code |
-| The Workings | **The Shift-boss** | the long level (`long`) | He rides the last cart, and the cart goes where the points send it | A drawing; the cart in code |
+| The Workings | **The Shift-boss** | the shunting yard, past the long level | He rides the last cart, and the cart goes where the points send it | Code |
 | The Vein | **The Geode** | the ring, east of the knot | It runs from him, and will not pass a lamp he has lit | Code |
 | The Flooded Levels | **The Lid** | the great dome, over the pockets | It takes whatever comes up through the water it lies on | Code |
 | The Great Shaft | **The Hoistman** | the winding-shaft, beside the drop | The only way to him is in the kibble he hauls, and he lets it fall | Code |
@@ -70,7 +70,7 @@ rebuilt, because the bridge is the fight. Where this and the entries below disag
 | **The Hoistman** (Great Shaft) | **The winding-shaft:** a shaft of its own beside the drop, its wheel at the top, his stage under the wheel, the kibble on its rope down the middle | East of the drop | 1 x 2 | **Up** | **The kibble:** the only way to him, and it can be cut loose under him when he leans out over it | He **swings** it from wall to wall as it comes up |
 | **The Geode** (Vein) | **The ring:** two galleries joined round at both ends, an island between them, staging up through it, three lamps *(as built; it was to be two loops and six lamps)* | East of the knot | 2 x 2 | **Away:** it runs | **The lamps.** It will not pass a lit one. With any one lit it can always be caught (this answers doubt 13) | Its rind splits: it goes once right round **through** every lit lamp, and each goes out |
 | **The Lid** (Flooded Levels; **built, 143**) | **The great dome:** one wide dome of trapped air over deep water, a ledge at each side, three drowned lamps on the bottom | Over the pockets | 2 x 2 (it was 2 x 1: its arms need the depth) | **Under, then over** | **The lamps on the bottom.** Struck, one flares, and it draws back from the light: that is where he can come up | It **lets go** and sinks: now the water is its, and the air is his |
-| **The Shift-boss** (Workings) | **The shunting yard:** two tracks one over the other, a ramp between, two sets of points, a spur with buffers, a pit | Under the long level's east end, the level made one column wider | 2 x 2 (was 2 x 1: he stands four fifths of a screen tall in his cart, and the upper line goes over him) | **On rails** | **The points.** He goes where they send him: into the buffers, or the pit | He **throws the points himself** as he passes. The lever moves first |
+| **The Shift-boss** (Workings; **built, 144**) | **The shunting yard:** two lines one over the other, points to a spur with buffers, a length of line that lets down over a pit | Past the long level's east end, the level made three columns wider | 3 x 2 (was 2 x 1: he stands four fifths of a screen tall in his cart, and the upper line goes over him) | **On rails** | **The points.** He goes where they send him: into the buffers, or the pit | He **throws the points himself** as he passes. The signal on his back says so first |
 | **The Night-Lantern** (Firmament) | **The dark room:** the astronomers' dome, a stair of ledges round its inside | West of the gnomon | 2 x 2 (it was 1 x 2) | **With the turn** | **The dark place** where the stopped star is, and the lamp's little door, which faces it | The globe is let down and **turns the other way** |
 
 *Sketched to scale, each miniboss and the hero stood in it: `docs/phase21-art/the-arenas.png` (a plan of the space, not
@@ -428,9 +428,25 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
   the dark place all the way round; the turn's warning; the new room is added after every room there is now, so a
   save's rooms keep their order.
 
-## 7. The Workings: the Shift-boss (drawn, for your yes)
+## 7. The Workings: the Shift-boss (built: build 144)
 
-*25 Dec 2026: drawn and shown moving (`docs/phase21-art/shiftboss.html`, `shiftboss-moves.png`). Not built. The plan comes first below, and what drawing him decided after it; where they differ, the drawing is right.*
+*25 Dec 2026: drawn and shown moving (`docs/phase21-art/shiftboss.html`, `shiftboss-moves.png`); the same day built on your word ("Go"). First how it was built; then the first plan, and what drawing him decided. Where they differ, the first is right.*
+
+**As built**
+
+- **Where.** The shunting yard, a room of its own past the long level's east end: 114 tiles by 46. In along an upper line on a trestle; down by a manway, or off the end of it, a safe drop.
+- **Shown first.** He is heard from the long level. He calls; an empty cart goes down to them, up the spur, into the buffers, and over; and lies there from then on. The points fall back.
+- **The fight.** (1) He rides from wall to wall at 170 px a second. The front of the cart costs a heart; roll by it. He calls when his watch comes to twelve and somebody is in front of him: a heart, and back. On the upper line he reaches up for him. In the cart he only rings.
+  The lever at the points, struck, sends him up the spur: the buffers, three and a half seconds without breath, and longer while he puts the cart back. (2) At half the bellows bursts, his signal goes up, and the pin comes out of the pit's lever. He is faster, and his front costs two. Before a ride his
+  signal drops and goes green if he means to throw what he comes to; he throws it whichever way it lay. (3) In the pit the cart is stuck. On foot: the shovel down (two hearts) and up (one), and the call.
+- **How strong.** 38 blows. Reading him takes about 55 seconds.
+- **When he falls.** Back to the cart, wherever it is; the shift is over; thirty-one lamps up the stair; his hat off; UP 31 on the board. The pit stays filled, and the lamps stay.
+- **What he leaves.** *The Shift-boss's Lamp.* **Guild lamps light as you come near them** (8 units off, where it was one and a half).
+- **Annals.** *Thirty-one went down. He has called them up at the end of every shift since.*
+- **The hints.** Hob: *I used to hear the shift-boss from here, past the long level, calling them up. Nobody ever answered him.* Chalked at the foot of the manway: *MIND THE POINTS. A CART GOES WHERE THEY SEND IT, WHOEVER IS IN IT.*
+- **Settled in the build.** There is no ramp from the upper line: he never goes up on it. The cart cannot be jumped, and there is no blow of the shovel as he passes: the front of the cart is enough to mind.
+
+**The first plan**
 
 - **Where.** The long level (`long`): three screens, the rail line the whole width of the Workings, its carts, and the
   gap where the floor went. On the way between the cage and the cistern, going down or coming up.
@@ -487,8 +503,6 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
   calls once more, long and quiet, with his horn up: the shift is over. He listens. On the way down behind him a
   lamp shows, and one of his tags rings; then another, until there are thirty-one. He takes off his hat. Then the
   watch shuts.
-- **Still to settle in the build:** how he comes down the ramp from the upper line, and what "crouch or block" does
-  against the shovel as he passes (on the page the hero rolls through).
 
 ## 8. The Vein: the Geode (built: build 142)
 
@@ -719,7 +733,7 @@ order:
 | 7 | The Great Shaft | The Hoistman | nothing |
 | 8 | The Vein | The Geode | nothing |
 | 9 | The Flooded Levels | The Lid | nothing (built, 143) |
-| 10 | The Workings | The Shift-boss | his drawing (*done, 25 Dec: waits for your yes*) |
+| 10 | The Workings | The Shift-boss | his drawing (built, 144) |
 | 11 | The Firmament | The Night-Lantern | nothing |
 
 - **The first build also makes what all of them share:** the short coming, the bar, the prize chest's rule for them,

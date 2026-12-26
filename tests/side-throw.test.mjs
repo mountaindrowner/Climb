@@ -122,6 +122,6 @@ test('Hob, met by one climbing out: his own lines in the Vein and the Workings, 
     assert.ok(/const climbing = N\.who === 'hob' && G\.thrown && !G\.out && HOB_UP\[LEVEL\.index\];/.test(main)); assert.ok(/S0 = climbing \|\| \(SCRIPT\[N\.who\] \|\| \[\]\)\[LEVEL\.index\]/.test(main));
     // decision 0.27: never what to do
     for (const n of [6, 7]) for (const line of TK.HOB_UP[n]){ assert.ok(!/\b(you must|you need|you should|go to|strike|turn the|start the|climb)\b/i.test(line), 'no instruction: ' + line); assert.ok(line.length < 120); }
-    assert.equal(TK.HOB_UP[6][2], TK.SCRIPT.hob[6][2], 'and in the Workings he ends as he always does'); assert.ok(talk.includes('HOB_UP[7]'));
+    assert.equal(TK.HOB_UP[6][2], TK.SCRIPT.hob[6].at(-1), 'and in the Workings he ends as he always does'); assert.ok(talk.includes('HOB_UP[7]'));
   });
 });

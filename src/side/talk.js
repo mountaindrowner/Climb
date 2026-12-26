@@ -38,7 +38,7 @@ HOB[8] = ['The pump was my grandfather\'s. It has never stopped.', 'There are ho
 // lines for that, by region as HOB's are (the words are for the designer's yes: decision 0.27 holds)
 export const HOB_UP = []; HOB_UP[7] = ['You came up out of the dark. I have not seen anyone do that.', 'I am Hob. I fill the guild\'s lamps. There is no guild.', 'Whatever is behind you keeps to where you have been. I would not go back for anything.'];
 HOB_UP[6] = ['You again. Going up. Nobody goes up.', 'The cage has not run in my time. There is an engine for it somewhere over the shaft. I never went to look.', 'I will be further down. I always am.'];
-HOB[6] = ['I am Hob. This is the Deep: the guild\'s mines, under the mountain.', 'It is not the way up. Come down here for what is hidden, when you are ready.', 'I will be further down. I always am.'];
+HOB[6] = ['I am Hob. This is the Deep: the guild\'s mines, under the mountain.', 'It is not the way up. Come down here for what is hidden, when you are ready.', 'I used to hear the shift-boss from here, past the long level, calling them up. Nobody ever answered him.', 'I will be further down. I always am.'];
 // (build 77, from a playtest: the lines were too vague. Each meeting now says, in order: who or where; what to do next
 // or how; and one line of their own. docs/writing.md, "Two voices")
 export const SCRIPT = {
