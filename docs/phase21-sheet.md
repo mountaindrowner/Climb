@@ -71,7 +71,7 @@ rebuilt, because the bridge is the fight. Where this and the entries below disag
 | **The Geode** (Vein) | **The ring:** two galleries joined round at both ends, an island between them, staging up through it, three lamps *(as built; it was to be two loops and six lamps)* | East of the knot | 2 x 2 | **Away:** it runs | **The lamps.** It will not pass a lit one. With any one lit it can always be caught (this answers doubt 13) | Its rind splits: it goes once right round **through** every lit lamp, and each goes out |
 | **The Lid** (Flooded Levels; **built, 143**) | **The great dome:** one wide dome of trapped air over deep water, a ledge at each side, three drowned lamps on the bottom | Over the pockets | 2 x 2 (it was 2 x 1: its arms need the depth) | **Under, then over** | **The lamps on the bottom.** Struck, one flares, and it draws back from the light: that is where he can come up | It **lets go** and sinks: now the water is its, and the air is his |
 | **The Shift-boss** (Workings; **built, 144**) | **The shunting yard:** two lines one over the other, points to a spur with buffers, a length of line that lets down over a pit | Past the long level's east end, the level made three columns wider | 3 x 2 (was 2 x 1: he stands four fifths of a screen tall in his cart, and the upper line goes over him) | **On rails** | **The points.** He goes where they send him: into the buffers, or the pit | He **throws the points himself** as he passes. The signal on his back says so first |
-| **The Night-Lantern** (Firmament) | **The dark room:** the astronomers' dome, a stair of ledges round its inside | West of the gnomon | 2 x 2 (it was 1 x 2) | **With the turn** | **The dark place** where the stopped star is, and the lamp's little door, which faces it | The globe is let down and **turns the other way** |
+| **The Night-Lantern** (Firmament) | **The dark room:** the astronomers' dome, a stair of ledges round its inside | West of the gnomon | 2 x 2 (it was 1 x 2) | **With the turn** | **The dark place** where the stopped star is; and the lamp's little door, when he lets it down to trim it | The globe is let down and **turns the other way** |
 
 *Sketched to scale, each miniboss and the hero stood in it: `docs/phase21-art/the-arenas.png` (a plan of the space, not
 how it will be painted). The drawings, beside the hero: `docs/phase21-art/the-drawings.png`. Neither is in the game.*
@@ -84,7 +84,7 @@ how it will be painted). The drawings, beside the hero: `docs/phase21-art/the-dr
   horn for a head and the shift's lamp hung from it; the Lid; and the Topiary at its four sizes.
 - **Turned down by the standing rules:** two Precentors and two Hoistmen that were plain men in coats; six hounds turned
   at an angle; three Lids that came out as fish.
-- **Made in code and not drawn yet:** the Night-Lantern; the Precentor's staff, the Hauler's
+- **Made in code and not drawn yet:** the Precentor's staff, the Hauler's
   buckets, the Topiary's shears (its drawings have teeth), the cart, the kibble, the ropes and the fuses.
 - **The weakest was the Lid:** a skin with arms, but stiff. *25 Dec 2026: it was drawn again, in code, from nothing (its section below).*
 
@@ -113,7 +113,7 @@ like; none of them goes into the game. Where an entry below says "one drawing", 
 | **The Geode** (made) | The guild's bearer, a great rock crab, in the stone that grew round it. The stone is a ball of eight rim plates and five scutes with the crystal showing in every seam, lit in eight parts that go round it one after another, and it truly rolls: the bearer goes in at the door in its front, the door slides shut, and the ball rides up over its own studs as it turns. Two plates at its back are a lid, which lifts on a hinge to let out a crown of six crystal blades, each at five lights, lit one after another before it flares, and needles all round it when it does. A bar turns freely on the boss at its side, so it stays level however the stone rolls, and swings right over the top when the stone turns about: on its fore end a crook with its own dead lamp on a chain, before its eyes; on its hind end the rope the shift held, twelve lengths with two hand-loops and a frayed end, trailing on the floor. The bearer: a plated head with the guild's iron collar; two eyes on stalks of two joints, which need not look the same way, with lids of shell (shut, half, open, wide); two feelers of three joints with beads of crystal, held up toward the lamp; mouthparts that work; a great claw with an iron band, a vein of crystal in it and crystal grown on it, whose thumb opens; a small claw on the far side that fidgets; four walking legs of four pieces each, which step in turn and fold under it. A brass check on a chain, a ring, a broken pick left in a plate, glints. At half a plate breaks off its rim, one scute breaks and one cracks. At its end the blades shatter one by one, the lid and the door fall and lie where they land, the bar comes down with the lamp, and the ball splits in two. 182 pictures; about 105 on screen when it is out, 62 when it is shut |
 | **The Lid** (made) | A soft thing as wide as its water, wearing the guild's iron hatch for a hat. The hatch: a wheel on a spindle that turns by itself as it moves, a white board that says KEEP SHUT, a padlock, and three lengths of chain each with the lump of rock it was torn out of. The iron lifts and tips, and there are five gold eyes under it, each with its own lid, shut, half, open or wide, and a barred pupil that thins to a slit and shrinks to a point; they shut one after another. A skin of seven joints a side that lies on the waves and moves with every ring in the water, frilled along its edge, with stinging threads that trail; it can roll up on one side, or fold round it like a cloak. Eight arms of seven joints with suckers down one side, and two long ones of eight with hands: four fingers of two joints and a thumb, clawed, that open, shut and take hold. Blue rings over all of it, at five lights, that run down whichever arm is about to come. Under it a bud of five petals, a beak, and a heart that beats at five heats. Two breathing pipes; barnacles that put out feathers and pull them in; weed. In its arms, what it kept of the shift: five lamps, a boot, a pail, a pick; and a helmet afloat on its skin. 155 pictures; about 300 pieces on screen at once |
 | The Shift-boss | *Drawn, about 250 pieces.* The horn that opens in leaves, the watch that is his eye, the bellows that is his chest, thirty-one tags, the signal on his back, his hat, the shovel, the cart and all that is loose in it |
-| The Night-Lantern | The globe in rings that turn against each other, its shutters, its door, the chains it hangs by |
+| The Night-Lantern | *Drawn, about 250 pieces.* The moon he wears (eye, lids, brow, jaw), his night-cap, four arms with fingers, the globe and its sky, a silver ring that goes the other way, the wheel, eighteen holes, the lead, the door, the smoke-bell and its candles, little worlds on wires, his gown, charts, trimmers and pole, wax that runs, moths |
 
 **What that changes below**
 
@@ -395,7 +395,9 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
   only the frame takes damage, and only when it is small; a felled yew is not eaten; the hedge on the wall is a way after it
   falls, and not before.
 
-## 6. The Firmament: the Night-Lantern
+## 6. The Firmament: the Night-Lantern (drawn, for your yes)
+
+*26 Dec 2026: drawn and shown moving (`docs/phase21-art/nightlantern.html`, `nightlantern-moves.png`). Not built. The plan comes first below, and what drawing him decided after it; where they differ, the drawing is right.*
 
 - **Where.** A new room, **the dark room** (`darkroom`): one column west of the gnomon, two screens tall, under the
   foot of the Shard's underside. That column is open sky now. He comes into it through the gnomon's west wall, at the
@@ -427,6 +429,37 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
 - **Checked.** The dark place is always somewhere he can stand; a point hurts and the dark does not; the door faces
   the dark place all the way round; the turn's warning; the new room is added after every room there is now, so a
   save's rooms keep their order.
+
+**What drawing it decided**
+
+- **There is somebody in it (0.40).** The plan said the lamp was kept lit "by no one". Now it is kept by the one who
+  always kept it. On clouded nights he turned the brass sky for the astronomers. Nobody told him the clouds had gone,
+  so he has not stopped. Their seats are still round the room, tipped back to look up.
+- **He hangs in it, behind the globe.** One chain, a smoke-bell with candle-ends round its lip, two rods, and the globe
+  between them. He has four arms. Two have the wheel, hand over hand as it turns. Two are for the lamp: the
+  trimmers, and a pole with a taper to light with and a cone to put out with.
+- **He wears the moon,** because there has to be one. It is silver, made for a stage, with one eye that is lit from the
+  lamp, a lid, a brow, and a jaw hung on a pin. On his head is a night-cap in five lengths, with a weight on it.
+- **The dark is easy to see.** The globe throws small stars on the wall, and there are none near the stopped one: a
+  wedge of dark, that turns with it. Eleven holes throw light that burns. They are thirty degrees apart, and the dark
+  is twice that.
+- **He takes you for a light that is not on the chart.** So he does not hate you. He puts you out, with the cone. The
+  warning is 0.8 seconds: the pole goes up, and his eye narrows.
+- **Up on the steps he can reach you** with the trimmers. The warning is 0.7 seconds: they open.
+- **It flares.** The warning is 0.7 seconds: the lamp gutters, and he turns his face away.
+- **The lamp wants trimming, and that is when he can be hurt.** It burns low, so nothing burns you. He lets the
+  whole thing down to do it, brings the little door round, opens it and puts the trimmers in. Strike the lamp then. He
+  swings on his chain when it hurts. (The plan had the door always open to the dark place.)
+- **The turn, at half.** The lamp flares and the chain slips. He opens six more holes, so the dark is smaller, and
+  turns it back the other way.
+- **The end.** Beaten, he shuts the door to go on. The dome's shutter opens, and the clouds have gone. He looks
+  for a long time, with one hand up to it. He puts the lamp out himself, with the cone; then turns the
+  wheel once more, to bring the lead up to where he can reach it. He takes it out and holds it up to the place it goes.
+  There is nothing there. He lets it fall, and that is what he leaves. The moon he wears has a real one over it.
+- **How big.** The biggest of the eleven: about 215 pixels from the top of the bell to the foot of the wheel, between
+  five and six times the hero. Most of that is the globe and what it hangs by. The room is two screens tall, as planned.
+- **Still to settle in the build:** what happens to the dark when the stopped hole points up (on the page he turns it
+  back before that), and how often the lamp wants trimming.
 
 ## 7. The Workings: the Shift-boss (built: build 144)
 
