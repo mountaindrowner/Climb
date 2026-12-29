@@ -20,3 +20,9 @@ Damage, cost and where each would be found are not decided. Checked: every weapo
 **29 Dec, after you saw it** ("this new take is much better"): the sword is as long as the greatsword was; the greatsword
 is a slab with a square end, nearly his own height, with three new moves; the hammer is a block of stone in black iron
 with studs and tusks ("more orcish and big, more hefty"), slower, and it cracks the ground.
+
+**29 Dec, later** ("a little bit more lunge and a little more fluid body movement... the lower body staying down and
+back and the upper body shifting forward. It should be a bit of a dance"): his back is now two halves that bend; in a
+blow his hips sit down and stay back, the back leg stretches, and his chest goes out over the front knee. His feet and
+hips set off first, then the chest, the arm and the blade, and each runs a little past and settles (`follow` in
+`hero-rig.js`). Every lunge goes further. Feet are picked up, not slid. After the last blow he comes up out of it.
