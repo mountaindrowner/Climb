@@ -11,7 +11,7 @@ import { IN } from '../../core/input.js';
 import { KIT } from './weapons.js';
 import * as IMP from './impact.js';
 import { kindOf } from './marks.js';
-import { body as formOf, struck } from './forms.js';
+import { FORM, BODIES, body as formOf, struck } from './forms.js';
 import { MOVES } from '../../../docs/hero-gear/moves.js';
 
 export const S = { pair: ['sword', 'hammer'], armour: 'plate', clock: 0, tell: 0, texts: [], shots: [], loose: [], later: [], stats: null, inBlow: false };
@@ -54,6 +54,7 @@ export function strikeAll(P, A, w, h, front, back, dmg, o = {}){
     let hit = false; const heavy = Object.keys(H).length ? H : null;
     if (o.box) { const s2 = new Set(); hitBox(one, o.box[0], o.box[1], o.box[2], o.box[3], dmg * m, out, s2, o.box[4] ?? P.x); hit = s2.size > 0; for (let i = one0; i < out.length; i++) if (out[i].type === 'hit') out[i].heavy = dmg * m >= 2; }
     else { hit = !(A && A.up && !h.up) && strikeEnemies(one, Q, front, dmg * m, out, false, heavy);
+      if (!hit && w === FORM.now && formOf().high && !(A && A.up)) hit = strikeEnemies(one, { ...Q, y: Q.y + formOf().high }, front, dmg * m, out, false, heavy);   // the giant's sweep is higher than any other
       if (!hit && back) hit = strikeEnemies(one, { ...Q, face: -P.face }, back, dmg * m, out, false, heavy);
       if (!hit && (h.up || (A && A.up))) hit = strikeEnemies(one, P, Math.max(0.6, front - 1.6), dmg * m, out, true, heavy); }
     if (guard) e.d.guard = guard;
@@ -67,7 +68,7 @@ export function strikeAll(P, A, w, h, front, back, dmg, o = {}){
       if (h && h.carry){ const nx = P.x + P.face * 1.3; if (!solidAt(nx, e.y + 0.4)) e.x = nx; e.stilled = Math.max(e.stilled || 0, 0.25); }
       if (h && (h.loft || h.toss)) S.loose.push({ e, vy: h.toss ? 7 : 11, floor: e.y, t: 0, vx: h.toss ? -P.face * 5 : 0 });
       if (o.third && e.d.fly && !S.loose.some(l => l.e === e)){ S.loose.push({ e, vy: -2, floor: null, t: 0, vx: 0, down: 1.9 }); rule('bow', x, y); } }
-    if (!e.alive){ of(w).kills++; if (w === 'scythe'){ X.EMBER.n = Math.min(X.EMBER.cap, X.EMBER.n + 3); say(P.x, P.y + 2.6, '+3 EMBERS', 1); of(w).rule++; } }
+    if (!e.alive){ of(w).kills++; if (w === 'scythe'){ X.EMBER.n = Math.min(X.EMBER.cap, X.EMBER.n + 3); say(P.x, P.y + P.h + 0.2, '+3 EMBERS', 1); of(w).rule++; } }
     if (did > 0) moved.push({ e, x0, dead: !e.alive }); }
   // a keeper, or a miniboss
   const F = X.FOE; if (F && F.strike && !seen.has(F)){
@@ -84,7 +85,7 @@ export function strikeAll(P, A, w, h, front, back, dmg, o = {}){
   if (IMP.I.on){ if (wt){ const dead = F && touched && F.hp <= 0 ? 2 : X.E.list.length && moved.some(q => q.dead) && !(F && F.hp > 0) && !X.E.list.some(e => e.alive && !e.d.prop && !e.d.harmless) ? 1 : 0; IMP.landed({ P, wt, hits: moved, foe: touched, way, rule: ruled, end: dead, own: !!(A && A.special === 'own' && wt === 4), kind, slam, count: h && sw ? sw.at.indexOf(h) + (A.special ? 0 : A.i) : 0, ...(o.a != null ? { a: o.a } : {}) }); } else { const v = out.find(v => v.at && /^(block|mini(No|Ring|Off|Rind|Iron|Thud))$/.test(v.type)); if (v) IMP.turned(P, v.at); } }
   else if (any) X.FEEL_FX.hitstop = Math.min(X.FEEL_FX.hitstop, dmg >= 3 || h && h.pow >= 3 ? 0.07 : 0.025);   // the world stops a breath: longer for the heavy ones, or a weapon of many small cuts is a slow one
   if (any && A){ if (!A.paid){ A.paid = true; of(w).landed++; if (w !== 'bow') X.EMBER.n = Math.min(X.EMBER.cap, X.EMBER.n + 1); }
-    if (w === 'hooks'){ S.cuts++; if (S.cuts >= 5 && S.frenzy < 3){ S.cuts = 0; S.frenzy++; say(P.x, P.y + 2.7, 'FASTER', 1); X.fx.ring({ x: P.x, y: P.y + 1.2 }, 0xe43b44); } } }
+    if (w === 'hooks'){ S.cuts++; if (S.cuts >= 5 && S.frenzy < 3){ S.cuts = 0; S.frenzy++; say(P.x, P.y + P.h + 0.3, 'FASTER', 1); X.fx.ring({ x: P.x, y: P.y + 1.2 }, 0xe43b44); } } }
   return any;
 }
 function land(P, A, sw, w, h){
@@ -158,15 +159,15 @@ TRIAL.swing = (P, A, sw, dt) => {
 };
 TRIAL.hurt = (P, n, fromX, msg) => {   // true: it has been dealt with, and he is not thrown back
   const A = P.atk, w = P.weapon; S.from = fromX;
-  if (A && A.bait){ S.stored = 3; A.stored = 3; P.inv = 0.4; X.sfx.parry(); X.fx.ring({ x: P.x + P.face * 0.6, y: P.y + 1.3 }, 0x9fd0ff); say(P.x, P.y + 2.6, 'STOPPED', 1); return true; }
+  if (A && A.bait){ S.stored = 3; A.stored = 3; P.inv = 0.4; X.sfx.parry(); X.fx.ring({ x: P.x + P.face * 0.6, y: P.y + 1.3 }, 0x9fd0ff); say(P.x, P.y + P.h + 0.2, 'STOPPED', 1); return true; }
   if (w === 'greatsword' && A && (A.holding || A.charge > 0.15 && A.phase === 'wind') && n <= 1 && P.hp > n){ P.hp -= n; P.inv = 0.6; S.stats.taken++; S.stats.lost += n; X.sfx.hurt(); X.fx.burst({ x: P.x, y: P.y + 1.3 }, 8, 0xff6060); X.FEEL_FX.shake = Math.max(X.FEEL_FX.shake, 0.12); rule('greatsword', P.x, P.y + 2.2); return true; }
-  const c = struck(P, n, fromX), d = c.n; if (c.firm && P.hp > d){ P.hp -= d; P.inv = 0.9; S.stats.taken++; S.stats.lost += d; X.sfx.hurt(); X.sfx.impact(false); IMP.hurt(P, fromX); X.fx.burst({ x: P.x, y: P.y + 1.3 }, 8, 0xff6060); X.fx.ring({ x: P.x, y: P.y + 1.2 }, 0xc0cbdc); say(P.x, P.y + 2.7, 'STANDS', 0); if (S.frenzy || S.cuts){ S.frenzy = 0; S.cuts = 0; } return true; }
+  const c = struck(P, n, fromX), d = c.n; if (c.firm && P.hp > d){ P.hp -= d; P.inv = 0.9; S.stats.taken++; S.stats.lost += d; X.sfx.hurt(); X.sfx.impact(false); IMP.hurt(P, fromX); X.fx.burst({ x: P.x, y: P.y + 1.3 }, 8, 0xff6060); X.fx.ring({ x: P.x, y: P.y + 1.2 }, 0xc0cbdc); say(P.x, P.y + P.h + 0.3, 'STANDS', 0); if (S.frenzy || S.cuts){ S.frenzy = 0; S.cuts = 0; } return true; }
   if (d !== n){ P.hp -= d - n; S.stats.lost += d - n; } return false;
 };
 export const blocked = () => {
   const P = X.P, w = P.weapon, late = performance.now() / 1000 - (P.blockAt || -9) < 0.19;
-  if (w === 'sword' && late){ S.answer = 3; say(P.x, P.y + 2.6, 'NOW ANSWER', 1); X.fx.ring({ x: P.x + P.face * 0.6, y: P.y + 1.3 }, 0xffd27a); }
-  if (w === 'shield' && S.stored < 3){ S.stored++; say(P.x, P.y + 2.6, 'STORED ' + S.stored, 1); }
+  if (w === 'sword' && late){ S.answer = 3; say(P.x, P.y + P.h + 0.2, 'NOW ANSWER', 1); X.fx.ring({ x: P.x + P.face * 0.6, y: P.y + 1.3 }, 0xffd27a); }
+  if (w === 'shield' && S.stored < 3){ S.stored++; say(P.x, P.y + P.h + 0.2, 'STORED ' + S.stored, 1); }
 };
 TRIAL.event = e => {
   const P = X.P;
@@ -176,11 +177,11 @@ TRIAL.event = e => {
     case 'parry': if (!S.inBlow){ blocked(); } return false;
     case 'block': if (!S.inBlow) blocked(); return false;
     case 'land': { const b = formOf(); if (b.stamp && e.drop > 1.1 && !P.dive){ X.sfx.slam ? X.sfx.slam() : X.sfx.impact(true); X.R.shock(P.x, P.y + 0.2, true); X.fx.kick({ x: P.x, y: P.y }, 1, 10, 3); X.fx.kick({ x: P.x, y: P.y }, -1, 10, 3); X.FEEL_FX.shake = Math.max(X.FEEL_FX.shake, 0.18); for (const d of [1, -1]) strikeAll({ ...P, face: d }, null, 'hammer', { k: 'rocks', pow: e.drop > 2.4 ? 3 : 2 }, 1.9, 0, b.stamp, { box: d > 0 ? [P.x, P.x + 2.2, P.y - 0.3, P.y + 1.3, P.x] : [P.x - 2.2, P.x, P.y - 0.3, P.y + 1.3, P.x], from: { ...P, face: d } }); } return false; }
-    case 'hurt': P.vx *= formOf().thrown; IMP.hurt(P, S.from); S.stats.taken++; S.stats.lost += e.n || 1; if (S.frenzy || S.cuts){ if (S.frenzy) say(P.x, P.y + 2.7, 'LOST', 0); S.frenzy = 0; S.cuts = 0; } return false;
+    case 'hurt': P.vx *= formOf().thrown; IMP.hurt(P, S.from); S.stats.taken++; S.stats.lost += e.n || 1; if (S.frenzy || S.cuts){ if (S.frenzy) say(P.x, P.y + P.h + 0.3, 'LOST', 0); S.frenzy = 0; S.cuts = 0; } return false;
     case 'bossTell': case 'miniTell': S.tell = S.clock + 1.3; return false;
     case 'swap': { const i = S.pair.indexOf(P.weapon), to = S.pair[(i + 1) % 2], A = P.atk; P.weapon = to; X.sfx.block(); X.fx.ring({ x: P.x, y: P.y + 1.4 }, 0xffd27a);
-      if (A){ const mid = A.phase !== 'wind' && !A.special; P.atk = mid ? { i: Math.min(2, A.i + 1), t: 0, phase: 'wind', queued: false, special: null, up: false } : null; } say(P.x, P.y + 3.5, KIT[to].name.toUpperCase(), 0); return true; }
-    case 'art': if (!P.grounded || P.atk) return true; if (X.EMBER.n < 8){ say(P.x, P.y + 2.7, 'NEEDS 8 EMBERS', 0); return true; }
+      if (A){ const mid = A.phase !== 'wind' && !A.special; P.atk = mid ? { i: Math.min(2, A.i + 1), t: 0, phase: 'wind', queued: false, special: null, up: false } : null; } say(P.x, P.y + (FORM.on ? BODIES[to].tall : 2.4) + 1.1, KIT[to].name.toUpperCase(), 0); return true; }
+    case 'art': if (!P.grounded || P.atk) return true; if (X.EMBER.n < 8){ say(P.x, P.y + P.h + 0.3, 'NEEDS 8 EMBERS', 0); return true; }
       X.EMBER.n -= 8; P.atk = { i: 0, t: 0, phase: 'wind', queued: false, special: 'own', up: false }; X.fx.ring({ x: P.x, y: P.y + 1.3 }, 0xff7030); return true;
     case 'bossDead': if (X.ENT) X.ENT.open(); S.won = S.clock; return true;
     case 'miniDead': S.won = S.clock; return true;
