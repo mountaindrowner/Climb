@@ -35,3 +35,16 @@ test('switched to as before, it does nothing at all; and the live game has none 
   IMP.I.on = false; const X = world(); IMP.wire(X); hit(X, 4, [], { own: true }); assert.equal(X.FEEL_FX.hitstop, 0); assert.equal(IMP.body({ e: foe(1) }, 1, 3), false); IMP.I.on = true;
   assert.doesNotMatch(readFileSync(new URL('../src/side/main.js', import.meta.url), 'utf8'), /R\.ink|impact\.js/);
 });
+// ---- each weapon's own mark (src/side/trial/marks.js)
+const M = await import('../src/side/trial/marks.js'), { KIT, ORDER, build } = await import('../src/side/trial/weapons.js'), ARMS = {}; build(ARMS, {});
+const kinds = w => { const s = {}; [...ARMS[w].combo.map((v, i) => [i, v]), ...['low', 'rise', 'own'].map(k => [k, ARMS[w][k]])].forEach(([k, sw]) => { s[k] = sw.at.map(h => M.kindOf(w, sw, h)); }); return s; };
+test('every blow of every weapon has a kind, and every kind has a mark, bits, a sound and a way of sending them', () => {
+  for (const w of ORDER) for (const [m, ks] of Object.entries(kinds(w))) for (const k of ks) assert.ok(M.KINDS.includes(k), `${w} ${m}: ${k}`);
+  for (const k of M.KINDS){ assert.ok(M.BITS[k], k + ' has bits'); assert.ok(M.SENT[k], k + ' sends them'); const said = []; for (const wt of [1, 4]) M.sound(k, wt, new Proxy({}, { get: (_, n) => () => said.push(n) })); assert.ok(said.length >= 2, k + ' is heard');
+    for (const ink of [false, true]) for (const s of [1, 2, 3, 4]){ let dots = 0; const m = M.make(k, 0, 0, 0.3, s, 1, 0, 0); for (const t of [0.01, m.life * 0.4]){ m.t = t; M.draw({ W: 480, Hh: 270, px: () => { dots++; } }, m, () => [240, 135], ink); } assert.ok(dots > 0, k + ' is drawn at size ' + s); } } });
+test('nothing blunt cuts, and no two of the nine are marked alike', () => {
+  for (const w of ['hammer', 'flail']) assert.ok(!Object.values(kinds(w)).flat().some(k => /cut|cleave|rip|reap/.test(k)), w);
+  assert.ok(Object.values(kinds('hammer')).flat().every(k => k === 'crunch')); const main = w => { const n = {}; Object.values(kinds(w)).flat().forEach(k => n[k] = (n[k] || 0) + 1); return JSON.stringify(Object.entries(n).sort()); };
+  assert.equal(new Set(ORDER.map(main)).size, ORDER.length); });
+test('it is by the blow and not only the weapon: the sword thrusts, the shield knocks, the shaft of the spear only thumps', () => {
+  assert.ok(kinds('sword').low.includes('pierce')); assert.ok(kinds('shield')[1].includes('bash') && kinds('shield')[0].includes('cut')); assert.deepEqual([...new Set(kinds('spear')[2])], ['thump', 'pierce']); });

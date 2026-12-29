@@ -167,13 +167,32 @@ The user asked for combat with more impact, and to learn it from their recording
 | The struck one is all white, then flies or slides back | White, and put a step further on in one frame | White and shivering while it stops, then slides back; heavy blows throw small ones up and away |
 | A thrown one knocks over others | Nothing | The same. It takes no health, so no weapon gains by it |
 | The beaten one is seen to fall | Gone at once | Thrown, turning over, and goes to pieces where it comes down or meets a wall |
-| Bright straight lines through the cut | One round burst, whatever the blow | A line of light lying the way the blade was going, longer the heavier it is, right across the picture for the heaviest; sparks fly the way of the blow |
+| Bright straight lines through the cut | One round burst, whatever the blow | Each kind of blow has its own mark, bigger the heavier it is (the table below); only blades leave a line |
 | The country behind goes dark for a special | Nothing | The same, for ember attacks and full charges |
 | One black-and-white picture at the last blow | Nothing | Black figures on paper, with only what is red left red, for 0.075 of a second |
 | Big numbers for big hits | All one size | Heavy blows' numbers are double size |
 | Bosses give ground too | They stood still | A miniboss is pushed up to six pixels and comes back |
 
 Being hit is felt as well now: a short stop, a red line from the side it came from, and the picture pushed that way. A blow that is turned aside comes back at him.
+
+**Each weapon's own mark** (`src/side/trial/marks.js`). The first version drew the same line of light for all nine. The user: "Maybe not slashes on the hammer, right?... more of like a crunch. Same thing with the rest of the weapons." It goes by the blow and not only the weapon, so a sword's thrust pierces and a shield's edge knocks.
+
+| Mark | Whose | What is seen | What flies | How the struck go |
+|---|---|---|---|---|
+| Crunch | Hammer | A jagged burst with cracks running out of it, and into the floor under a slam. No line | Lumps of stone | Driven down first, then up |
+| Cleave | Greatsword | A wide split that opens, dark inside, down to the ground | Heavy sparks both ways | Thrown, turning |
+| Cut | Sword | One thin bright line | Sparks along it | Thrown |
+| Pierce | Spear; the sword's and the shield's thrusts | A needle in at one side and out at the other, with rings on it | A narrow spray out of the back | Fast and flat |
+| Rip | Hooks | Three claw lines, crossed by the next three | Red tatters | Spun |
+| Spike | Flail | A burst of sharp points, gold when the tip does it | Bits of iron | Thrown |
+| Arrow | Bow | A streak behind it and a small star | Splinters, back the way it came | Knocked back |
+| Reap | Scythe | A violet crescent | Wisps that come home to him | Pulled towards him |
+| Bash | Shield | A flat bar and rings pushed out before it | Dust | Straight back, no turning |
+| Thump | The spear's shaft | A small dull star | A little dust | A nudge |
+
+A creature is driven down three pixels under a hammer and never squashed flat: a drawing is not scaled (`docs/cast.md`, rule 2). Each kind uses sounds the game already has.
+
+**A fault found on the way.** The spear's vault and the shield's drop never hit anything low: the blow was dealt while he was still a step above the floor. A blow that comes down with him now reaches the ground he is coming to.
 
 **Kept safe.** The ink picture comes only with an ember attack's last blow, a full charge that kills, or the blow that ends a fight; never twice within 1.6 seconds; and never with Flashes off in Options.
 

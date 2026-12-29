@@ -9,6 +9,7 @@ import { S, flight } from './rules.js';
 import { weaponOf } from '../motor.js';
 import { KIT } from './weapons.js';
 import * as IMP from './impact.js';
+import { TRAIL } from './marks.js';
 
 const { N, OX, OY } = SIZE, TAU = Math.PI * 2, SINK = 2 / 16;
 let X = null, rig = null, cv = null, g = null, img = null, tex = null, mesh = null, mv = null, dist = 0, trail = [], trail2 = [], ghosts = [], lastX = 0; const Q = { x: 0, y: 0, vx: 0, face: 1, dist: 0, go: 0, mv: null };
@@ -48,7 +49,7 @@ export function setUp(){
 }
 // the light a blade leaves: from its root to its tip, bright where it is now and thinning behind it
 const RAMP = ['#ffffff', '#ffffff', '#c0cbdc', '#8b9bb4', '#5a6988'], GOLD = ['#ffffff', '#fee761', '#feae34', '#f77622', '#a22633'], RED = ['#ffffff', '#e43b44', '#e43b44', '#a22633', '#733e39'];
-function light(list, ramp, px, py){ for (let i = 1; i < list.length; i++){ const p = list[i - 1], q = list[i]; if (!p || !q) continue; const age = Math.min(1, q.t / 0.13), from = 0.3 + 0.55 * age; g.fillStyle = ramp[Math.min(ramp.length - 1, Math.floor(age * ramp.length))];
+function light(list, ramp, px, py, root = 0.3, gone = 0.13){ for (let i = 1; i < list.length; i++){ const p = list[i - 1], q = list[i]; if (!p || !q) continue; const age = Math.min(1, q.t / gone), from = root + (0.85 - Math.min(0.85, root)) * age; if (q.t > gone) continue; g.fillStyle = ramp[Math.min(ramp.length - 1, Math.floor(age * ramp.length))];
   const n = Math.min(40, Math.ceil(Math.hypot(q.x - p.x, q.y - p.y) / 1.2) + 1); for (let k = 0; k <= n; k++){ const u = k / n, ax = p.a + (q.a - p.a) * u, ay = p.b + (q.b - p.b) * u, bx = p.x + (q.x - p.x) * u, by = p.y + (q.y - p.y) * u, m = Math.ceil(Math.hypot(bx - ax, by - ay) * (1 - from)); for (let j = 0; j <= m; j++){ const v = from + (1 - from) * j / (m || 1); if (age > 0.45 && (j + k) % 2) continue; g.fillRect(Math.round(ax + (bx - ax) * v - px) + OX, N - OY - 1 - Math.round(ay + (by - ay) * v - py), 1, 1); } } } }
 const mark = (l, on, a, b, px, py) => { if (on) l.push({ a: px + a.x, b: py + a.y, x: px + b.x, y: py + b.y, t: 0 }); else if (l.length && l[l.length - 1]) l.push(null); };
 const age = (l, dt) => { for (const p of l) if (p) p.t += dt; while (l.length && (!l[0] || l[0].t > 0.13)) l.shift(); };
@@ -69,7 +70,7 @@ TRIAL.draw = (dt, sdt, gone) => {
   if (!rig.parts) return;
   // his picture
   img.data.fill(0); rig.paint(); rig.blit(img.data, N, N, OX, N - OY, false); g.putImageData(img, 0, 0);
-  const A = P.atk, hot = A && (A.answer || A.charge > 0.5 || A.stored), ramp = P.weapon === 'hooks' && S.frenzy ? RED : hot ? GOLD : RAMP; g.globalCompositeOperation = 'destination-over'; light(trail, ramp, px, py); light(trail2, ramp, px, py);
+  const A = P.atk, hot = A && (A.answer || A.charge > 0.5 || A.stored), TR = IMP.I.on && TRAIL[P.weapon] || {}, ramp = P.weapon === 'hooks' && S.frenzy ? RED : hot ? GOLD : TR.ramp || RAMP; g.globalCompositeOperation = 'destination-over'; light(trail, ramp, px, py, TR.from, TR.gone); light(trail2, ramp, px, py, TR.from, TR.gone);
   for (const q of ghosts){ g.fillStyle = q.t < 0.05 ? '#ffffff' : '#8b9bb4'; const L = 26 * (1 - q.t / 0.14); for (const [dy, k] of [[0, 1], [-2, 0.6], [2, 0.6]]) g.fillRect(Math.round(q.x - px + OX - (q.d > 0 ? L * k : 0)), N - OY - 1 - Math.round(q.y - py) + dy, Math.max(1, Math.round(L * k)), 1); }
   g.globalCompositeOperation = 'source-over';
   if (A && A.holding || S.answer && P.weapon === 'sword'){ const tip = rig.tip, h = rig.hand, k = A && A.holding ? A.charge : 1; for (let i = 0; i < 3 + k * 8; i++){ const u = Math.random(); g.fillStyle = GOLD[Math.floor(Math.random() * 4)]; g.fillRect(Math.round(h.x + (tip.x - h.x) * u + (Math.random() - 0.5) * 6) + OX, N - OY - 1 - Math.round(h.y + (tip.y - h.y) * u + Math.random() * 5), 1, 1); } }

@@ -2,7 +2,9 @@
 
 ## Side view (branch `claude/climb-2d`, unreleased)
 
-**Harder hits (weapon trial only).** Learned from the user's recording of another game. Blows stop everything by weight, throw what they strike, draw a line of light through it, and the beaten are seen to fall. The last blow of a fight is one black-and-white picture. A switch in the trial's menu puts back how it was. See "What makes a hit land" in `docs/weapon-balance-sheet.md`.
+**Each weapon leaves its own mark (weapon trial only).** The hammer crunches, the greatsword splits, the spear pierces, the hooks claw, the flail bursts, the shield knocks, the scythe leaves a crescent and pulls. It goes by the blow, so a sword's thrust pierces too. The spear's vault and the shield's drop now hit low creatures; they never had. `src/side/trial/marks.js`.
+
+**Harder hits (weapon trial only).** Learned from the user's recording of another game. Blows stop everything by weight, throw what they strike, and the beaten are seen to fall. The last blow of a fight is one black-and-white picture. A switch in the trial's menu puts back how it was. See "What makes a hit land" in `docs/weapon-balance-sheet.md`.
 
 **The weapon trial (a test page, not in the game).** `trial.html` is the real game with the moving-parts hero, nine weapons that each have their own rule and price, and twenty-nine fights to pick from. Two weapons at a time, changed in the middle of a combo. A robot player fought about 600 of them, and what it showed was put right: `docs/weapon-balance-sheet.md`. In it a miniboss is struck where it is drawn, wears a gold line while a blow counts, and answers every blow (`src/side/hits.js`). Nothing in the game players get has changed.
 

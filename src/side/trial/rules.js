@@ -2,7 +2,6 @@
 // makes (swing, hurt, event). A blow is worked out creature by creature, because most of the rules ask something of the
 // one being struck: is it attacking, how far down the chain is it, how fresh is it.
 import { TRIAL } from '../trial-hook.js';
-import { MOVES } from '../../../docs/hero-gear/moves.js';
 import { piece } from '../../../docs/hero-gear/hero-rig.js';
 import { pose, clamp } from '../rig.js';
 import { strikeEnemies, hitBox } from '../enemies.js';
@@ -11,6 +10,8 @@ import { ARMS, isRollInv } from '../motor.js';
 import { IN } from '../../core/input.js';
 import { KIT } from './weapons.js';
 import * as IMP from './impact.js';
+import { kindOf } from './marks.js';
+import { MOVES } from '../../../docs/hero-gear/moves.js';
 
 export const S = { pair: ['sword', 'hammer'], armour: 'plate', clock: 0, tell: 0, texts: [], shots: [], loose: [], later: [], stats: null, inBlow: false };
 export const fresh = () => ({ t: 0, taken: 0, lost: 0, by: {}, over: false });
@@ -18,7 +19,8 @@ const of = w => (S.stats.by[w] ||= { swings: 0, landed: 0, dmg: 0, rule: 0, kill
 export function calm(){ Object.assign(S, { answer: 0, frenzy: 0, cuts: 0, stored: 0, tell: 0, charge: 0 }); S.texts.length = 0; for (const s of S.shots) X.R.scene.remove(s.m); S.shots.length = 0; S.loose.length = 0; S.later.length = 0; S.stats = fresh(); IMP.clear(); }
 let X = null; export const wire = x => { X = x; IMP.wire(x); calm(); };
 
-const say = (x, y, str, gold, size = 1) => { if (size > 1) for (let k = 0; k < 4 && S.texts.some(t => t.t < 0.1 && Math.abs(t.x - x) < 1.1 && Math.abs(t.y - y) < 0.7); k++) y += 1; else if (/[A-Z]/.test(str)) for (let k = 0; k < 4 && S.texts.some(t => t.t < 0.3 && Math.abs(t.x - x) < 2.5 && Math.abs(t.y - y) < 0.5); k++) y += 0.55; S.texts.push({ x, y, str, gold, size, t: 0, dx: (S.texts.length % 3 - 1) * 0.3 }); if (S.texts.length > 24) S.texts.shift(); };
+const say = (x, y, str, gold, size = 1) => { if (IMP.I.on){ if (/^[A-Z ]+$/.test(str) && S.texts.some(t => t.str === str && t.t < 0.7)) return; if (/^[\d.]+$/.test(str)) y += size > 1 ? 1.5 : 0.9; }   // (clear of the mark the blow leaves)
+  if (size > 1) for (let k = 0; k < 4 && S.texts.some(t => t.t < 0.1 && Math.abs(t.x - x) < 1.1 && Math.abs(t.y - y) < 0.7); k++) y += 1; else if (/[A-Z]/.test(str)) for (let k = 0; k < 4 && S.texts.some(t => t.t < 0.3 && Math.abs(t.x - x) < 2.5 && Math.abs(t.y - y) < 0.5); k++) y += 0.55; S.texts.push({ x, y, str, gold, size, t: 0, dx: (S.texts.length % 3 - 1) * 0.3 }); if (S.texts.length > 24) S.texts.shift(); };
 const rule = (w, x, y) => { of(w).rule++; const last = S.said || 0; if (S.clock - last > 0.35){ S.said = S.clock; say(x, y + 0.9, KIT[w].rule.toUpperCase(), 2); } };
 // what a creature is doing when it is on its way to hurting him
 const COMING = new Set(['windup', 'lunge', 'dive', 'launch', 'charge', 'swat', 'rush', 'rise', 'up', 'wind', 'tell', 'strike', 'thrust', 'swing', 'lash', 'swell', 'burst', 'bar', 'slash', 'slam', 'sweep']);
@@ -39,17 +41,19 @@ function worth(w, P, A, e, d){
 }
 // one blow, over everything it could touch. from: where it is struck from. front, back: how far it goes either way
 export function strikeAll(P, A, w, h, front, back, dmg, o = {}){
-  const K = KIT[w], out = [], H = { ...(K.heavy || {}) }, third = A && !A.special && A.i === 2 && w === 'hammer', seen = o.seen || new Set(); let any = false; const sw = A && ARMS[w] ? A.special ? ARMS[w][A.special] : ARMS[w].combo[A.i] : null, moved = []; let wt = 0, ruled = false, touched = null;
+  const K = KIT[w], out = [], H = { ...(K.heavy || {}) }, third = A && !A.special && A.i === 2 && w === 'hammer', seen = o.seen || new Set(); let any = false; const sw = A && ARMS[w] ? A.special ? ARMS[w][A.special] : ARMS[w].combo[A.i] : null, moved = []; let wt = 0, ruled = false, touched = null; const kind = kindOf(w, sw, h), slam = !!(h && (h.k === 'rocks' || sw && MOVES[sw.move].quake && Math.abs(MOVES[sw.move].quake - h.t) < 0.09));
   if (w === 'flail' && h && h.lo >= 4) H.near = 1.0;
   if (third){ H.knock = 1.8; H.stagger = 1.3; }
+  // a blow that comes down with him is dealt a breath before his feet are there: it reaches the ground he is coming to
+  let Q = P; if (slam && h.k === 'cut' && !o.box && !P.grounded) for (let d = 0.1; d <= 1.7; d += 0.1) if (solidAt(P.x, P.y - d)){ Q = { ...P, y: P.y - d + 0.1 }; break; }
   const E = X.E;
   for (const e of [...E.list]){ if (!e.alive || seen.has(e)) continue;
     const d = Math.abs(e.x - P.x), [m, by] = worth(w, P, A || {}, e, d), hp = e.hp, x0 = e.x, one = { ...E, list: [e] }, one0 = out.length; let guard = null, was = false;
     if (third && e.d.guard){ guard = e.d.guard; was = guard(e, P); if (was) e.d.guard = null; }
     let hit = false; const heavy = Object.keys(H).length ? H : null;
     if (o.box) { const s2 = new Set(); hitBox(one, o.box[0], o.box[1], o.box[2], o.box[3], dmg * m, out, s2, o.box[4] ?? P.x); hit = s2.size > 0; for (let i = one0; i < out.length; i++) if (out[i].type === 'hit') out[i].heavy = dmg * m >= 2; }
-    else { hit = !(A && A.up && !h.up) && strikeEnemies(one, P, front, dmg * m, out, false, heavy);
-      if (!hit && back) hit = strikeEnemies(one, { ...P, face: -P.face }, back, dmg * m, out, false, heavy);
+    else { hit = !(A && A.up && !h.up) && strikeEnemies(one, Q, front, dmg * m, out, false, heavy);
+      if (!hit && back) hit = strikeEnemies(one, { ...Q, face: -P.face }, back, dmg * m, out, false, heavy);
       if (!hit && (h.up || (A && A.up))) hit = strikeEnemies(one, P, Math.max(0.6, front - 1.6), dmg * m, out, true, heavy); }
     if (guard) e.d.guard = guard;
     if (!hit) continue; seen.add(e); any = true; const did = hp - e.hp, x = e.x, y = e.y + (e.d.fly ? 0.4 : e.d.h);
@@ -66,7 +70,7 @@ export function strikeAll(P, A, w, h, front, back, dmg, o = {}){
     if (did > 0) moved.push({ e, x0, dead: !e.alive }); }
   // a keeper, or a miniboss
   const F = X.FOE; if (F && F.strike && !seen.has(F)){
-    const hp = F.hp, from = o.from || P, n0 = out.length, go = (p, r, m) => { F.strike(p, r, dmg * m, out); return out.length > n0; };
+    const hp = F.hp, from = o.from || Q, n0 = out.length, go = (p, r, m) => { F.strike(p, r, dmg * m, out); return out.length > n0; };
     const [m, by] = worth(w, P, A || {}, null, 0); let tip = false, ok = false;
     if (w === 'flail' && A && !A.special && !o.from){ const inner = Math.max(0.5, front - 1.3); ok = go(from, inner, 1); if (!ok){ ok = go(from, front, 2); tip = ok; } } else ok = go(from, front, m);
     if (!ok && back) ok = go({ ...from, face: -from.face }, back, m); if (!ok && A && A.up) ok = go({ ...from, y: from.y + 1.6 }, Math.max(1, front - 1), m);
@@ -75,8 +79,8 @@ export function strikeAll(P, A, w, h, front, back, dmg, o = {}){
     else if (ok && out.slice(n0).some(v => v.type === 'hit')) any = true; }
   if (X.ITEMS) X.ITEMS.strike(o.from || P, front, out);
   const way = o.box ? Math.sign((o.from ? o.from.face : P.face) || 1) : P.face || 1; for (const q of moved) q.way = back && q.e.x < P.x !== way < 0 ? -way : way;
-  S.inBlow = true; for (const v of out) if (!(v.type === 'kill' && IMP.body(v, (moved.find(q => q.e === v.e) || {}).way || way, wt))) X.onEvent(v); S.inBlow = false;
-  if (IMP.I.on){ if (wt){ const dead = F && touched && F.hp <= 0 ? 2 : X.E.list.length && moved.some(q => q.dead) && !(F && F.hp > 0) && !X.E.list.some(e => e.alive && !e.d.prop && !e.d.harmless) ? 1 : 0; IMP.landed({ P, wt, hits: moved, foe: touched, way, rule: ruled, end: dead, own: !!(A && A.special === 'own' && wt === 4) }); } else { const v = out.find(v => v.at && /^(block|mini(No|Ring|Off|Rind|Iron|Thud))$/.test(v.type)); if (v) IMP.turned(P, v.at); } }
+  S.inBlow = true; for (const v of out) if (!(v.type === 'kill' && IMP.body(v, (moved.find(q => q.e === v.e) || {}).way || way, wt, kind, slam))) X.onEvent(v); S.inBlow = false;
+  if (IMP.I.on){ if (wt){ const dead = F && touched && F.hp <= 0 ? 2 : X.E.list.length && moved.some(q => q.dead) && !(F && F.hp > 0) && !X.E.list.some(e => e.alive && !e.d.prop && !e.d.harmless) ? 1 : 0; IMP.landed({ P, wt, hits: moved, foe: touched, way, rule: ruled, end: dead, own: !!(A && A.special === 'own' && wt === 4), kind, slam, count: h && sw ? sw.at.indexOf(h) + (A.special ? 0 : A.i) : 0, ...(o.a != null ? { a: o.a } : {}) }); } else { const v = out.find(v => v.at && /^(block|mini(No|Ring|Off|Rind|Iron|Thud))$/.test(v.type)); if (v) IMP.turned(P, v.at); } }
   else if (any) X.FEEL_FX.hitstop = Math.min(X.FEEL_FX.hitstop, dmg >= 3 || h && h.pow >= 3 ? 0.07 : 0.025);   // the world stops a breath: longer for the heavy ones, or a weapon of many small cuts is a slow one
   if (any && A){ if (!A.paid){ A.paid = true; of(w).landed++; if (w !== 'bow') X.EMBER.n = Math.min(X.EMBER.cap, X.EMBER.n + 1); }
     if (w === 'hooks'){ S.cuts++; if (S.cuts >= 5 && S.frenzy < 3){ S.cuts = 0; S.frenzy++; say(P.x, P.y + 2.7, 'FASTER', 1); X.fx.ring({ x: P.x, y: P.y + 1.2 }, 0xe43b44); } } }
@@ -114,7 +118,7 @@ export function flight(dt){   // arrows, what he has thrown, what he has knocked
   for (let i = S.shots.length - 1; i >= 0; i--){ const s = S.shots[i]; let done = false;
     if (s.k === 'arrow'){ s.vy -= (s.g || 0) * dt; const v = Math.hypot(s.vx, s.vy), n = Math.max(1, Math.ceil(v * dt / 0.3)), h = dt / n; s.m.rotation.z = Math.atan2(s.vy, s.vx);
       for (let k = 0; k < n && !done; k++){ s.x += s.vx * h; s.y += s.vy * h; s.left -= v * h; const was = s.seen.size, dir = Math.sign(s.vx) || 1;
-        if (!s.show) strikeAll({ x: s.x, y: s.y - 1.3, face: dir, grounded: true }, s.A, s.w, null, 0.8, 0, s.dmg, { seen: s.seen, third: s.third, box: [s.x - 0.5, s.x + 0.5, s.y - 0.5, s.y + 0.5, s.x - dir], from: { x: s.x - dir * 0.4, y: s.y - 1.3, face: dir, grounded: true } });
+        if (!s.show) strikeAll({ x: s.x, y: s.y - 1.3, face: dir, grounded: true }, s.A, s.w, null, 0.8, 0, s.dmg, { seen: s.seen, third: s.third, a: Math.atan2(s.vy, s.vx), box: [s.x - 0.5, s.x + 0.5, s.y - 0.5, s.y + 0.5, s.x - dir], from: { x: s.x - dir * 0.4, y: s.y - 1.3, face: dir, grounded: true } });
         if (s.seen.size > was){ X.fx.burst({ x: s.x, y: s.y }, 8, 0x2ce8f5); if (!s.pierce) done = true; }
         if (s.left <= 0) done = true; else if (solidAt(s.x, s.y)){ X.fx.burst({ x: s.x, y: s.y }, 6, 0xdff4ff); done = true; } } }
     else { s.t += dt; const u = Math.min(1, s.t / s.dur), out = s.stays ? Math.min(1, u * 3.2) : Math.sin(u * Math.PI); if (!s.back && u > 0.5){ s.back = true; s.seen = new Set(); }
@@ -165,6 +169,7 @@ export const blocked = () => {
 TRIAL.event = e => {
   const P = X.P;
   switch (e.type){
+    case 'hit': return IMP.I.on && S.inBlow;   // (one round burst whatever struck it: each weapon has its own now, marks.js)
     case 'strike': return true;   // (the blow is struck above, when the drawing lands)
     case 'parry': if (!S.inBlow){ blocked(); } return false;
     case 'block': if (!S.inBlow) blocked(); return false;
