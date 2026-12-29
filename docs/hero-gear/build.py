@@ -9,5 +9,5 @@ for k in ('acolyte', 'thornback', 'squall'):
     for a in ('stand', 'walk'): v = an[a]; pics[f'{k}_{a}'] = b(f'{A}px_{k}/{a}.png'); strips[f'{k}_{a}'] = {'w': v['w'], 'h': v['h'], 'n': v['frames'], 'cx': v['cx'], 'foot': v['foot']}
 js = lambda f: re.sub(r'^import .*$', '', open(f'{H}/{f}').read(), flags=re.M).replace('export ', '')
 t = open(H + '/page.html').read()
-for k, v in (('/*DATA*/', f'const PICS = {json.dumps(pics)}, STRIPS = {json.dumps(strips)};'), ('/*RIG*/', js('../../src/side/rig.js') + js('gear.js') + js('hero-rig.js') + js('moves.js')), ('/*SHOW*/', js('show.js'))): t = t.replace(k, v)
+for k, v in (('/*DATA*/', f'const PICS = {json.dumps(pics)}, STRIPS = {json.dumps(strips)};'), ('/*RIG*/', js('../../src/side/rig.js') + js('gear.js') + js('hero-rig.js') + js('moves.js') + js('arts.js')), ('/*SHOW*/', js('show.js'))): t = t.replace(k, v)
 open(H + '/hero-gear.html', 'w').write(t); print('hero-gear.html', len(t) // 1024, 'KB')
