@@ -1,0 +1,67 @@
+{
+const $ = i => document.getElementById(i), TOP = 121.6, W0 = 132, H = 72, FLOOR = 11;
+const IM = {}; let need = Object.keys(PICS).length; for (const k in PICS){ const i = new Image(); i.onload = () => { if (!--need) requestAnimationFrame(tick); }; i.src = PICS[k]; IM[k] = i; }
+const ROWS = [['Running', 'Six drawings', 'Sixteen drawings', 'Never the same twice; each foot stays put while it is down'], ['Turning', 'An instant flip', 'Six drawings, facing you halfway', 'The body turns through, and the cape swings after it'], ['Stopping', 'Straight to standing', 'Twelve drawings', 'He leans back on his front foot, and settles'], ['Changing his mind', 'Jumps to the next drawing', 'Jumps to the next drawing', 'Every move flows out of the last pose'], ['Look', 'As in the game', 'Closest to today; small details shift between drawings', 'Always the same details; a little plainer'], ['Other weapons', 'Drawn for all six', 'Every move drawn again for each', 'Put a different weapon in his hand; some need moves of their own']];
+$('rows').innerHTML = ROWS.map(r => `<tr><th>${r[0]}</th><td data-l="Today">${r[1]}</td><td data-l="Smoother">${r[2]}</td><td data-l="Parts">${r[3]}</td></tr>`).join('');
+const NAMES = { head: 'Mask', collar: 'Collar', chest: 'Chest', hip: 'Belt', sash: 'Sash', arm: 'Upper arm', fore: 'Forearm', thigh: 'Thigh', shin: 'Shin', foot: 'Boot', sword: 'Sword' };
+for (const n of PIECES){ const p = piece(n), z = 7, d = document.createElement('div'), c = document.createElement('canvas'); c.width = p.w * z; c.height = p.h * z; const g = c.getContext('2d'); for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++){ const q = p.px(x, y); if (q){ g.fillStyle = q; g.fillRect(x * z, y * z, z, z); } } d.append(c, NAMES[n]); $('pieces').append(d); }
+
+// ---- the one body all three share: where he is, which way he faces, what he is doing
+const P = { x: 0, vx: 0, face: 1, dist: 0, cut: null, t: 0, go: 0 }, K = [0.21, 0.09, 0.3]; let HOLD = false, SCARF = true, TINTED = false, SPEED = 1, AUTO = !matchMedia('(prefers-reduced-motion: reduce)').matches, held = 0, want = false, T = 0, si = 0, st = 0;
+const SCRIPT = [[1.8, 0], [1.7, 1], [0.9, 0], [0.6, -1], [0.9, -1], [0.9, 1], [1.0, 0], [0.9, 0, 'cut'], [1.0, 0, 'cut'], [0.8, 0], [0.02, -1], [1.2, 0], [0.02, 1], [1.2, 0], [1.1, -1], [0.9, 0, 'cut'], [1, 0]];
+// the cut's clock: where in its three stages he is, evenly as now, or with a snap and a hold
+function stage(t){ const i = t < K[0] ? 0 : t < K[0] + K[1] ? 1 : 2; let u = (t - (i > 0 ? K[0] : 0) - (i > 1 ? K[1] : 0)) / K[i]; if (HOLD) u = i === 0 ? 1 - (1 - Math.min(1, u / 0.66)) ** 2 : i === 1 ? 1 - (1 - u) ** 3 : Math.max(0, (u - 0.34) / 0.66); return i + Math.min(0.9999, u); }
+function body(dt){ let dir = held; if (AUTO){ if ((st += dt) > SCRIPT[si][0]){ st = 0; si = (si + 1) % SCRIPT.length; if (SCRIPT[si][2]) want = true; } dir = SCRIPT[si][1]; }
+  if (P.cut === null && want){ want = false; P.t = 0; P.cut = 0; }
+  if (P.cut !== null){ P.t += dt; if (P.t >= 0.6){ P.cut = null; } else { P.cut = stage(P.t); if (P.cut >= 1 && P.cut < 2){ P.x += P.face * 12.8 * dt / K[1]; } } }
+  P.go = P.cut === null && dir ? 1 : 0; if (P.go) P.face = dir; const to = P.go * dir * TOP, a = TOP / 0.09 * dt; P.vx += Math.max(-a, Math.min(a, to - P.vx)); P.x += P.vx * dt; P.dist += Math.abs(P.vx) * dt; }
+
+// ---- 1: today, as the game draws him
+const META = STRIPS; const strip = (g, k, f, x, y, face, M = META[k]) => { g.save(); g.translate(x, y); if (face < 0) g.scale(-1, 1); g.drawImage(IM[k], f * M.w, 0, M.w, M.h, -Math.round(M.cx), 1 - M.foot, M.w, M.h); g.restore(); };
+const today = { step(){}, neck: () => ({ x: -P.face * 2.2, y: 30.7 }), draw(g, x, y){ let k = 'idle', q = T / 1.4; if (P.cut !== null){ k = 'slam'; const i = Math.floor(P.cut), u = P.cut - i, h = 7 / 11; q = i === 0 ? h * u : i === 1 ? h + u / 11 : h + 1 / 11 + (1 - h - 1 / 11) * u; q = Math.min(0.999, q); } else if (Math.abs(P.vx) > 4.8){ k = 'run'; q = P.dist / 41.6; } q -= Math.floor(q); strip(g, k, Math.floor(q * META[k].n), x, y, P.face); } };
+// ---- 2: the smoother drawings
+const smooth = { s: 'idle', t: 0, face: 1, was: 0, turn: 0, flip: 0, step(dt){ this.t += dt; if (P.face !== this.face){ this.face = P.face; this.flip = Math.abs(P.vx) > 40 ? 0.1 : 0.17; this.turn = this.flip; } this.turn = Math.max(0, this.turn - dt); const n = P.cut !== null ? 'cut' : P.go ? 'run' : Math.abs(P.vx) > 60 || this.s === 'halt' ? 'halt' : this.s === 'run' ? 'halt' : 'idle'; if (n !== this.s){ this.s = n; this.t = 0; if (n === 'run') this.d0 = P.dist; } if (this.s === 'halt' && this.t > 0.5){ this.s = 'idle'; this.t = 0; } },
+  neck: () => ({ x: -P.face * 2.2, y: P.cut > 1 && P.cut < 2.7 ? 22 : P.go ? 27.5 : 30.7 }), draw(g, x, y){ const M = { w: 80, h: 80, cx: 40, foot: 68 }, s = this.s; let k = 's_' + s, f = 0;
+    if (s === 'cut'){ const i = Math.floor(P.cut), u = P.cut - i; f = i === 0 ? Math.floor(u * 6) : i === 1 ? 6 : 7 + Math.floor(u * 9); } else if (this.turn > 0){ const u = 1 - this.turn / this.flip; f = Math.min(5, Math.floor(u * 6)); strip(g, 's_turn', f, x, y, -P.face, M); return; }
+    else if (s === 'run'){ const q = (P.dist - this.d0) / 41.6; if (this.t < 0.07){ k = 's_go'; f = this.t < 0.035 ? 0 : 1; } else f = Math.floor((q - Math.floor(q)) * 16); } else if (s === 'halt') f = Math.min(11, Math.floor((this.t / 0.5) ** 0.8 * 12)); else f = Math.floor(this.t / 2.6 * 16) % 16;
+    strip(g, k, f, x, y, P.face, M); } };
+// ---- 3: moving parts
+const rig = new HeroRig(), small = document.createElement('canvas'); small.width = small.height = 96; const sg = small.getContext('2d'), sd = sg.createImageData(96, 96);
+const parts = { n: { x: -2.2, y: 30 }, step(dt){ rig.step(dt, P); const k = 1 - Math.exp(-dt * 14); this.n.x += (rig.neck.x - this.n.x) * k; this.n.y += (rig.neck.y + 1.5 - this.n.y) * k; }, neck(){ return this.n; }, draw(g, x, y){ rig.paint(); sd.data.fill(0); rig.blit(sd.data, 96, 96, 48, 74, TINTED); sg.putImageData(sd, 0, 0); g.drawImage(small, x - 48, y - 74); } };
+
+// the game's scarf, a chain of points (src/side/scarf.js), in pixels
+class Scarf { constructor(cap){ this.p = null; this.t = 0; this.cap = cap; }
+  step(dt, ax, ay){ const N = 17, S = 2.4; if (!this.p) this.p = Array.from({ length: N }, (_, i) => ({ x: ax - i, y: ay - i * 2, px: ax - i, py: ay - i * 2 })); const p = this.p, n = Math.max(1, Math.round(dt * 120)), h = dt / n; this.t += dt; const ox = p[0].x, oy = p[0].y;
+    for (let s = 0; s < n; s++){ p[0].x = ox + (ax - ox) * (s + 1) / n; p[0].y = oy + (ay - oy) * (s + 1) / n; for (let i = 1; i < N; i++){ const q = p[i], c = this.cap * h, vx = Math.max(-c, Math.min(c, (q.x - q.px) * 0.985)), vy = Math.max(-c, Math.min(c, (q.y - q.py) * 0.985)), g = Math.sin(this.t * 2.3 + i * 0.5) * 35 + Math.sin(this.t * 5.1 + i * 0.9) * 17; q.px = q.x; q.py = q.y; q.x += vx + (-10 + g * 0.6 - P.face * 51) * h * h; q.y += vy + (-120 + Math.sin(this.t * 3.7 + i * 0.7) * 40) * h * h; if (this.cap < 1e9){ const o = (q.x - p[0].x) * P.face - 1; if (o > 0){ q.x -= P.face * o * 0.12; q.px = q.x; } } if (q.y < 1) q.y = 1; }
+      for (let k = 0; k < 3; k++) for (let i = 1; i < N; i++){ const a = p[i - 1], q = p[i], dx = q.x - a.x, dy = q.y - a.y, d = Math.hypot(dx, dy) || 1e-3, f = (d - S) / d; if (i === 1){ q.x -= dx * f; q.y -= dy * f; } else { q.x -= dx * f / 2; q.y -= dy * f / 2; a.x += dx * f / 2; a.y += dy * f / 2; } } } }
+  draw(g, cam, y0){ const p = this.p, dots = []; for (let i = 0; i < p.length - 1; i++) for (let k = 0; k < 4; k++){ const u = k / 4; dots.push([Math.round(p[i].x + (p[i + 1].x - p[i].x) * u - cam), Math.round(y0 - (p[i].y + (p[i + 1].y - p[i].y) * u)), i < 9 ? 3 : 2]); } g.fillStyle = '#181425'; for (const [x, y, w] of dots) g.fillRect(x - 1, y - 2, 3, w + 2); g.fillStyle = '#e43b44'; for (const [x, y, w] of dots) g.fillRect(x, y - 1, 1, w); g.fillStyle = '#a22633'; for (const [x, y, w] of dots) if (w > 2) g.fillRect(x, y + 1, 1, 1); } }
+
+// ---- the pass he runs through, in three depths
+function ridge(w, h, col, lit, seed, base, amp){ const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); let last = 0; for (let x = 0; x < w; x++){ let y = base; for (const [f, a, s] of [[1, 1, 0], [3, 0.55, 1.7], [7, 0.22, 4.1], [17, 0.08, 2.2]]) y += amp * a * Math.abs(((x / w * f * 2 + s + seed) % 2) - 1); y = Math.round(y); g.fillStyle = col; g.fillRect(x, y, 1, h - y); if (y <= last){ g.fillStyle = lit; g.fillRect(x, y, 1, 2 + (x * 7 % 3)); } last = y; } return c; }
+const far = ridge(240, H, '#7787a6', '#a9b7cc', 0.3, 12, 26), mid = ridge(320, H, '#5a6988', '#8b9bb4', 1.1, 32, 18);
+const ground = (() => { const w = 96, c = document.createElement('canvas'); c.width = w; c.height = FLOOR; const g = c.getContext('2d'); g.fillStyle = '#3a4466'; g.fillRect(0, 0, w, FLOOR); g.fillStyle = '#262b44'; for (const [x, y, l] of [[0, 6, 30], [30, 3, 1], [30, 4, 1], [30, 5, 1], [44, 7, 34], [78, 4, 1], [78, 5, 1], [78, 6, 1], [12, 7, 1], [12, 8, 1], [12, 9, 1], [60, 8, 1], [60, 9, 1], [60, 10, 1]]) g.fillRect(x, y, l, 1); g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, 1); g.fillStyle = '#c0cbdc'; for (let x = 0; x < w; x++) g.fillRect(x, 1, 1, 1 + (x * 13 % 7 < 3 ? 1 : 0)); return c; })();
+const FLAKES = Array.from({ length: 16 }, (_, i) => [i * 97 % 211, i * 53 % 67, 5 + i * 7 % 9]);
+const tiles = (g, im, off, y, w) => { off = ((off % im.width) + im.width) % im.width; for (let x = -off; x < w; x += im.width) g.drawImage(im, x, y); };
+
+const V = [today, smooth, parts].map((h, i) => ({ h, c: $('c' + i), s: new Scarf(i ? 170 : 1e9), w: W0 }));
+function fit(){ const d = devicePixelRatio || 1; for (const v of V){ const px = v.c.parentNode.clientWidth * d, phone = innerWidth <= 760, room = phone ? (innerHeight - document.querySelector('header').offsetHeight - $('bar').offsetHeight - 8) / 3 * d : 1e9; VH = phone ? 62 : H; const k = Math.max(1, Math.min(Math.round(px / W0), Math.max(2, Math.floor(room / VH)))); v.w = Math.ceil(px / k); v.c.width = v.w; v.c.height = VH; v.c.style.width = v.w * k / d + 'px'; v.c.style.height = VH * k / d + 'px'; } }
+let VH = H; const ro = new ResizeObserver(fit); ro.observe($('stage')); fit(); addEventListener('resize', fit); let CAM = 0;
+function draw(){ for (const v of V){ const g = v.c.getContext('2d'), w = v.w, cam = Math.round(P.x - CAM - w / 2), x = Math.round(P.x) - cam, y = H - FLOOR; g.setTransform(1, 0, 0, 1, 0, VH - H); g.imageSmoothingEnabled = false; g.fillStyle = '#8b9bb4'; g.fillRect(0, 0, w, H); g.fillStyle = '#9dabc2'; g.fillRect(0, 26, w, H); tiles(g, far, Math.round(cam * 0.12), 0, w); tiles(g, mid, Math.round(cam * 0.3), 0, w);
+    g.fillStyle = '#ffffff'; for (const [a, b, s] of FLAKES) g.fillRect((((a - T * s * 1.6 - cam * 0.6) % 211) + 211) % 211 | 0, (b + T * s) % H | 0, 1, 1);
+    tiles(g, ground, cam, y, w); if (SCARF) v.s.draw(g, cam, y);
+    if (P.cut >= 1 && P.cut < 2.25){ const u = P.cut < 2 ? 1 : 1 - (P.cut - 2) / 0.25, a0 = 2.3, a1 = P.cut < 2 ? 2.3 - 2.9 * (P.cut - 1) : -0.6; for (let r = 0; r < 60; r++){ const a = a0 + (a1 - a0) * r / 59, th = Math.sin(Math.PI * Math.min(1, r / 59 * 1.05)) * 5 * u * (0.35 + 0.65 * r / 59); for (let q = 0; q <= th; q += 0.7){ g.fillStyle = q > th - 1.2 ? '#c0cbdc' : '#ffffff'; g.fillRect(Math.round(x + P.face * (5 + Math.cos(a) * (25 - q))), Math.round(y - 19 - Math.sin(a) * (25 - q)), 1, 1); } } }
+    v.h.draw(g, x, y); } }
+let prev = 0, HALT = false; const go = dt => { T += dt; body(dt); CAM += (P.vx * 0.09 - CAM) * (1 - Math.exp(-dt * 3)); for (const v of V){ v.h.step(dt); const n = v.h.neck(); v.s.step(dt, P.x + n.x, n.y); } draw(); };
+function tick(ts){ const dt = HALT ? 0 : prev ? Math.min(0.05, (ts - prev) / 1000) * SPEED : 0; prev = ts; if (dt > 0) go(dt); requestAnimationFrame(tick); }
+
+const show = () => { $('auto').setAttribute('aria-pressed', AUTO); }, take = () => { if (AUTO){ AUTO = false; show(); } }; show();
+$('auto').onclick = () => { AUTO = !AUTO; held = 0; si = 0; st = 0; show(); };
+for (const [id, d] of [['left', -1], ['right', 1]]){ const b = $(id); b.onpointerdown = e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch {} take(); held = d; }; b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => { if (held === d) held = 0; }; b.oncontextmenu = e => e.preventDefault(); }
+$('cut').onpointerdown = () => { take(); want = true; };
+const speed = [['s1', 1], ['s2', 0.5], ['s3', 0.18]]; for (const [id, v] of speed) $(id).onclick = () => { SPEED = v; for (const [o] of speed) $(o).setAttribute('aria-pressed', o === id); };
+const flip = (id, f) => { $(id).onclick = () => $(id).setAttribute('aria-pressed', f()); }; flip('hold', () => HOLD = !HOLD); flip('scarf', () => SCARF = !SCARF); flip('tint', () => TINTED = !TINTED);
+addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d){ e.preventDefault(); take(); held = d; } else if (e.key === 'x' || e.key === 'X'){ if (!e.repeat){ take(); want = true; } } else if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === $('cut')) { take(); want = true; } });
+addEventListener('keyup', e => { if ({ ArrowLeft: -1, ArrowRight: 1 }[e.key] === held) held = 0; });
+addEventListener('blur', () => { held = 0; });
+globalThis.HEROTEST = { P, rig, go, halt(){ HALT = true; }, set(o){ if ('auto' in o){ AUTO = o.auto; show(); } if ('dir' in o) held = o.dir; if (o.cut) want = true; } };
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The hero, three ways</title>
+<meta name="claude:search" content="A side-by-side test of one pixel-art game hero animated three ways: today's drawings, smoother drawings, and a body made of moving parts. All three run, turn, stop and swing a sword at the same moment, driven by the same buttons, with slow motion and a view that colours each body part. Dark stone page with three snowy mountain scenes. An animation comparison or sprite viewer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#181425;--stone:#262b44;--edge:#5a6988;--bone:#f3efe6;--mist:#c0cbdc;--red:#e43b44}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--bone);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Grenze,Georgia,serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:24px}
+p{margin:0;max-width:66ch}
+header,section{padding:clamp(18px,2.6vw,36px) max(4vw,16px)}
+header p{color:var(--mist);margin-top:6px}
+#stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--red)}
+figure{margin:0;background:var(--ink);display:flex;flex-direction:column}
+.view{overflow:hidden;position:relative;background:#8b9bb4;display:flex;justify-content:center}
+canvas{display:block;image-rendering:pixelated;flex:none}
+figcaption{padding:12px 16px 16px}
+figcaption p{color:var(--mist);font-size:16px}
+#bar{display:flex;flex-wrap:wrap;gap:10px;padding:14px max(4vw,16px);padding-bottom:max(14px,env(safe-area-inset-bottom,0px));background:var(--stone);position:sticky;bottom:0;z-index:2}
+button{font:700 17px/1 "Alegreya Sans",system-ui,sans-serif;color:var(--bone);background:#3a4466;border:0;border-radius:3px;min-height:46px;padding:0 16px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button[aria-pressed=true]{background:var(--bone);color:var(--ink)}
+button.go{background:var(--red);color:#fff}button.go[aria-pressed=true]{background:#fff;color:#a22633}
+.set{display:flex;gap:2px}.set button{border-radius:0;padding:0 13px}.set button:first-child{border-radius:3px 0 0 3px}.set button:last-child{border-radius:0 3px 3px 0}
+.push{margin-left:auto}
+table{width:100%;border-collapse:collapse;margin-top:16px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-top:1px solid #3a4466}
+thead th{border:0;font-family:Grenze,Georgia,serif;font-size:21px}tbody th{font-weight:700;color:var(--mist);width:17%}
+td{width:27.6%}
+#parts{background:var(--mist);color:var(--ink)}
+#pieces{display:flex;flex-wrap:wrap;gap:22px 30px;align-items:flex-end;margin-top:20px}
+#pieces div{text-align:center;color:#262b44;font-size:15px}#pieces canvas{margin:0 auto 6px}
+ul{margin:14px 0 0;padding-left:1.1em;max-width:70ch}li{margin:7px 0}
+@media(max-width:760px){header{padding-block:12px 10px}h1{font-size:30px}header p{font-size:15px;line-height:1.3;margin-top:3px}
+#stage{grid-template-columns:minmax(0,1fr)}figure{position:relative}figcaption{position:absolute;left:0;top:0;padding:5px 10px 6px;background:var(--ink)}figcaption p{display:none}h3{font-size:18px}
+#bar{gap:5px;padding-inline:12px;padding-block:8px}#bar>button,.set{flex:1 1 auto}.set{flex-grow:2}.set button{flex:1;padding:0 6px}button{padding:0 7px;font-size:15px;min-height:44px}.push{margin-left:0}.brk{flex-basis:100%}
+thead{display:none}tr{display:block;padding:12px 0;border-top:1px solid #3a4466}tbody th{display:block;width:auto;border:0;padding:0 0 4px;font-size:18px}td{display:block;width:auto;border:0;padding:2px 0}td::before{content:attr(data-l) ": ";color:var(--mist);font-weight:700}}
+</style></head><body>
+<header><h1>The hero, three ways</h1><p>One set of controls moves all three at the same moment. Watch the legs, the turn and the cape.</p></header>
+<div id="stage">
+<figure><div class="view"><canvas id="c0"></canvas></div><figcaption><h3>Today</h3><p>Six drawings for a run. He flips to turn, and his sword comes and goes.</p></figcaption></figure>
+<figure><div class="view"><canvas id="c1"></canvas></div><figcaption><h3>Smoother drawings</h3><p>Sixteen drawings for a run, with new ones for starting, stopping and turning.</p></figcaption></figure>
+<figure><div class="view"><canvas id="c2"></canvas></div><figcaption><h3>Moving parts</h3><p>Built from separate pieces. A new pose every time the screen redraws.</p></figcaption></figure>
+</div>
+<div id="bar">
+<button id="auto" class="go" aria-pressed="true">Auto</button>
+<button id="left" aria-label="Run left">&#9664; Run</button><button id="right" aria-label="Run right">Run &#9654;</button><button id="cut">Cut</button>
+<i class="brk"></i><span class="set push" role="group" aria-label="Speed"><button id="s1" aria-pressed="true">Full</button><button id="s2" aria-pressed="false">Half</button><button id="s3" aria-pressed="false">Slow</button></span>
+<button id="hold" aria-pressed="false">Snap and hold</button><button id="scarf" aria-pressed="true">Scarf</button><button id="tint" aria-pressed="false">Parts</button>
+</div>
+<section><h2>What to compare</h2>
+<table><thead><tr><th></th><th>Today</th><th>Smoother drawings</th><th>Moving parts</th></tr></thead><tbody id="rows"></tbody></table></section>
+<section id="parts"><h2>His pieces</h2><p>Cut from his own drawings. The outline goes round the whole body last, so the joins don't show.</p><div id="pieces"></div></section>
+<section><h2>Good to know</h2><ul>
+<li>&#8220;Snap and hold&#8221; changes only the timing of the cut, for all three: he reaches the top sooner, waits, snaps down, then holds. The cut takes the same time either way.</li>
+<li>The cape on the third hero is loose cloth moved by the game. On the other two it's part of the drawing. The long scarf is the one already in the game, steadied a little on the second and third.</li>
+<li>Only standing, running, turning, stopping and one cut are here. Jumping, rolling and the other weapons aren't made yet.</li>
+<li>On a keyboard, use the left and right arrows and X.</li></ul></section>
+<script>
+/*DATA*/
+/*RIG*/
+/*SHOW*/
+</script></body></html>
