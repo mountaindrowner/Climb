@@ -16,3 +16,7 @@ A page to mix them on. **Nothing in the game uses it.**
 | Abilities | | scarf pull, frost, lightning, great bell, thorns, echo |
 
 Damage, cost and where each would be found are not decided. Checked: every weapon with every suit and every ability.
+
+**29 Dec, after you saw it** ("this new take is much better"): the sword is as long as the greatsword was; the greatsword
+is a slab with a square end, nearly his own height, with three new moves; the hammer is a block of stone in black iron
+with studs and tusks ("more orcish and big, more hefty"), slower, and it cracks the ground.

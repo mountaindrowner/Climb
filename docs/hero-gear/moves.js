@@ -9,21 +9,21 @@
 const move = (o, ...rows) => { const keys = {}; for (const [t, e, c] of rows) for (const q in c) (keys[q] ||= []).push([t, c[q], e]); for (const q of ['tw', 'glow', 'fk', 'dr', 'gone', 'ny', 'fy', 'nr', 'fr', 'nod', 'yw', 'sp']) if (!keys[q]) keys[q] = [[0.1, 0, 'io']]; return { cuts: [], hits: [], ...o, keys, end: o.end || rows[rows.length - 1][0] }; };
 const T2 = Math.PI * 2, lin = 'lin', io = 'io', out = 'out', In = 'in';
 
-const cut1 = move({ chain: 0.37, cuts: [[0.205, 0.28]], hits: [{ t: 0.24, lo: 0, hi: 44, pow: 1 }], step: [0.245] },
+const cut1 = move({ chain: 0.37, cuts: [[0.205, 0.28]], hits: [{ t: 0.24, lo: 0, hi: 52, pow: 1 }], step: [0.245] },
   [0.1, out, { hx: -3, hy: 14, lean: -0.26, nod: 0.2, nx: -4.5, fx: 5, fy: 2.6, fr: 0.3, ax: -2, ay: 9.4, bl: 3, tw: 1, mx: 0 }],
   [0.2, lin, { hx: -3.6, hy: 13.6, lean: -0.32, fx: 6, fy: 3, ax: -2.6, ay: 9.6, bl: 3.35, mx: 0 }],
   [0.225, lin, { lean: 0.1, fx: 20, fy: 1.5, fr: 0.2, ax: 8, ay: 9, bl: 1.5, mx: 5, nx: -3 }],
   [0.245, lin, { hx: 4, hy: 10.5, lean: 0.5, fx: 25, fy: 0, fr: 0, ax: 12.6, ay: 0, bl: 0.2, mx: 12 }],
-  [0.275, out, { hx: 5.5, hy: 9.6, lean: 0.62, nod: -0.12, nx: 8, nr: -0.5, ax: 10.5, ay: -8.2, bl: -0.5, mx: 14 }],
-  [0.46, lin, { hx: 6, hy: 9.2, lean: 0.66, ax: 10.2, ay: -8.8, bl: -0.58, mx: 14.6 }]);
-const cut2 = move({ chain: 0.33, cuts: [[0.132, 0.21]], hits: [{ t: 0.165, lo: 0, hi: 44, pow: 1, up: 1 }], step: [0.175] },
-  [0.07, out, { hx: 5, hy: 9.4, lean: 0.6, ax: 1, ay: -11.5, bl: -2.4, tw: 0, gx: 6, gy: -4, mx: 0, nx: -5, ny: 0, fx: 10.4 }],
-  [0.13, lin, { hx: 4.6, hy: 9, ax: -1, ay: -12, bl: -2.75, nx: -2, ny: 3, nr: -0.4 }],
+  [0.275, out, { hx: 5.5, hy: 9.6, lean: 0.62, nod: -0.12, nx: 8, nr: -0.5, ax: 10.5, ay: -7.6, bl: -0.26, mx: 14 }],
+  [0.46, lin, { hx: 6, hy: 9.2, lean: 0.66, ax: 10.2, ay: -8, bl: -0.3, mx: 14.6 }]);
+const cut2 = move({ chain: 0.33, cuts: [[0.132, 0.21]], hits: [{ t: 0.165, lo: 0, hi: 52, pow: 1, up: 1 }], step: [0.175] },
+  [0.07, out, { hx: 5, hy: 9.4, lean: 0.6, ax: 1, ay: -11, bl: -2.72, tw: 0, gx: 6, gy: -4, mx: 0, nx: -5, ny: 0, fx: 10.4 }],
+  [0.13, lin, { hx: 4.6, hy: 9, ax: -1, ay: -11, bl: -2.95, nx: -2, ny: 3, nr: -0.4 }],
   [0.155, lin, { ax: 11, ay: -6, bl: -0.5, mx: 5, nx: 12, ny: 3 }],
   [0.175, lin, { hx: 3, hy: 14, lean: 0.05, ax: 11.5, ay: 5, bl: 0.8, mx: 9, nx: 17, ny: 0, nr: 0 }],
   [0.21, out, { hx: 2.5, hy: 14.9, lean: -0.2, nod: 0.15, ax: 4, ay: 12.4, bl: 2.2, mx: 11, fx: 7, fr: -0.4, gx: -7, gy: -7 }],
   [0.42, lin, { lean: -0.25, ax: 3, ay: 12.8, bl: 2.42, mx: 11.6 }]);
-const cut3 = move({ end: 0.98, cuts: [[0.17, 0.555]], hits: [{ t: 0.24, lo: -40, hi: 40, pow: 1 }, { t: 0.37, lo: -40, hi: 42, pow: 1 }, { t: 0.515, lo: -10, hi: 50, pow: 3 }], step: [0.52] },
+const cut3 = move({ end: 0.98, cuts: [[0.17, 0.555]], hits: [{ t: 0.24, lo: -40, hi: 48, pow: 1 }, { t: 0.37, lo: -40, hi: 50, pow: 1 }, { t: 0.515, lo: -10, hi: 58, pow: 3 }], step: [0.52] },
   [0.09, out, { hx: -2, hy: 12.4, lean: 0.1, nod: 0, nx: -5, fx: 6, fr: 0, ax: -8, ay: 3, bl: 3.3, tw: 0, gx: 8, gy: -2, mx: 0, yw: -0.3 }],
   [0.165, lin, { hy: 11.6, ax: -9, ay: 2.2, yw: -0.5 }],
   [0.21, lin, { hx: 0, hy: 12.6, lean: 0.12, ax: 12.5, ay: 1, bl: 0.1, nx: 0, fx: 5, gx: -9, gy: 0 }],
@@ -32,23 +32,30 @@ const cut3 = move({ end: 0.98, cuts: [[0.17, 0.555]], hits: [{ t: 0.24, lo: -40,
   [0.98, lin, { hy: 8.4, lean: 0.65, ay: -6.8, bl: -0.36, mx: 25.6 }]);
 
 // the same body with a heavier thing in its hands: every time stretched by k, and what is set in `set` put over it
-const warp = (d, k, set = {}, o = {}) => { const keys = {}; for (const q in d.keys) keys[q] = d.keys[q].map(([t, v, e]) => [t * k, v, e]); for (const q in set) keys[q] = [[0.1, set[q], 'io']]; const w = v => v === undefined ? v : Array.isArray(v) ? v.map(w) : typeof v === 'number' ? v * k : v; return { ...d, keys, cuts: w(d.cuts), step: w(d.step), chain: w(d.chain), end: d.end * k, hits: d.hits.map(h => ({ ...h, t: h.t * k, ...(o.hit || {}) })), ...(o.def || {}) }; };
+const warp = (d, k, set = {}, o = {}) => { const keys = {}; for (const q in d.keys) keys[q] = d.keys[q].map(([t, v, e]) => [t * k, v, e]); for (const q in set) keys[q] = [[0.1, set[q], 'io']]; const w = v => v === undefined ? v : Array.isArray(v) ? v.map(w) : typeof v === 'number' ? v * k : v; return { ...d, keys, cuts: w(d.cuts), step: w(d.step), chain: w(d.chain), quake: w(d.quake), land: w(d.land), glint: w(d.glint), scrape: w(d.scrape), end: d.end * k, hits: d.hits.map(h => ({ ...h, t: h.t * k, ...(o.hit || {}) })), ...(o.def || {}) }; };
 
-// ---- the greatsword: the sword's cuts, slower and with all of him in them; the third is held high, then comes down whole
-const great1 = warp(cut1, 1.5, {}, { hit: { hi: 54, pow: 2 }, def: { chain: 0.6 } }), great2 = warp(cut2, 1.5, { tw: 1 }, { hit: { hi: 54, pow: 1 }, def: { chain: 0.52 } });
-const great3 = move({ end: 1.4, cuts: [[0.5, 0.6]], hits: [{ t: 0.565, lo: -4, hi: 64, pow: 3 }], step: [0.55], quake: 0.57, glint: 0.4 },
-  [0.2, out, { hx: -2, hy: 15, lean: -0.2, nod: 0.24, nx: -5, fx: 5, fy: 0, fr: 0, ax: 1, ay: 12.8, bl: 1.9, tw: 1, mx: 0 }], [0.49, lin, { hx: -3.4, hy: 13.8, lean: -0.36, fx: 6, fy: 3, fr: 0.3, ax: -2.4, ay: 10, bl: 3.1 }],
-  [0.525, lin, { ax: 9, ay: 9, bl: 1.3, lean: 0.1, mx: 9, fx: 22 }], [0.56, lin, { hx: 4, hy: 10, lean: 0.55, ax: 12.4, ay: -2, bl: 0.1, mx: 18, fx: 30, fy: 0, fr: 0, nx: 6 }], [0.6, out, { hx: 6, hy: 8, lean: 0.74, nod: -0.1, ax: 10, ay: -8.6, bl: -0.36, mx: 22, nx: 11, nr: -0.6 }], [1.15, lin, { hy: 7.8 }], [1.4, io, { hy: 9.6, lean: 0.5 }]);
+// ---- the greatsword: so heavy it leads and he follows. Heaved over and let fall; dragged right round; torn up out of
+// the ground, held over his head, and brought down with everything he has
+const great1 = move({ end: 1.16, chain: 0.96, cuts: [[0.5, 0.61]], hits: [{ t: 0.6, lo: 0, hi: 66, pow: 2 }], step: [0.57], quake: 0.605 },
+  [0.3, out, { hx: -2, hy: 12.6, lean: -0.2, nod: 0.2, nx: -6, fx: 6, fy: 0, fr: 0, ax: 0, ay: 11, bl: 2.3, tw: 1, mx: 0 }], [0.48, io, { hx: -4, hy: 13.4, lean: -0.42, fx: 7, fy: 3, fr: 0.3, ax: -3.6, ay: 9.4, bl: 2.86 }],
+  [0.54, lin, { ax: 6, ay: 10.6, bl: 1.6, lean: 0.05, mx: 7, fx: 21 }], [0.58, lin, { hx: 4, hy: 10.6, lean: 0.5, ax: 12.2, ay: 0, bl: 0.35, mx: 15, fx: 28, fy: 0, fr: 0 }], [0.605, lin, { hx: 6, hy: 8.8, lean: 0.7, nod: -0.1, nx: 10, nr: -0.5, ax: 10.6, ay: -8, bl: -0.09, mx: 18 }], [0.66, out, { hy: 7.6, lean: 0.76, bl: -0.05 }], [0.74, io, { hy: 8.4, bl: -0.09 }], [1.16, lin, { hy: 8.2 }]);
+const great2 = move({ end: 1.24, chain: 1.02, cuts: [[0.34, 0.76]], hits: [{ t: 0.48, lo: -60, hi: 40, pow: 1 }, { t: 0.7, lo: -10, hi: 68, pow: 2 }], step: [0.36, 0.7], scrape: [0.2, 0.5] },
+  [0.2, out, { hx: 2, hy: 9.6, lean: 0.4, nod: 0, nx: -6, nr: 0, fx: 9, fy: 0, ax: 10, ay: -6, bl: -0.1, tw: 1, mx: 0, yw: 0.2 }], [0.34, lin, { hx: -3, hy: 9.8, lean: 0.1, ax: 11, ay: -5, yw: -0.9 }],
+  [0.44, lin, { yw: -Math.PI, hx: 0, hy: 11, ax: 12, ay: -3, bl: 0 }], [0.66, lin, { yw: -T2 + 0.3, mx: 16, nx: 10, fx: 22, fy: 2 }], [0.74, out, { yw: -T2, hx: 5, hy: 9.6, lean: 0.5, ax: 11.8, ay: -1, bl: 0.12, mx: 24, nx: 14, nr: -0.6, fx: 36, fy: 0 }], [0.84, io, { ay: -5, bl: -0.04 }], [1.24, lin, { hy: 9.2, bl: -0.07 }]);
+const great3 = move({ end: 2.0, cuts: [[0.28, 0.42], [0.86, 0.97]], hits: [{ t: 0.34, lo: 0, hi: 62, pow: 1, up: 1 }, { t: 0.955, lo: -10, hi: 74, pow: 3 }], step: [0.3, 0.93], quake: 0.96, big: 1, glint: 0.7, scrape: [0.1, 0.3] },
+  [0.16, out, { hx: -2, hy: 8.4, lean: 0.55, nod: 0.1, nx: -7, nr: -0.2, fx: 7, fy: 0, ax: 9, ay: -9, bl: -0.05, tw: 1, mx: 0, yw: 0 }], [0.28, lin, { hy: 7.8, ax: 8 }], [0.33, lin, { ax: 12, ay: 0, bl: 0.5, hy: 11, lean: 0.2, hx: 1 }], [0.42, out, { hx: -1, hy: 15, lean: -0.24, nod: 0.26, ax: 2, ay: 12.4, bl: 1.75, nx: -6, nr: 0, fx: 6 }],
+  [0.8, io, { hx: -3, hy: 14.2, lean: -0.34, ax: 0, ay: 12.6, bl: 2.1 }], [0.86, lin, { hx: -4, lean: -0.42, ax: -2.4, ay: 11, bl: 2.6, fx: 7, fy: 3, fr: 0.3 }], [0.905, lin, { ax: 7, ay: 10, bl: 1.35, lean: 0.1, mx: 10, fx: 24 }], [0.94, lin, { hx: 4, hy: 10, lean: 0.55, ax: 12.4, ay: -1, bl: 0.3, mx: 20, fx: 33, fy: 0, fr: 0, nx: 6 }],
+  [0.96, lin, { hx: 6, hy: 8, lean: 0.76, nod: -0.1, ax: 10.4, ay: -8, bl: -0.09, mx: 24, nx: 12, nr: -0.6 }], [1.02, out, { hy: 6.8, lean: 0.84 }], [1.7, lin, { hy: 7.4, lean: 0.78 }], [2.0, io, { hy: 9.6, lean: 0.5 }]);
 // ---- the hammer: over the shoulder and down; twice round; a leap
-const ham1 = move({ end: 0.95, chain: 0.76, cuts: [[0.4, 0.5]], hits: [{ t: 0.485, lo: 0, hi: 50, pow: 2 }], step: [0.47], quake: 0.49 },
+const ham1 = warp(move({ end: 0.95, chain: 0.76, cuts: [[0.4, 0.5]], hits: [{ t: 0.485, lo: 0, hi: 56, pow: 2 }], step: [0.47], quake: 0.49, big: 1 },
   [0.28, out, { hx: -3, hy: 13.6, lean: -0.3, nod: 0.2, nx: -5, fx: 5, fy: 2, fr: 0.3, ax: -4, ay: 9, bl: 2.7, tw: 1, mx: 0 }], [0.4, lin, { hx: -3.6, lean: -0.37, ax: -4.6, bl: 2.98 }],
-  [0.44, lin, { ax: 7, ay: 10, bl: 1.4, lean: 0.1, mx: 7, fx: 20 }], [0.475, lin, { hx: 4, hy: 10, lean: 0.55, ax: 12, ay: -2, bl: 0.2, mx: 14, fx: 25, fy: 0, fr: 0 }], [0.5, out, { hx: 5.5, hy: 8.6, lean: 0.7, nod: -0.1, nx: 9, nr: -0.5, ax: 10.4, ay: -8.6, bl: -0.1, mx: 16 }], [0.95, lin, { hy: 8.3 }]);
-const ham2 = move({ end: 1.2, chain: 1.0, cuts: [[0.32, 0.82]], hits: [{ t: 0.44, lo: -46, hi: 46, pow: 1 }, { t: 0.6, lo: -46, hi: 48, pow: 1 }, { t: 0.78, lo: -20, hi: 58, pow: 3 }], step: [0.34, 0.78] },
+  [0.44, lin, { ax: 7, ay: 10, bl: 1.4, lean: 0.1, mx: 7, fx: 20 }], [0.475, lin, { hx: 4, hy: 10, lean: 0.55, ax: 12, ay: -2, bl: 0.2, mx: 14, fx: 25, fy: 0, fr: 0 }], [0.5, out, { hx: 5.5, hy: 8.6, lean: 0.7, nod: -0.1, nx: 9, nr: -0.5, ax: 10.4, ay: -7.6, bl: 0.13, mx: 16 }], [0.55, out, { hy: 7.2, lean: 0.8 }], [0.62, io, { hy: 8.4, lean: 0.7 }], [0.95, lin, { hy: 8.2 }]), 1.18);
+const ham2 = warp(move({ end: 1.2, chain: 1.0, cuts: [[0.32, 0.82]], hits: [{ t: 0.44, lo: -52, hi: 52, pow: 1 }, { t: 0.6, lo: -46, hi: 48, pow: 1 }, { t: 0.78, lo: -20, hi: 58, pow: 3 }], step: [0.34, 0.78] },
   [0.24, out, { hx: -1, hy: 11, lean: 0.2, nod: 0, nx: -6, nr: 0, fx: 6, fy: 0, ax: 9, ay: -5, bl: -0.1, tw: 1, mx: 0, yw: -0.9 }], [0.33, lin, { yw: -1.2, hy: 10.4 }], [0.4, lin, { ax: 10.6, ay: -2, bl: 0.02, hx: 0, hy: 12 }],
-  [0.72, lin, { yw: T2 * 2 - 0.4, mx: 26, nx: 20, fx: 31, fy: 2 }], [0.8, out, { yw: T2 * 2, hx: 5, hy: 9, lean: 0.55, ax: 11.6, ay: -4, bl: 0.02, mx: 32, nx: 23, nr: -0.6, fx: 42, fy: 0 }], [1.2, lin, { hy: 8.7, mx: 32.6 }]);
-const ham3 = move({ air: 1, end: 1.5, cuts: [[0.6, 0.73]], hits: [{ t: 0.72, lo: -44, hi: 60, pow: 3, up: 1 }], quake: 0.72, land: [0.72], step: [0.22], big: 1 },
+  [0.72, lin, { yw: T2 * 2 - 0.4, mx: 26, nx: 20, fx: 31, fy: 2 }], [0.8, out, { yw: T2 * 2, hx: 5, hy: 9, lean: 0.55, ax: 11.6, ay: -3, bl: 0.05, mx: 32, nx: 23, nr: -0.6, fx: 42, fy: 0 }], [1.2, lin, { hy: 8.7, mx: 32.6 }]), 1.15);
+const ham3 = move({ air: 1, end: 1.5, cuts: [[0.6, 0.73]], hits: [{ t: 0.72, lo: -44, hi: 66, pow: 3, up: 1 }], quake: 0.72, land: [0.72], step: [0.22], big: 1 },
   [0.17, out, { hx: 0, hy: 8.6, lean: 0.4, nod: 0, nx: -4, fx: 4, nr: 0, ax: 5, ay: -9, bl: 0.2, tw: 1, mx: 0, y: 0 }], [0.23, lin, { hy: 15, y: 8, mx: 4 }], [0.45, out, { y: 42, mx: 16, ax: -3, ay: 10, bl: 2.9, lean: -0.35, nx: -4, ny: 4, nr: -0.9, fx: 5, fy: 7 }], [0.6, lin, { y: 45, mx: 22, bl: 3.12 }],
-  [0.66, In, { ax: 9, ay: 8, bl: 1.1, lean: 0.2, y: 28, mx: 27 }], [0.72, lin, { y: 0, mx: 32, hx: 2, hy: 8.6, ax: 10.4, ay: -8, bl: -0.1, lean: 0.7, nx: -7, ny: 0, nr: -0.5, fx: 9, fy: 0 }], [0.77, out, { hy: 7.4 }], [1.25, lin, { hy: 7.6 }], [1.5, io, { hy: 10, lean: 0.5 }]);
+  [0.66, In, { ax: 9, ay: 8, bl: 1.1, lean: 0.2, y: 28, mx: 27 }], [0.72, lin, { y: 0, mx: 32, hx: 2, hy: 8.6, ax: 10.4, ay: -7.4, bl: 0.13, lean: 0.7, nx: -7, ny: 0, nr: -0.5, fx: 9, fy: 0 }], [0.77, out, { hy: 7.4 }], [1.25, lin, { hy: 7.6 }], [1.5, io, { hy: 10, lean: 0.5 }]);
 // ---- the spear: two thrusts, then twirled about his hand and driven right through
 const spear1 = move({ end: 0.44, chain: 0.34, jab: [0.2], hits: [{ t: 0.2, lo: 4, hi: 62, pow: 1 }], step: [0.21] },
   [0.11, out, { hx: -3, hy: 13, lean: -0.08, nx: -5, fx: 5, fy: 0, ax: -2, ay: -6, bl: 0.06, tw: 1, mx: 0 }], [0.17, lin, { ax: -3, hx: -3.6 }], [0.195, lin, { ax: 12, ay: -2.4, bl: 0.02, lean: 0.42, hx: 5, hy: 10.8, mx: 10, fx: 23, nx: 2, nr: -0.5 }], [0.22, out, { mx: 13 }], [0.44, lin, { mx: 13.8 }]);
