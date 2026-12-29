@@ -138,7 +138,7 @@ at its middle, and of the swings that crossed its drawing about half did nothing
 three). `src/side/hits.js`, for all ten:
 
 - **What is drawn is what is hit**: the blade against the pixels of its body. Of about 150 swings that cross it, 0 to 7 now miss
-  by a hair (the Hauler and the Lookout, at the edges, up to 16).
+  by a hair (the Hauler, the Lookout and the Topiary, at the edges, up to 16).
 - **Gold round it**: a blow from where he stands counts in full, now. **A gold ring**: only that place counts (the
   Geode's back, the Lid's bud and hands), or that is the side to be on (the Hauler's back). **Green round it**: the
   Topiary in leaf, cut down and not hurt.
