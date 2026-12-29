@@ -10,9 +10,10 @@ import { weaponOf } from '../motor.js';
 import { KIT } from './weapons.js';
 import * as IMP from './impact.js';
 import { TRAIL } from './marks.js';
+import { FORM, wear, move } from './forms.js';
 
 const { N, OX, OY } = SIZE, TAU = Math.PI * 2, SINK = 2 / 16;
-let X = null, rig = null, cv = null, g = null, img = null, tex = null, mesh = null, mv = null, dist = 0, trail = [], trail2 = [], ghosts = [], lastX = 0; const Q = { x: 0, y: 0, vx: 0, face: 1, dist: 0, go: 0, mv: null };
+let worn = null, X = null, rig = null, cv = null, g = null, img = null, tex = null, mesh = null, mv = null, dist = 0, trail = [], trail2 = [], ghosts = [], lastX = 0; const Q = { x: 0, y: 0, vx: 0, face: 1, dist: 0, go: 0, mv: null };
 export const wireHero = x => { X = x; };
 const hold = (c, ease = 0.07, more = {}) => ({ keys: Object.fromEntries(Object.entries(c).map(([k, v]) => [k, Array.isArray(v) ? v : [[ease, v, 'out']]])), end: 9, ...more });
 const two = w => w === 'greatsword' || w === 'hammer' || w === 'spear' || w === 'scythe', off = w => w === 'hooks' || w === 'bow' || w === 'shield';
@@ -41,7 +42,7 @@ function which(P){
 }
 const over = P => { if (P.grounded) return 0; for (let d = 0; d < 6; d += 0.1){ if (solidAt(P.x, P.y - d) || tileAt(Math.floor(P.x / T), Math.floor((P.y - d) / T)) === LEDGE) return d * 16; } return 96; };
 export function setUp(){
-  rig = new HeroRig(S.armour, S.pair[0]); cv = document.createElement('canvas'); cv.width = cv.height = N; g = cv.getContext('2d'); img = g.createImageData(N, N);
+  rig = new HeroRig(S.armour, S.pair[0]); rig.become(FORM.now); worn = FORM.now; cv = document.createElement('canvas'); cv.width = cv.height = N; g = cv.getContext('2d'); img = g.createImageData(N, N);
   tex = new THREE.CanvasTexture(cv); tex.magFilter = tex.minFilter = THREE.NearestFilter; tex.generateMipmaps = false;
   const mat = X.drawn && X.drawn.mat ? X.drawn.mat.clone() : new THREE.MeshBasicMaterial({}); if (X.drawn && X.drawn.mat) mat.onBeforeCompile = X.drawn.mat.onBeforeCompile;
   mat.map = tex; mat.normalMap = null; mat.transparent = true; mat.alphaTest = 0.5; mat.side = THREE.DoubleSide; mat.needsUpdate = true; if (mat.emissive) mat.emissive.setHex(0);
@@ -57,6 +58,7 @@ const age = (l, dt) => { for (const p of l) if (p) p.t += dt; while (l.length &&
 TRIAL.draw = (dt, sdt, gone) => {
   const P = X.P; if (!P || !X.drawn) return; if (!rig) setUp(); if (mesh.parent !== X.R.scene) X.R.scene.add(mesh); X.drawn.g.visible = false;   // (a new country is a new scene)
   const step = X.paused ? 0 : Math.min(0.05, sdt); if (step > 0){ S.clock += step; flight(step); }
+  if (step > 0 && KIT[P.weapon]){ if (wear(P) && worn && X.P.hp > 0 && S.stats.t > 0.05){ X.FEEL_FX.hitstop = Math.max(X.FEEL_FX.hitstop, 0.045); if (X.sfx.gust) X.sfx.gust(); X.fx.kick({ x: P.x, y: P.y + 0.1 }, 1, 6, 2.4); X.fx.kick({ x: P.x, y: P.y + 0.1 }, -1, 6, 2.4); rig.become(FORM.now, 0.34); } else if (worn !== FORM.now) rig.become(FORM.now); worn = FORM.now; move(P); }
   if (rig.weapon !== P.weapon && KIT[P.weapon]){ rig.wield(P.weapon); trail.length = trail2.length = 0; } if (rig.A !== S.armour) rig.wear(S.armour);
   const W = which(P), px = P.x * 16, py = P.y * 16; if (Math.abs(px - lastX) > 60){ rig.cape = null; rig.links = null; dist = 0; trail.length = 0; } dist += Math.abs(px - lastX) * (P.grounded ? 1 : 0); lastX = px;
   if (!W) mv = null; else if (!mv || mv.key !== W[2]) mv = { key: W[2], def: W[0], t: 0, face: P.face };

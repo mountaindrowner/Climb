@@ -2,6 +2,8 @@
 
 ## Side view (branch `claude/climb-2d`, unreleased)
 
+**A body for each weapon (weapon trial only).** When he changes weapon he changes shape: his scarf winds round him and comes away from a giant, a block, a beast, a shade. Each has its own speed, jumps, height and way of taking a hit, and each pays for what it gives. His mask and scarf stay the same. A switch in the trial's menu keeps him as he was. `docs/forms-sheet.md`.
+
 **Each weapon leaves its own mark (weapon trial only).** The hammer crunches, the greatsword splits, the spear pierces, the hooks claw, the flail bursts, the shield knocks, the scythe leaves a crescent and pulls. It goes by the blow, so a sword's thrust pierces too. The spear's vault and the shield's drop now hit low creatures; they never had. `src/side/trial/marks.js`.
 
 **Harder hits (weapon trial only).** Learned from the user's recording of another game. Blows stop everything by weight, throw what they strike, and the beaten are seen to fall. The last blow of a fight is one black-and-white picture. A switch in the trial's menu puts back how it was. See "What makes a hit land" in `docs/weapon-balance-sheet.md`.

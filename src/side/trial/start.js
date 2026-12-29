@@ -10,6 +10,7 @@ import { wireHero } from './hero.js';
 import { FIGHTS } from './fights.js';
 import * as MENU from './menu.js';
 import * as IMP from './impact.js';
+import * as FORMS from './forms.js';
 import { piece } from '../../../docs/hero-gear/hero-rig.js';
 
 // the weapon in his hand, in the corner's box, over the game's own picture of a sword
@@ -34,13 +35,14 @@ function place(){   // he stands in the hall while that country is painted, behi
   X.G.hearts = HEARTS; const P = put(q.at, q.face); X.EMBER.n = 10; X.SCF.reset(P.x, P.y + 1.8); calm(); NOW = f; S.bossHp = f.at ? 0 : (f.boss ? X.BOSS : X.MINI).hp || 1; S.won = 0;
   X.banner(f.name, f.asks || `${KIT[S.pair[0]].name} and ${KIT[S.pair[1]].name}.`, 3); }
 const finish = won => { S.stats.over = true; ended = 0; MENU.menu(won ? 'won' : 'lost'); };
-TRIAL.boot = x => { X = x; X.touch = matchMedia('(pointer:coarse)').matches; wire(X); wireHero(X); X.OPT.hints = false; const sw = document.getElementById('swapbtn'); if (sw) sw.style.display = ''; MENU.make(X, begin); MENU.menu('first'); window.__trial = { S, IMP, X, begin, FIGHTS, KIT, ARMS, MENU, get now(){ return NOW; }, get wait(){ return WAIT; } }; };
+TRIAL.boot = x => { X = x; X.touch = matchMedia('(pointer:coarse)').matches; wire(X); wireHero(X); X.OPT.hints = false; const sw = document.getElementById('swapbtn'); if (sw) sw.style.display = ''; MENU.make(X, begin); MENU.menu('first'); window.__trial = { S, IMP, FORMS, X, begin, FIGHTS, KIT, ARMS, MENU, get now(){ return NOW; }, get wait(){ return WAIT; } }; };
 TRIAL.pause = on => { if (on && !MENU.open()) MENU.menu('pause'); else if (!on && NOW && !S.stats.over) MENU.hide(); };
 TRIAL.raise = () => { if (NOW && !S.stats.over) finish(false); return true; };
 // the picture over the play: what each blow did, the weapon in hand and how its rule stands, and how the fight is going
 TRIAL.hud = (H, W, HH, project, dt) => {
   if (WAIT){ place(); if (WAIT){ H.dark(1); H.text('GETTING THE HALL READY', W >> 1, HH >> 1, H.C.cream, 1, 'center'); } } const sw = document.getElementById('swapbtn'); if (sw && sw.style.display === 'none') sw.style.display = ''; if (!NOW || MENU.open() || !X.P) return; const P = X.P, g = H.g, C = H.C, coming = X.BOSS && X.BOSS.st === 'rise';   // a keeper's entrance: nothing of ours over it, and it is not counted
   if (!X.paused && !S.stats.over && P.hp > 0){ if (!S.won && !coming) S.stats.t += dt; if (NOW.at){ if (!X.E.list.some(e => e.alive && !e.d.prop && !e.d.harmless)) S.won ||= S.clock; } if (S.won && S.clock - S.won > (NOW.at ? 1.1 : 2.2)){ finish(true); return; } }
+  if (P.hp > 0 && P.hp % 1 > 0.01){ const i = Math.floor(P.hp); H.px('#262b44', 20 + i * 8, 7, 3, 4); H.px('#181425', 19 + i * 8, 7, 1, 4); }   // half a heart
   IMP.hud(H, W, HH, project);
   for (let i = S.texts.length - 1; i >= 0; i--){ const t = S.texts[i]; t.t += dt; const life = t.gold === 2 ? 0.95 : 0.7; if (t.t > life){ S.texts.splice(i, 1); continue; } const [x, y] = project(t.x + t.dx, t.y + t.t * 1.3); g.globalAlpha = t.t > life - 0.2 ? 0.6 : 1; H.text(t.str, x, y, t.gold ? C.fire3 || '#fee761' : '#ffffff', t.size || 1, 'center'); g.globalAlpha = 1; }
   const w = P.weapon, K = KIT[w]; if (!K || coming) return; icon(H, w); const x = 88, y = 32; let bar = null, pips = 0, of = 0;
