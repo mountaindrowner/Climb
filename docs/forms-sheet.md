@@ -11,7 +11,7 @@ Measured in the running trial: top speed in units a second; how high one held ju
 | Weapon | Body | What it gives | What it costs | Speed | One jump | All |
 |---|---|---|---|---|---|---|
 | Sword | Himself | Nothing slows him, nothing hurts more | Best at nothing | 7.6 | 2.3 | 4.3 |
-| Greatsword | The giant: half as tall again, a wedge of a man | Every blow reaches 1.8 units further, and higher | Slow, easy to hit, and stoops in low places | 5.8 | 2.1 | 4.1 |
+| Greatsword | The giant: half as tall again, long in every limb | Every blow reaches 1.7 units further, and higher | Slow, easy to hit, and stoops in low places | 5.8 | 2.1 | 4.1 |
 | Hammer | The block: short, wide, a slab on his back | Hits cost half and never throw him; hurts what he lands beside | The slowest; one low jump | 5.6 | 1.8 | 1.8 |
 | Spear | The stilts: most of him leg | Long stride, one jump half as high again | No second jump; hits cost half as much again | 8.5 | 3.4 | 3.4 |
 | Hooks | The beast: low, long-armed, spined | Fastest, smallest, three jumps | Hits cost double | 9.6 | 2.4 | 6.3 |
@@ -23,13 +23,13 @@ Measured in the running trial: top speed in units a second; how high one held ju
 ## How it is made
 
 - **He is redrawn, not stretched** (`docs/cast.md`, rule 2). The slight bodies are his own pieces with a column or two put in or taken out. The heavy ones (giant, block, wall, and the flail's great arm) have pieces drawn for them. `docs/hero-gear/forms.js`.
-- **What makes a big man look big.** The user, of the second try: "Proportions are not good at all". It was his own figure stretched into a column. What put it right, and holds for any heavy figure after this:
-  - his head stays its own size, set low and forward between the shoulders, never balanced on top;
-  - his chest is at least twice as wide as his head, and narrows to the waist;
-  - big shoulder plates set back, so his mask and chest show;
-  - weight in the forearms, fists and boots;
+- **What makes a big man look big.** It took three tries. The second was his own figure stretched into a column ("Proportions are not good at all"). The third was drawn afresh, and far too heavy ("generally too bulky, like the shoulders and chest and stuff"). What holds for any big figure after this:
+  - the size comes from height, long limbs and how he stands, not from thickness;
+  - his head stays its own size, set a little forward, never balanced on top;
+  - his chest is broader than his head but under twice as wide, and narrows to the waist;
+  - his shoulder plate is smaller than his chest, so chest and mask both show;
+  - arms and legs keep a clear shape, thinner at the joints. Few bands across the armour: many bands look puffed up;
   - he stands with his feet apart and his knees bent.
-- **His mask and his red scarf never change.** Whatever he turns into, it is him. A test holds this.
 - **The change** takes a third of a second. The red scarf winds up him from his boots to his neck, and comes away from another body. He can move and strike all through it, so changing in the middle of a combo still works.
 - **Armour still goes over any body.**
 - **The sizes are plainly different.** After the first try the user said: "maybe taller too, the great sword looks bulky but nothing else got bigger". So the giant is now big all over, and the stilts, the shade, the wall and the arm are taller too. The block and the beast stay low.
