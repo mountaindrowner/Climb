@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The hero's attacks</title>
+<meta name="claude:search" content="A playable move viewer for a pixel-art game hero in a skull mask and red cape, built from jointed armour pieces. Press a button to see each of eleven sword attacks and specials against small creatures: combo, rising cut, roll cut, air cuts, plunge, flurry, rush, whirlwind, fire wave, counter and a last blow. Slow motion, and a view that colours each piece. Snowy mountain scene on a dark page. A fighting game move list or animation demo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#181425;--stone:#262b44;--bone:#f3efe6;--mist:#c0cbdc;--red:#e43b44}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--bone);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Grenze,Georgia,serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,3.6vw,42px)}h2{font-size:clamp(26px,3vw,36px)}
+p{margin:0;max-width:66ch}
+header,section{padding:clamp(18px,2.6vw,36px) max(4vw,16px)}header{padding-block:14px 12px}
+#view{overflow:hidden;background:#5a6988;display:flex;justify-content:center;border-block:3px solid var(--red)}
+canvas{display:block;image-rendering:pixelated;flex:none}
+#say{background:var(--stone);padding:12px max(4vw,16px) 0;display:flex;gap:2px 16px;align-items:baseline;flex-wrap:wrap;min-height:62px}
+#say h2{font-size:26px}#say p{color:var(--mist)}
+#pad{background:var(--stone);padding:12px max(4vw,16px) 16px;display:grid;gap:12px}
+#pad h3{font-size:19px;color:var(--mist);margin-bottom:6px}
+.row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+button{font:700 17px/1.1 "Alegreya Sans",system-ui,sans-serif;color:var(--bone);background:#3a4466;border:0;border-radius:3px;min-height:48px;padding:0 10px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.on{background:var(--red);color:#fff}
+button[aria-pressed=true]{background:var(--bone);color:var(--ink)}
+#sp button:not(.on){background:#733e39}
+#ctl{display:flex;flex-wrap:wrap;gap:7px}#ctl button{flex:1 1 auto}.set{display:flex;gap:2px;flex:2 1 auto}.set button{border-radius:0}
+#arm{background:var(--mist);color:var(--ink)}
+#two{display:grid;grid-template-columns:repeat(3,minmax(0,252px));gap:12px clamp(10px,3vw,40px);margin-top:18px}#two canvas,#two img{display:block;width:100%;height:auto;image-rendering:pixelated}figure{margin:0}figcaption{font-weight:700;margin-top:6px}#two canvas,#two img{background:#8b9bb4}
+#pieces{display:flex;flex-wrap:wrap;gap:20px 26px;align-items:flex-end;margin-top:24px}#pieces div{text-align:center;font-size:15px;color:#262b44}#pieces canvas{margin:0 auto 6px}
+ul{margin:14px 0 0;padding-left:1.1em;max-width:70ch}li{margin:7px 0}
+@media(max-width:760px){header p{font-size:15px;line-height:1.3}#say{padding-top:8px;min-height:74px}#say h2{font-size:22px}#say p{font-size:15px;line-height:1.25}#pad{gap:9px;padding:6px 12px 14px}#pad h3{font-size:16px;margin-bottom:4px}.row{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}button{font-size:15px;min-height:44px;padding:0 6px}#ctl{gap:5px}#ctl i{flex-basis:100%}}
+</style></head><body>
+<header><h1>The hero's attacks</h1></header>
+<div id="view"><canvas id="c"></canvas></div>
+<div id="say" aria-live="off"><h2 id="name">Three cuts</h2><p id="what"></p></div>
+<div id="pad">
+<div><h3>Attacks</h3><div class="row" id="at"></div></div>
+<div><h3>Specials</h3><div class="row" id="sp"></div></div>
+<div id="ctl"><button id="auto" aria-pressed="true">Show all</button><button id="left" aria-label="Run left">&#9664; Run</button><button id="right" aria-label="Run right">Run &#9654;</button><i></i><span class="set" role="group" aria-label="Speed"><button id="s1" aria-pressed="true">Full</button><button id="s2" aria-pressed="false">Half</button><button id="s3" aria-pressed="false">Slow</button></span><button id="tint" aria-pressed="false">Parts</button></div>
+</div>
+<section id="arm"><h2>More armour</h2><p>Each arm and leg now has its own plates, and they move with him: the shoulder plates lift with the arm, and the hip plates swing with the leg. The sword has a gold guard, and the cape has folds and a worn hem.</p>
+<div id="two"><figure><img id="was" alt="The hero before, with plain armour" width="42" height="49"><figcaption>On the last page</figcaption></figure><figure><canvas id="now"></canvas><figcaption>Now</figcaption></figure><figure><canvas id="nowF"></canvas><figcaption>Turning</figcaption></figure></div>
+<div id="pieces"></div></section>
+<section><h2>Good to know</h2><ul>
+<li>Flurry, Counter and Last blow are new. The other eight are based on moves already in the game, which are fixed drawings there. Here they're posed live.</li>
+<li>The three small enemies are the game's own drawings. Here they only show how hard each blow lands.</li>
+<li>On a keyboard: left and right arrows to run, 1 to 5 for attacks, 6 to 9, 0 and minus for specials.</li></ul></section>
+<script>
+/*DATA*/
+/*RIG*/
+/*SHOW*/
+</script></body></html>
