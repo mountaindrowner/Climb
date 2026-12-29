@@ -155,3 +155,45 @@ is at https://claude.ai/artifact/TJY4B8nL6ispMq3ZTiCtV9 (private).
 - Blasphemous 2: [Wikipedia](https://en.wikipedia.org/wiki/Blasphemous_2), [PCGamesN](https://www.pcgamesn.com/blasphemous-2/review), [Prima Games](https://primagames.com/gaming/the-best-weapons-in-blasphemous-2), [Siliconera](https://www.siliconera.com/which-weapon-should-you-choose-in-blasphemous-2/)
 - Dead Cells: [Game Developer](https://www.gamedeveloper.com/design/designing-each-of-the-50-weapons-in-i-dead-cells-i-to-feel-distinctive)
 - Symphony of the Night: [players' reviews](https://www.backloggd.com/reviews/everyone/eternity/recent:asc/castlevania-symphony-of-the-night--3?page=2), [TV Tropes](https://tvtropes.org/pmwiki/pmwiki.php/GameBreaker/Castlevania)
+
+## What makes a hit land
+
+The user asked for combat with more impact, and to learn it from their recording of Shinobi's Path. Its fight clips were stepped through one frame at a time. Lessons only: no code, art or sound of theirs is here.
+
+| What their hits do | What ours did | What the trial does now |
+|---|---|---|
+| Everything stops at contact, about a sixth of a second for a big blow | 0.025 or 0.07 of a second, much the same for all | Four weights: 0.028, 0.055, 0.12 and 0.19 of a second. Small cuts close together stop for 0.018, so quick weapons stay quick |
+| A gleam on the weapon just before a big blow | Nothing | A gleam on the weapon's tip, 0.17 of a second before a heavy blow |
+| The struck one is all white, then flies or slides back | White, and put a step further on in one frame | White and shivering while it stops, then slides back; heavy blows throw small ones up and away |
+| A thrown one knocks over others | Nothing | The same. It takes no health, so no weapon gains by it |
+| The beaten one is seen to fall | Gone at once | Thrown, turning over, and goes to pieces where it comes down or meets a wall |
+| Bright straight lines through the cut | One round burst, whatever the blow | A line of light lying the way the blade was going, longer the heavier it is, right across the picture for the heaviest; sparks fly the way of the blow |
+| The country behind goes dark for a special | Nothing | The same, for ember attacks and full charges |
+| One black-and-white picture at the last blow | Nothing | Black figures on paper, with only what is red left red, for 0.075 of a second |
+| Big numbers for big hits | All one size | Heavy blows' numbers are double size |
+| Bosses give ground too | They stood still | A miniboss is pushed up to six pixels and comes back |
+
+Being hit is felt as well now: a short stop, a red line from the side it came from, and the picture pushed that way. A blow that is turned aside comes back at him.
+
+**Kept safe.** The ink picture comes only with an ember attack's last blow, a full charge that kills, or the blow that ends a fight; never twice within 1.6 seconds; and never with Flashes off in Options.
+
+**The switch.** The trial's menu has Hits: "New, heavier" or "As before". Damage is the same either way. It can be changed in the middle of a fight.
+
+**Is any weapon worse off?** Robots fought with the old feel and the new. Damage a second, as each fight's clock counts it (two to six fights a cell; the robot's own luck moves these by about a quarter):
+
+| Weapon | Against | Before | New |
+|---|---|---|---|
+| Sword | Sexton / Sentinels | 1.96 / 1.72 | 1.90 / 1.76 |
+| Greatsword | Sexton | 1.73 | 1.69 |
+| Hammer | Hauler, two runs | 1.05, 0.94 | 0.82, 1.19 |
+| Spear | Sexton | 1.78 | 1.99 |
+| Hooks | Sexton / Sentinels | 2.43 / 2.06 | 2.55 / 2.03 |
+| Flail | Sexton | 1.57 | 1.70 |
+| Bow | Sexton / Sentinels | 1.32 / 1.19 | 1.31 / 1.21 |
+| Shield | Sentinels | 1.06 | 1.02 |
+
+The hammer came out a fifth slower on the Sexton in three runs. Read blow by blow over four more fights each it was 11.2 seconds before and 11.3 now, so nothing was changed for it. The scythe was not measured. While everything is stopped the enemy is stopped too.
+
+**Not built, worth trying later:** breaking out of a swing into a roll once it has landed; a reward for rolling at the last moment. Their game has both.
+
+Code: `src/side/trial/impact.js`. Check: `tests/side-impact.test.mjs`. The game players get has none of it.

@@ -10,14 +10,15 @@ import { solidAt } from '../level.js';
 import { ARMS, isRollInv } from '../motor.js';
 import { IN } from '../../core/input.js';
 import { KIT } from './weapons.js';
+import * as IMP from './impact.js';
 
 export const S = { pair: ['sword', 'hammer'], armour: 'plate', clock: 0, tell: 0, texts: [], shots: [], loose: [], later: [], stats: null, inBlow: false };
 export const fresh = () => ({ t: 0, taken: 0, lost: 0, by: {}, over: false });
 const of = w => (S.stats.by[w] ||= { swings: 0, landed: 0, dmg: 0, rule: 0, kills: 0 });
-export function calm(){ Object.assign(S, { answer: 0, frenzy: 0, cuts: 0, stored: 0, tell: 0, charge: 0 }); S.texts.length = 0; for (const s of S.shots) X.R.scene.remove(s.m); S.shots.length = 0; S.loose.length = 0; S.later.length = 0; S.stats = fresh(); }
-let X = null; export const wire = x => { X = x; calm(); };
+export function calm(){ Object.assign(S, { answer: 0, frenzy: 0, cuts: 0, stored: 0, tell: 0, charge: 0 }); S.texts.length = 0; for (const s of S.shots) X.R.scene.remove(s.m); S.shots.length = 0; S.loose.length = 0; S.later.length = 0; S.stats = fresh(); IMP.clear(); }
+let X = null; export const wire = x => { X = x; IMP.wire(x); calm(); };
 
-const say = (x, y, str, gold) => { S.texts.push({ x, y, str, gold, t: 0, dx: (S.texts.length % 3 - 1) * 0.3 }); if (S.texts.length > 24) S.texts.shift(); };
+const say = (x, y, str, gold, size = 1) => { if (size > 1) for (let k = 0; k < 4 && S.texts.some(t => t.t < 0.1 && Math.abs(t.x - x) < 1.1 && Math.abs(t.y - y) < 0.7); k++) y += 1; else if (/[A-Z]/.test(str)) for (let k = 0; k < 4 && S.texts.some(t => t.t < 0.3 && Math.abs(t.x - x) < 2.5 && Math.abs(t.y - y) < 0.5); k++) y += 0.55; S.texts.push({ x, y, str, gold, size, t: 0, dx: (S.texts.length % 3 - 1) * 0.3 }); if (S.texts.length > 24) S.texts.shift(); };
 const rule = (w, x, y) => { of(w).rule++; const last = S.said || 0; if (S.clock - last > 0.35){ S.said = S.clock; say(x, y + 0.9, KIT[w].rule.toUpperCase(), 2); } };
 // what a creature is doing when it is on its way to hurting him
 const COMING = new Set(['windup', 'lunge', 'dive', 'launch', 'charge', 'swat', 'rush', 'rise', 'up', 'wind', 'tell', 'strike', 'thrust', 'swing', 'lash', 'swell', 'burst', 'bar', 'slash', 'slam', 'sweep']);
@@ -38,12 +39,12 @@ function worth(w, P, A, e, d){
 }
 // one blow, over everything it could touch. from: where it is struck from. front, back: how far it goes either way
 export function strikeAll(P, A, w, h, front, back, dmg, o = {}){
-  const K = KIT[w], out = [], H = { ...(K.heavy || {}) }, third = A && !A.special && A.i === 2 && w === 'hammer', seen = o.seen || new Set(); let any = false, best = null;
+  const K = KIT[w], out = [], H = { ...(K.heavy || {}) }, third = A && !A.special && A.i === 2 && w === 'hammer', seen = o.seen || new Set(); let any = false; const sw = A && ARMS[w] ? A.special ? ARMS[w][A.special] : ARMS[w].combo[A.i] : null, moved = []; let wt = 0, ruled = false, touched = null;
   if (w === 'flail' && h && h.lo >= 4) H.near = 1.0;
   if (third){ H.knock = 1.8; H.stagger = 1.3; }
   const E = X.E;
   for (const e of [...E.list]){ if (!e.alive || seen.has(e)) continue;
-    const d = Math.abs(e.x - P.x), [m, by] = worth(w, P, A || {}, e, d), hp = e.hp, one = { ...E, list: [e] }, one0 = out.length; let guard = null, was = false;
+    const d = Math.abs(e.x - P.x), [m, by] = worth(w, P, A || {}, e, d), hp = e.hp, x0 = e.x, one = { ...E, list: [e] }, one0 = out.length; let guard = null, was = false;
     if (third && e.d.guard){ guard = e.d.guard; was = guard(e, P); if (was) e.d.guard = null; }
     let hit = false; const heavy = Object.keys(H).length ? H : null;
     if (o.box) { const s2 = new Set(); hitBox(one, o.box[0], o.box[1], o.box[2], o.box[3], dmg * m, out, s2, o.box[4] ?? P.x); hit = s2.size > 0; for (let i = one0; i < out.length; i++) if (out[i].type === 'hit') out[i].heavy = dmg * m >= 2; }
@@ -52,7 +53,7 @@ export function strikeAll(P, A, w, h, front, back, dmg, o = {}){
       if (!hit && (h.up || (A && A.up))) hit = strikeEnemies(one, P, Math.max(0.6, front - 1.6), dmg * m, out, true, heavy); }
     if (guard) e.d.guard = guard;
     if (!hit) continue; seen.add(e); any = true; const did = hp - e.hp, x = e.x, y = e.y + (e.d.fly ? 0.4 : e.d.h);
-    if (did > 0){ of(w).dmg += Math.min(hp, did); say(x, y + 0.3, String(Math.round(did * 10) / 10), by ? 1 : 0); if (by) rule(w, x, y); }
+    if (did > 0){ of(w).dmg += Math.min(hp, did); { const k = IMP.weigh(A, sw, h, dmg, m); wt = Math.max(wt, k); ruled ||= by; say(x, y + 0.3, String(Math.round(did * 10) / 10), by ? 1 : 0, IMP.I.on && k >= 3 ? 2 : 1); } if (by) rule(w, x, y); }
     if (was){ rule('hammer', x, y); }
     if (third && did > 0 && e.alive && small(e)){ e.stilled = Math.max(e.stilled || 0, 1.3); if (!was) rule('hammer', x, y); }
     if (w === 'flail' && by && e.alive && !e.d.own){ e.stilled = Math.max(e.stilled || 0, small(e) ? 0.8 : 0.3); X.fx.ring({ x, y: e.y + e.d.h * 0.5 }, 0xffd27a); }
@@ -62,7 +63,7 @@ export function strikeAll(P, A, w, h, front, back, dmg, o = {}){
       if (h && (h.loft || h.toss)) S.loose.push({ e, vy: h.toss ? 7 : 11, floor: e.y, t: 0, vx: h.toss ? -P.face * 5 : 0 });
       if (o.third && e.d.fly && !S.loose.some(l => l.e === e)){ S.loose.push({ e, vy: -2, floor: null, t: 0, vx: 0, down: 1.9 }); rule('bow', x, y); } }
     if (!e.alive){ of(w).kills++; if (w === 'scythe'){ X.EMBER.n = Math.min(X.EMBER.cap, X.EMBER.n + 3); say(P.x, P.y + 2.6, '+3 EMBERS', 1); of(w).rule++; } }
-    best = e; }
+    if (did > 0) moved.push({ e, x0, dead: !e.alive }); }
   // a keeper, or a miniboss
   const F = X.FOE; if (F && F.strike && !seen.has(F)){
     const hp = F.hp, from = o.from || P, n0 = out.length, go = (p, r, m) => { F.strike(p, r, dmg * m, out); return out.length > n0; };
@@ -70,10 +71,13 @@ export function strikeAll(P, A, w, h, front, back, dmg, o = {}){
     if (w === 'flail' && A && !A.special && !o.from){ const inner = Math.max(0.5, front - 1.3); ok = go(from, inner, 1); if (!ok){ ok = go(from, front, 2); tip = ok; } } else ok = go(from, front, m);
     if (!ok && back) ok = go({ ...from, face: -from.face }, back, m); if (!ok && A && A.up) ok = go({ ...from, y: from.y + 1.6 }, Math.max(1, front - 1), m);
     if (ok) seen.add(F);
-    const did = hp - F.hp; if (did > 0){ any = true; of(w).dmg += did; const q = (out.find((v, i) => i >= n0 && v.at) || {}).at || { x: P.x + P.face * front, y: P.y + 1.6 }; say(q.x, q.y + 0.6, String(Math.round(did * 10) / 10), by || tip ? 1 : 0); if (by || tip) rule(w, q.x, q.y); }
+    const did = hp - F.hp; if (did > 0){ any = true; of(w).dmg += did; const q = (out.find((v, i) => i >= n0 && v.at) || {}).at || { x: P.x + P.face * front, y: P.y + 1.6 }; { const k = IMP.weigh(A, sw, h, dmg, tip ? 2 : m); wt = Math.max(wt, k); ruled ||= by || tip; touched = { x: q.x, y: q.y }; say(q.x, q.y + 0.6, String(Math.round(did * 10) / 10), by || tip ? 1 : 0, IMP.I.on && k >= 3 ? 2 : 1); } if (by || tip) rule(w, q.x, q.y); }
     else if (ok && out.slice(n0).some(v => v.type === 'hit')) any = true; }
   if (X.ITEMS) X.ITEMS.strike(o.from || P, front, out);
-  S.inBlow = true; for (const v of out) X.onEvent(v); S.inBlow = false; if (any) X.FEEL_FX.hitstop = Math.min(X.FEEL_FX.hitstop, dmg >= 3 || h && h.pow >= 3 ? 0.07 : 0.025);   // the world stops a breath: longer for the heavy ones, or a weapon of many small cuts is a slow one
+  const way = o.box ? Math.sign((o.from ? o.from.face : P.face) || 1) : P.face || 1; for (const q of moved) q.way = back && q.e.x < P.x !== way < 0 ? -way : way;
+  S.inBlow = true; for (const v of out) if (!(v.type === 'kill' && IMP.body(v, (moved.find(q => q.e === v.e) || {}).way || way, wt))) X.onEvent(v); S.inBlow = false;
+  if (IMP.I.on){ if (wt){ const dead = F && touched && F.hp <= 0 ? 2 : X.E.list.length && moved.some(q => q.dead) && !(F && F.hp > 0) && !X.E.list.some(e => e.alive && !e.d.prop && !e.d.harmless) ? 1 : 0; IMP.landed({ P, wt, hits: moved, foe: touched, way, rule: ruled, end: dead, own: !!(A && A.special === 'own' && wt === 4) }); } else { const v = out.find(v => v.at && /^(block|mini(No|Ring|Off|Rind|Iron|Thud))$/.test(v.type)); if (v) IMP.turned(P, v.at); } }
+  else if (any) X.FEEL_FX.hitstop = Math.min(X.FEEL_FX.hitstop, dmg >= 3 || h && h.pow >= 3 ? 0.07 : 0.025);   // the world stops a breath: longer for the heavy ones, or a weapon of many small cuts is a slow one
   if (any && A){ if (!A.paid){ A.paid = true; of(w).landed++; if (w !== 'bow') X.EMBER.n = Math.min(X.EMBER.cap, X.EMBER.n + 1); }
     if (w === 'hooks'){ S.cuts++; if (S.cuts >= 5 && S.frenzy < 3){ S.cuts = 0; S.frenzy++; say(P.x, P.y + 2.7, 'FASTER', 1); X.fx.ring({ x: P.x, y: P.y + 1.2 }, 0xe43b44); } } }
   return any;
@@ -145,10 +149,10 @@ TRIAL.swing = (P, A, sw, dt) => {
     if (y1 > 0 && P.grounded && y0 < y1){ P.grounded = false; P.airTop = P.y; }
     A.lift = y0 > 0 || y1 > 0 ? (P.grounded && y1 <= y0 ? null : (y1 - y0) / dt / 16) : null; if (A.lift != null) P.airTop = Math.min(P.airTop, P.y + 0.5); }
   A.bait = MOVES[sw.move].bait && t1 >= MOVES[sw.move].bait[0] && t1 <= MOVES[sw.move].bait[1];
-  for (const h of sw.at) if (h.t > t0 && h.t <= t1) go(P, A, sw, w, h);
+  for (const h of sw.at){ if (h.k !== 'rain' && h.t - 0.17 > t0 && h.t - 0.17 <= t1 && IMP.weigh(A, sw, h, h.dmg) >= 3) IMP.gleam(); if (h.t > t0 && h.t <= t1) go(P, A, sw, w, h); }
 };
 TRIAL.hurt = (P, n, fromX, msg) => {   // true: it has been dealt with, and he is not thrown back
-  const A = P.atk, w = P.weapon;
+  const A = P.atk, w = P.weapon; S.from = fromX;
   if (A && A.bait){ S.stored = 3; A.stored = 3; P.inv = 0.4; X.sfx.parry(); X.fx.ring({ x: P.x + P.face * 0.6, y: P.y + 1.3 }, 0x9fd0ff); say(P.x, P.y + 2.6, 'STOPPED', 1); return true; }
   if (w === 'greatsword' && A && (A.holding || A.charge > 0.15 && A.phase === 'wind') && n <= 1 && P.hp > n){ P.hp -= n; P.inv = 0.6; S.stats.taken++; S.stats.lost += n; X.sfx.hurt(); X.fx.burst({ x: P.x, y: P.y + 1.3 }, 8, 0xff6060); X.FEEL_FX.shake = Math.max(X.FEEL_FX.shake, 0.12); rule('greatsword', P.x, P.y + 2.2); return true; }
   return false;
@@ -164,7 +168,7 @@ TRIAL.event = e => {
     case 'strike': return true;   // (the blow is struck above, when the drawing lands)
     case 'parry': if (!S.inBlow){ blocked(); } return false;
     case 'block': if (!S.inBlow) blocked(); return false;
-    case 'hurt': S.stats.taken++; S.stats.lost += e.n || 1; if (S.frenzy || S.cuts){ if (S.frenzy) say(P.x, P.y + 2.7, 'LOST', 0); S.frenzy = 0; S.cuts = 0; } return false;
+    case 'hurt': IMP.hurt(P, S.from); S.stats.taken++; S.stats.lost += e.n || 1; if (S.frenzy || S.cuts){ if (S.frenzy) say(P.x, P.y + 2.7, 'LOST', 0); S.frenzy = 0; S.cuts = 0; } return false;
     case 'bossTell': case 'miniTell': S.tell = S.clock + 1.3; return false;
     case 'swap': { const i = S.pair.indexOf(P.weapon), to = S.pair[(i + 1) % 2], A = P.atk; P.weapon = to; X.sfx.block(); X.fx.ring({ x: P.x, y: P.y + 1.4 }, 0xffd27a);
       if (A){ const mid = A.phase !== 'wind' && !A.special; P.atk = mid ? { i: Math.min(2, A.i + 1), t: 0, phase: 'wind', queued: false, special: null, up: false } : null; } say(P.x, P.y + 2.7, KIT[to].name.toUpperCase(), 0); return true; }

@@ -8,6 +8,7 @@ import { solidAt, tileAt, LEDGE, T } from '../level.js';
 import { S, flight } from './rules.js';
 import { weaponOf } from '../motor.js';
 import { KIT } from './weapons.js';
+import * as IMP from './impact.js';
 
 const { N, OX, OY } = SIZE, TAU = Math.PI * 2, SINK = 2 / 16;
 let X = null, rig = null, cv = null, g = null, img = null, tex = null, mesh = null, mv = null, dist = 0, trail = [], trail2 = [], ghosts = [], lastX = 0; const Q = { x: 0, y: 0, vx: 0, face: 1, dist: 0, go: 0, mv: null };
@@ -74,6 +75,7 @@ TRIAL.draw = (dt, sdt, gone) => {
   if (A && A.holding || S.answer && P.weapon === 'sword'){ const tip = rig.tip, h = rig.hand, k = A && A.holding ? A.charge : 1; for (let i = 0; i < 3 + k * 8; i++){ const u = Math.random(); g.fillStyle = GOLD[Math.floor(Math.random() * 4)]; g.fillRect(Math.round(h.x + (tip.x - h.x) * u + (Math.random() - 0.5) * 6) + OX, N - OY - 1 - Math.round(h.y + (tip.y - h.y) * u + Math.random() * 5), 1, 1); } }
   tex.needsUpdate = true; mesh.visible = !gone; mesh.position.x = P.x; mesh.position.y = P.y - SINK + (N / 2 - OY) / 16;
   if (mesh.material.emissive) mesh.material.emissive.setHex(P.inv > 0 && P.roll <= 0 && Math.floor(X.time * 20) % 2 ? 0x803030 : 0);
-  TRIAL.neck = { x: P.x + rig.neck.x / 16, y: P.y - SINK + rig.neck.y / 16 };
+  { const tx = P.x + rig.tip.x / 16, ty = P.y - SINK + rig.tip.y / 16, was = TRIAL.tip, dx = was ? tx - was.x : 0, dy = was ? ty - was.y : 0; if (Math.hypot(dx, dy) > 0.12) TRIAL.edge = mv && mv.def.jab ? (P.face > 0 ? 0 : Math.PI) : Math.atan2(dy, dx); TRIAL.tip = { x: tx, y: ty }; }   // the way the blade is going: the light of a cut lies along it
+  IMP.draw(dt, sdt); TRIAL.neck = { x: P.x + rig.neck.x / 16, y: P.y - SINK + rig.neck.y / 16 };
 };
 export const redress = () => { if (rig){ rig.wear(S.armour); rig.cape = null; } };

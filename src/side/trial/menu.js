@@ -6,6 +6,7 @@ import { ARMOURS } from '../../../docs/hero-gear/gear.js';
 import { KIT, ORDER, artOf } from './weapons.js';
 import { FIGHTS } from './fights.js';
 import { S } from './rules.js';
+import { I, clear } from './impact.js';
 
 const PIC = { sword: 'sword', greatsword: 'great', hammer: 'hammer', spear: 'spear', hooks: 'hook', flail: 'ball', bow: 'bow', scythe: 'scythe', shield: 'shield' };
 const WORN = { plate: 'Plate', pilgrim: 'Pilgrim', bone: 'Bone', bronze: 'Bronze' };
@@ -49,6 +50,7 @@ function loadout(){ const L = el('div'); L.append(stage()); const h = el('h2', '
   const paint = () => { A.innerHTML = ''; for (const w of ORDER){ const i = S.pair.indexOf(w), b = el('button'); b.append(pic(w), el('span', '', KIT[w].name)); b.setAttribute('aria-pressed', String(i >= 0)); if (i >= 0) b.append(el('span', 'no', String(i + 1)));
       press(b, () => { const at = S.pair.indexOf(w); if (at < 0){ slot = 1 - slot; S.pair[slot] = w; } else slot = at; paint(); show(); const f = [...A.children][ORDER.indexOf(w)]; f.focus({ preventScroll: true }); }); A.append(b); } info.innerHTML = ''; info.append(card(S.pair[slot])); }; paint();
   L.append(el('h2', '', 'Armour')); const R = el('div', 'row'); const ids = Object.keys(ARMOURS); const dress = () => { R.innerHTML = ''; for (const a of ids){ const b = el('button', '', WORN[a] || a[0].toUpperCase() + a.slice(1)); b.setAttribute('aria-pressed', String(a === S.armour)); press(b, () => { S.armour = a; dress(); show(); }); R.append(b); } }; dress(); L.append(R); L.append(el('p', 'keys', 'Armour is only for looks here.')); return L; }
+function hits(){ const D = el('div'), R = el('div', 'row'); D.append(el('h2', '', 'Hits'), R); const paint = () => { R.innerHTML = ''; for (const [on, name] of [[true, 'New, heavier'], [false, 'As before']]){ const b = el('button', '', name); b.setAttribute('aria-pressed', String(I.on === on)); press(b, () => { I.on = on; clear(); paint(); R.children[on ? 0 : 1].focus({ preventScroll: true }); }); R.append(b); } }; paint(); D.append(el('p', 'keys', 'Same damage either way. Switch in the middle of a fight to compare.')); D.lastChild.style.marginTop = '6px'; return D; }
 function fights(){ const F = el('div'); for (const grp of ['Creatures', 'Minibosses', 'Keepers']){ F.append(el('h2', '', grp)); if (grp === 'Minibosses'){ const n = el('p', '', 'A gold line round one means your hits count now. A gold ring marks the only place that counts.'); n.style.margin = '0 0 10px'; F.append(n); } const G = el('div', 'fights'); for (const f of FIGHTS.filter(q => q.group === grp)){ const b = el('button', '', f.name); if (f.asks) b.append(el('small', '', f.asks)); press(b, () => begin(f)); G.append(b); } F.append(G); } return F; }
 export const playing = f => { cur = f; };
 const begin = f => { hide(); start(f); };
@@ -58,10 +60,10 @@ function result(won){ const s = S.stats, D = el('div'); D.style.gridColumn = '1 
   if (used.length){ const wrap = el('div', 'card'), t = el('table'), hr = el('tr'); for (const h of ['Weapon', 'Swings', 'That hit', 'Damage', 'Its rule worked']) hr.append(el('th', '', h)); t.append(hr); for (const [w, v] of used){ const r = el('tr'); for (const c of [KIT[w].name, v.swings, v.landed, Math.round(v.dmg * 10) / 10, v.rule]) r.append(el('td', '', c)); t.append(r); } wrap.append(t); D.append(wrap); }
   return D; }
 export function menu(kind, won){
-  X.paused = true; box.innerHTML = ''; const I = el('div', 'in'); box.append(I); const over = kind === 'won' || kind === 'lost';
+  X.paused = true; box.innerHTML = ''; const IN = el('div', 'in'); box.append(IN); const over = kind === 'won' || kind === 'lost';
   const top = el('div'); top.style.gridColumn = '1 / -1';
   if (kind === 'first') top.append(el('h1', '', 'Weapon trial'), el('p', '', 'Pick two weapons, then a fight. Nothing here touches your save.')); else if (kind === 'pause') top.append(el('h1', '', cur ? cur.name : 'Weapon trial'), el('p', '', cur && cur.asks || 'The fight is waiting.')); if (over) top.append(result(kind === 'won'));
   if (cur){ const r = el('div', 'row'); r.style.marginTop = '10px'; if (kind === 'pause') r.append(press(el('button', 'big', 'Go on'), hide)); r.append(press(el('button', kind === 'pause' ? '' : 'big', 'Fight again'), () => begin(cur))); top.append(r); }
-  I.append(top, loadout(), fights()); const k = el('p', 'keys', X.touch ? 'Swap changes weapon, even in the middle of a combo. Hold B to block.' : `Move: arrows or A D. Jump: Space. Attack: J. Block: K. Roll: L or Shift. Swap weapon: ${X.kname('swap')}. Ember attack: ${X.kname('art')}. Esc: this page.`); k.style.gridColumn = '1 / -1'; I.append(k);
+  const right = el('div'); right.append(hits(), fights()); IN.append(top, loadout(), right); const k = el('p', 'keys', X.touch ? 'Swap changes weapon, even in the middle of a combo. Hold B to block.' : `Move: arrows or A D. Jump: Space. Attack: J. Block: K. Roll: L or Shift. Swap weapon: ${X.kname('swap')}. Ember attack: ${X.kname('art')}. Esc: this page.`); k.style.gridColumn = '1 / -1'; IN.append(k);
   box.style.display = 'block'; box.scrollTop = 0; const f = box.querySelector('.big'); if (f) f.focus({ preventScroll: true }); }
 export const current = () => cur;

@@ -347,9 +347,9 @@ export function makeRenderer(canvas){
   // bends it round a blow: a ring that runs out from it, pushing pixels outward (two at once)
   const NL = 12, lp = [], lc = []; for (let k = 0; k < NL; k++){ lp.push(new THREE.Vector3()); lc.push(new THREE.Vector3()); }
   const comp = new THREE.ShaderMaterial({ uniforms: { tex: { value: null }, glow: { value: null }, amt: { value: 1.1 }, sh0: { value: new THREE.Vector4() }, sh1: { value: new THREE.Vector4() }, aspect: { value: 16 / 9 },
-    lp: { value: lp }, lc: { value: lc }, amb: { value: new THREE.Vector3(1, 1, 1) }, res: { value: new THREE.Vector2(320, 180) }, vig: { value: 0.3 } }, vertexShader: vs,
+    lp: { value: lp }, lc: { value: lc }, amb: { value: new THREE.Vector3(1, 1, 1) }, res: { value: new THREE.Vector2(320, 180) }, vig: { value: 0.3 }, ink: { value: 0 } }, vertexShader: vs,
     fragmentShader: `uniform sampler2D tex; uniform sampler2D glow; uniform float amt; uniform vec4 sh0; uniform vec4 sh1; uniform float aspect; varying vec2 vUv;
-      uniform vec3 lp[${NL}]; uniform vec3 lc[${NL}]; uniform vec3 amb; uniform vec2 res; uniform float vig;
+      uniform vec3 lp[${NL}]; uniform vec3 lc[${NL}]; uniform vec3 amb; uniform vec2 res; uniform float vig; uniform float ink;
       vec2 ring(vec2 uv, vec4 s){ if (s.w <= 0.0) return vec2(0.0); vec2 d = uv - s.xy; d.x *= aspect; float r = length(d); float k = s.w * exp(-pow((r - s.z) / 0.03, 2.0)); return r > 1e-4 ? vec2(d.x / aspect, d.y) / r * k : vec2(0.0); }
       float b2(vec2 a){ a = floor(a); return fract(a.x / 2.0 + a.y * a.y * 0.75); }
       float b4(vec2 a){ return b2(0.5 * a) * 0.25 + b2(a); }
@@ -359,7 +359,9 @@ export function makeRenderer(canvas){
         for (int i = 0; i < ${NL}; i++){ vec2 d = vUv - lp[i].xy; d.x *= aspect; float f = clamp(1.0 - length(d) / max(lp[i].z, 1e-4), 0.0, 1.0); L += lc[i] * f * f; }
         vec2 q = vUv - 0.5; L *= 1.0 - vig * smoothstep(0.35, 0.8, length(q * vec2(0.9, 1.15)));
         L = floor(L * 9.0 + 0.25 + b4(floor(vUv * res)) * 0.5) / 9.0;    // steps of light, half dithered between: banded like the art, not noisy
-        vec3 c = texture2D(tex, uv).rgb * min(L, vec3(1.45)) + texture2D(glow, uv).rgb * amt; c = c / (1.0 + 0.1 * c); gl_FragColor = vec4(c, 1.);
+        vec3 c = texture2D(tex, uv).rgb * min(L, vec3(1.45)) + texture2D(glow, uv).rgb * amt; c = c / (1.0 + 0.1 * c);
+        if (ink != 0.0){ float l = dot(c, vec3(0.3, 0.59, 0.11)); bool red = c.r > 0.2 && c.r > c.g * 2.0 && c.r > c.b * 1.7, paper = ink > 0.0 ? l > ink : c.g > c.r * 1.8 && c.g > c.b * 1.8; c = red ? vec3(0.89, 0.23, 0.27) : paper ? vec3(0.92, 0.83, 0.67) : vec3(0.094, 0.078, 0.145); }   // two colours, and what is red left red. Below nought: a green sheet hung behind them is the paper (trial/impact.js; nought in the game)
+        gl_FragColor = vec4(c, 1.);
       }` });
   let AMT = 1.1; const bloom = () => { const b = TM.bloom || [0.7, 1.1]; bright.uniforms.th.value = b[0]; comp.uniforms.amt.value = AMT = b[1]; }; bloom();   // how much bright things shine, by region
   const shocks = [{ t: 9, x: 0, y: 0, big: false }, { t: 9, x: 0, y: 0, big: false }]; let shockK = 0;
@@ -376,6 +378,7 @@ export function makeRenderer(canvas){
   addEventListener('resize', resize); resize();
   const cam = { x: 0, y: 0 }, snap = v => Math.round(v * PPU) / PPU;
   return {
+    set ink(v){ comp.uniforms.ink.value = v; },
     scene, camera, exits, get ready(){ return ready; }, get isReady(){ return READY; }, look: () => { let best = LEVEL.theme, w = LOOKW[''] === undefined ? 1 : LOOKW['']; for (const l in LOOKW) if (l && LOOKW[l] > w){ w = LOOKW[l]; best = l; } return best; }, lookW: () => LOOKW, size: () => size, load(opts){ build(opts); bloom(); }, stage: n => { if (!LOW.on && n >= 0 && n < REGION_DATA.length && !(CUR && CUR.n === n)) stage(n).catch(() => {}); }, staged: n => !!((STAGE.get(n) || {}).done), theme: () => LEVEL.theme,
     // a light for a moment (a blow, a burst) or for this frame only (a boss's eyes, kept up by calling it each frame)
     glint(x, y, color, power = 1, range = 4, life = 0){ glints.push({ x, y, color, power, range, life, t: 0 }); },
