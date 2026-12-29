@@ -11,6 +11,7 @@
 import { T, LEVEL } from './level.js';
 import { hurt } from './motor.js';
 import { G } from './state.js';
+import { hitsAhead, hitsRound } from './hits.js';
 import { TopiaryRig } from './topiary-rig.js';
 import { WALLED, YEWS } from './regions/walledgarden.js';
 // by size, 0 to 3. In pixels, but for need (how much of a blow takes a size off) and the times
@@ -46,6 +47,7 @@ export function makeTopiary(scene, R, DRAW = null){
   // ---- blows. What he has struck: a yew, its leaf, or its frame
   const cutYew = (y, dmg, dir, events) => { y.hp -= dmg; y.sh = 0.35; y.dir = dir; const p = at(wx(y.x), floor + 2.2); if (y.hp > 0){ events.push({ type: 'miniYew', at: p }); return; } y.k = 3; y.cut = dir; events.push({ type: 'miniYew', at: p, down: true }); if (B.D) B.D.fell(y, dir); if (B.food === y && (B.mode === 'eat' || B.mode === 'seek')){ B.food = null; stand(0.5); } };
   const down = (dir, events) => { const r = B.rig; if (!r.cut(dir)) return; B.leaf = 0; B.food = null; B.more = 0; go('cut'); events.push({ type: 'miniCut', at: at(wx(r.x), wy(34 * r.s * 0.8)), n: r.size, bare: r.size === 0 }); B.took = 0; B.safe = 0.22; fed(); };
+  B.tells = () => ({ line: B.mode === 'bend' ? false : B.rig.size ? 'leaf' : true });   // (hits.js: what is seen to be open)
   function body(dmg, dir, events, whole = false){
     const r = B.rig, n = r.size, p = at(wx(r.x + r.face * 6), wy(n ? 22 * r.s : r.heart.y)); if (B.st === 'dead' || B.st === 'die') return false; if (B.st === 'asleep') wake(events); if (B.safe > 0 || B.mode === 'bend') return true;
     if (n > 0){ B.leaf += dmg; B.flash = 0.08; events.push({ type: 'hit', at: p, heavy: whole || dmg >= 2 }, { type: 'miniLeaf', at: p }); for (let k = 0; k < 2; k++){ const L = r.leaf.filter(q => q.at && q.k > 0.8); if (L.length) r.fling(L[Math.random() * L.length | 0], dir); } if (whole || B.leaf >= H.need[n]) down(dir, events); return true; }
@@ -56,10 +58,10 @@ export function makeTopiary(scene, R, DRAW = null){
     if (B.mode !== 'leap' && B.mode !== 'seek' && B.mode !== 'flee' && (B.took === 1 || B.took >= H.many)){ r.vx = 0; go('struck'); } return true; }
   B.strike = (P, reach, dmg, events) => { let any = false; const px = (P.x - cx) * 16, lo = (P.y - floor) * 16, hi = lo + 40, f = P.face || 1, a = f > 0 ? px - 10 : px - reach * 16 - 4, b = f > 0 ? px + reach * 16 + 4 : px + 10; if (P.x < room.x0 || P.x > x1) return false;
     if (B.st !== 'dead') for (const y of B.yews) if (y.k < 3 && lo < 60 && y.x + 14 > a && y.x - 14 < b){ cutYew(y, dmg, f, events); any = true; }
-    const r = B.rig, n = r.size, u = r.face, l = r.x - (u > 0 ? H.back[n] : H.front[n]), q = r.x + (u > 0 ? H.front[n] : H.back[n]); if (q > a && l < b && lo < H.top[n] && hi > 0) any = body(dmg, f, events) || any; return any; };
+    const r = B.rig, n = r.size, u = r.face, l = r.x - (u > 0 ? H.back[n] : H.front[n]), q = r.x + (u > 0 ? H.front[n] : H.back[n]); if (hitsAhead(B, P, reach, q > a && l < b && lo < H.top[n] && hi > 0)) any = body(dmg, f, events) || any; return any; };
   B.slam = (P, radius, dmg, events) => { let any = false; const px = (P.x - cx) * 16, lo = (P.y - floor) * 16, w = radius * 16; if (P.x < room.x0 || P.x > x1 || lo < -30) return false;
     if (B.st !== 'dead') for (const y of B.yews) if (y.k < 3 && lo < 40 && Math.abs(y.x - px) < w + 8){ cutYew(y, dmg, Math.sign(y.x - px) || 1, events); any = true; }
-    const r = B.rig, n = r.size, u = r.face, l = r.x - (u > 0 ? H.back[n] : H.front[n]), q = r.x + (u > 0 ? H.front[n] : H.back[n]); if (px + w > l && px - w < q && lo < H.top[n]) any = body(dmg, Math.sign(r.x - px) || 1, events, P.grounded && B.high - P.y >= H.plunge && n > 0) || any; return any; };
+    const r = B.rig, n = r.size, u = r.face, l = r.x - (u > 0 ? H.back[n] : H.front[n]), q = r.x + (u > 0 ? H.front[n] : H.back[n]); if (hitsRound(B, P, radius, px + w > l && px - w < q && lo < H.top[n])) any = body(dmg, Math.sign(r.x - px) || 1, events, P.grounded && B.high - P.y >= H.plunge && n > 0) || any; return any; };
   function wake(events){ const first = !(G.minimet && G.minimet.topiary); B.st = 'fight'; B.away = 0; B.toy = null; B.saw = true; events.push({ type: 'miniWake', mini: B, first }); if (B.rig.size < 3) go('swell'); else stand(0.4); }
 
   // ---- what of it hurts: its shears, along the reach of them; its paw; itself, as it springs

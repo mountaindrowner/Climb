@@ -13,6 +13,7 @@
 import { T, LEVEL } from './level.js';
 import { hurt } from './motor.js';
 import { G } from './state.js';
+import { hitsAhead, hitsRound } from './hits.js';
 import { ShotfirerRig } from './shotfirer-rig.js';
 import { POWDER, RUTS, RUT, PROPS, RIDGES, vault } from './regions/powderroom.js';
 // in pixels, but for the times
@@ -72,6 +73,7 @@ export function makeShotfirer(scene, R, DRAW = null){
   const turning = () => { if (!B.halved && B.hp <= H.hp * H.half) B.halved = true; };   // (he finishes what he is about, and then it is half)
 
   // ---- blows. A blow that lands on him is spent on him; one that does not may cut a fuse
+  B.tells = () => ({ line: !shut() && TELLS.includes(B.mode) });   // (hits.js: what is seen to be open)
   function body(dmg, dir, events){
     const r = B.rig, p = at(r.wx + r.f * 8, 52); if (B.st === 'dead' || B.st === 'die') return false; if (B.st === 'asleep') wake(events); if (B.mode === 'half') return true;
     if (shut()){ events.push({ type: 'miniOff', at: at(r.wx + r.f * 6, 56) }); if (B.mode === 'brace'){ B.kept = r.t; go('clang'); } else if (r.t > 0.12) r.t = 0; return true; }
@@ -89,10 +91,10 @@ export function makeShotfirer(scene, R, DRAW = null){
   const cut = (a, b, events) => { let any = false; for (const F of B.fuses){ if (F.cut || F.out) continue; const d = Math.sign(F.b - F.at) || 1, lo = Math.min(F.at, F.b) - 4, hi = Math.max(F.at, F.b) + 5; if (b < lo || a > hi) continue; F.cut = 1; F.paying = 0; F.end = clamp(d > 0 ? Math.max(a, F.at) : Math.min(b, F.at), Math.min(F.at, F.b), Math.max(F.at, F.b)); B.ridges[F.i].cut = 1; B.gone++; events.push({ type: 'miniSnip', at: at(F.end, 4) }); any = true; } return any; };
   const wide = () => ['set', 'fetch', 'under', 'brace', 'clang', 'half'].includes(B.mode) ? [26, 86] : [22, 104];
   B.strike = (P, reach, dmg, events) => { if (P.x < room.x0 || P.x > x1) return false; const px = (P.x - cx) * 16, lo = (P.y - floor) * 16, hi = lo + 40, f = P.face || 1, a = f > 0 ? px - 8 : px - reach * 16 - 4, b = f > 0 ? px + reach * 16 + 4 : px + 8, r = B.rig, [w, h] = wide();
-    if (r.wx + w > a && r.wx - w < b && lo < h && hi > 0 && body(dmg, f, events)) return true;
+    if (hitsAhead(B, P, reach, r.wx + w > a && r.wx - w < b && lo < h && hi > 0) && body(dmg, f, events)) return true;
     return B.st === 'fight' && lo < (reach < 1 ? 22 : 13) && cut(a, b, events); };   // (an arrow goes over it breast high, and that will do)
   B.slam = (P, radius, dmg, events) => { if (P.x < room.x0 || P.x > x1) return false; const px = (P.x - cx) * 16, lo = (P.y - floor) * 16, w = radius * 16, r = B.rig, [w2, h] = wide(); let any = false; if (lo < -30) return false;
-    if (Math.abs(px - r.wx) < w + w2 && lo < h) any = body(dmg, Math.sign(r.wx - px) || 1, events); if (B.st === 'fight' && lo < 20) any = cut(px - w, px + w, events) || any; return any; };
+    if (hitsRound(B, P, radius, Math.abs(px - r.wx) < w + w2 && lo < h)) any = body(dmg, Math.sign(r.wx - px) || 1, events); if (B.st === 'fight' && lo < 20) any = cut(px - w, px + w, events) || any; return any; };
   function wake(events){ const first = !(G.minimet && G.minimet.shotfirer); B.st = 'fight'; B.away = 0; B.sour = 0; events.push({ type: 'miniWake', mini: B, first }); stand(first ? 0.9 : 0.4); }
 
   function said(e){

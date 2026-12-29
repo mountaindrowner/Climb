@@ -1,6 +1,7 @@
 // The weapon trial's own way in (trial.html): it turns the trial on, then starts the game. The game itself never asks
 // for any of this, so it is not in what players get.
 import { TRIAL } from '../trial-hook.js';
+import { HITS } from '../hits.js';
 import { ARMS } from '../motor.js';
 import { LEVEL, solidAt, tileAt, ROCK, LEDGE, T } from '../level.js';
 import { build, KIT } from './weapons.js';
@@ -14,7 +15,7 @@ import { piece } from '../../../docs/hero-gear/hero-rig.js';
 const PIC = { sword: 'sword', greatsword: 'great', hammer: 'hammer', spear: 'spear', hooks: 'hook', flail: 'ball', bow: 'bow', scythe: 'scythe', shield: 'shield' }, DOTS = {};
 function icon(H, w){ const d = DOTS[w] ||= (() => { const q = piece(PIC[w]), k = Math.max(q.w, q.h) / 15, o = [], long = q.w / q.h > 1.7; for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++){ let u, v; if (long){ const a = (x - 7.5 + 7.5 - y) / Math.SQRT2 * 1.0, b = (x - 7.5 - (7.5 - y)) / Math.SQRT2; u = q.w / 2 + a * q.w / 21; v = q.h / 2 + b * q.w / 21; } else { u = q.w / 2 + (x - 7.5) * k; v = q.h / 2 + (y - 7.5) * k; } const c = q.px(Math.floor(u), Math.floor(v)); if (c) o.push([x, y, c]); } return o; })(); H.px('#262b44', 6, 31, 16, 16); for (const [x, y, c] of d) H.px(c, 6 + x, 31 + y, 1, 1); }
 const HEARTS = 8; let X = null, WAIT = null, NOW = null, ended = 0;
-TRIAL.on = true; build(ARMS, ARMS.blade);
+TRIAL.on = HITS.on = true; build(ARMS, ARMS.blade);
 // somewhere he can stand in this room near x, at about the height y
 function stand(r, x, y, tries = [0, -1, 1, -2, 2, -3, 3, -4, 4, -6, 6, -8, 8]){ for (const d of tries) for (const h of [0, 0.5, -0.5, 1, -1, 1.5, 2, -2]){ const px = x + d, py = Math.round((y + h) / T) * T; if (px < r.x0 + 1 || px > r.x1 - 1) continue; const under = tileAt(Math.floor(px / T), Math.floor((py - 0.1) / T)); if ((under === ROCK || under === LEDGE) && !solidAt(px, py + 0.3) && !solidAt(px, py + 1.2) && !solidAt(px, py + 2)) return { x: px, y: py }; } return { x, y: y + 0.5 }; }
 export function begin(f){

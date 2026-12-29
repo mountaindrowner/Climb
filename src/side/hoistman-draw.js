@@ -47,7 +47,7 @@ export function drawHoistman(scene, R, B){
   const ring = soft(canvas(96, 96, f => { for (let a = 0; a < 6.283; a += 0.012) f('#fee761', 48 + Math.cos(a) * 46, 48 + Math.sin(a) * 46); }), 96, 96, 0, 0, 0.0539, { blending: THREE.AdditiveBlending });
   const wet = puppet(canvas(4, 4, f => f('#8fd3ff', 0, 0, 4, 4)).toDataURL(), { w: 4, h: 4, at: { dot: [0, 0, 4, 4] } }, 60, 0.0128);
 
-  let clock = 0, drops = [], rings = [], ding = 0; const D = {};
+  let clock = 0, drops = [], rings = [], ding = 0; const D = {}; B.skin = [him];   // (what of it is its body: hits.js)
   D.fresh = () => {};
   D.ding = () => { ding = 1; }; D.ring = (x, big) => { rings.push({ x, t: 0, s: big ? 1 : 0.4 }); };
   D.show = v => { if (D.on !== v){ D.on = v; for (const m of all) m.visible = v; } };

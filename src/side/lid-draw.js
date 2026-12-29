@@ -60,6 +60,7 @@ export function drawLid(scene, R, B){
   const add = o => { if (bits.length < MAX) bits.push({ t: 0, life: 1, g: 380, s: 1, ...o }); }, some = (n, f) => { for (let i = 0; i < n; i++) add(f(i)); }, bub = (x, y, n, w = 6) => some(n, () => ({ k: 'b', x: x + rnd(-w, w), y: y + rnd(-w, w), s: Math.random() < 0.3 ? 2 : 1, vy: rnd(22, 58), vx: 0, ph: rnd(0, 6), life: 9, c: Math.random() < 0.3 ? '#ffffff' : '#7fd8ea' }));
   const splash = (x, n, v = 120, w = 8) => some(n, i => ({ x: x + rnd(-w, w), y: 2, vx: rnd(-60, 60), vy: rnd(v * 0.3, v), c: pick(WATER), s: 1 + (i % 3 === 0 ? 1 : 0), life: rnd(0.4, 0.9) })), ink = (x, y, n, w) => some(n, () => ({ k: 'i', x: x + rnd(-w, w), y: y + rnd(-w * 0.6, w * 0.6), vx: rnd(-34, 34), vy: rnd(-14, 12), s: rnd(2, 5) | 0, c: pick(['#181425', '#262b44', '#262b44']), life: rnd(0.8, 1.9) }));
   const silt = (x, n, w) => some(n, () => ({ k: 'i', x: x + rnd(-w, w), y: DEEP + rnd(1, 4), vx: rnd(-16, 16), vy: rnd(2, 10), s: rnd(2, 4) | 0, c: pick(['#262b44', '#3a4466']), life: rnd(1, 2.4) }));
+  B.skin = [under, over];   // (what of it is its body: hits.js)
   const D = { bits: () => bits };
   D.hear = (type, e) => { if (D.on === false || !e.at) return; const x = (e.at.x - cx) * 16, y = (e.at.y - top) * 16, r = B.rig;
     if (type === 'miniCreak'){ if (e.drip) for (const o of [-40, -20, 0, 20, 40]) some(5, () => ({ x: x + o + rnd(-8, 8), y: y + 8, vx: rnd(-6, 6), vy: rnd(-10, 6), c: pick(WATER), life: rnd(0.4, 0.9) })); else bub(x, y - 6, 4, 26); }

@@ -14,6 +14,7 @@
 import { T, LEVEL, RULE } from './level.js';
 import { hurt, isRollInv } from './motor.js';
 import { G } from './state.js';
+import { hitsAhead, hitsRound } from './hits.js';
 import { Precentor } from './precentor-rig.js';
 import { Acolyte } from './acolyte-rig.js';
 import { HALL } from './regions/chapterhouse.js';
@@ -55,6 +56,7 @@ export function makePrecentor(scene, R, DRAW = null){
   const go = (mode, move = mode) => { B.mode = mode; B.mt = 0; rig.rate = 1; play(move); };
   const closed = () => B.mode === 'shut' && rig.t > 0.25 && rig.t < 2.35;
 
+  B.tells = () => ({ line: !closed() });   // (hits.js: what is seen to be open)
   function struck(P, dmg, events){
     if (B.st === 'dead' || B.st === 'die') return false; const side = Math.sign(P.x - B.x) || 1;
     if (B.st === 'asleep') wake(P, events);
@@ -66,9 +68,9 @@ export function makePrecentor(scene, R, DRAW = null){
   B.strike = (P, reach, dmg, events) => {
     let any = false; const by = x => (x - P.x) * P.face;
     // one of the four, on this side of the screen: to its knees until the next beat
-    for (const a of B.four) if (B.st !== 'dead' && B.st !== 'die' && a.back < 0.5 && !a.knelt && by(a.wx) > -0.7 && by(a.wx) < reach + 0.5 && P.y < floor + 3.2){ a.knelt = true; any = true; events.push({ type: 'hit', at: { x: a.wx, y: floor + 1.8 } }); if (B.st === 'asleep') wake(P, events); }
-    const ahead = by(B.x); if (ahead > -0.9 && ahead < reach + 1.1 && P.y < floor + 6 && P.y > floor - 1.6) any = struck(P, dmg, events) || any; return any; };
-  B.slam = (P, radius, dmg, events) => { let any = false; for (const a of B.four) if (B.active() && B.st !== 'die' && a.back < 0.5 && !a.knelt && Math.abs(a.wx - P.x) < radius + 0.4 && P.y < floor + 4){ a.knelt = true; any = true; events.push({ type: 'hit', at: { x: a.wx, y: floor + 1.8 } }); } return Math.abs(B.x - P.x) < radius + 1.1 && P.y < floor + 6.6 && P.y > floor - 1.4 ? struck(P, dmg, events) || any : any; };
+    for (const a of B.four) if (B.st !== 'dead' && B.st !== 'die' && a.back < 0.5 && !a.knelt && by(a.wx) > -0.7 && by(a.wx) < reach + 0.5 && P.y < floor + 3.2){ a.knelt = true; any = true; events.push({ type: 'hit', other: true, at: { x: a.wx, y: floor + 1.8 } }); if (B.st === 'asleep') wake(P, events); }
+    const ahead = by(B.x); if (hitsAhead(B, P, reach, ahead > -0.9 && ahead < reach + 1.1 && P.y < floor + 6 && P.y > floor - 1.6)) any = struck(P, dmg, events) || any; return any; };
+  B.slam = (P, radius, dmg, events) => { let any = false; for (const a of B.four) if (B.active() && B.st !== 'die' && a.back < 0.5 && !a.knelt && Math.abs(a.wx - P.x) < radius + 0.4 && P.y < floor + 4){ a.knelt = true; any = true; events.push({ type: 'hit', other: true, at: { x: a.wx, y: floor + 1.8 } }); } return hitsRound(B, P, radius, Math.abs(B.x - P.x) < radius + 1.1 && P.y < floor + 6.6 && P.y > floor - 1.4) ? struck(P, dmg, events) || any : any; };
   function wake(P, events){ const first = !(G.minimet && G.minimet.precentor); B.st = 'fight'; B.away = 0; B.hits = []; B.face = Math.sign(P.x - B.x) || 1; events.push({ type: 'miniWake', mini: B, first }); if (first && B.tact === 'walk') go('sing'); }
 
   // ---- the beat. Up: they stand where they are, and lift. Down: every one of them that is on its feet strikes

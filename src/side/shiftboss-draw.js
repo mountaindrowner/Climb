@@ -65,6 +65,7 @@ export function drawShiftboss(scene, R, B){
   const RAD = 60, ringT = canvas(RAD * 2, RAD * 2, f => { for (let a = -0.66; a < 0.66; a += 0.006) for (let k = 0; k < 3; k++) if (dith(Math.round(Math.cos(a) * 99), Math.round(Math.sin(a) * 99)) < 1.5 - Math.abs(a) * 1.7) f(k ? '#8b9bb4' : '#ffffff', RAD + Math.cos(a) * (RAD - 2 - k), RAD + Math.sin(a) * (RAD - 2 - k)); }), rings = Array.from({ length: 7 }, () => { const m = plane(ringT, 0, 0, 0.056, { flat: true, alphaTest: 0.5, depthWrite: false }); m.visible = false; return { m, t: 9 }; });
   const dot = puppet(140, 0.0107, canvas(20, 12, f => { f('#ffffff', 0, 0, 3, 3); f('#feae34', 4, 0, 3, 3); f('#8a4836', 0, 4, 3, 3); for (let y = 0; y < 11; y++) for (let x = 0; x < 11; x++){ const d = Math.hypot(x - 5, y - 5) / 5.6; if (d < 1 && dith(x, y) < 0.85 - d * 0.8) f(d < 0.5 ? '#b86f50' : '#733e39', 8 + x, y); } }).toDataURL(), { w: 20, h: 12, at: { g: [8, 0, 11, 11], w: [0, 0, 3, 3], o: [4, 0, 3, 3], d: [0, 4, 3, 3] } }), lamps = Array.from({ length: 31 }, (_, i) => ({ x: DOWN - 31 + (i * 23) % 62, y: 10 + ((i * 37) % 31) * 3.4, i })), sky = soft(halo(150, '#feae34', 0.5), DOWN, 60, 0.0106, { opacity: 0 });
 
+  B.skin = [him]; B.cart = [back, near];   // (what of it is its body: hits.js)
   let clock = 0, jar = 0; const D = {};
   D.wave = n => { let k = 0; for (const o of rings) if (o.t > 1.2 && k < n) o.t = -k++ * 0.11; };
   D.hear = (type, e) => { if (type === 'miniShout' || type === 'miniRoar' || type === 'miniBuffers' || type === 'miniCrash') jar = 1; };

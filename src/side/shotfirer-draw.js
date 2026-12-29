@@ -70,7 +70,7 @@ export function drawShotfirer(scene, R, B){
   // ---- the one that is burning in the circles, before he is met
   const early = [], fuse1 = puppet(url, ATLAS, 60, 0.0312, early), heap1 = puppet(bitUrl, BITS, 4, 0.0165, early);
 
-  let clock = 0, bits = [], roofs = []; const D = {};
+  let clock = 0, bits = [], roofs = []; const D = {}; B.skin = [him];   // (what of it is its body: hits.js)
   const fuseLine = (out, a, b, to, end, from, up) => { const d = Math.sign(b - a) || 1; for (let x = a; (b - x) * d > 0; x += d * 5){ if (end !== null && Math.abs(x - end) < 5) continue; const burnt = (to - x) * d > 0, near = Math.abs(x - b), y = near < 24 && up ? Math.sqrt(1 - (near / 25) ** 2) * 16 : from(x); out.push([burnt ? 'ash' : 'fuse', x, y + 1, 0, 2.5, 2, 1, 1]); } };
   const spark = (out, x, y) => out.push(['spark' + (clock * 24 | 0) % 3, x, y + 3, 0, 3.5, 3.5, 1, 1]);
   D.fresh = () => { bits = []; roofs = []; };

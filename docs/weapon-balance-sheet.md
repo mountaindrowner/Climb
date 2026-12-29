@@ -122,7 +122,7 @@ end the fight; the spear's boss number is partly from before its change.
 - Holding the greatsword in a crowd is the one way of playing that lost often. That is its price working.
 - Against the bosses eight of the nine came out close together. Their openings decide more than the weapon. The bow is
   lowest, as meant.
-- Not measured: seven of the minibosses. Their rooms are puzzles the robot cannot read. They are there to be played.
+- Not measured: nine of the minibosses. Their rooms are puzzles the robot cannot read. They are there to be played.
 
 ## The order to do it in
 
@@ -130,6 +130,21 @@ end the fight; the spear's boss number is partly from before its change.
 2. **Plain damage,** to the table above, measured again after.
 3. **The rules on the test page first,** so you can feel each before it is in the game. *(Made: above.)*
 4. **Two at a time,** then the upgrades.
+
+### Where a miniboss can be hit (after the user's first go at the trial)
+
+*"The mini bosses don't seem to have obvious hit boxes or hit spots."* Measured, and right: each was struck in a narrow box
+at its middle, and of the swings that crossed its drawing about half did nothing and said nothing (the Lookout: two in
+three). `src/side/hits.js`, for all ten:
+
+- **What is drawn is what is hit**: the blade against the pixels of its body. Of about 150 swings that cross it, 0 to 7 now miss
+  by a hair (the Hauler and the Lookout, at the edges, up to 16).
+- **Gold round it**: a blow from where he stands counts in full, now. **A gold ring**: only that place counts (the
+  Geode's back, the Lid's bud and hands), or that is the side to be on (the Hauler's back). **Green round it**: the
+  Topiary in leaf, cut down and not hurt.
+- **A blow is answered where it lands**: it goes white (in full), a dull spark (in part), grey and a clank (not at all).
+
+It is on in the trial and off in the game (`HITS.on`) until the user says so.
 
 To build the trial's page: `TRIAL=1 node tools/build-side-artifact.mjs`, then `tools/pack-trial.mjs` (what it needs is at its top). It
 is at https://claude.ai/artifact/TJY4B8nL6ispMq3ZTiCtV9 (private).

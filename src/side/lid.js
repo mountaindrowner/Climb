@@ -15,6 +15,7 @@
 import { T, LEVEL, RULE } from './level.js';
 import { hurt } from './motor.js';
 import { G } from './state.js';
+import { hitsBox } from './hits.js';
 import { LidRig, POSES } from './lid-rig.js';
 import { DOME } from './regions/dome.js';
 // pixels and seconds. lamp: how long one flares; cool: until it can again. rest: between one thing it does and the next (and
@@ -44,6 +45,8 @@ export function makeLid(scene, R, DRAW = null){
     if (L.cool > 0) return false; L.flare = H.lamp; L.cool = H.cool; say('miniFlash', { at: at(L.x, L.y) }); if (B.st !== 'fight') return true; const r = B.rig, m = B.mode;
     if (!two()){ if (['lie', 'peek', 'reach', 'take', 'thud'].includes(m)){ B.held = 0; r.side = L.x > 40 ? 1 : L.x < -40 ? -1 : B.px < 0 ? -1 : 1; go('shy'); } }
     else if (m === 'hang' || (m === 'reach' && r.t < 0.8) || (m === 'grasp' && r.t < 0.7)) up(); return true; }
+  const hand = () => two() && (B.mode === 'grasp' && B.rig.t > 1.05 && B.rig.t < 2.75 || B.mode === 'cut' && B.rig.t < 0.8) && B.cuts < H.cuts && B.rig.hands[B.hand];
+  B.tells = () => { const h = hand(); return { ring: [bare() && at(B.rig.heartAt.x, B.rig.heartAt.y), h && at(h.x, h.y)] }; };   // (hits.js: what is seen to be open)
   function body(P, x0, x1, dmg, events){
     const y0 = Y(P) - 12, y1 = Y(P) + 60; let any = false; if (B.st === 'dead' || B.st === 'die') return false;
     for (const L of B.lamps) if (L.x + 7 > x0 && L.x - 7 < x1 && L.y + 12 > y0 && L.y - 10 < y1 && lamp(L)) any = true;
@@ -51,7 +54,7 @@ export function makeLid(scene, R, DRAW = null){
     if (two() && (B.mode === 'grasp' && r.t > 1.05 && r.t < 2.75 || B.mode === 'cut' && r.t < 0.8)){ const q = r.hands[B.hand]; if (q && q.x + 17 > x0 && q.x - 17 < x1 && q.y + 16 > y0 && q.y - 16 < y1 && B.cuts < H.cuts){ B.cuts += dmg; took(dmg, q, events, 'cut'); return true; } }
     const h = r.heartAt; if (bare() && h.x + 15 > x0 && h.x - 15 < x1 && h.y + 9 > y0 && h.y - 13 < y1){ B.took += dmg; took(dmg, h, events, 'struck'); return true; }
     // its head, and its iron
-    if (r.x + 40 > x0 && r.x - 40 < x1 && r.y + 34 > y0 && r.y - 28 < y1){ say(Y(P) > r.y ? 'miniIron' : 'miniSoft', { at: at(clamp(X(P), r.x - 36, r.x + 36), Y(P) > r.y ? r.y + 14 : r.y - 24) }); return true; }
+    if (hitsBox(B, P, x0, x1, r.x + 40 > x0 && r.x - 40 < x1 && r.y + 34 > y0 && r.y - 28 < y1)){ say(Y(P) > r.y ? 'miniIron' : 'miniSoft', { at: at(clamp(X(P), r.x - 36, r.x + 36), Y(P) > r.y ? r.y + 14 : r.y - 24) }); return true; }
     return any; }
   function took(dmg, q, events, how){
     B.hp -= dmg; B.flash = 0.11; events.push({ type: 'hit', at: at(q.x, q.y), heavy: dmg >= 2 }); say('miniInk', { at: at(q.x, q.y) });

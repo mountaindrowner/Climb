@@ -59,7 +59,7 @@ export function drawGeode(scene, R, B){
   // the small ones that lived in the crystal (the game's own)
   const load = u => { const t = new THREE.TextureLoader().load(u); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; return t; }, small = Array.from({ length: 5 }, () => { const t = load('assets/side/px_glimmer_c/walk.png'); t.repeat.set(1 / 7, 1); const m = plane(t, 68, 68, 0, 0, 0.036); m.visible = false; return { m, t }; });
 
-  let clock = 0; const D = {};
+  let clock = 0; const D = {}; B.skin = [it];   // (what of it is its body: hits.js)
   // where a piece is, with the floor it is on tipped. Its rope lies along the way it has come
   const turn = q => { const [n, x, y, r, ax, ay, sx, sy] = q, rig = B.rig, p0 = B.p, k = BAR.test(n) ? B.swivel : 1, by = rig.B.y; let p = p0, dx = x - rig.x, yy = by + (y - by) * k, rr = BAR.test(n) && !/^l/.test(n) ? r * k : r;
     if (ROPE.test(n) && (p0.end || rig.move === 'roll')){ p = place(wrap(B.c + B.dir * dx * p0.scale), B.dir); dx = 0; }

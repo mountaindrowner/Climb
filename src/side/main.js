@@ -12,6 +12,7 @@ import '../ui/feel.js';
 import { LEVEL, LEVELS, loadLevel, T, spawnPoint, roomAt, solidAt, PHASE, REGION_DATA, resetLevels, CLIMB_TOP, DEEP, tileAt, LEDGE, MEETINGS, SILL, prepare, RULE, SPIKES, setGates, breath, setPan, keyRun, railSend } from './level.js';
 import { makeTeach, keyName, fill, INTRO, CARDS, drawIcon } from './teach.js';
 import { makeProps } from './props.js';
+import { readable, show as showHits } from './hits.js';
 import { TRIAL } from './trial-hook.js';
 import { newPlayer, stepPlayer, BODY, HOOKS, BLADE, swingOf, weaponOf, CAN, SIDE, ARTS, startArt, hurt, isRollInv, ARMS, POGO, pogo, BOW } from './motor.js';
 import { width as textWidth, width as pxWidth, text as pxText } from './pixelfont.js';
@@ -151,7 +152,7 @@ function setup(walked = false){
   ];
   RAISE = SHRINES.find(S => S.raise) || null; TOUCHED.clear();
   CHECK = null; WON = false; DEATH = 0; TRAIL.length = 0;
-  MINI = MINIS[LEVEL.index] ? MINIS[LEVEL.index](R.scene, R) : null; FOE = BOSS;   // (phase 21) the level's miniboss (minis.js). FOE: which of the two his blows are for, by whose room he is in
+  MINI = readable(MINIS[LEVEL.index] ? MINIS[LEVEL.index](R.scene, R) : null); FOE = BOSS;   // (phase 21) the level's miniboss (minis.js). FOE: which of the two his blows are for, by whose room he is in
   if (!BOSS) for (const x of R.exits) x.set(true);   // nothing guards the way on
   // the map: the region drawn a pixel a tile, each room shown once he has been in it
   const c = document.createElement('canvas'); c.width = LEVEL.W; c.height = LEVEL.H; const g = c.getContext('2d'), img = g.createImageData(LEVEL.W, LEVEL.H);
@@ -1022,7 +1023,7 @@ function frame(ts){
   if (!ENT.lead) stepEnemies(E, P, sdt, fx, evs); if (BOSS && BOSS.room && BOSS.active() && BOSS.st !== 'dead') keepOut(E, BOSS.room); stepArts(sdt); ITEMS.step(sdt, time, P, evs);   // while a keeper's hall shuts and he cannot move, nothing else moves either
   for (const e of E.list) if (e.alive && !e.d.harmless && !(G.seen = G.seen || {})[e.type] && Math.abs(e.x - P.x) < 9 && Math.abs(e.y - P.y) < 5){ G.seen[e.type] = 1; DIRTY = DIRTY > 0 ? DIRTY : 2; }   // met: entered in the Annals
   { const RD = REGION_DATA[LEVEL.index]; if (RD.tick) RD.tick(sdt, time, TICK); }   // the region's own weather and workings (its file)
-  FOE = MINI && MINI.near(P) ? MINI : BOSS; if (MINI){ MINI.step(P, ENT.lead ? 0 : sdt, fx, evs); if (MINI.active() || MINI.alone) keepOut(E, MINI.room); } HUSHT = Math.max(0, HUSHT - dt);
+  FOE = MINI && MINI.near(P) ? MINI : BOSS; if (MINI){ MINI.step(P, ENT.lead ? 0 : sdt, fx, evs); showHits(MINI, P, R.scene, R, sdt); if (MINI.active() || MINI.alone) keepOut(E, MINI.room); } HUSHT = Math.max(0, HUSHT - dt);
   if (BOSS) BOSS.step(P, ENT.lead ? 0 : sdt, fx, evs);   // held, while its hall shuts and the ground begins to go
   ENT.step(sdt, P);
   for (const e of P.events) onEvent(e);
@@ -1647,6 +1648,9 @@ function onEvent(e){
     case 'miniPawl': if (near1(e.at, 26) > 0){ if (!e.soft) sfx.clang(); sfx.block(); } break;
     case 'miniSeen': sfx.tink(0.18); sfx.creak(); R.glint(e.at.x, e.at.y, 0x9fe8ff, 1.6, 8, 0.4); fx.burst(e.at, 8, 0x9fe8ff); break;
     case 'miniDrop': { const n = near1(e.at, 34); if (n <= 0) break; sfx.snap(); sfx.whoosh(); sfx.creak(); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.24 * n); buzz(0.5 * n, 0.4 * n, 160); fx.burst(e.at, 9, 0xe4a672); break; }
+    // how a miniboss answers a blow that told only in part, or not at all (hits.js)
+    case 'miniPart': sfx.hit(); fx.burst(e.at, 6, 0xb86f50); fx.burst(e.at, 3, 0x8b9bb4); FEEL_FX.hitstop = 0.03; break;
+    case 'miniNo': if (!e.own) sfx.block(); sfx.tink(0.12); fx.burst(e.at, 10, 0x8b9bb4); fx.burst(e.at, 3, 0xc0cbdc); FEEL_FX.hitstop = 0.03; break;
     case 'miniThud': sfx.block(); fx.burst(e.at, 8, 0xe4a672); fx.burst(e.at, 4, 0xead4aa); break;
     case 'miniCold': fx.burst(e.at, 12, 0x2ce8f5); fx.burst(e.at, 6, 0xffffff); R.glint(e.at.x, e.at.y, 0x7fe8ff, 1.4, 9, 0.25); break;
     case 'miniLash': sfx.crack(); sfx.snap(); LATER.push({ t: 0.12, f: () => sfx.snap() }); fx.burst(e.at, 34, 0xe4a672); fx.burst(e.at, 20, 0x733e39); fx.burst(e.at, 14, 0x2ce8f5); FLASH = Math.max(FLASH, 0.2); break;

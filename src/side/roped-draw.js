@@ -49,6 +49,7 @@ export function drawRoped(scene, R, B){
   const lineT = pix(8, 3, f => { f(INK, 0, 0, 8, 3); f('#ffffff', 0, 1, 8, 1); f('#c0e8ff', 3, 1); f('#c0e8ff', 6, 1); }); lineT.wrapS = THREE.RepeatWrapping; const line = put(lineT, 16, 3, 0, 0, 0.0362, { flat: true }); line.visible = false;
   const frostT = pix(2, 2, f => { f('#ffffff', 0, 0, 2, 2); }), frost = Array.from({ length: 14 }, (_, k) => { const m = put(frostT, k % 3 ? 1 : 2, k % 3 ? 1 : 2, 0, 0, 0.0364, { flat: true }); m.visible = false; return m; });
   let near = 0;
+  B.skin = men.map(q => q.p); B.skinOf = men;   // (what of it is its body: hits.js)
   const D = {}; D.show = v => { rope.m.visible = v; for (const q of men) q.p.m.visible = v; for (const m of all) m.visible = v; snow.visible = v; hawk.visible = line.visible = false; for (const m of frost) m.visible = false; D.on = v; };
   D.draw = (dt, P) => {
     if (D.on === false) return; const down = B.st === 'dead' || B.st === 'die';

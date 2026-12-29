@@ -17,6 +17,7 @@
 import { T, LEVEL } from './level.js';
 import { hurt, isRollInv, shove, SIDE } from './motor.js';
 import { G } from './state.js';
+import { hitsAhead, hitsRound } from './hits.js';
 import { clamp, lerp } from './rig.js';
 import { Climber, Line } from './roped-rig.js';
 import { BRIDGE } from './regions/ropebridge.js';
@@ -82,9 +83,12 @@ export function makeRoped(scene, R, DRAW = null){
     if (load){ if (c.foot <= 0){ c.line = null; c.pulled = B.side; act(c, 'reel'); c.unsteady = 3; } } else c.slide = clamp(c.slide + dir * far * 5, -520, 520); return true; }
   function wake(P){ if (B.st !== 'asleep') return; const first = !(G.minimet && G.minimet.roped); B.st = 'fight'; B.away = 0; B.woke = 0.8; B.scene = null; B.hawk = B.hawk && B.hawk.t > 1 ? B.hawk : null; E.push({ type: 'miniWake', mini: B, first }); }
   const at = c => c.state === 'up' ? { x: wx(c.X), y: floor + 1.2, h: 2.6 } : { x: wx(c.pos ? c.pos.x : c.X), y: wy((c.pos ? c.pos.y : c.y) + (c.state === 'hang' ? 26 : 0)), h: c.state === 'hang' ? 3.5 : 1.9 };   // (one who hangs: his head and his hands on the rope, struck at over the end of the planks, or from the shelf)
-  B.strike = (P, reach, dmg, events) => { if (B.st === 'dead' || B.st === 'die') return false; E = events; const hit = B.C.filter(c => { const q = at(c), a = (q.x - P.x) * P.face; return a > -0.8 && a < reach + 0.8 && Math.abs(P.y + 1.2 - q.y) <= q.h; }).sort((a, b) => Math.abs(at(a).x - P.x) - Math.abs(at(b).x - P.x)); if (!hit.length) return false; wake(P);
+  // (hits.js: each of the three is its own drawing. What a blow takes from them is their footing, or what has been hauled in)
+  const skin = c => B.skinOf && [B.skinOf.find(q => q.c === c).p]; B.always = true; B.life = () => B.C.reduce((a, c) => a + c.foot + (c.gather || 0), 0); B.whites = i => B.skinOf[i].c.flash > 0;
+  B.tells = P => ({ each: B.skinOf.map(({ c }) => c.state === 'hang' ? true : c.state !== 'up' || c.act === 'last' ? false : c.unsteady > 0 && c.foot <= 0 ? 'now' : B.wind * Math.sign(wx(c.X) - P.x) >= -0.4) });
+  B.strike = (P, reach, dmg, events) => { if (B.st === 'dead' || B.st === 'die') return false; E = events; const hit = B.C.filter(c => { const q = at(c), a = (q.x - P.x) * P.face; return hitsAhead(B, P, reach, a > -0.8 && a < reach + 0.8 && Math.abs(P.y + 1.2 - q.y) <= q.h, skin(c)); }).sort((a, b) => Math.abs(at(a).x - P.x) - Math.abs(at(b).x - P.x)); if (!hit.length) return false; wake(P);
     return hit.map((c, k) => blow(c, k ? dmg / 2 : dmg, P.face, P)).some(Boolean); };   // (all of it on the nearest, half on whoever is behind)
-  B.slam = (P, radius, dmg, events) => { if (B.st === 'dead' || B.st === 'die') return false; E = events; let any = false; for (const c of B.C){ const q = at(c); if (Math.abs(q.x - P.x) > radius + 0.7 || Math.abs(P.y + 1.2 - q.y) > q.h + 0.6) continue; wake(P); any = blow(c, dmg, Math.sign(q.x - P.x) || P.face, P) || any; } return any; };
+  B.slam = (P, radius, dmg, events) => { if (B.st === 'dead' || B.st === 'die') return false; E = events; let any = false; for (const c of B.C){ const q = at(c); if (!hitsRound(B, P, radius, Math.abs(q.x - P.x) <= radius + 0.7 && Math.abs(P.y + 1.2 - q.y) <= q.h + 0.6, skin(c))) continue; wake(P); any = blow(c, dmg, Math.sign(q.x - P.x) || P.face, P) || any; } return any; };
 
   // ---- what they do to him
   const px = P => (P.x - cx) * 16, reached = (c, r, P) => { const d = (px(P) - c.X) * c.face; return d >= r[0] - 5 && d <= r[1] + 5; };

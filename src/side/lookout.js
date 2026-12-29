@@ -12,6 +12,7 @@
 import { T, LEVEL } from './level.js';
 import { hurt } from './motor.js';
 import { G } from './state.js';
+import { hitsAhead, hitsRound } from './hits.js';
 import { LookoutRig } from './lookout-rig.js';
 import { Hang } from './rig.js';
 import { DECK } from './regions/lookdeck.js';
@@ -60,6 +61,7 @@ export function makeLookout(scene, R, DRAW = null){
   // ---- blows
   const settled = () => B.mode !== 'hunt' && B.mode !== 'struck';
   B.open = () => B.st === 'fight' && !settled() && B.took < B.cap;
+  B.tells = () => ({ line: B.open() });   // (hits.js: what is seen to be open)
   function body(P, dmg, events){
     const side = Math.sign(P.x - cx) || 1, p = at(cx + side * 0.5, floor + 4); if (B.st === 'dead' || B.st === 'die') return false; if (B.st === 'asleep'){ wake(events); }
     if (!B.open()){ if (B.off <= 0){ B.off = 0.12; events.push({ type: 'miniOff', at: p }); if (B.mode === 'stand' && B.looked <= 0){ B.looked = 5; go('clang'); } } return true; }
@@ -70,8 +72,8 @@ export function makeLookout(scene, R, DRAW = null){
   const ring = (c, dir, events) => { if (c.hot > 0){ B.shock = c; events.push({ type: 'miniZap', at: at(c.x, floor + 1.7) }); return; } swing(c, dir); events.push({ type: 'miniChain', at: at(cx + c.end.x / 16, floor + c.end.y / 16) }); if (B.st === 'fight') B.rung = c; };
   B.strike = (P, reach, dmg, events) => { let any = false; const by = x => (x - P.x) * P.face; if (P.y < floor - 1 || P.y > floor + 8.5) return false;
     if (P.y < floor + H.chain.up + 1.4) for (const c of B.chains){ const d = by(cx + c.end.x / 16); if (d > -0.7 && d < reach + 0.5){ ring(c, P.face, events); any = true; } }
-    const d = by(cx); if (d > -1 && d < reach + 0.8 && P.y < floor + 7) any = body(P, dmg, events) || any; return any; };
-  B.slam = (P, radius, dmg, events) => { let any = false; if (P.y < floor - 1.6 || P.y > floor + 7.5) return false; for (const c of B.chains) if (Math.abs(c.x - P.x) < radius + 0.3 && P.y < floor + H.chain.up + 1){ ring(c, Math.sign(c.x - P.x) || 1, events); any = true; } return Math.abs(P.x - cx) < radius + 0.8 ? body(P, dmg, events) || any : any; };
+    const d = by(cx); if (hitsAhead(B, P, reach, d > -1 && d < reach + 0.8 && P.y < floor + 7)) any = body(P, dmg, events) || any; return any; };
+  B.slam = (P, radius, dmg, events) => { let any = false; if (P.y < floor - 1.6 || P.y > floor + 7.5) return false; for (const c of B.chains) if (Math.abs(c.x - P.x) < radius + 0.3 && P.y < floor + H.chain.up + 1){ ring(c, Math.sign(c.x - P.x) || 1, events); any = true; } return hitsRound(B, P, radius, Math.abs(P.x - cx) < radius + 0.8) ? body(P, dmg, events) || any : any; };
   function wake(events){ const first = !(G.minimet && G.minimet.lookout); B.st = 'fight'; B.away = 0; B.toy = null; B.toys = []; B.saw = true; B.rest = 0.45; B.to = {}; if (B.mode === 'point') go('stand'); events.push({ type: 'miniWake', mini: B, first }); }
 
   // ---- the bolt. Where it comes down, and what else it runs into: the iron he stands on

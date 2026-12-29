@@ -15,6 +15,7 @@
 import { T, LEVEL } from './level.js';
 import { hurt } from './motor.js';
 import { G } from './state.js';
+import { hitsAhead, hitsRound } from './hits.js';
 import { HoistmanRig } from './hoistman-rig.js';
 import { SHAFT, EDGE, WALL, WATER, BANK, BANKX } from './regions/windingshaft.js';
 // in pixels, but for the times
@@ -52,6 +53,7 @@ export function makeHoistman(scene, R, DRAW = null){
   const calm = () => { B.rig.haul = 0; };
 
   // ---- blows. The rope takes most of one, while there is enough of it on him
+  B.tells = () => ({ line: B.rig.bare > H.bare && B.mode !== 'gather' && B.mode !== 'half' });   // (hits.js: what is seen to be open)
   function body(dmg, dir, events){
     const r = B.rig, h = r.heartAt, p = at(r.wx + 14, 58); if (B.st === 'dead' || B.st === 'die') return false; if (B.st === 'asleep') wake(events); if (B.mode === 'half') return true;
     const full = r.bare > H.bare && B.mode !== 'gather'; B.hp -= dmg * (full ? 1 : H.cold); B.flash = full ? 0.11 : 0; B.took += dmg; B.sore = 1.6;
@@ -63,8 +65,8 @@ export function makeHoistman(scene, R, DRAW = null){
     return true; }
   function die(events){ const r = B.rig; B.st = 'die'; B.hz = []; calm(); r.drive = null; if (r.L < H.rope * 0.9) r.letGo(); go('struck'); events.push({ type: 'miniDie', mini: B, at: at(r.wx, 60) }); }
   const box = () => [B.rig.wx - 26, B.rig.wx + 30, 108];
-  B.strike = (P, reach, dmg, events) => { if (!B.near(P)) return false; const X = (P.x - cx) * 16, lo = (P.y - floor) * 16, f = P.face || 1, a = f > 0 ? X - 8 : X - reach * 16 - 4, b = f > 0 ? X + reach * 16 + 4 : X + 8, [l, q, h] = box(); return q > a && l < b && lo < h && lo + 40 > 0 && lo > -14 && body(dmg, f, events); };
-  B.slam = (P, radius, dmg, events) => { if (!B.near(P)) return false; const X = (P.x - cx) * 16, lo = (P.y - floor) * 16, w = radius * 16, [l, q, h] = box(); return X + w > l && X - w < q && lo < h && lo > -14 && body(dmg, Math.sign(B.rig.wx - X) || 1, events); };
+  B.strike = (P, reach, dmg, events) => { if (!B.near(P)) return false; const X = (P.x - cx) * 16, lo = (P.y - floor) * 16, f = P.face || 1, a = f > 0 ? X - 8 : X - reach * 16 - 4, b = f > 0 ? X + reach * 16 + 4 : X + 8, [l, q, h] = box(); return hitsAhead(B, P, reach, q > a && l < b && lo < h && lo + 40 > 0 && lo > -14) && body(dmg, f, events); };
+  B.slam = (P, radius, dmg, events) => { if (!B.near(P)) return false; const X = (P.x - cx) * 16, lo = (P.y - floor) * 16, w = radius * 16, [l, q, h] = box(); return hitsRound(B, P, radius, X + w > l && X - w < q && lo < h && lo > -14) && body(dmg, Math.sign(B.rig.wx - X) || 1, events); };
   function wake(events){ const first = !(G.minimet && G.minimet.hoistman); B.st = 'fight'; B.away = 0; events.push({ type: 'miniWake', mini: B, first }); if (B.mode === 'calm'){ calm(); go('bare', null); } }
 
   const zone = (z, why, t) => B.hz.push({ x0: z[0], x1: z[1], y0: z[2], y1: z[3], why, t });

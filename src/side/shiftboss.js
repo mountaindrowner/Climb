@@ -15,6 +15,7 @@
 import { LEVEL } from './level.js';
 import { hurt } from './motor.js';
 import { G } from './state.js';
+import { hitsBox } from './hits.js';
 import { ShiftbossRig } from './shiftboss-rig.js';
 import { YARD, LINE } from './regions/shuntingyard.js';
 // pixels and seconds. home: where he waits, and where the empty cart does. run: how fast he comes, and from half; get: how soon he is
@@ -51,11 +52,12 @@ export function makeShiftboss(scene, R, DRAW = null){
     set(i, B.want[i] ? 0 : 1, 'you'); return true; }
 
   // ---- blows. A lever; him, when he is out of the cart; and in it, the cart
+  B.tells = () => ({ line: open() });   // (hits.js: what is seen to be open)
   function body(P, x0, x1, dmg, events){
     const y0 = Y(P) - 10, y1 = Y(P) + 58, r = B.rig, c = r.cart; let any = false; for (const i of [0, 1]) if (LEV[i] + 11 > x0 && LEV[i] - 11 < x1 && y0 < 50 && y1 > 0) any = lever(i) || any;
     if (B.st === 'dead' || B.st === 'die') return any;
-    if (B.foot || ['winded', 'struck', 'back', 'thrown'].includes(B.mode)){ const w = r.wx, f = r.f, a = Math.min(w - 24 * f, w + 44 * f), b = Math.max(w - 24 * f, w + 44 * f), top = r.base + (B.mode === 'winded' || B.mode === 'struck' ? 74 : 104); if (b > x0 && a < x1 && y0 < top && y1 > r.base && open()){ took(dmg, events); return true; } if (r.C.seat < 0.5) return any; }
-    if (c.x + 58 > x0 && c.x - 58 < x1 && y0 < c.y + 150 && y1 > c.y && !c.off){ say('miniIron', { at: at(clamp(X(P) + 20 * (P.face || 1), c.x - 50, c.x + 50), 38 + c.y) }); r.jump(50); if (B.st === 'fight' && B.mode === 'rest' && r.move !== 'thud') r.play('thud'); if (B.st === 'asleep') notice(); return true; }
+    if (B.foot || ['winded', 'struck', 'back', 'thrown'].includes(B.mode)){ const w = r.wx, f = r.f, a = Math.min(w - 24 * f, w + 44 * f), b = Math.max(w - 24 * f, w + 44 * f), top = r.base + (B.mode === 'winded' || B.mode === 'struck' ? 74 : 104); if (open() && hitsBox(B, P, x0, x1, b > x0 && a < x1 && y0 < top && y1 > r.base)){ took(dmg, events); return true; } if (r.C.seat < 0.5) return any; }
+    if (!c.off && hitsBox(B, P, x0, x1, c.x + 58 > x0 && c.x - 58 < x1 && y0 < c.y + 150 && y1 > c.y, B.cart && [...B.cart, ...B.skin])){ say('miniIron', { at: at(clamp(X(P) + 20 * (P.face || 1), c.x - 50, c.x + 50), 38 + c.y) }); r.jump(50); if (B.st === 'fight' && B.mode === 'rest' && r.move !== 'thud') r.play('thud'); if (B.st === 'asleep') notice(); return true; }
     return any; }
   function took(dmg, events){
     const r = B.rig, h = r.chest; B.hp -= dmg; B.took += dmg; B.flash = 0.11; const p = at(h.x, h.y); events.push({ type: 'hit', at: p, heavy: dmg >= 2 }); say('miniWheeze', { at: p }); r.stir(9);

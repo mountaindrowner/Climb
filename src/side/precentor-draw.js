@@ -41,6 +41,7 @@ export function drawPrecentor(scene, R, B){
   const eye = put(pix(4, 4, f => { f('#f77622', 0, 0, 4, 4); f('#feae34', 1, 0, 3, 3); f('#ffffff', 1, 1, 2, 2); }), 4, 4, 0, 0, 0.0365, { flat: true }), halo = put(glow, 24, 24, 0, 0, 0.0366, { flat: true, color: 0xf77622, blending: THREE.AdditiveBlending });
   const eyes = B.four.map(() => put(pix(2, 2, f => { f('#feae34', 0, 0, 2, 2); f('#fee761', 1, 0, 1, 1); }), 2, 2, 0, 0, 0.035, { flat: true }));
   const puffs = [], pg = new THREE.PlaneGeometry(2 / 16, 2 / 16); for (let k = 0; k < 12; k++){ const m = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({ color: 0x8b9bb4, transparent: true, opacity: 0 })); m.visible = false; scene.add(m); puffs.push({ m, t: 9 }); }
+  B.skin = [P0];   // (what of it is its body: hits.js)
   const D = { smoke(w){ const p = puffs.find(p => p.t > 1.6); if (p) Object.assign(p, { t: 0, x: w.x, y: w.y, k: Math.random() * 6 }); }, crash(b){ const s = seats.find(s => s.b === b); if (s) s.t = 0.3; } };
   D.show = v => { P0.m.visible = v; for (const q of four) q.m.visible = v; for (const m of all) m.visible = v; D.on = v; };
   const thin = s => Math.abs(s) < 0.12 ? 0.12 * (s < 0 ? -1 : 1) : s;

@@ -55,10 +55,11 @@ export function drawTopiary(scene, R, B){
 
   let clock = 0, dirty = true; const gone = y => { const S = SHAPES[y.kind], hi = S.filter(q => q[1] >= LOW).sort((a, b) => b[1] - a[1]), n = y.k >= 3 ? hi.length : Math.ceil(hi.length * y.k / 3); return new Set(hi.slice(0, n)); };
   const drawYews = () => { const out = [[], []]; for (const y of B.yews){ const no = gone(y), sh = y.sh > 0 ? Math.sin(clock * 60) * y.sh * 6 : 0; SHAPES[y.kind].forEach((q, j) => { if (no.has(q)) return; const u = q[1] / 90, sway = Math.sin(clock * 1.1 + y.x) * u * 0.8; clump(out, y.x + q[0] + (sh + sway) * u * 1.4, q[1], q[2], q[3], j % 3 === 1 ? 'b' : ''); }); } yews.draw([...out[0], ...out[1]], 0, cx, floor, 1); };
+  B.skin = [hound];   // (what of it is its body: hits.js)
   const D = { fresh(){ dirty = true; }, fell(y, dir){ const S = SHAPES[y.kind]; for (const q of S) if (q[1] >= LOW) B.rig.loose.push({ i: q[2], tone: q[3], b: '', x: y.x + q[0], y: q[1], a: 0, vx: dir * (30 + Math.random() * 130), vy: 20 + Math.random() * 90, va: (Math.random() - 0.5) * 8, t: 0 }); } };
   D.show = (v, grown) => { if (hedge.m.visible !== grown) hedge.m.visible = grown; if (D.on === v) return; hound.m.visible = yews.m.visible = v; for (const m of all) m.visible = v; D.on = v; };
   D.draw = (dt, P) => {
-    if (D.on === false) return; const r = B.rig, f = B.flash > 0 ? 0.5 : 0; clock += dt; hound.draw(r.parts, 0, cx, floor, 1); hound.mat.emissive.setRGB(f, f, f); { const k = 1.75 - r.g * 0.13; hound.mat.color.setRGB(k, k, k * 0.96); }   // (small, it is all wire, against brick: it has to show)
+    if (D.on === false) return; const r = B.rig, f = B.flash > 0 ? 0.5 : 0; clock += dt; hound.draw(r.parts, 0, cx, floor, 1); hound.body = r.parts.filter(q => q[8] < 8).length; hound.mat.emissive.setRGB(f, f, f); { const k = 1.75 - r.g * 0.13; hound.mat.color.setRGB(k, k, k * 0.96); }   // (small, it is all wire, against brick: it has to show)
     drawYews(); yews.mat.color.setRGB(0.78, 0.82, 0.84);
     const q = B.toy; pod.visible = !!q; if (q){ podT.offset.x = (Math.floor(clock * 10) % pods) / pods; pod.position.set(cx + q.x / 16, floor + q.y / 16, 0.04); }
     // the light in its pot, when it can be seen: and its eye

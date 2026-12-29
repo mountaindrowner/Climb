@@ -13,6 +13,7 @@
 import { T, LEVEL } from './level.js';
 import { hurt, isRollInv } from './motor.js';
 import { G } from './state.js';
+import { hitsAhead, hitsRound } from './hits.js';
 import { Hauler } from './hauler-rig.js';
 import { ATLAS } from './hauler-atlas.js';
 import { HOUSE, heightAt } from './regions/drawhouse.js';
@@ -57,6 +58,7 @@ export function makeHauler(scene, R, DRAW = null){
   // an opening: his back, at any time; all of him while he draws, or is bent over what he has thrown, or has nothing to
   // put in the way
   const openTo = P => { if (B.mode === 'draw' && rig.t > 0.7 && rig.t < 5) return true; if (B.water < 0.06 && B.mode !== 'swing' && B.mode !== 'quick') return true; return (P.x - B.x) * B.face < 0.2; };
+  B.tells = P => ({ line: openTo(P), ring: openTo(P) ? null : [{ x: B.x - B.face * 0.75, y: B.y + 3.2 }] });   // (hits.js: what is seen to be open)
   function struck(P, dmg, events){
     if (B.st === 'dead' || B.st === 'die') return false;
     const side = Math.sign(P.x - B.x) || -B.face, at = { x: B.x + side * 0.6, y: B.y + 2.6 };
@@ -71,8 +73,8 @@ export function makeHauler(scene, R, DRAW = null){
     // a hatch's lid, if he is at one and the Hauler is not: struck, it falls shut, and the chain draws the other's up
     for (const h of hatches) if (Math.abs(P.y - h.y) < 1.6 && (h.x - P.x) * P.face > -1.2 && (h.x - P.x) * P.face < reach + 0.9 && !(B.mode === 'draw' && B.to === h)){
       if (h.open){ h.open = false; for (const o of hatches) if (o !== h) o.open = true; events.push({ type: 'miniLid', at: { x: h.x, y: h.y + 0.6 } }); } else events.push({ type: 'block', at: { x: h.x, y: h.y + 0.5 } }); }
-    const ahead = (B.x - P.x) * P.face; if (!(ahead > -0.9 && ahead < reach + 1.0 && P.y < B.y + 5.6 && P.y > B.y - 1.6)) return false; return struck(P, dmg, events); };
-  B.slam = (P, radius, dmg, events) => Math.abs(B.x - P.x) < radius + 1.0 && P.y < B.y + 6.4 && P.y > B.y - 1.4 ? struck(P, dmg, events) : false;
+    const ahead = (B.x - P.x) * P.face; if (!hitsAhead(B, P, reach, ahead > -0.9 && ahead < reach + 1.0 && P.y < B.y + 5.6 && P.y > B.y - 1.6)) return false; return struck(P, dmg, events); };
+  B.slam = (P, radius, dmg, events) => hitsRound(B, P, radius, Math.abs(B.x - P.x) < radius + 1.0 && P.y < B.y + 6.4 && P.y > B.y - 1.4) ? struck(P, dmg, events) : false;
   function wake(P, events){
     const first = !(G.minimet && G.minimet.hauler); B.st = 'fight'; B.face = Math.sign(P.x - B.x) || 1; B.rest = 0.5; B.away = 0; events.push({ type: 'miniWake', mini: B, first });
     if (first){ rig.dry = true; go('bellow', 'bellow'); } else go('walk', 'walk');

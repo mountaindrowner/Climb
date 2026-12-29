@@ -33,7 +33,7 @@ export function drawHauler(scene, R, B){
   // ---- drops off the buckets
   const drops = [], dropG = new THREE.PlaneGeometry(1 / 16, 2 / 16), dropM = new THREE.MeshBasicMaterial({ color: 0x9fe8ff });
   for (let k = 0; k < 14; k++){ const m = new THREE.Mesh(dropG, dropM); m.visible = false; scene.add(m); drops.push({ m, on: false }); }
-  const D = {};
+  const D = {}; B.skin = [P0];   // (what of it is its body: hits.js)
   D.drip = w => { const d = drops.find(d => !d.on); if (d) Object.assign(d, { on: true, x: w.x, y: w.y, v: 0 }); };
   D.show = v => { P0.m.visible = v; for (const m of all) m.visible = v; };
   D.draw = (dt, P) => {

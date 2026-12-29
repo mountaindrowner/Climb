@@ -14,6 +14,7 @@
 import { T, LEVEL, RULE } from './level.js';
 import { hurt } from './motor.js';
 import { G } from './state.js';
+import { hitsBox } from './hits.js';
 import { GeodeRig, POSES, RAD } from './geode-rig.js';
 import { RING } from './regions/ring.js';
 import { LAP, RUN, TOPY, wrap, ahead, inEnd, low, high, place, whereIs } from './geode-loop.js';
@@ -43,10 +44,11 @@ export function makeGeode(scene, R, DRAW = null){
 
   // ---- blows
   const zone = P => { const p = B.p, x = (P.x - cx) * 16, y = (P.y - floor) * 16; return { p, x, y, dx: x - p.x, h: P.h * 16 }; };
+  B.tells = () => { const up = OPEN.includes(B.mode) && B.mode !== 'half' && B.rig.C.rise > 0.5, k = B.rig.crownAt && B.put(B.rig.crownAt); return { ring: up && k ? [at(k.x, k.y)] : null }; };   // (hits.js: what is seen to be open)
   function body(P, x0, x1, dmg, events){
     const q = zone(P), p = q.p, C = B.rig.C, open = OPEN.includes(B.mode), up = open && C.rise > 0.5, back = -p.f; if (B.st === 'dead' || B.st === 'die') return false;
     if (q.y > p.y + 66 || q.y + q.h < p.y - RAD) return false; const c0 = p.x + back * 18, c1 = p.x + back * 66, tells = up && x1 > Math.min(c0, c1) && x0 < Math.max(c0, c1) && q.dx * back > -4;
-    if (!tells){ if (x1 < p.x - 36 || x0 > p.x + 36) return false; events.push({ type: 'miniRind', at: at(p.x + Math.sign(q.dx || 1) * 26, p.y + 4) }); if (B.mode === 'roll') B.rig.stir(6); return true; }
+    if (!tells){ if (!hitsBox(B, P, x0, x1, !(x1 < p.x - 36 || x0 > p.x + 36))) return false; events.push({ type: 'miniRind', at: at(p.x + Math.sign(q.dx || 1) * 26, p.y + 4) }); if (B.mode === 'roll') B.rig.stir(6); return true; }
     if (B.mode === 'half') return true; const k = B.put(B.rig.crownAt); B.hp -= dmg; B.took += dmg; B.flash = 0.11; events.push({ type: 'hit', at: at(k.x, k.y), heavy: dmg >= 2 });
     if (B.hp <= 0){ B.hp = 0; die(events); return true; }
     if (B.phase === 1 && B.hp <= H.hp * H.half){ go('half'); return true; }

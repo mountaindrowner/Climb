@@ -65,6 +65,7 @@ export function drawLookout(scene, R, B){
 
   const bolts = []; let sky = 0, wx = 0, clock = 0; const hot = [];
   const jag = (x0, y0, x1, y1, w, n) => { const P = [[x0, y0]]; for (let k = 1; k < n; k++){ const u = k / n; P.push([x0 + (x1 - x0) * u + rnd(-w, w) * (1 - u * 0.6), y0 + (y1 - y0) * u + rnd(-3, 3)]); } P.push([x1, y1]); return P; };
+  B.skin = [man];   // (what of it is its body: hits.js)
   const D = { bolt(x, y, big){ const x0 = x + rnd(-34, 34), P = jag(x0, 188, x, y, 11, 15), F = []; for (let i = 3; i < P.length - 2; i++) if (Math.random() < 0.4){ let [a, b] = P[i]; const q = [[a, b]], s = pick([-1, 1]); for (let k = 0; k < rnd(2, 5); k++){ a += s * rnd(3, 11); b -= rnd(4, 11); q.push([a, b]); } F.push(q); } bolts.push({ P, F, t: 0, big }); sky = 0.34; if (y < 3) hot.push({ x, t: 0 }); if (R && R.glint) R.glint(cx + x / 16, floor + y / 16 + 1.5, 0xdff0ff, 1.3, 9, 0.25); } };
   D.show = v => { if (D.on === v) return; man.m.visible = beam.visible = chains.m.visible = arcs.m.visible = v; for (const m of all) m.visible = v; D.on = v; };
   D.draw = (dt, P) => {
