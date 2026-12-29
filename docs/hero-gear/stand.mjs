@@ -1,0 +1,8 @@
+// him standing: every armour (side, front, back, running), then every weapon: node stand.mjs out.ppm
+import { HeroRig, SIZE } from './hero-rig.js'; import { WEAPONS, ARMOURS } from './gear.js'; import { writeFileSync } from 'fs';
+const A = Object.keys(ARMOURS), W = Object.keys(WEAPONS), w = 84, h = 72, C = 9, rows = 5, d = new Uint8Array(w * C * h * rows * 4).fill(0); for (let i = 0; i < d.length; i += 4){ d[i] = 120; d[i + 1] = 130; d[i + 2] = 150; }
+const put = (r, c, j, y = 12) => { const s = new Uint8Array(w * h * 4); r.paint(); r.blit(s, w, h, 38, h - y); for (let a = 0; a < h; a++) for (let b = 0; b < w; b++){ const i = (a * w + b) * 4, k = ((j * h + a) * w * C + c * w + b) * 4; if (s[i + 3]) for (let q = 0; q < 3; q++) d[k + q] = s[i + q]; } };
+const make = (a, wp, go, yaw) => { const r = new HeroRig(a, wp), P = { x: 0, y: 0, vx: 0, face: 1, dist: 0, go: 0, mv: null }; for (let i = 0; i < 260; i++){ if (go){ P.go = 1; P.vx = 121.6; P.x += P.vx / 240; P.dist += P.vx / 240; } r.step(1 / 240, P); } if (yaw){ r.Y = r.yaw = yaw; r.joints(P); r.cloth(0.001, P); } return r; };
+A.forEach((a, i) => { put(make(a, 'sword'), i, 0); put(make(a, 'sword', 0, Math.PI / 2), i, 1); put(make(a, 'sword', 1), i, 2); }); A.slice(0, 3).forEach((a, i) => put(make(A[i + 3], 'sword', 0, -Math.PI / 2), 6 + i, 1));
+W.forEach((a, i) => { put(make('plate', a), i, 3); put(make('plate', a, 1), i, 4); }); void SIZE;
+const o = Buffer.alloc(d.length / 4 * 3); for (let i = 0; i < d.length / 4; i++) for (let k = 0; k < 3; k++) o[i * 3 + k] = d[i * 4 + k]; writeFileSync(process.argv[2], Buffer.concat([Buffer.from(`P6 ${w * C} ${h * rows} 255\n`), o]));
