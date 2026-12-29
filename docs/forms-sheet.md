@@ -11,7 +11,7 @@ Measured in the running trial: top speed in units a second; how high one held ju
 | Weapon | Body | What it gives | What it costs | Speed | One jump | All |
 |---|---|---|---|---|---|---|
 | Sword | Himself | Nothing slows him, nothing hurts more | Best at nothing | 7.6 | 2.3 | 4.3 |
-| Greatsword | The giant: half as tall again, all of him: head, hands, boots and blade | Every blow reaches 1.5 units further, and higher | Slow, easy to hit, and stoops in low places | 6.1 | 2.1 | 4.1 |
+| Greatsword | The giant: half as tall again, a wedge of a man | Every blow reaches 1.8 units further, and higher | Slow, easy to hit, and stoops in low places | 5.8 | 2.1 | 4.1 |
 | Hammer | The block: short, wide, a slab on his back | Hits cost half and never throw him; hurts what he lands beside | The slowest; one low jump | 5.6 | 1.8 | 1.8 |
 | Spear | The stilts: most of him leg | Long stride, one jump half as high again | No second jump; hits cost half as much again | 8.5 | 3.4 | 3.4 |
 | Hooks | The beast: low, long-armed, spined | Fastest, smallest, three jumps | Hits cost double | 9.6 | 2.4 | 6.3 |
@@ -22,11 +22,17 @@ Measured in the running trial: top speed in units a second; how high one held ju
 
 ## How it is made
 
-- **He is redrawn, not stretched** (`docs/cast.md`, rule 2). The lengths of his legs, back and arms change, and his pieces gain or lose whole columns of pixels. Each body also has a few pieces of its own. `docs/hero-gear/forms.js`.
+- **He is redrawn, not stretched** (`docs/cast.md`, rule 2). The slight bodies are his own pieces with a column or two put in or taken out. The heavy ones (giant, block, wall, and the flail's great arm) have pieces drawn for them. `docs/hero-gear/forms.js`.
+- **What makes a big man look big.** The user, of the second try: "Proportions are not good at all". It was his own figure stretched into a column. What put it right, and holds for any heavy figure after this:
+  - his head stays its own size, set low and forward between the shoulders, never balanced on top;
+  - his chest is at least twice as wide as his head, and narrows to the waist;
+  - big shoulder plates set back, so his mask and chest show;
+  - weight in the forearms, fists and boots;
+  - he stands with his feet apart and his knees bent.
 - **His mask and his red scarf never change.** Whatever he turns into, it is him. A test holds this.
 - **The change** takes a third of a second. The red scarf winds up him from his boots to his neck, and comes away from another body. He can move and strike all through it, so changing in the middle of a combo still works.
 - **Armour still goes over any body.**
-- **The sizes are plainly different.** After the first try the user said: "maybe taller too, the great sword looks bulky but nothing else got bigger". So the giant is now big in every part, and the stilts, the shade, the wall and the arm are taller too. The block and the beast stay low.
+- **The sizes are plainly different.** After the first try the user said: "maybe taller too, the great sword looks bulky but nothing else got bigger". So the giant is now big all over, and the stilts, the shade, the wall and the arm are taller too. The block and the beast stay low.
 - **What is drawn is what counts.** His height for being hit, and how far each blow lands, follow the drawing. A test holds both.
 - **He can always get through.** The tall ones stoop on the ground under a low roof, and draw themselves in when they are in the air. Checked in six low places in the map: never in the rock, and always able to walk on.
 - The menu has a switch, "His body": changes with the weapon, or stays the same.
