@@ -129,7 +129,7 @@ function shoot(E, e, P, lob){
 // has not seen him for GIVE_UP seconds, or is at its leash, it turns and walks home ('return').
 export const WALK = { crawler: 'chase', thrower: 'stalk', squall: 'march', thornback: 'trot', sentinel: 'march' };
 export const LEASH = 9, GIVE_UP = 3, BEAT = 3, NOTICE_T = 0.33;
-const RESTING = new Set(['idle', 'notice', 'return']);
+export const RESTING = new Set(['idle', 'notice', 'return']);
 // its beat: from its post each way to a wall, an edge or BEAT units, whichever is first
 function beatOf(e){
   const y = e.home.y, out = [e.home.x, e.home.x];
@@ -360,7 +360,7 @@ export function stepEnemies(E, P, dt, fx, events){
 }
 // the Topiarist's Shears (build 139): the first blow that lands on a creature counts twice
 const first = (e, dmg) => { if (e.met) return dmg; e.met = true; return SIDE.shears ? dmg * 2 : dmg; };
-function killEnemy(e, events){ e.alive = false; e.dead = 0; if (e.d.onKill) e.d.onKill(e); events.push({ type: 'kill', e, at: { x: e.x, y: e.y + e.d.h / 2 } }); if (e.sprite) e.sprite.g.visible = false; e.stand.visible = false; }
+export function killEnemy(e, events){ e.alive = false; e.dead = 0; if (e.d.onKill) e.d.onKill(e); events.push({ type: 'kill', e, at: { x: e.x, y: e.y + e.d.h / 2 } }); if (e.sprite) e.sprite.g.visible = false; e.stand.visible = false; }
 // a sword cut: everything in front of the blade, within its reach and his height
 export function strikeEnemies(E, P, reach, dmg, events, up = false, heavy = null){   // up: struck upward: what is over him, not what is in front. heavy: the hammer ({ wide, knock, stagger }): a wider arc, and what it hits is knocked back and stopped a breath
   let any = false;

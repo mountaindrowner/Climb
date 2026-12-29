@@ -4,6 +4,7 @@
 // roll that cancels anything, the plunge, heavy landings, the ledge grab, crouching; and what a tile world adds:
 // walls and ceilings, one-way ledges (dropped through with down + jump), steps climbed as you walk, low tunnels you
 // crouch or roll through, spikes. Position: x is his middle, y his feet, both in world units, y up.
+import { TRIAL } from './trial-hook.js';
 import { TUNE } from '../config/tuning.js';
 import { IN, consume, pending } from '../core/input.js';
 import { FEEL } from '../config/feel.js';
@@ -110,6 +111,7 @@ function heightAbove(P){
 
 export function hurt(P, n, fromX, msg){
   if (P.inv > 0 || isRollInv(P) || SIDE.watching || (P.art && P.art.safe && !(P.art.k === 'gust' && P.art.t > ARTS.gust.safe))) return false;   // watching (main.js: the keepers' entrances) nothing touches him
+  if (TRIAL.on && TRIAL.hurt(P, n, fromX, msg)) return false;
   const spared = SIDE.leaf; if (spared) SIDE.leaf = false; else P.hp -= n;
   if (P.hp <= 0 && SIDE.hour){ SIDE.hour = false; P.hp = 1; ev(P, 'lastpage'); }   // the Almanac's last page: once each rest, the blow that would end him leaves him one heart
   P.inv = (TUNE.player.invuln || 1) * (SIDE.stone ? 1.6 : 1); P.hurtT = MV.hurtStun; P.atk = null; P.dive = null;
@@ -189,24 +191,26 @@ export function stepPlayer(P, dt){
   if (P.roll <= 0 && !stunned && !P.dive && !P.art && P.plant <= 0 && consume('attack')){
     if (!P.grounded && !P.swim && H.down && weaponOf(P).down && !P.atk) startSwing(P, 0, 'down');   // the bow: a shot straight down, not a plunge
     else if (FEEL.dive && !P.grounded && !P.swim && H.down && heightAbove(P) > MV.dive.min && !weaponOf(P).shoots){ P.dive = { t: 0 }; P.atk = null; P.vx = 0; P.vy = -MV.dive.speed; P.flip = 0; ev(P, 'dive'); }   // (never begun in deep water: see below)
-    else if (!P.atk) startSwing(P, 0, ((P.grounded && H.down && !weaponOf(P).shoots) || H.up) && weaponOf(P).rise ? 'rise' : null);   // from a crouch: the rising cut. With up held, on the ground or in the air: the same cut, struck upward (P.atk.up)
+    else if (!P.atk && P.grounded && H.down && weaponOf(P).low) startSwing(P, 0, 'low');   // (only a trial weapon has one)
+    else if (!P.atk) startSwing(P, weaponOf(P).from ? weaponOf(P).from(P, H) : 0, ((P.grounded && H.down && !weaponOf(P).shoots) || H.up) && weaponOf(P).rise ? 'rise' : null);   // from a crouch: the rising cut. With up held, on the ground or in the air: the same cut, struck upward (P.atk.up)
     else P.atk.queued = true;
   }
   if (consume('flask')) ev(P, 'flask');
-  if (!P.atk && !P.art && !P.dive && !stunned && consume('swap')) ev(P, 'swap');   // main.js: whether he has another to swap to
+  if ((!P.atk || TRIAL.on) && !P.art && !P.dive && !stunned && consume('swap')) ev(P, 'swap');   // main.js: whether he has another to swap to
   if (!P.art && !P.dive && !stunned && consume('art')) ev(P, 'art', { down: !!H.down, air: !P.grounded });   // (a press while he cannot waits its moment)   // main.js: which, and whether he has the embers
   if (P.art){ P.art.t += dt; if (P.art.t >= P.art.dur) P.art = null; }
 
   // ---- the swing
   if (P.atk){
     const A = P.atk, w = weaponOf(P), sw = swingOf(P, A);
+    if (TRIAL.on) TRIAL.swing(P, A, sw, dt);
     A.t += dt;
     if (A.phase === 'wind' && A.t >= sw.wind){ A.phase = 'active'; A.t = 0; P.vx += P.face * sw.lunge / sw.active; ev(P, 'strike', { sw, finisher: !!A.special || A.i === w.combo.length - 1 }); }
     if (A.phase === 'active' && A.t >= sw.active){ A.phase = 'rec'; A.t = 0; }
     if (A.phase === 'rec'){
-      if (A.queued && !A.special && A.i + 1 < w.combo.length && A.t >= sw.rec * 0.25) startSwing(P, A.i + 1);
+      if (A.queued && !A.special && A.i + 1 < w.combo.length && A.t >= (sw.next ?? sw.rec * 0.25)) startSwing(P, A.i + 1);
       else if (A.t >= sw.rec) P.atk = null;
-      else if (A.t >= sw.rec * 0.4 && (H.left || H.right || P.jumpBuf > 0)) P.atk = null;
+      else if (A.t >= (sw.free ?? sw.rec * 0.4) && (H.left || H.right || P.jumpBuf > 0)) P.atk = null;
     }
   }
 
@@ -225,13 +229,14 @@ export function stepPlayer(P, dt){
   else if (P.art && P.art.k === 'slam'){ P.vx = 0; }
   else if (P.roll > 0){ P.vx = P.rollDir * MV.roll.speed * SCALE.run * (P.dashT > 0 ? AIRDASH.speed : P.roll > MV.roll.time * 0.25 ? 1 : 0.5); }
   else if (P.plant > 0){ target = 0; accel = MV.decel; }
+  else if (P.atk && P.atk.drive != null){ target = P.atk.drive; accel = 1e4; }   // (a trial weapon's own step)
   else if (P.atk && P.atk.phase !== 'rec' && swingOf(P, P.atk).dash){ target = P.face * swingOf(P, P.atk).dash; accel = 1e4; }   // the dash cut's drive
   else if (P.atk && P.atk.phase !== 'rec'){
     target = 0; accel = MV.decel * 0.35;
     if (FEEL.turn && dir && dir !== P.face && P.atk.phase === 'wind' && P.atk.t < swingOf(P, P.atk).wind * 0.7) P.face = dir;
   }
   else {
-    target = dir * MV.run * SCALE.run * IN.mag * (P.crouch ? MV.crouchMul : 1) * (P.blocking ? MV.blockMul : 1) * (P.glide ? GLIDE.run : 1);
+    target = dir * MV.run * SCALE.run * IN.mag * (P.crouch ? MV.crouchMul : 1) * (P.blocking ? weaponOf(P).walk || MV.blockMul : 1) * (P.glide ? GLIDE.run : 1);
     if (P.glide) accel = MV.airAccel;   // under the scarf he steers freely
     if (P.grounded && (dir === 0 || Math.sign(P.vx) === -dir || Math.abs(P.vx) > Math.abs(target))) accel = MV.decel;
     if (dir !== 0 && dir !== P.face && (!P.atk || FEEL.turn)){ P.face = dir; if (P.grounded && Math.abs(P.vx) > 1.5) ev(P, 'skid'); }
@@ -279,7 +284,8 @@ export function stepPlayer(P, dt){
     if (!CAN.glide && P.depth > SWIM.float + 0.7 && P.vy < 2) P.vy = 2;   // it will not let him under, however he came into it
   }
   else if (!P.grounded){
-    if (P.dive){ P.vy = -MV.dive.speed; P.dive.t += dt; }
+    if (P.atk && P.atk.lift != null) P.vy = P.atk.lift;   // (a trial weapon's own leap)
+    else if (P.dive){ P.vy = -MV.dive.speed; P.dive.t += dt; }
     else if (P.dashT > 0 || (P.art && P.art.k === 'cleave')) P.vy = 0;
     else if (P.glide && (up || P.vy <= 0)){
       if (up && up.cold) P.vy += (-GLIDE.fall * GLIDE.cold - P.vy) * Math.min(1, dt * 9);   // cold air coming up (the Great Shaft): it does not lift him, it holds him back

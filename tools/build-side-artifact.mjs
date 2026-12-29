@@ -5,7 +5,9 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSy
 import { fileURLToPath } from 'node:url';
 import { dirname, join, normalize, relative } from 'node:path';
 const root = fileURLToPath(new URL('..', import.meta.url));
-const html = readFileSync(root + 'side.html', 'utf8'), css = readFileSync(root + 'src/ui/styles.css', 'utf8');
+// TRIAL=1: the weapon trial (trial.html, docs/weapon-balance-sheet.md) instead of the game, into dist/trial-artifact.html and dist/trial-files.json
+const TRIAL = !!process.env.TRIAL, NAME = TRIAL ? 'trial' : 'side';
+const html = readFileSync(root + NAME + '.html', 'utf8'), css = readFileSync(root + 'src/ui/styles.css', 'utf8');
 const body = html.slice(html.indexOf('<body>') + 6, html.lastIndexOf('</body>'));
 const fonts = html.match(/<link[^>]+fonts\.googleapis\.com\/css2[^>]+>/)[0];
 // every module reached from src/side/main.js
@@ -18,7 +20,7 @@ function walk(file){
     if (existsSync(join(root, next))) walk(next);
   }
 }
-walk('src/side/main.js');
+walk('src/side/main.js'); if (TRIAL) walk('src/side/trial/start.js');
 walk('src/side/paintworker.js');   // the painter's worker (started by URL, not by import)
 const files = [...seen, 'vendor/three/three.min.js', 'vendor/three/GLTFLoader.js'];
 // the art the game loads now: the 16-pixel cast (with the normal maps that light it by its shape), the warrior's strips
@@ -38,10 +40,12 @@ const AUDIO = /^assets\/audio\/(manifest\.json|music\/\w+\.mp3|sfx\/\w+\.wav)$/;
 const BUILD = process.env.BUILD || ('b' + Date.now().toString(36));
 // ASSETS: the folder the art and sound are already in, when only the code has changed (they are large, and the same):
 // the page's <base> points there and its script is taken from this build's folder
-const ASSETS = process.env.ASSETS || BUILD, isCode = f => f.startsWith('src/');
-const page = `<meta charset="utf-8">
+const ASSETS = process.env.ASSETS || BUILD, isCode = f => f.startsWith('src/') || f.startsWith('docs/');
+const page = `${TRIAL ? '<!DOCTYPE html>\n<html lang="en"><head>\n' : ''}<meta charset="utf-8">
 <base href="${ASSETS}/">
-<title>The Climb: Side View</title>
+${TRIAL ? `<title>Weapon Trial</title>
+<meta name="claude:search" content="A playable test of nine weapons for the pixel game The Climb. Pick two weapons and an armour, then fight any of 29 fights: creature groups, minibosses and keepers. Each weapon has its own rule and price. After a fight it shows the time, the hits taken and the damage each weapon did.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">` : '<title>The Climb: Side View</title>'}
 <meta name="theme-color" content="#0b1024">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,13 +54,13 @@ ${fonts}
 ${css}
 html,body{height:100%}
 </style>
-${ASSETS === BUILD ? body : body.replace('src="src/side/main.js"', `src="../${BUILD}/src/side/main.js"`)}`;
+${TRIAL ? '</head><body>\n' : ''}${ASSETS === BUILD ? body : body.replace(/src="(src\/side\/(?:main|trial\/start)\.js)"/, `src="../${BUILD}/$1"`)}${TRIAL ? '\n</body></html>' : ''}`;
 mkdirSync(root + 'dist', { recursive: true });
-writeFileSync(root + 'dist/side-artifact.html', page);
+writeFileSync(root + 'dist/' + NAME + '-artifact.html', page);
 // his sprite.json lists every strip he has; the one shipped lists only those shipped, so nothing asks for one that is not there
 const heroMeta = JSON.parse(readFileSync(join(root, 'assets/side/mask_tall_c/sprite.json'), 'utf8'));
 heroMeta.anims = Object.fromEntries(Object.entries(heroMeta.anims).filter(([k]) => HERO.includes(k)));
 writeFileSync(root + 'dist/hero-sprite.json', JSON.stringify(heroMeta, null, 1));
 const srcOf = f => f === 'assets/side/mask_tall_c/sprite.json' ? 'dist/hero-sprite.json' : f;
-writeFileSync(root + 'dist/side-files.json', JSON.stringify(Object.fromEntries(files.map(f => [(isCode(f) ? BUILD : ASSETS) + '/' + f, srcOf(f)])), null, 1));
-console.log('dist/side-artifact.html', page.length, 'bytes;', files.length, 'files under', BUILD + '/');
+writeFileSync(root + 'dist/' + NAME + '-files.json', JSON.stringify(Object.fromEntries(files.map(f => [(isCode(f) ? BUILD : ASSETS) + '/' + f, srcOf(f)])), null, 1));
+console.log('dist/' + NAME + '-artifact.html', page.length, 'bytes;', files.length, 'files under', BUILD + '/');

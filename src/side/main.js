@@ -12,6 +12,7 @@ import '../ui/feel.js';
 import { LEVEL, LEVELS, loadLevel, T, spawnPoint, roomAt, solidAt, PHASE, REGION_DATA, resetLevels, CLIMB_TOP, DEEP, tileAt, LEDGE, MEETINGS, SILL, prepare, RULE, SPIKES, setGates, breath, setPan, keyRun, railSend } from './level.js';
 import { makeTeach, keyName, fill, INTRO, CARDS, drawIcon } from './teach.js';
 import { makeProps } from './props.js';
+import { TRIAL } from './trial-hook.js';
 import { newPlayer, stepPlayer, BODY, HOOKS, BLADE, swingOf, weaponOf, CAN, SIDE, ARTS, startArt, hurt, isRollInv, ARMS, POGO, pogo, BOW } from './motor.js';
 import { width as textWidth, width as pxWidth, text as pxText } from './pixelfont.js';
 const wrapText = (str, w) => { const out = []; let line = ''; for (const word of String(str).split(' ')){ const t = line ? line + ' ' + word : word; if (textWidth(t) > w && line){ out.push(line); line = word; } else line = t; } if (line) out.push(line); return out; };
@@ -737,6 +738,7 @@ function goalLines(){
   return [goal, beat(n) ? `NEXT: ${KEEPER_OF[n].toUpperCase()} IS BEATEN. TAKE THE WAY UP TO ${LEVELS[n + 1].name.toUpperCase()}.` : `NEXT: FIND ${KEEPER_OF[n].toUpperCase()} AT THE TOP OF ${LEVEL.name.toUpperCase()}. IT BLOCKS THE WAY UP.`];
 }
 function pause(on){
+  if (TRIAL.on){ TRIAL.pause(on); return; }
   if (STORY.active() || GO.st || TALK.on || NOTE) return; if (SCREEN === 'shop' || SCREEN === 'knots' || SCREEN === 'under'){ SCREEN = ''; PAUSE = false; menuHide(); return; }
   PAUSE = on; SCREEN = on ? 'pause' : ''; if (!on){ menuHide(); return; } release();
   // (build 83, docs/screens-sheet.md: tabs down the left, the goal across the top, what he has on the right, and
@@ -861,7 +863,7 @@ const GATE = (() => {
   return G0;
 })();
 bindInput(); marks();
-if (/[?&](level|play)\b/.test(location.search)){ NAMED = !(roomAt(sp.x, sp.y + 0.5) || {}).look; if (NAMED) banner(LEVEL.name, SUB[LEVEL.index] || '', 4); } else title();   // straight in with ?level=2 or ?play
+if (TRIAL.on) NAMED = true; else if (/[?&](level|play)\b/.test(location.search)){ NAMED = !(roomAt(sp.x, sp.y + 0.5) || {}).look; if (NAMED) banner(LEVEL.name, SUB[LEVEL.index] || '', 4); } else title();   // straight in with ?level=2 or ?play
 
 // the drawings the masked warrior uses for these moves, where he has them
 const MOVES = { roll: ['roll2_px', 'roll_px', 'roll'], flip: ['flip_px'], climb: ['climb_own', 'climb_hang2', 'climb_px', 'climb_v3'], land: ['land_px', 'land_v3'] };
@@ -883,6 +885,7 @@ let landT = 0, CROUCH_T = 0;   // CROUCH_T: how long he has been crouched (the c
 const PLUNGE_LAND = 0.5; let PLUNGE_T = 0;   // how long the plunge's landing plays
 // which of his animations, and how far into it (and, for a climb, to place it by where it ends)
 function heroPose(P, t){
+  if (TRIAL.on) return ['stand', 0];
   const A = hero.meta ? hero.meta.anims : {}, has = n => !!A[n], pick = k => MOVES[k].find(has);
   // with the hammer in hand, its own drawing where there is one (build 89: a whole set, `hm_`, made from one picture of
   // him holding it, docs/weapons-sheet.md; until then nine drawings of the spade it used to be)
@@ -1122,6 +1125,7 @@ function frame(ts){
     }
   }
   for (let i = FX2.ghosts.length - 1; i >= 0; i--){ const G = FX2.ghosts[i]; G.life -= dt; G.m.material.opacity = Math.max(0, G.life / 0.22) * 0.8; if (G.life <= 0){ R.scene.remove(G.m); G.m.material.map.dispose(); G.m.material.dispose(); FX2.ghosts.splice(i, 1); } }
+  if (TRIAL.on) TRIAL.draw(dt, sdt, gone);
   landT = Math.max(0, landT - dt); PLUNGE_T = Math.max(0, PLUNGE_T - dt); CROUCH_T = P.crouch && P.grounded ? CROUCH_T + dt : 0;
   // dust at his feet as he runs, now and then
   if (P.grounded && Math.abs(P.vx) > 4 && !P.atk){ FX2.runDust += Math.abs(P.vx) * dt; if (FX2.runDust > 1.3){ FX2.runDust = 0; fx.kick({ x: P.x, y: P.y }, -Math.sign(P.vx), 3, 1.4); } }
@@ -1132,7 +1136,7 @@ function frame(ts){
   { const M = P.mantle, low = P.roll > 0 ? 0.8 : P.crouch ? 1.15 : P.dive ? 1.5 : WAKE > 0.5 ? 0.9 : 1.92;
     const ax = FLIGHT ? FLIGHT.x : M && M.wall != null ? M.wall - M.d * 0.25 : P.x - P.face * 0.14, ay = FLIGHT ? FLIGHT.y : M ? Math.min(M.y1 + 1.8, P.y + 1.9) : P.y + low - SINK, fc = FLIGHT ? FLIGHT.face : M ? M.d : P.face;
     const links = hp => SCARF.base + Math.min(5, Math.max(0, hp)) * SCARF.perHeart + Math.max(0, hp - 5) * SCARF.more, want = links(FLIGHT ? 1 : P.hp), lk = R.look(), out = (roomAt(P.x, P.y) || {}).open !== false, wind = (lk === 'spires' || lk === 'tempest') && out ? (lk === 'tempest' ? -7 : -5) : lk === 'spires' || lk === 'tempest' || lk === 'firmament' ? -1.2 : lk === 'gardens' && out ? -2 : -0.6;
-    SCF.step(dt, ax, ay, fc, want, wind, MINI && MINI.rides ? MINI.tub : solidAt, P.glide ? 15 : 0); SCF.draw(!(DISS && !DISS.raised && DISS.t > 0.15), EMBER.n / EMBER.cap, G.worn); }
+    const nk = TRIAL.on && TRIAL.neck; SCF.step(dt, nk ? nk.x : ax, nk ? nk.y : ay, fc, want, wind, MINI && MINI.rides ? MINI.tub : solidAt, P.glide ? 15 : 0); SCF.draw(!(DISS && !DISS.raised && DISS.t > 0.15), EMBER.n / EMBER.cap, G.worn); }
   // embers go to him; ten make a heart
   stepFx(fx, dt, P.hp > 0 ? { x: P.x, y: P.y + 1.3 } : null, () => {
     EMBER.n = Math.min(EMBER.cap, EMBER.n + 1); sfx.step();
@@ -1146,7 +1150,7 @@ const HINTED = {}, LATER = []; let PURSE = 0, USE = null, TRAILT = 0;
 // ---- teaching (teach.js): hints when he struggles, and cards. A card is a page in the middle: a picture, a name, what
 // it does (plainly, large), how (with his keys), and whose it was (small); they wait their turn (CARDQ)
 const TEACHER = makeTeach(G, OPT, store), kname = a => keyName(a, DEVICE.kind, SET), keyed = str => fill(str, a => '[' + kname(a) + ']').replace(/^./, c => c.toUpperCase());   // a key's name goes in brackets: the HUD draws it as a key (hud.js rich)
-const CARDQ = [], card = c => { CARDQ.push({ t: 0, ...c, how: (c.how || []).map(keyed) }); };
+const CARDQ = [], card = c => { if (TRIAL.on) return; CARDQ.push({ t: 0, ...c, how: (c.how || []).map(keyed) }); };
 // once each: a system's card, the first time it matters
 const firstCard = id => { const T2 = (G.taught = G.taught || {}); if (T2['card_' + id]) return; T2['card_' + id] = 1; store(); card(CARDS[id]); };
 // the embers are shown, and talked of, once he has something to spend them on
@@ -1392,6 +1396,7 @@ function dissolve(){
 const POOL_LINES = ['The water brings you back.', 'Again.', 'You did not earn this.', 'What falls here does not stay fallen.', 'The light has not let go of you.', 'Get up. You are expected.', 'It costs you nothing. That is the hard part.'];
 let RISEN = null;   // the word over him as he comes up: { t, line, n }
 function raise(){
+  if (TRIAL.on && TRIAL.raise()) return;
   const s = RAISE ? { x: RAISE.x, y: RAISE.y } : spawnPoint(), keep = EMBER.n, n = G.falls || 1;
   P = born(s.x, s.y); refill(); if (BOSS) BOSS.reset(); if (MINI) MINI.reset(); ENT.reset(); EMBER.n = keep; SIDE.leaf = has('blankleaf'); SIDE.hour = has('lastpage'); SIDE.tally = has('tallysend'); SIDE.stake = has('stake'); SCF.reset(s.x, s.y + 1.8); TRAIL.length = 0; CAM.x = s.x; CAM.y = s.y + 2; CAM.lead = 0; FX2.ghosts.forEach(G2 => { G2.life = 0; }); store();
   WAKE = 1.1; RISEN = { t: 0, line: POOL_LINES[(n - 1) % POOL_LINES.length], n }; if (RAISE) TOUCHED.add(RAISE);   // raised in it: it needs no telling
@@ -1417,7 +1422,7 @@ const cry = (c, what) => { if (!c) return; const d = Math.hypot(c.x - P.x, c.y -
 const lampNear = Q => Math.abs(Q.x - P.x) < 8 && Q.y > P.y - 3 && Q.y < P.y + 6 && !(MINI && MINI.st !== 'dead' && MINI.near(P));
 const near1 = (at, r) => P ? Math.max(0, 1 - Math.hypot(at.x - P.x, at.y - P.y) / r) : 0;   // how near something heard is: 1 beside him, 0 out of hearing
 function onEvent(e){
-  const at = { x: P.x, y: P.y }; TEACHER.event(e, TCTX);
+  const at = { x: P.x, y: P.y }; TEACHER.event(e, TCTX); if (TRIAL.on && TRIAL.event(e)) return;
   switch (e.type){
     case 'jump': sfx.jump(); fx.puff(at, 8, 1.6); break;
     case 'doubleJump': sfx.jump(); fx.ring(at, 0x9ff0ff); FX2.flipped = true; break;
@@ -1456,7 +1461,7 @@ function onEvent(e){
       breakRock(P.x + P.face * (digs ? 1.8 : 1.2), P.y + (digs ? 0.6 : 1.2), digs ? 1.5 : 1.3, digs);   // the spade digs where it lands; the blade rings off
       if (e.sw.wave && P.grounded){ waves(P.x + P.face * 1.6, P.y, [P.face], 0.38); sfx.slam(); R.shock(P.x + P.face * 1.8, P.y + 0.3, true); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.3); }   // its last blow runs on along the ground, a little way
       for (const o of out) onEvent(o); break; }
-    case 'hit': if (!e.art) EMBER.n = Math.min(EMBER.cap, EMBER.n + (has('flint') ? 2 : 1));   // a landed blow gives an ember (not an art's)
+    case 'hit': if (!e.art && !TRIAL.on) EMBER.n = Math.min(EMBER.cap, EMBER.n + (has('flint') ? 2 : 1));   // a landed blow gives an ember (not an art's)
       buzz(e.heavy ? 0.35 : 0.15, e.heavy ? 0.5 : 0.3, e.heavy ? 90 : 50); sfx.hit(); fx.burst(e.at, e.heavy ? 18 : 12, 0xffe0a8); R.glint(e.at.x, e.at.y, 0xffe0a8, e.heavy ? 0.9 : 0.6, 3.5, 0.16); FEEL_FX.hitstop = e.heavy ? 0.09 : 0.05; FEEL_FX.shake = Math.max(FEEL_FX.shake, e.heavy ? 0.18 : 0.1); break;
     case 'swap': {   // round the weapons he has: the sword, then each a keeper has left him, in the order he got them
       const order = ['blade', ...(G.arms || [])], to = order[(Math.max(0, order.indexOf(P.weapon)) + 1) % order.length]; if (order.length < 2){ if (!HINTED.swap){ HINTED.swap = 1; banner('', 'You only have the sword.', 2.2); } break; }
@@ -1804,6 +1809,7 @@ function drawHud(dt){
   if (BANNER && !TALK.on && !NOTE && !(PAUSE && SCREEN && SCREEN !== 'pause')){ BANNER.t -= dt; HUD.banner(BANNER.a, BANNER.b, Math.max(0, Math.min(1, BANNER.t, (BANNER.life - BANNER.t) * 3))); if (BANNER.t <= 0) BANNER = null; }
   { const L = TEACHER.shown(); if (L && !PAUSE && !TALK.on && !NOTE && !rising){ v.set(P.x, P.y, 0).project(R.camera); const sx = Math.round((v.x + 1) / 2 * W), sy = Math.round((1 - v.y) / 2 * HH);
     HUD.lesson(L.show.map(([a, word]) => [kname(a), word]), sx, sy > HH - 30 ? sy - 52 : sy + 6, L.a, time); } }   // under him (over him, if he is low on the screen)
+  if (TRIAL.on) TRIAL.hud(HUD, W, HH, (x, y) => { v.set(x, y, 0).project(R.camera); return [Math.round((v.x + 1) / 2 * W), Math.round((1 - v.y) / 2 * HH)]; }, dt);
   HUD.label(TRY.on ? 'TRYING - NOT KEPT - ' + BUILD : BUILD);
   // where he is, for telling someone exactly: the room's name and his tile in it (Options: Place, or the F2 key)
   if (OPT.place){ const r = roomAt(P.x, P.y), s = r ? `${r.name.toUpperCase()} ${Math.floor(P.x / T) - r.tx0},${Math.floor(P.y / T) - r.ty0}` : `${Math.floor(P.x / T)},${Math.floor(P.y / T)}`; HUD.fine(`${Math.round(FPS.n)} FPS${DRAW.step ? ' D' + DRAW.step : ''} · ${LEVEL.index + 1} ${s}`, Math.round(HUD.W / 2), HH - 9, '#fee761', 'center'); }
@@ -1826,6 +1832,7 @@ function drawHud(dt){
   else if (PAUSE && SCREEN === 'carry') drawCarry(W);
   else if (PAUSE && SCREEN === 'keys'){ HUD.dark(0.82); const lines = []; for (const l of HINT[DEVICE.kind === 'keys' ? 'keys' : DEVICE.kind === 'touch' ? 'touch' : 'pad']){ let cur = ''; for (const part of String(l).split(' · ')){ const t = cur ? cur + ' · ' + part : part; if (cur && HUD.richW(t) > 270){ lines.push(cur); cur = part; } else cur = t; } if (cur) lines.push(cur); }
     const hh = 30 + lines.length * 13, x = Math.round(W / 2) - 150, y = Math.max(4, Math.round((160 - hh) / 2)); slab(x, y, 300, hh, 'The keys'); lines.forEach((l, i) => HUD.rich(l, x + 14, y + 26 + i * 13, '#c0cbdc')); }
+  else if (PAUSE && TRIAL.on) HUD.dark(0.6);
   else if (PAUSE){ HUD.dark(0.72);
     // his goal, across the top: what the whole game is for, and the next step from here
     const nl = wrapFine(goalLines()[1], W - 64); { const [goal] = goalLines(); slab(8, 5, W - 16, 30 + nl.length * 9, 'Your goal', LEVEL.name); HUD.fine(goal, 38, 24, '#fee761', 'left', 0); nl.forEach((l, i) => HUD.fine(l, 38, 33 + i * 9, '#fff2d0', 'left', 0)); }   // (clear of the ribbon's tails; the next step on two lines where it is long)
@@ -1854,4 +1861,5 @@ window.__side = { get MINI(){ return MINI; }, get PROPS(){ return PROPS; }, TRYI
 import('../core/input.js').then(m => { window.__side.input = m; });
 import('../config/weapons.js').then(m => { window.__side.weapons = m.WEAPONS.sword; });
 addEventListener('pointerdown', () => ac(), { once: true });
+if (TRIAL.on) TRIAL.boot({ get P(){ return P; }, set P(v){ P = v; }, get E(){ return E; }, get BOSS(){ return BOSS; }, get MINI(){ return MINI; }, get FOE(){ return FOE; }, get ENT(){ return ENT; }, get ITEMS(){ return ITEMS; }, get fx(){ return fx; }, get SCF(){ return SCF; }, get time(){ return time; }, get drawn(){ return hero.sprite; }, set paused(v){ PAUSE = v; SCREEN = v ? 'trial' : ''; if (v) release(); }, get paused(){ return PAUSE; }, clear(){ BANNER = null; RISEN = null; NOTE = null; CARDQ.length = 0; LATER.length = 0; NAMED = true; WAKE = 0; DEATH = 0; ARROWS.length = 0; WAVES.length = 0; }, slow(v){ SLOW = Math.max(SLOW, v); }, flash(v){ FLASH = Math.max(FLASH, v); }, R, G, OPT, CAM, EMBER, LEVEL, FEEL_FX, sfx, buzz, born, enter, refill, tryStart, onEvent, waves, breakRock, kname, banner, SINK });
 requestAnimationFrame(frame);

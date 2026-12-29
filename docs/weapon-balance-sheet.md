@@ -80,12 +80,59 @@ And the three from the test page, if they come into the game:
   for the spear. Several exist already (the squall knight, the harpy, the thornback). Any weapon can still beat anything.
 - **No weapon has three of these four:** fast, long, safe, strong.
 
+## Tried: the weapon trial (29 Dec)
+
+`trial.html` is the real game with the moving-parts hero, all nine weapons and their rules, and 29 fights to choose from:
+twelve groups of creatures, ten minibosses, seven keepers. Two weapons at a time, changed in the middle of a combo. After
+a fight it says how long it took, how often he was hit, and what each weapon did. The game players get is untouched: it is
+switched on by that page alone (`src/side/trial-hook.js`, held to it by `tests/side-trial.test.mjs`).
+
+A robot player then fought them, once only pressing attack and once using each weapon's rule. It is a clumsy player: it
+reads a warning about half the time. Its numbers compare the weapons; they do not say how hard a fight is for a person.
+
+| Weapon | A group of creatures, on average | Fights lost | Quickest against | Damage a second to a boss |
+|---|---|---|---|---|
+| Sword | 8.0 s | 0 of 44 | bats, crawlers, shield knights, the Sexton | 0.32 |
+| Hooks | 8.5 s | 0 of 42 | (never first, seldom below fourth) | 0.37 |
+| Flail | 8.9 s | 1 of 40 | yetis, watching eyes | 0.30 |
+| Spear | 9.3 s (6.9 before the change) | 1 of 44 | spitters | 0.32 |
+| Hammer | 10.2 s | 2 of 44 | sentinels | 0.36 |
+| Sword and shield | 11.7 s | 0 of 36 | a bit of everything | 0.25 |
+| Scythe | 11.7 s | 1 of 37 | worms | 0.33 |
+| Bow | 12.5 s | 4 of 39 | chargers | 0.17 |
+| Greatsword | 10.2 s swinging, 15.3 s holding | 0 of 22, 7 of 22 | nothing small | 0.34 |
+
+Eleven groups of creatures, about 370 fights. Eight bosses, 144 rounds of 25 seconds against a boss whose hits could not
+end the fight; the spear's boss number is partly from before its change.
+
+**What was changed because of it**
+
+- **The spear was too good.** It was the quickest in seven groups of nine, and hardly hit. "A narrow line" is no price when
+  creatures come at him in a line. Now only the point does its full damage: closer than that it is the shaft, at 60%.
+- **The bow's rule could not happen.** Aiming up is its rain of arrows, so a third shot never met a flying thing. The rain
+  brings them down too.
+- **The hooks were slow in the hand.** Every hit stops the world for a moment, so many small cuts took longest. Small cuts
+  now stop it for less.
+- **The greatsword's charge** is worth two and a half times the blow, not two, or holding it lost to just swinging.
+- **The scythe** does 85% to the fresh and 180% to the half beaten (75% and 160% were too little to choose it for).
+
+**What it says about the rules**
+
+- Against small things a rule matters little: they die in two or three blows. Rules earn their keep on the big ones.
+- Holding the greatsword in a crowd is the one way of playing that lost often. That is its price working.
+- Against the bosses eight of the nine came out close together. Their openings decide more than the weapon. The bow is
+  lowest, as meant.
+- Not measured: seven of the minibosses. Their rooms are puzzles the robot cannot read. They are there to be played.
+
 ## The order to do it in
 
 1. **The faults:** the spear's double hit, the sharpening, embers by the blow. Small.
 2. **Plain damage,** to the table above, measured again after.
-3. **The rules on the test page first,** so you can feel each before it is in the game.
+3. **The rules on the test page first,** so you can feel each before it is in the game. *(Made: above.)*
 4. **Two at a time,** then the upgrades.
+
+To build the trial's page: `TRIAL=1 node tools/build-side-artifact.mjs`, then `tools/pack-trial.mjs` (what it needs is at its top). It
+is at https://claude.ai/artifact/TJY4B8nL6ispMq3ZTiCtV9 (private).
 
 ## Where this comes from
 
