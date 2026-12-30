@@ -29,7 +29,7 @@ export const body = () => BODIES[FORM.on ? FORM.now : 'sword'];
 const set = b => { SCALE.run = OWN.run * b.run; SCALE.jump = OWN.jump * b.jump; MV.airJumpHeight = OWN.air * b.second / b.jump; MV.accel = OWN.accel * b.grip; MV.decel = OWN.decel * b.grip; MV.airAccel = OWN.airAccel * Math.max(0.5, b.grip); MV.gravityDown = OWN.down * b.fall; MV.maxFall = OWN.max * b.fall; MV.apexMul = b.hang ? OWN.apex * 0.5 : OWN.apex; BODY.stand = b.tall; };
 // how high his jumps are (units), and how much of HIGH he has used since he was last on the ground
 const FIRST = MV.jumpHeight * OWN.jump, SECOND = OWN.air * OWN.jump; export const HIGH = FIRST + SECOND; let used = 0;
-export const leapt = what => { used = what === 'jump' ? FIRST * body().jump : what === 'again' ? used + Math.min(SECOND * body().second, HIGH - used) : 0; };
+export const leapt = what => { used = what === 'jump' ? FIRST * body().jump : what === 'again' ? used + Math.min(SECOND * body().second, HIGH - used) : 0; return used; };
 export const back = () => set(BODIES.sword);   // his own numbers again
 // each step of play: the body that goes with what he holds. Says true the moment it changes
 export function wear(P){ const w = as(P.weapon), want = FORM.on && BODIES[w] ? w : 'sword'; if (want === FORM.now) return false; FORM.now = want; set(BODIES[want]); return true; }
