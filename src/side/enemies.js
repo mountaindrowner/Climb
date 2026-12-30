@@ -12,7 +12,7 @@
 //                  harpy     a white hawk: fast, and it dives twice before it wheels away (ai flitter)
 //                  wraith    drifts at you through anything, rears, and rushes: cut it as it recovers (ai wraith)
 // Each is drawn with its PixelLab strips once they exist (tools/pixellab.py), a glowing stand-in before.
-import { T, ROCK, LEDGE, LEVEL, tileAt, REGION_DATA, RULE, waterAt, moverAt, PHASE } from './level.js';
+import { T, ROCK, LEDGE, LEVEL, tileAt, REGION_DATA, RULE, waterAt, moverAt, PHASE, breath } from './level.js';
 import { hurt, isRollInv, shove, SIDE } from './motor.js';
 import { makeSprite, lit as litMat } from './render.js';
 import { TRIAL } from './trial-hook.js';
@@ -331,6 +331,8 @@ export function stepEnemies(E, P, dt, fx, events){
       e.face = Math.sign(dx) || e.face;
       const show = e.st === 'rise' || e.st === 'up';
       if (e.sprite) e.sprite.g.visible = show;
+      // where the floor is thin and there is a hollow under it (the tunnel's crust, build 147), what is still under it is not seen in the hollow
+      if (e.sprite && e.sprite.mat && e.st !== e.cutAt){ e.cutAt = e.st; if (e.st === 'rise'){ let n = 0; while (n < 5 && solidAt(e.x, e.y - 0.1 - n * T)) n++; const cut = n < 5 && THREE.Plane ? [new THREE.Plane(new THREE.Vector3(0, 1, 0), n * T - e.y)] : null; if (cut || e.sprite.mat.clippingPlanes){ e.sprite.mat.clippingPlanes = cut; e.sprite.mat.needsUpdate = true; } } }
       // it comes up out of the floor (drawn just behind the rock's face, so the floor hides what is still under it) and
       // sinks back at the end
       const out = e.st === 'rise' ? Math.min(1, e.tm / e.d.rise) : e.st === 'up' ? Math.min(1, (e.d.up - e.tm) / 0.25) : 0;
@@ -342,7 +344,7 @@ export function stepEnemies(E, P, dt, fx, events){
       // anim(e, name, frac, dy, z), shoot(E, e, P, lob), hurt(P, n, fromX, word), isRollInv(P), ground(x, y), solidAt(x, y),
       // kill(e, events), tileAt, T; hit(x0, y0, x1, y1, word, fromX): hurts him if his body is in that box and he is not
       // rolling through (true if it did). onHim(e): its drawn body is on his; at(x, y, r): his body is within r of there
-      CUSTOM[ai](e, P, dt, { onHim, at: atHim, go, dx, dy, dist, events, fx, E, anim, shoot, hurt: e.d.heavy ? (Q, n, x, w) => hurt(Q, Math.max(n, e.d.heavy), x, w) : hurt, isRollInv, ground, solidAt, kill: killEnemy, tileAt, T, RULE, lit: litMat, rooms: LEVEL.rooms, marks: LEVEL.marks, flows: LEVEL.flows, movers: LEVEL.movers, moverAt, time: PHASE.t, waterAt, SIDE,
+      CUSTOM[ai](e, P, dt, { onHim, at: atHim, go, dx, dy, dist, events, fx, E, anim, shoot, hurt: e.d.heavy ? (Q, n, x, w) => hurt(Q, Math.max(n, e.d.heavy), x, w) : hurt, isRollInv, ground, solidAt, kill: killEnemy, tileAt, T, RULE, lit: litMat, rooms: LEVEL.rooms, marks: LEVEL.marks, flows: LEVEL.flows, movers: LEVEL.movers, moverAt, time: PHASE.t, waterAt, breath, SIDE,
         hit: (x0, y0, x1, y1, word, fromX) => P.x + 0.34 > x0 && P.x - 0.34 < x1 && P.y + P.h > y0 && P.y < y1 && !isRollInv(P) && (!TRIAL.inside || TRIAL.inside(x0, y0, x1, y1)) && hurt(P, e.d.heavy || 1, fromX == null ? (x0 + x1) / 2 : fromX, word || e.d.word || 'Struck') });
     }
     // what it threw, in flight: a glob or a bolt goes straight, a chunk of ice falls in its arc

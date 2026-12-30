@@ -47,12 +47,13 @@ import * as RINGROOM from './regions/ring.js';
 import * as DOMEROOM from './regions/dome.js';
 import * as SHUNTINGYARD from './regions/shuntingyard.js';
 import * as DARKROOM from './regions/darkroom.js';
+import * as ROOTSPUZZLES from './regions/rootspuzzles.js';   // (phase 22: the puzzles)
 // the wings set into a region after it is built (so the region itself is not changed): by region, { left: columns added
 // to its west, build(X) }
 const WINGS = { 0: [DROWNED.wing, OSSUARY.after], 1: [SCRIPTORIUM.wing, FOUNDRY.wing, REFECTORY.wing], 2: [CAIRNS.wing, GLACIER.wing], 3: [WORKS.wing, EYE.wing], 4: [AQUEDUCTS.wing, HOUSES.wing], 5: [ORRERY.wing] };   // a region's wings: each `left` columns added west of it or `right` columns east, and what it builds there
 // (build 116) what is built past a wing's far end, or under or over a region, in the rows the lift left for it (docs/edges-sheet.md).
 // Built last, after the keeper's rule, so that the rooms there were keep their order (a save keeps the rooms he has seen by it)
-const EDGES = { 0: [ROOTSFAR.far, DRAWHOUSE.far], 1: [CLOISTERFAR.far, FACES.far, CHAPTERHOUSE.far], 2: [SPIRESFAR.far, FACES.far, FACES.cliffs, ROPEBRIDGE.far], 3: [TEMPESTFAR.far, FACES.far, FACES.cliffs, LOOKDECK.far], 4: [GARDENSFAR.far, FACES.far, WALLEDGARDEN.far], 5: [FIRMAMENTFAR.far, FACES.far, SHARD.far, DARKROOM.far], 6: [WORKINGSFAR.far, SHUNTINGYARD.far], 7: [VEINFAR.far, RINGROOM.far], 8: [FLOODEDFAR.far, DOMEROOM.far], 9: [SHAFTFAR.far, WINDINGSHAFT.far], 10: [HOLLOWFAR.far, POWDERROOM.far] };
+const EDGES = { 0: [ROOTSFAR.far, DRAWHOUSE.far, ROOTSPUZZLES.far], 1: [CLOISTERFAR.far, FACES.far, CHAPTERHOUSE.far], 2: [SPIRESFAR.far, FACES.far, FACES.cliffs, ROPEBRIDGE.far], 3: [TEMPESTFAR.far, FACES.far, FACES.cliffs, LOOKDECK.far], 4: [GARDENSFAR.far, FACES.far, WALLEDGARDEN.far], 5: [FIRMAMENTFAR.far, FACES.far, SHARD.far, DARKROOM.far], 6: [WORKINGSFAR.far, SHUNTINGYARD.far], 7: [VEINFAR.far, RINGROOM.far], 8: [FLOODEDFAR.far, DOMEROOM.far], 9: [SHAFTFAR.far, WINDINGSHAFT.far], 10: [HOLLOWFAR.far, POWDERROOM.far] };
 export { T, ROOM, EMPTY, ROCK, LEDGE, SPIKES, CRACKED, GLASS_A, GLASS_B, HOLD, DOOR, GIVEN, LIVE, VELLUM, SHUTTER, STILLED, FACED, MELT, IRON_A, IRON_B, CALM, KEPT, ROUGH, TIER_A, TIER_B, SLUICE };
 
 // ---- the first region: up from the bottom of the mountain
@@ -444,7 +445,7 @@ function crown(){
 // the regions, from the bottom of the mountain up: rooms on a grid, [column, row, builder, columns wide, rows tall].
 // `fill` is what is between the rooms; `wear` is how hard the organic pass works the rock
 const REGIONS = [
-  { name: 'The Roots', theme: 'roots', sub: 'the caves at the bottom of the mountain', card: '', epithet: 'IT HAS FORGOTTEN WHAT IT GUARDS', quiet: ['arena', ...OSSUARY.QUIET, ...DROWNED.QUIET], deco: (px, PAL) => ({ ...DROWNED.decoDef(px, PAL), ...OSSUARY.decoDef(px, PAL), ...ROOTSFAR.decoDef(px, PAL) }), enemies: { ...DROWNED.enemies, ...OSSUARY.enemies }, ai: { ...DROWNED.ai, ...OSSUARY.ai }, seed: 1234567, wear: { sag: 1, swell: 1, humps: 0.8 },
+  { name: 'The Roots', theme: 'roots', sub: 'the caves at the bottom of the mountain', card: '', epithet: 'IT HAS FORGOTTEN WHAT IT GUARDS', quiet: ['arena', ...OSSUARY.QUIET, ...DROWNED.QUIET], deco: (px, PAL) => ({ ...DROWNED.decoDef(px, PAL), ...OSSUARY.decoDef(px, PAL), ...ROOTSFAR.decoDef(px, PAL) }), enemies: { ...DROWNED.enemies, ...OSSUARY.enemies, ...ROOTSPUZZLES.enemies }, ai: { ...DROWNED.ai, ...OSSUARY.ai, ...ROOTSPUZZLES.ai }, seed: 1234567, wear: { sag: 1, swell: 1, humps: 0.8 },
     layout: [[0, 0, start], [1, 0, corridor], [2, 0, pithead], [2, 1, oldshaft], [1, 1, shaft], [0, 1, tunnel], [0, 2, chamber], [1, 2, ascent], [2, 2, gallery], [3, 2, well, 1, 2], [0, 3, roost], [1, 3, bridge], [2, 3, grotto], [2, 4, arena, 2, 2], ...OSSUARY.LAYOUT], looks: OSSUARY.LOOKS },
   { name: 'The Cloister', theme: 'cloister', sub: 'a monastery that rang its bell for the flame', card: 'The caves are below you. Keep climbing.', epithet: 'IT RINGS FOR A LIGHT IT CANNOT SEE', quiet: ['chapel', ...SCRIPTORIUM.QUIET, ...FOUNDRY.QUIET, ...REFECTORY.QUIET], enemies: { ...SCRIPTORIUM.enemies, ...FOUNDRY.enemies, ...CLOISTERFAR.enemies }, ai: { ...SCRIPTORIUM.ai, ...FOUNDRY.ai, ...CLOISTERFAR.ai }, deco: (px, PAL) => ({ ...SCRIPTORIUM.decoDef(px, PAL), ...FOUNDRY.decoDef(px, PAL), ...REFECTORY.decoDef(px, PAL), ...CLOISTERFAR.decoDef(px, PAL) }), looksDef: { ...SCRIPTORIUM.looks, ...FOUNDRY.looks, ...CLOISTERFAR.looks }, seed: 7654321, wear: { sag: 0.55, swell: 0.5, humps: 0.4 },
     layout: [[0, 0, undercroft], [1, 0, nave, 2, 1], [3, 0, belfry, 1, 3], [0, 1, stairwell, 1, 2], [1, 1, cells], [2, 1, library], [1, 2, cloister, 2, 1], [1, 3, chapel, 2, 1]] },
@@ -719,7 +720,7 @@ function finish(L){
     if (m.type === 'bloom') for (let a = -1; a <= 1; a++) pads.set(m.y * L.W + m.x + a, m);
     if (m.type === 'updraft') updrafts.push({ x0: m.x * T, y0: m.y * T, x1: (m.x + (m.w || 4)) * T, y1: (m.y + (m.h || 12)) * T, ...(m.gate ? { gate: m.gate } : {}), ...(m.cold ? { cold: true } : {}), ...(m.wall ? { wall: m.wall } : {}) });   // gate: this rising air is a wing's way in (the simple reach test counts it only with the gift)
     if (m.type === 'flow') flows.push({ x0: m.x * T, y0: m.y * T, x1: (m.x + (m.w || 4)) * T, y1: (m.y + (m.h || 2)) * T, dx: m.dir === 'w' ? -1 : m.dir === 'e' ? 1 : 0, dy: m.dir === 'd' ? -1 : 0, key: m.key || '', soft: !!m.soft });   // (soft: only to be looked at: thin water falling, that bears nothing down)   // running water (the Aqueducts): it carries what stands in it; falling, nothing rises through it. It runs while its wheel is open (RULE.wet)
-    if (m.type === 'mover') movers.push({ scoop: !!m.scoop, kind: m.kind || 'arm', cx: (m.x + 0.5) * T, cy: m.y * T, r: (m.r || 8) * T, ax: (m.ax || 0) * T, ay: (m.ay || 0) * T, period: m.period || 8, ph: m.ph || 0, dir: m.dir || 1, w: (m.w || 5) * T, x: 0, y: 0, px: 0, py: 0, at: -1, ...(m.key ? { key: m.key } : {}), ...(m.look ? { look: m.look } : {}), ...(m.needs ? { needs: m.needs } : {}), ...(m.kind === 'rail' ? { cx: (m.x + 0.5 + (m.dx || 0) / 2) * T, cy: (m.y + (m.dy || 0) / 2) * T, ax: (m.dx || 0) / 2 * T, ay: (m.dy || 0) / 2 * T, half: m.secs || 3 } : {}) });   // (a rail: from where its mark is to dx, dy further, in `secs`)   // a thing that moves and can be stood on (the Orrery Wing): a planet on an arm (round cx, cy at r), or a pallet that slides (by ax, ay either side of cx, cy). Its place is the world's clock's (PHASE.t), nothing else's
+    if (m.type === 'mover') movers.push({ scoop: !!m.scoop, kind: m.kind || 'arm', cx: (m.x + 0.5) * T, cy: m.y * T, r: (m.r || 8) * T, ax: (m.ax || 0) * T, ay: (m.ay || 0) * T, period: m.period || 8, ph: m.ph || 0, dir: m.dir || 1, w: (m.w || 5) * T, x: 0, y: 0, px: 0, py: 0, at: -1, ...(m.kind === 'free' ? { fx: (m.x + 0.5) * T, fy: m.y * T } : {}), ...(m.key ? { key: m.key } : {}), ...(m.look ? { look: m.look } : {}), ...(m.needs ? { needs: m.needs } : {}), ...(m.kind === 'rail' ? { cx: (m.x + 0.5 + (m.dx || 0) / 2) * T, cy: (m.y + (m.dy || 0) / 2) * T, ax: (m.dx || 0) / 2 * T, ay: (m.dy || 0) / 2 * T, half: m.secs || 3 } : {}) });   // (a rail: from where its mark is to dx, dy further, in `secs`)   // a thing that moves and can be stood on (the Orrery Wing): a planet on an arm (round cx, cy at r), or a pallet that slides (by ax, ay either side of cx, cy). Its place is the world's clock's (PHASE.t), nothing else's
     // deep water (phase 16, the Flooded Levels; motor.js SWIM): a body of it, from its bottom-left tile. It bears him up;
     // with the Wyrm's wind it carries him under. key 'tide': the Pump moves it (RULE.tide, 0 its floor to 1 its top)
     if (m.type === 'water') waters.push({ x0: m.x * T, y0: m.y * T, x1: (m.x + (m.w || 4)) * T, y1: (m.y + (m.h || 4)) * T, key: m.key || '', lo: (m.y + (m.up || 0)) * T, deep: !!m.deep, own: !!m.own, gain: m.gain || 1, held: m.held || '' });   // own: its room draws it (the great dome: waves)   // held: the gate (by its key) that holds this water at the height it had when the gate came down   // lo: where the Pump's water stands at its lowest (`up` rows over its bottom)
@@ -734,8 +735,9 @@ function finish(L){
   if (braziers.length){ for (let k = 0; k < L.tiles.length; k++) if (L.tiles[k] === MELT){ const key = nearest(k % L.W, Math.floor(k / L.W)); if (key) meltOf.set(k, key); }
     for (const m of L.marks) if (m.ice) m.fire = nearest(m.x, m.y); }
   // the gates (rooms.js SLUICE): each tile of one answers to its gate's key
-  const gateOf = new Map(), gateBase = {}; for (const m of L.marks) if (m.type === 'gate'){ gateBase[m.key] = m.y; } for (const m of L.marks) if (m.type === 'gate') for (let y = m.y; y < m.y + (m.h || 1); y++) for (let x = m.x; x < m.x + (m.w || 1); x++) if (L.tiles[y * L.W + x] === SLUICE) gateOf.set(y * L.W + x, m.key);
-  return { joins: {}, X0: 0, Y0: 0, ...L, pads, updrafts, gusts, flows, movers, waters, meltOf, gateOf, gateBase, tiles0: L.tiles.slice() };
+  const gateOf = new Map(), gateBase = {}, gateFloat = {}; for (const m of L.marks) if (m.type === 'gate'){ gateBase[m.key] = m.y; if (m.float) gateFloat[m.key] = m.float; }   // (gateFloat: a lid hung on a float: up while the water that breathes is over this height. build 147)
+  for (const m of L.marks) if (m.type === 'gate') for (let y = m.y; y < m.y + (m.h || 1); y++) for (let x = m.x; x < m.x + (m.w || 1); x++) if (L.tiles[y * L.W + x] === SLUICE) gateOf.set(y * L.W + x, m.key);
+  return { joins: {}, X0: 0, Y0: 0, ...L, pads, updrafts, gusts, flows, movers, waters, meltOf, gateOf, gateBase, gateFloat, tiles0: L.tiles.slice() };
 }
 // ---- where the three who climb are found in each region: a room each, never the first, spread through it. Each stands
 // at a station of their own (items.js draws it and lights it): Ordric at a flame, Mirel at a fire, Corwen at a desk
@@ -807,7 +809,7 @@ function nooks(tiles, W, H, marks, rooms, S, M, n){
 }
 // each is moved to the best place in its room: a flat floor seven tiles wide with six of air over it, clear of the other
 // markers. Ordric stands four tiles from the room's flame (on the side with room); the others as near the room's middle as fits
-const NOT_FOE = new Set(['spawn', 'torch', 'crystal', 'shrine', 'boss', 'exit', 'npc', 'pass', 'arrive', 'urn', 'chest', 'thread', 'bloom', 'updraft', 'pool', 'bell', 'keep', 'deco', 'runnel', 'gust', 'rod', 'flow', 'mover', 'glamp', 'water', 'raft', 'dlamp', 'valve', 'gate']);
+const NOT_FOE = new Set(['crust', 'gauge', 'catch', 'teller', 'spawn', 'torch', 'crystal', 'shrine', 'boss', 'exit', 'npc', 'pass', 'arrive', 'urn', 'chest', 'thread', 'bloom', 'updraft', 'pool', 'bell', 'keep', 'deco', 'runnel', 'gust', 'rod', 'flow', 'mover', 'glamp', 'water', 'raft', 'dlamp', 'valve', 'gate']);
 function stations(tiles, W, H, marks, rooms, S){
   if (!S) return;
   const at = (i, j) => i < 0 || j < 0 || i >= W || j >= H ? ROCK : tiles[j * W + i], solid = t => t === ROCK || t === LEDGE;
@@ -1030,7 +1032,7 @@ export const waterTop = w => w.key === 'tide' ? (RULE.still ? w.lo : w.lo + (w.y
 // how many rows of the slab are up for it. A slab that stands upright goes up a third of its height a piece; one that
 // lies across a hole lifts only for all three. `eff`: the weight that is on the pan now, if it is not the pieces in it
 // (he is standing in it)
-const slabUp = (tx, ty) => { const k = LEVEL.gateOf.get(ty * LEVEL.W + tx); if (RULE.gates.has(k)) return true; const up = RULE.lift[k]; return up > 0 && ty - LEVEL.gateBase[k] < up; };
+const slabUp = (tx, ty) => { const k = LEVEL.gateOf.get(ty * LEVEL.W + tx); if (RULE.gates.has(k)) return true; if (LEVEL.gateFloat && LEVEL.gateFloat[k] && breath() > LEVEL.gateFloat[k]) return true; const up = RULE.lift[k]; return up > 0 && ty - LEVEL.gateBase[k] < up; };
 export const liftOf = (key, load) => { const g = (LEVEL.marks || []).find(m => m.type === 'gate' && m.key === key); return !g ? 0 : (g.h || 1) > 1 ? Math.round(Math.max(0, Math.min(3, load)) * g.h / 3) : load >= 3 ? 1 : 0; };
 export function setPan(key, load, eff = load){ RULE.pan[key] = Math.max(0, Math.min(3, load)); RULE.lift[key] = liftOf(key, eff); }
 export function setGates(left = {}, pans = {}, walls = [], rails = {}){ RULE.rail = {}; for (const m of LEVEL.marks || []) if (m.type === 'mover' && m.kind === 'rail' && m.key && !RULE.rail[m.key]) RULE.rail[m.key] = { at: rails[m.key] ? 1 : 0, t0: null, half: m.secs || 3 };

@@ -1,6 +1,6 @@
 # Phase 22: a puzzle in every section, and one great one (the sheet)
 
-*Written 28 Nov, for your yes before anything is built (`docs/roadmap.md`, "The finish line"). Nothing here is built.
+*Written 28 Nov, for your yes before anything is built (`docs/roadmap.md`, "The finish line"). **The first three puzzles are built: build 147, 30 Dec.**
 It puts together the roadmap's phase 22 ("a puzzle in every section... and one great puzzle, across the whole
 mountain"), the summoning item from "Ideas kept for later", and your three rulings on it: decision 0.23 (a puzzle is
 one of the challenges a gift can stand behind), 0.27 (a hint is never a giveaway and never a poem) and 0.28 (the great
@@ -250,7 +250,7 @@ One build each, published as it is done, with its pictures, its playtest list an
 numbers are given when they are built. **When:** after phase 21, as the roadmap orders it, since the minibosses are
 cut into the same levels (question 5).
 
-1. **The Roots, the Drowned Galleries, the Ossuary:** the delver's crust, the float, "Counted".
+1. **The Roots, the Drowned Galleries, the Ossuary:** the delver's crust, the float, "Counted". *Built: build 147 (as built, below).*
 2. **The Cloister, the Scriptorium, the Bell-Foundry:** the ringers' rope, "Let it stand", the alarm, used.
 3. **The Spires, the Cairns, the Glacier:** blocks on the ice, a cairn for a step, a fire in the ice.
 4. **The Tempest, the Works, the Eye:** the tallest rod, stopping an arm, the weight that falls while he waits.
@@ -334,3 +334,17 @@ its own drawing. About $0.
 10. **Yes, and the words as written.**
 11. **Yes:** the floor's picture shows the five stones and the long one.
 12. **Yes.**
+
+## As built
+
+### The first three (build 147, 30 Dec 2026)
+
+Where they are, in each room's own tiles, is at the top of `src/side/regions/rootspuzzles.js`.
+
+- **The delver's crust.** Four tiles of crust, two thick, over a hollow nine tiles wide and seven high, with a boulder in it to climb out by. The hole that is there already ends the delver's run on the door's side, so it is met on rock first and at the crust after. It comes up within a tile
+  of where he stands, so from anywhere on the crust it breaks it. Stepping off as it rears he is not touched.
+- **The float.** The chain has eight tiles of slack, so the lid leaves the floor at half water and hangs eight over it at high water. The pit has water of its own that fills as soon as there is any over the floor: whenever it is dry the lid is down. The hook holds nothing if it is struck when the float is
+  not up to it. Once he has the Seated's Wind he can also dive into the pit at high water; that is a fair other way.
+- **Counted.** Changed. The sheet's shelf is one he can climb to in the room as built, and a wall he cannot climb does not fit in it (he gets up fourteen tiles and a half). So the counted lie in a loft over the roof, through a hatch, and the Tallyman there hauls a bier up to it. One round is about eight seconds and is seen
+  from the door. Standing on the bier, he is waited for. Crouched and still for about a second, he is laid straight, and hauled. If he stirs he is let down with a bump, and not hurt. The hatch is open for him from then on, and is the way down.
+- **The rule for the next ones:** what opens is a gate with a key and `puzzle: true`, drawn by the thing that opens it; the thing says `{ type: 'solved', key }` and `main.js` does the rest. Creatures can be played in the checks now (`tests/helpers/creatures.mjs`).

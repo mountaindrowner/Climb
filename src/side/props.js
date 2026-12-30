@@ -329,7 +329,7 @@ export function makeProps(scene, R){
     const ladle = w => { const W8 = Math.round(w * PPU), c = cnv(W8, 14), g = c.getContext('2d'); g.clearRect(0, 0, W8, 14); px(g, PAL.ink, 0, 0, W8, 4); px(g, '#8b9bb4', 1, 1, W8 - 2, 1); px(g, '#5a6988', 1, 2, W8 - 2, 1); for (let y = 4; y < 14; y++){ const inset = 1 + ((y - 4) >> 1); px(g, PAL.ink, inset, y, W8 - inset * 2, 1); if (y < 13) px(g, '#3a4466', inset + 1, y, W8 - inset * 2 - 2, 1); } px(g, '#5a6988', 4, 6, 2, 5); return texOf(c); };
     // the floor of the guild's cage (the Workings' far end, build 120): planks on an iron sole
     const cagefloor = w => { const W8 = Math.round(w * PPU), c = cnv(W8, 14), g = c.getContext('2d'); g.clearRect(0, 0, W8, 14); px(g, PAL.ink, 0, 0, W8, 7); px(g, '#e4a672', 1, 1, W8 - 2, 1); px(g, '#b86f50', 1, 2, W8 - 2, 2); for (let x = 9; x < W8 - 2; x += 10) px(g, PAL.ink, x, 1, 1, 3); px(g, '#5a6988', 1, 4, W8 - 2, 2); return texOf(c); };
-    for (const m of LEVEL.movers){ if (m.kind === 'still') continue;   // (drawn by whose they are: precentor-draw.js)
+    for (const m of LEVEL.movers){ if (m.kind === 'still' || m.look === 'own') continue;   // (drawn by whose they are: precentor-draw.js)
       const P0 = { m, plate: new THREE.Mesh(new THREE.PlaneGeometry(m.w, 14 / PPU), basic(m.kind === 'raft' ? raft(m.w) : m.look === 'bucket' ? bucket(m.w) : m.look === 'rung' ? rung(m.w) : m.look === 'ladle' ? ladle(m.w) : m.look === 'cagefloor' ? cagefloor(m.w) : plate(m.w), { opacity: 1 })) }; P0.plate.position.z = 0.048; scene.add(P0.plate);
       if (m.kind === 'raft'){ planets.push(P0); continue; }
       if (m.kind === 'arm'){ P0.arm = new THREE.Mesh(new THREE.PlaneGeometry(1, 3 / PPU), basic(null, { color: 0xb86f50, opacity: 0.9 })); P0.arm.position.z = 0.02; scene.add(P0.arm);
@@ -381,7 +381,7 @@ export function makeProps(scene, R){
       else { const map = sheet(); map.repeat.set(w * PPU / 16, h * PPU / 32); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), basic(map, { opacity: 0.55 })); m.position.set(f.x0 + w / 2, f.y0 + h / 2, 0.05); scene.add(m);
         const foam = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.5, 0.5), basic(null, { color: 0xffffff, blending: THREE.AdditiveBlending, opacity: 0.5 })); foam.position.set(f.x0 + w / 2, f.y0 + 0.25, 0.051); scene.add(foam); streams.push({ f, m, map, foam, k: 2.6 }); } }
   }
-  const held = [], doors = [], shutters = [], grates = [], kepts = [], sluices = [];
+  const held = [], doors = [], shutters = [], grates = [], kepts = [], sluices = []; const OWNGATE = new Set((LEVEL.marks || []).filter(q => q.type === 'gate' && q.puzzle).map(q => q.key));   // (a puzzle's gate is drawn by what opens it: regions/rootspuzzles.js)
   { const seen2 = new Uint8Array(W * H), kind = t => t === HOLD || t === GIVEN ? 1 : t === DOOR ? 2 : t === SHUTTER ? 3 : t === STILLED ? 4 : t === KEPT ? 5 : t === SLUICE ? 6 : 0;
     for (let j = 0; j < H; j++) for (let i = 0; i < W; i++){
       const k = kind(rawAt(i, j)); if (!k || seen2[j * W + i]) continue;
@@ -395,7 +395,7 @@ export function makeProps(scene, R){
       if (k === 2){ B.stub = new THREE.Mesh(new THREE.PlaneGeometry(w * T, T), lit({ map: holdTex(w, 1, 'door', i * 7 + 3), transparent: false })); B.stub.position.set(B.x, B.y1 - T / 2, 0.012); scene.add(B.stub); doors.push(B); }
       else if (k === 3){ if (h > w){ B.stub = new THREE.Mesh(new THREE.PlaneGeometry(w * T, T), lit({ map: holdTex(w, 1, 'iron', i * 7 + 5), transparent: false })); B.stub.position.set(B.x, B.y1 - T / 2, 0.012); scene.add(B.stub); } shutters.push(B); }   // a shutter: up in its doorway (its foot showing) until iron rings
       else if (k === 4) grates.push(B);
-      else if (k === 6){ B.key = LEVEL.gateOf.get(j * W + i); sluices.push(B); }   // a gate of the Drowned Galleries: down until its windlass is turned
+      else if (k === 6){ B.key = LEVEL.gateOf.get(j * W + i); if (OWNGATE.has(B.key)){ scene.remove(m); B.m = { visible: false, position: { y: 0 } }; } sluices.push(B); }   // a gate of the Drowned Galleries: down until its windlass is turned
       else if (k === 5) kepts.push(B);   // the door of his house: shut while anything in the houses is out of its place
       else held.push(B);
     } }

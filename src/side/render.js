@@ -175,7 +175,7 @@ function foreTex0(kind){
 let TM_NOW = null;
 export const themeNow = () => TM_NOW || THEMES.roots;   // the look of the region in play (props.js draws cracked rock in its stone)
 export function makeRenderer(canvas){
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); renderer.localClippingEnabled = true;   // (enemies.js: the delver under a thin floor)
   renderer.setPixelRatio(1); renderer.autoClear = false;
   canvas.style.imageRendering = 'pixelated';
   const scene = new THREE.Scene(); scene.background = new THREE.Color(PAL.ink);

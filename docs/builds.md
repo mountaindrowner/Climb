@@ -59,7 +59,8 @@ The plain summary for a reader is in `CHANGELOG.md`.
 | 143 | 25 Dec 2026 | `e840e3f` | Phase 21, the ninth miniboss: the Lid, in the new great dome over the Flooded Levels' pockets. It lies on the water and nothing comes up through it: get out of the way of its arms, and strike the bud when it opens; strike a drowned lamp and it draws back from the light; at half it sinks, and its hands come up on the ledges; the Drowned Shift's Lamp (under water your lamp lights as far as it does in air); the dome and the pockets lit | no (as it was) | yes |
 | 144 | 25 Dec 2026 | `d0ebebd` | Phase 21, the tenth miniboss: the Shift-boss, in the new shunting yard past the Workings' long level. The cart goes where the points send it: into the buffers, and he is thrown out with no breath; from half he throws the points himself, and says so first with the arm on his back; into the pit, and he comes on, on foot; the Shift-boss's Lamp (guild lamps light as you come near them); the pit filled, and thirty-one lamps on the stair | no (as it was) | yes |
 | 145 | 30 Dec 2026 | `a478d8b` | The new hero, in moving parts, with a shape, a stance and a set of moves for each of the six weapons; every hit, given and taken, judged by what is drawn; the Cairns' glide gap closed to a running jump | no (as it was) | yes |
-| 146 | 30 Dec 2026 | `2793eb1` | Phase 21, the last miniboss: the Night-Lantern, in the new dark room west of the Firmament's gnomon. Every star on his brass sky burns but one, and where that one points it is dark: keep in the dark, and strike the lamp when he lets it down to trim it; at half the globe hangs lower, there are more stars, and he turns it back; the Stopped Star (what aims at you takes half as long again) | no (as it was) | yes (now) |
+| 146 | 30 Dec 2026 | `2793eb1` | Phase 21, the last miniboss: the Night-Lantern, in the new dark room west of the Firmament's gnomon. Every star on his brass sky burns but one, and where that one points it is dark: keep in the dark, and strike the lamp when he lets it down to trim it; at half the globe hangs lower, there are more stars, and he turns it back; the Stopped Star (what aims at you takes half as long again) | no (as it was) | yes |
+| 147 | 30 Dec 2026 | `PENDING` | Phase 22, the first three puzzles: the delver's crust in the Roots' tunnel, the float in the drowned hall, and "Counted" in the Ossuary's sorting. Each is worked out from what the room shows; nobody says how. A chest of shards behind each | three more things a level's opened gates can name (`crust`, `float`, `counted`); nothing moved | yes (now) |
 | 141 | 25 Dec 2026 | `a9339cb` | Phase 21, the seventh miniboss: the Hoistman, in the new winding-shaft beside the Great Shaft's drop. The only way to him is in the kibble he hauls, and he lets go of what he finds in it; the rope on him is his cover; from half he swings it from wall to wall; afterwards it is a lift; the Hoistman's Hook (cold air lifts you) | no (as it was) | yes |
 | 140 | 24 Dec 2026 | `cb5295f` | Phase 21, the sixth miniboss: the Shot-firer, in the new powder-room at the west end of the Hollow's circles. He sets a charge, lights the fuse and backs off: cut the fuse, or crouch in a rut while the blast goes over; his own roof can come down on him; the Shot-firer's Tin (cracked stone you break hurts what is close to it); a way up from the circles to the roof's water | no (follows) | yes |
 | 139 | 24 Dec 2026 | `c180055` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes |
@@ -162,6 +163,45 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 147: the first three puzzles
+
+*Phase 22, the first of its ten builds (the sheet: `docs/phase22-sheet.md`, now as built). You: "Go formit" (go for it).
+Pictures: `docs/puzzles-build147.png` (desktop) and `docs/puzzles-phone-build147.png`.*
+
+**For the player**
+
+- **The delver's crust** (the Roots, the tunnel). A stretch of the floor is pale dried silt, and there is a hollow under it with a chest in it. Beside it is a hole where something has been through already, and you can see its run in the rock. The crust bears you, and nothing you
+  carry breaks it. The delver does, if it comes up there.
+- **The float** (the Drowned Galleries, the great hall). A copper float rides on the water, and hung under it on a chain is the stone lid of a pit in the floor. When the water is up the lid is up, and the pit is full. When the water is down the pit is dry, and the lid is shut.
+  High on the column beside it is a hook, where only high water takes you.
+- **Counted** (the Ossuary, the sorting). A Tallyman lays bones on a bier and hauls them up through a hatch in the roof. He does not fight you, and nothing you do stops him. Stand on the bier and he waits for you to get off. He takes whatever lies still.
+- **Nothing is lost by getting one wrong.** The delver comes again, the water comes again, and if you stir on the bier he lets you down and you can lie down again. Once done, each stays done.
+- **To try:** go in to each and only watch, for one round of what it does. Then do what you think it wants. Tell me which you had before you had finished watching, and which you had to come back to.
+
+**What changed**
+
+- **The three of them** (`src/side/regions/rootspuzzles.js`): cut into the rooms after they are worn and after every other room is built, so nothing that was there has moved.
+- **A puzzle solved** (`main.js`) opens a gate for good and is saved as a turned windlass is. No words come up.
+- **A lid hung on a float** (`level.js`): a gate that is open while the water that breathes is over a height.
+- **The delver under a thin floor** (`enemies.js`, `render.js`): what is still under the floor is not drawn in the hollow.
+- **The tunnel's low stretch is shorter:** three tiles of it are left, by the stair. There has to be room to stand on the crust, to get clear, to leap the hole once it is one, and for the tallest of him (the spear's shape) to climb out of the hollow.
+- **The creatures can be run in the checks now** (`tests/helpers/creatures.mjs`), without a picture. Until now a check could play him, but nothing he met.
+
+**Changed from the sheet, and why.** *Counted:* the sheet had a Tallyman carry him up to a shelf he could not climb to. In the room as it was built he can climb to every shelf, and a wall he cannot climb does not fit in it. So the counted lie over the roof, and the way there is hauled.
+If he stirs he is let fall, not struck as well. *The float:* the hook is on the column beside the float, not on a wall.
+
+**Checked**
+
+- 884 checks in 90 files, all pass; 16 of them are new (`tests/side-puzzles.test.mjs`, `tests/side-puzzles-reach.test.mjs`). They play each puzzle by its own rule with the real motor and the real creatures, in every weapon's shape, and walk the whole of the Roots with nothing worked out (none of the three chests is come to) and with everything (all three are).
+- **What the checks found, and is put right:** with the crust gone, the roof on the far side of the hole was too low to land under, so to work out the puzzle would have shut the way up to the Warden. The spear's shape could not climb out of the hollow. There was a slot beside the loft, two tiles wide, that he could have been caught in.
+- Each was played in the test browser from the first look to the chest, on a desktop screen and a phone's, with no errors.
+
+**Save:** each solve is one more name in the list of gates opened in the Roots. Every chest, urn, thread and room of build 146 is where it was, in all eleven levels.
+
+**Not checked:** by a person's hands, or on a real phone. Whether they are too easy or too hard is the thing to find out: I know the answers.
+
+**Cost:** nothing. All of it is painted in code.
 
 ### Build 146: the Night-Lantern, in the dark room
 

@@ -266,7 +266,7 @@ Corwen in the chamber.
 
 **Underneath.** Being held down; the dark as a place you start from.
 
-**Rooms.** start (the pool) · corridor · shaft · tunnel (*the Pithead opens off it*) · chamber · ascent · gallery · well (*the
+**Rooms.** start (the pool) · corridor · shaft · tunnel (*the Pithead opens off it; the delver's crust in its floor*, build 147) · chamber · ascent · gallery · well (*the
 Well's keepers' stair, carved steps worn to a curve*) · roost · bridge · grotto · arena · *the drawing-place* (new: where
 the Well's keepers drew water; buckets on chains going down into the pool) · *the Ossuary door* (new: a cracked wall,
 bones behind it; see the Ossuary).
@@ -289,7 +289,7 @@ shuffle the aisles. Every fall he takes in the game is scratched on a wall here 
 **Underneath.** Regret and keeping count. At the far end, a wall where his falls are tallied, and below the tally, in
 another hand, the whole count struck through.
 
-**Rooms.** *the door* (broken with the Warden's weight) · *the long aisle* · *the sorting* · *the niches* (a climb up a
+**Rooms.** *the door* (broken with the Warden's weight) · *the long aisle* · *the sorting* (*the bier, and the loft of the counted over it*, build 147) · *the niches* (a climb up a
 wall of niches) · *the Sexton's yard* (the elite) · *the count* (his own tally; a relic) · *the deadhouse stair* (a
 shortcut to the grotto).
 

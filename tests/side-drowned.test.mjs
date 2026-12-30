@@ -128,7 +128,7 @@ test('a gate that is down holds the water behind it; the cells\' is held dry unt
   LV.setGates({ hall: 1, culvert: { held: null } }); assert.ok(LV.RULE.gates.has('hall') && !LV.RULE.gates.has('culvert') && LV.RULE.held.cells === 0); LV.setGates(); LV.BREATH.hold = 0;
 });
 test('the one who plays it through turns all three, in their order: the hall\'s, the cells\', the culvert\'s', () => {
-  const G = R.graph(0, []); assert.deepEqual([...G.gates].filter(k => k !== 'draw').sort(), ['cells', 'culvert', 'hall']);   // (and the bucket-chain past the weir, which is no gate)
+  const G = R.graph(0, []); assert.deepEqual([...G.gates].filter(k => k !== 'draw' && !['crust', 'float', 'counted'].includes(k)).sort(), ['cells', 'culvert', 'hall']);   // (and the bucket-chain past the weir, which is no gate; and the puzzles, which are build 147's)
   const cup = lasses.find(q => q.key === 'culvert'), shut = R.graph(0, ['shut', 'gate:hall']); assert.ok(![...shut.seen].some(k => Math.abs(k % shut.W - cup.x) <= 3 && Math.abs(Math.floor(k / shut.W) - cup.y) <= 2), 'the culvert\'s windlass is the last: behind the cells and the weir');
 });
 

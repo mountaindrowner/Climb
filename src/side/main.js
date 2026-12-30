@@ -40,7 +40,7 @@ const MV = TUNE.move;
 // Where the game is, set with every build: the build's number, the day, which phase of the plan (docs/roadmap.md) it
 // is in, and the last thing built. Shown on the title and the opening (top right), over the pause screen, and (the
 // number alone) in the corner in play, so a stale copy is easy to spot
-const VERSION = { build: 146, date: '30 DEC 2026', phase: 21, phases: 22, last: 'THE NIGHT-LANTERN, IN THE DARK ROOM' };
+const VERSION = { build: 147, date: '30 DEC 2026', phase: 22, phases: 22, last: 'THE FIRST THREE PUZZLES' };
 const BUILD = 'SIDE ' + VERSION.build, VERSION_LINES = [`BUILD ${VERSION.build} - ${VERSION.date}`, `PHASE ${VERSION.phase} OF ${VERSION.phases} - ${VERSION.last}`];
 
 const canvas = document.getElementById('gl'), hud = document.getElementById('hud'), hx = hud.getContext('2d');
@@ -1510,6 +1510,15 @@ function onEvent(e){
       if (now !== was){ PROPS.show(); sfx.creak(); if (now > was) sfx.door(); else sfx.slam(); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.12); for (const B of PROPS.sluices || []) if (B.key === e.key) fx.dust({ x: B.x, y: B.y }, 10, 3); }
       if (e.fell){ sfx.crack(); fx.burst(e.at, 16, 0xead4aa); if (!G.panTold){ G.panTold = 1; store(); banner('The scales', 'Weight in a pan lifts a slab somewhere else. The chain shows where.', 5); } }
       else if (e.by === 'tally' && Math.hypot(e.at.x - P.x, e.at.y - P.y) < 24 && !G.tallyTold){ G.tallyTold = 1; store(); banner('', 'A Tallyman is taking the bones back out of the pan.', 4); } break; }
+    // a puzzle worked out (phase 22; regions/rootspuzzles.js): what it opens is a gate, open from now on, and in his save as a
+    // turned windlass is. Nothing is said: he sees what he did
+    case 'solved': { if (RULE.gates.has(e.key)) break; RULE.gates.add(e.key); ((G.gates = G.gates || {})[LEVEL.index] = G.gates[LEVEL.index] || {})[e.key] = 1; store(); PROPS.show(); LEVEL.moverGhosts = null;
+      if (e.key === 'crust'){ sfx.crack(); sfx.slam(); sfx.rumble(); fx.dust(e.at, 34, 5); fx.burst(e.at, 26, 0xe4a672); fx.burst(e.at, 14, 0xc28569); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.3); }
+      else if (e.key === 'float'){ sfx.clang(); sfx.creak(); fx.burst(e.at, 14, 0xfeae34); R.glint(e.at.x, e.at.y, 0xfeae34, 0.9, 5, 0.3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.12); }
+      else { sfx.door(); sfx.creak(); fx.dust(e.at, 14, 2.5); }
+      break; }
+    case 'missed': sfx.block(); sfx.creak(); fx.burst(e.at, 6, 0xc0cbdc); break;   // struck, and there is nothing in it to hold
+    case 'bier': if (e.what === 'haul' || e.what === 'drop') sfx.chainrun(); if (e.what === 'laid') sfx.creep(); if (e.what === 'up' || e.what === 'down') sfx.creak(); if (e.what === 'thud'){ sfx.slam(); fx.dust(e.at, 14, 3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.14); } break;
     // the Pilgrims' Cairns: a wind-break knocked down. The wind goes through, for good; his save keeps it
     case 'windbreak': { if (RULE.walls.has(e.key)) break; RULE.walls.add(e.key); const W = ((G.walls = G.walls || {})[LEVEL.index] = G.walls[LEVEL.index] || []); if (!W.includes(e.key)) W.push(e.key); store();
       sfx.crack(); sfx.slam(); sfx.gust(); fx.burst(e.at, 18, 0xc0cbdc); fx.dust(e.at, 16, 4); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.2);
