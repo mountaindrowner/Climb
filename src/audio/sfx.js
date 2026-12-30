@@ -120,6 +120,12 @@ const SYNTH = {
   // the Shift-boss's (build 144): what he calls with, a horn with no lips to it (two notes that do not agree, and the breath behind them); a wheel over the join of two rails
   horn(n = 1){ if (n <= 0.02) return; tone(116, 1.15, 'sawtooth', 0.11 * n, -14); tone(175, 1.05, 'sawtooth', 0.06 * n, -22); tone(58, 1.3, 'square', 0.05 * n, -6); noise(1.1, 0.06 * n, 900); },
   joint(n = 1){ for (const t of [0, 110]) setTimeout(() => { tone(150, 0.05, 'square', 0.05 * n, -80); noise(0.04, 0.08 * n, 1500); }, t); },
+  // the dark room (the Night-Lantern, phase 21): a star going over a hole of the globe, one note of a small box of them; the lamp gone low; the lamp up; the shutter of the dome, on its rail; the chain running out
+  chime(k = 0, n = 1){ const f = [587, 698, 880, 784, 1047, 880, 1175, 1047, 784, 698, 880, 523][(k % 12 + 12) % 12]; tone(f, 0.5, 'sine', 0.035 * n, 0); tone(f * 2.01, 0.22, 'triangle', 0.012 * n, 0); },
+  gutter(){ noise(0.5, 0.06, 500); tone(180, 0.4, 'sine', 0.04, -90); },
+  flareup(n = 1){ noise(0.7, 0.16 * n, 1300); tone(90, 0.6, 'sine', 0.24 * n, 60); tone(330, 0.5, 'sawtooth', 0.03 * n, 220); },
+  shutter(n = 1){ noise(3.2, 0.08 * n, 160); tone(44, 3.2, 'sine', 0.12 * n, 6); for (let k = 0; k < 9; k++) setTimeout(() => { tone(120, 0.06, 'square', 0.03 * n, -50); }, k * 340); },
+  chainrun(){ for (let k = 0; k < 9; k++) setTimeout(() => { tone(900 - k * 30, 0.04, 'square', 0.03, -300); noise(0.03, 0.05, 2400); }, k * 62); },
   // the Rime Wyrm's ice (build 99; the recordings are tools/ice-sounds.py's)
   iceInhale(){ noise(0.8, 0.04, 3000); },
   iceBreath(){ noise(2.6, 0.08, 2600); noise(2.6, 0.06, 260); },

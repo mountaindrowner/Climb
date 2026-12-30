@@ -40,7 +40,7 @@ const MV = TUNE.move;
 // Where the game is, set with every build: the build's number, the day, which phase of the plan (docs/roadmap.md) it
 // is in, and the last thing built. Shown on the title and the opening (top right), over the pause screen, and (the
 // number alone) in the corner in play, so a stale copy is easy to spot
-const VERSION = { build: 145, date: '30 DEC 2026', phase: 21, phases: 22, last: 'A SHAPE FOR EACH WEAPON' };
+const VERSION = { build: 146, date: '30 DEC 2026', phase: 21, phases: 22, last: 'THE NIGHT-LANTERN, IN THE DARK ROOM' };
 const BUILD = 'SIDE ' + VERSION.build, VERSION_LINES = [`BUILD ${VERSION.build} - ${VERSION.date}`, `PHASE ${VERSION.phase} OF ${VERSION.phases} - ${VERSION.last}`];
 
 const canvas = document.getElementById('gl'), hud = document.getElementById('hud'), hx = hud.getContext('2d');
@@ -106,7 +106,7 @@ function learn(){
   if ((b(4) || (DEV && LEVEL.index > 4)) && !armed('thorns') && !GIFTING){ (G.arms = G.arms || []).push('thorns'); swapButton(); }   // Mother Thorn's are the thorns (build 94)
   if ((b(3) || (DEV && LEVEL.index > 3)) && !armed('bow') && !GIFTING){ (G.arms = G.arms || []).push('bow'); swapButton(); }   // the Thunderhead's is the bow (build 93)
   if ((b(2) || (DEV && LEVEL.index > 2)) && !armed('tooth') && !GIFTING){ (G.arms = G.arms || []).push('tooth'); swapButton(); }   // the Wyrm's is the tooth (build 91; a save whose Wyrm had fallen has it now)
-  SIDE.feather = has('featherfall'); SIDE.stone = has('turnstone'); SIDE.pad = has('pad'); SIDE.pipe = has('pipe'); SIDE.pin = has('pin'); SIDE.shears = has('shears'); SIDE.tin = has('tin'); SIDE.hook = has('hook'); SIDE.geode = has('geode'); SIDE.shiftslamp = has('shiftslamp'); SIDE.bosslamp = has('bosslamp'); SIDE.boots = has('boots'); SIDE.calm = has('stillair'); SIDE.bell = has('shiftbell'); SIDE.rope = has('lastrope'); if (CAN.breaker && !G.lamp){ G.lamp = 1; G.lampNew = 1; } if (P){ P.flaskMax = maxFlask(); P.flask = Math.min(P.flask, P.flaskMax); const mh = maxHearts(); if (mh > P.maxHp) P.hp += mh - P.maxHp; P.maxHp = mh; P.hp = Math.min(P.hp, mh); }
+  SIDE.feather = has('featherfall'); SIDE.stone = has('turnstone'); SIDE.pad = has('pad'); SIDE.pipe = has('pipe'); SIDE.pin = has('pin'); SIDE.shears = has('shears'); SIDE.tin = has('tin'); SIDE.hook = has('hook'); SIDE.geode = has('geode'); SIDE.shiftslamp = has('shiftslamp'); SIDE.bosslamp = has('bosslamp'); SIDE.leadstar = has('leadstar'); SIDE.boots = has('boots'); SIDE.calm = has('stillair'); SIDE.bell = has('shiftbell'); SIDE.rope = has('lastrope'); if (CAN.breaker && !G.lamp){ G.lamp = 1; G.lampNew = 1; } if (P){ P.flaskMax = maxFlask(); P.flask = Math.min(P.flask, P.flaskMax); const mh = maxHearts(); if (mh > P.maxHp) P.hp += mh - P.maxHp; P.maxHp = mh; P.hp = Math.min(P.hp, mh); }
   // (the yoke, the second place: worn or taken off; then the Gardener's Seed. This last statement has twice been found
   // inside a comment, doing nothing: builds 49 to 66, and 69 to 77. tests/side-swallowed.test.mjs now looks for that)
 }
@@ -1723,6 +1723,27 @@ function onEvent(e){
     case 'miniTag': if (near1(e.at, 26) > 0) sfx.tink(0.08 + 0.03 * ((e.n || 0) % 4)); break;
     case 'miniOverdone': sfx.horn(0.8); LATER.push({ t: 1.3, f: () => sfx.horn(0.5) }, { t: 2.7, f: () => sfx.horn(0.28) }); break;
     case 'miniHat': sfx.step(); break;
+    // the Night-Lantern (nightlantern.js): a star going over; his trimmers; his mark; the lamp low; the lamp up; its little door; the wick cut; the chain, and where it stops; the six more holes; the cone down, and on somebody; the lamp struck; burned; a moth; his cry; and his end: the shutter, the lamp out, the lead taken out, and let fall
+    case 'miniChime': { const n = near1(e.at, 30); if (n > 0) sfx.chime(e.n, n * (e.soft ? 0.4 : 1)); break; }
+    case 'miniTrim': if (e.loud){ sfx.snap(); sfx.clang(); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.12); } else if (near1(e.at, 26) > 0) sfx.snap(); fx.burst(e.at, 6, 0xc0cbdc); break;
+    case 'miniMark': sfx.tink(0.16); R.glint(e.at.x, e.at.y, 0xffe0a0, 1, 4, 0.35); break;
+    case 'miniGutter': if (near1(e.at, 34) > 0) sfx.gutter(); break;
+    case 'miniFlareup': { const n = near1(e.at, 44); if (n <= 0) break; sfx.flareup(n); buzz(0.6 * n, 0.5 * n, 240); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.34 * n); FLASH = Math.max(FLASH, 0.12 * n); fx.burst(e.at, 26, 0xfee761); R.shock(e.at.x, e.at.y, true); break; }
+    case 'miniDoor': if (near1(e.at, 34) > 0){ if (e.shut) sfx.block(); else sfx.creak(); sfx.tink(0.12); fx.burst(e.at, 5, 0xfeae34); R.glint(e.at.x, e.at.y, 0xffc060, 1.2, 6, 0.4); } break;
+    case 'miniWick': if (near1(e.at, 34) > 0){ sfx.snap(); fx.burst(e.at, 10, 0xfee761); } break;
+    case 'miniChainrun': sfx.chainrun(); fx.burst(e.at, 9, 0xfeae34); break;
+    case 'miniJolt': sfx.boom(0.6); sfx.clang(); sfx.crackbell(true); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.6); buzz(0.8, 0.6, 300); fx.burst(e.here, 24, 0xead4aa); fx.dust(e.at, 16, 5); break;
+    case 'miniShutters': for (let k = 0; k < 6; k++) LATER.push({ t: k * 0.05 + 0.01, f: () => { sfx.block(); sfx.tink(0.1); } }); fx.burst(e.at, 18, 0xfee761); break;
+    case 'miniSnuffed': sfx.slam(); sfx.gust(); fx.dust(e.at, 9, 2.6); fx.burst(e.at, 12, 0x8b9bb4); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.26); buzz(0.4, 0.4, 120); break;
+    case 'miniPutout': sfx.fizz(0.7, 1); EMBER.n = Math.max(0, EMBER.n - ARTS.cost); fx.puff(e.at, 10, 1.4); fx.burst(e.at, 8, 0x5a6988); break;   // (the cone puts him out: some of his embers go with it)
+    case 'miniScald': sfx.crack(); sfx.gutter(); fx.burst(e.at, 14, 0xfee761); fx.burst(e.at, 8, 0xead4aa); FEEL_FX.hitstop = Math.max(FEEL_FX.hitstop, 0.05); break;
+    case 'miniBurned': sfx.fizz(0.5, 0.6); fx.burst(e.at, 14, 0xf77622); R.glint(e.at.x, e.at.y, 0xffc060, 1.4, 5, 0.35); break;
+    case 'miniMoth': if (near1(e.at, 18) > 0) sfx.fizz(0.16, 0.25); fx.burst(e.at, 5, 0xf77622); break;
+    case 'miniCry2': sfx.shriek(); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.2); break;
+    case 'miniDome': sfx.shutter(1); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.4); buzz(0.4, 0.3, 400); fx.dust(e.at, 20, 6); break;
+    case 'miniLampout': sfx.gutter(); sfx.gust(); break;
+    case 'miniTake2': if (near1(e.at, 40) > 0){ sfx.creak(); sfx.tink(0.1); } break;
+    case 'miniThunk': sfx.block(); sfx.boom(0.16); fx.dust(e.at, 7, 1.6); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.12); break;
     case 'miniDie': buzz(0.8, 0.7, 420); sfx.roar(); sfx.crack(); FEEL_FX.hitstop = 0.22; FEEL_FX.shake = 0.5; SLOW = 0.8; FLASH = Math.max(FLASH, 0.3); fx.burst(e.at, 30, 0x8b9bb4); (G.slain = G.slain || {})[e.mini.id] = 1; break;
     case 'miniDead': { const id = e.mini.id; (G.mini = G.mini || {})[id] = e.mini.mark || 1; RULE[id] = true; ITEMS.spill(e.at.x, e.at.y + 1, 40); banner(e.mini.dead[0], e.mini.dead[1], 5);
       // what it kept from going goes (a mover on its key: the well's own bucket), and stays going (level.js setGates)
@@ -1827,7 +1848,7 @@ function drawHud(dt){
     if (t > 3.4) RISEN = null; }
   if (FLASH > 0 && OPT.flash) HUD.dark(FLASH * 1.4, '#ffffff');
   // over what he can use: the key for it
-  if (USE && !PAUSE && !TALK.on && !NOTE){ v.set(USE.x, USE.y + (USE.type === 'npc' ? 2.6 : 1.5), 0).project(R.camera); HUD.prompt(Math.round((v.x + 1) / 2 * W), Math.round((1 - v.y) / 2 * HH), USE.type === 'npc' ? 'TALK' : USE.type === 'flame' ? (G.under ? 'THE WATER' : 'TIE KNOTS') : 'OPEN', time, kname('down')); }
+  if (USE && !PAUSE && !TALK.on && !NOTE){ v.set(USE.x, USE.y + (USE.type === 'npc' ? 2.6 : USE.lone ? 3 : 1.5), 0).project(R.camera); HUD.prompt(Math.round((v.x + 1) / 2 * W), Math.round((1 - v.y) / 2 * HH), USE.type === 'npc' ? 'TALK' : USE.type === 'flame' ? (G.under ? 'THE WATER' : 'TIE KNOTS') : USE.lone ? 'TAKE' : 'OPEN', time, kname('down')); }
   TALK.draw(HUD, dt, time);
   if (NOTE) drawCard(NOTE, W, true); else if (!(PAUSE && (SCREEN === 'carry' || SCREEN === 'shop'))) flavour('');
   if (PAUSE && SCREEN === 'annals') drawAnnals(W);

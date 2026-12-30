@@ -55,7 +55,7 @@ test('large text: the picture over the play drawn 144 tall (a quarter bigger), t
   assert.equal(180 / 144, 1.25);
   // nothing in the HUD is placed by the old fixed height: what sits at the foot is placed from the picture's own
   assert.doesNotMatch(hud.replace(/hh = 180|Hh: 180|\(180 - H\.Hh\)/g, ''), /\b180\b/);
-  for (const at of ['H.Hh - 20', 'H.Hh - hgt', 'H.Hh - 5 - out.length', 'H.Hh - 7']) assert.ok(hud.includes(at), at);
+  for (const at of ['H.Hh - (b.low ? 9 : 20)', 'H.Hh - hgt', 'H.Hh - 5 - out.length', 'H.Hh - 7']) assert.ok(hud.includes(at), at);
   // where a creature or a door is on the screen, in the picture's rows
   assert.doesNotMatch(main.slice(main.indexOf('function drawHud'), main.indexOf('if (PAUSE && SCREEN === \'annals\')')), /\/ 2 \* 180/);
 });

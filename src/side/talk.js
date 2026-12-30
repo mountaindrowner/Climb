@@ -65,7 +65,7 @@ export const SCRIPT = {
     ['The Spires. Nothing was built here. The pass at the top is the only way on.'],
     ['The Tempest is new. My oldest pages show clear sky here.', 'The storm came when the flame went out.'],
     ['The Gardens fed the keepers of the flame. They grow well with no one tending them.', 'I have no entry that explains that.'],
-    ['The Firmament. I have charted every star from here but one.', 'That one is on the ground, up ahead, and dark. I have left the page open.'],
+    ['The Firmament. I have charted every star from here but one.', 'They kept a second sky here, for clouded nights. One star in it was put out on purpose.', 'That one is on the ground, up ahead, and dark. I have left the page open.'],
   ],
 };
 const wrap = (str, w) => { const out = []; let line = ''; for (const word of String(str).split(' ')){ const t = line ? line + ' ' + word : word; if (width(t) > w && line){ out.push(line); line = word; } else line = t; } if (line) out.push(line); return out; };

@@ -71,7 +71,7 @@ rebuilt, because the bridge is the fight. Where this and the entries below disag
 | **The Geode** (Vein) | **The ring:** two galleries joined round at both ends, an island between them, staging up through it, three lamps *(as built; it was to be two loops and six lamps)* | East of the knot | 2 x 2 | **Away:** it runs | **The lamps.** It will not pass a lit one. With any one lit it can always be caught (this answers doubt 13) | Its rind splits: it goes once right round **through** every lit lamp, and each goes out |
 | **The Lid** (Flooded Levels; **built, 143**) | **The great dome:** one wide dome of trapped air over deep water, a ledge at each side, three drowned lamps on the bottom | Over the pockets | 2 x 2 (it was 2 x 1: its arms need the depth) | **Under, then over** | **The lamps on the bottom.** Struck, one flares, and it draws back from the light: that is where he can come up | It **lets go** and sinks: now the water is its, and the air is his |
 | **The Shift-boss** (Workings; **built, 144**) | **The shunting yard:** two lines one over the other, points to a spur with buffers, a length of line that lets down over a pit | Past the long level's east end, the level made three columns wider | 3 x 2 (was 2 x 1: he stands four fifths of a screen tall in his cart, and the upper line goes over him) | **On rails** | **The points.** He goes where they send him: into the buffers, or the pit | He **throws the points himself** as he passes. The signal on his back says so first |
-| **The Night-Lantern** (Firmament) | **The dark room:** the astronomers' dome, a stair of ledges round its inside | West of the gnomon | 2 x 2 (it was 1 x 2) | **With the turn** | **The dark place** where the stopped star is; and the lamp's little door, when he lets it down to trim it | The globe is let down and **turns the other way** |
+| **The Night-Lantern** (Firmament; **built, 146**) | **The dark room:** the astronomers' dome, a stair of ledges round its inside | West of the gnomon | 2 x 2 (it was 1 x 2) | **With the turn** | **The dark place** where the stopped star is; and the lamp's little door, when he lets it down to trim it | The globe is let down and **turns the other way** |
 
 *Sketched to scale, each miniboss and the hero stood in it: `docs/phase21-art/the-arenas.png` (a plan of the space, not
 how it will be painted). The drawings, beside the hero: `docs/phase21-art/the-drawings.png`. Neither is in the game.*
@@ -395,9 +395,24 @@ arena, the chains and the fight are the ones planned for the vane. Drawn and mov
   only the frame takes damage, and only when it is small; a felled yew is not eaten; the hedge on the wall is a way after it
   falls, and not before.
 
-## 6. The Firmament: the Night-Lantern (drawn, for your yes)
+## 6. The Firmament: the Night-Lantern (built: build 146)
 
-*26 Dec 2026: drawn and shown moving (`docs/phase21-art/nightlantern.html`, `nightlantern-moves.png`). Not built. The plan comes first below, and what drawing him decided after it; where they differ, the drawing is right.*
+*26 Dec 2026: drawn and shown moving (`docs/phase21-art/nightlantern.html`, `nightlantern-moves.png`). 30 Dec: built on your word ("Build the Night-Lantern"). First how it was built; then the first plan, and what drawing him decided. Where they differ, the first is right.*
+
+**As built**
+
+- **Where.** The dark room, 80 tiles by 46, west of the gnomon, in through its west wall at the half-way floor (8 tiles high: the spear's tall shape has to stand in it). A curtain at the end of the way in. The floor is 304 pixels wide; a step of 40 and one of 80 up each side.
+- **Shown first.** From behind the curtain, all of it: the stars go round, and moths go into them. He sees whoever comes down off the sill. The lamp is low while he looks, so nothing burns before he has begun.
+- **The light.** Eleven stars, thirty degrees apart; the dark is twice that. A star costs a heart and throws whoever it touches toward the dark. There is always somewhere dark to stand, and it never goes faster than a walk: 21 degrees a second, and 27 from half.
+- **The fight.** (1) He brings the lead round to you with the lamp low, and then it comes up. Five seconds of the turn; the cone (one heart; where you were 0.6 seconds in, down at 0.98); the flare (0.7 seconds' warning, two hearts); and the trimming. The door is open for three seconds,
+  or until it has taken nine. Struck while it is down, the cone rings and he goes straight to trimming. On the steps behind him, the trimmers. (2) At half the chain is let out, six more stars open (seventeen), the wheel stops and goes back, and the cone comes twice.
+- **How strong.** 32 blows. Reading him takes about 73 seconds.
+- **When he falls.** The shutter, the moon, the lamp put out, the lead taken out and let fall. All of it stays so.
+- **What he leaves.** *The Stopped Star.* **Things that aim at you take half again as long to aim.** (The spitters, throwers, lenses, storm-clouds and skimmers, and the Lookout.)
+- **Settled in the build.** The lead never goes up over the level: he turns it back at three degrees under it. The lamp wants trimming once in every round. There is no gallery and no way out by the shutter.
+
+**The first plan**
+
 
 - **Where.** A new room, **the dark room** (`darkroom`): one column west of the gnomon, two screens tall, under the
   foot of the Shard's underside. That column is open sky now. He comes into it through the gnomon's west wall, at the
@@ -767,7 +782,7 @@ order:
 | 8 | The Vein | The Geode | nothing |
 | 9 | The Flooded Levels | The Lid | nothing (built, 143) |
 | 10 | The Workings | The Shift-boss | his drawing (built, 144) |
-| 11 | The Firmament | The Night-Lantern | nothing |
+| 11 | The Firmament | The Night-Lantern | nothing (built, 146) |
 
 - **The first build also makes what all of them share:** the short coming, the bar, the prize chest's rule for them,
   the check tool (below).

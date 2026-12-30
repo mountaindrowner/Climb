@@ -38,7 +38,7 @@ export const LOW = { on: false };
 // and stretched, not at the screen's size. 2: and no glow round bright things. 3: and thirty frames a second (main.js)
 export const DRAW = { step: 0 };
 // the mood of the moment (entrance.js): dark dims the region's ambient and its lights; flicker makes the lights stutter
-export const MOOD = { dark: 0, flicker: 0, calm: 0, near: 0, lift: 0 };   // lift: a room with lamps of its own (the shunting yard): how much lighter its dark is; asked for each frame.
+export const MOOD = { dark: 0, flicker: 0, calm: 0, near: 0, lift: 0, own: null };   // lift: a room with lamps of its own (the shunting yard): how much lighter its dark is; asked for each frame.
 // near: he stands in a room lit by its own (the powder-room), and is lit as it is; asked for each frame, and gone when it is not. calm: the storm has broken (the Tempest, its keeper fallen): no rain, and more of the sky's light
 const PAINTED = new Map(), ASKED = new Map(), keep = () => LOW.on ? 1 : 3;
 let LOADS = 0, READY = false, WK = null, WK_OK = null;
@@ -421,6 +421,7 @@ export function makeRenderer(canvas){
       { const rm = hero && LEVEL.rooms.find(r => hero.x >= r.x0 && hero.x < r.x1 && hero.y >= r.y0 && hero.y < r.y1), inOf = TMx => TMx.ambIn && rm && !rm.open ? TMx.ambIn : TMx.amb, want = [0, 0, 0];
         for (let k = 0; k < 3; k++){ want[k] = inOf(TM)[k] * LOOKW['']; for (const l of ALT) want[k] += inOf(THEMES[l])[k] * LOOKW[l]; }
         for (let k = 0; k < 3; k++) want[k] *= (1 - MOOD.dark * 0.6) * (1 + MOOD.calm * 0.22 * LOOKW['']) * (1 + MOOD.lift);
+        if (MOOD.own){ for (let k = 0; k < 3; k++) want[k] += (MOOD.own.c[k] - want[k]) * MOOD.own.k; MOOD.own.k *= 0.94; if (MOOD.own.k < 0.02) MOOD.own = null; }   // a room lit by a lamp of its own, and not by the region's sky (the dark room): that light, and how much of it; asked for each frame
         for (let k = 0; k < 3; k++) ambNow[k] += (want[k] - ambNow[k]) * 0.06; comp.uniforms.amb.value.set(ambNow[0], ambNow[1], ambNow[2]); comp.uniforms.res.value.set(size.w, size.h);
         const hw = size.w / 2 / PPU, hh = VIEW_H / 2, list = [];
         if (hero) list.push({ x: hero.x, y: hero.y + 1.3, color: 0xffe2c0, power: 0.42, range: 5.5, d: -1 });

@@ -601,7 +601,7 @@ Firmament's look; the broom leaning against the wall).
 ---
 
 ## The Firmament
-*5,200 to 6,000 m · 21 screens (19 now)*
+*5,200 to 6,000 m · 25 screens (the dark room is four of them, build 146)*
 
 **History.** The summit, where the flame burned and he kept it. After the dark the astronomers came up to measure the sky
 and work out when the flame would come back.
@@ -615,7 +615,7 @@ unhurried), Corwen in the archive.
 
 **Underneath.** The self it builds: the Fallen thinks it is him.
 
-**Rooms.** threshold · terrace · meridian · orrery (*the Orrery Wing opens off it*) · gnomon · archive · lens · transit ·
+**Rooms.** threshold · terrace · meridian · orrery (*the Orrery Wing opens off it*) · gnomon (*the dark room*, behind a curtain in its west wall: the Night-Lantern, build 146) · archive · lens · transit ·
 ascension · vigil · aphelion · zenith (*the cradle*: the stone the flame stood in, empty, scorched; the beacon above it).
 The Fallen carries a dark lamp, and does not put it down even to fight; when it is spent, the lamp goes out of its hand.
 

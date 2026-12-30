@@ -58,7 +58,8 @@ The plain summary for a reader is in `CHANGELOG.md`.
 | 142 | 25 Dec 2026 | `52d9f09` | Phase 21, the eighth miniboss: the Geode, in the new ring east of the Vein's knot. It runs from you round a ring with no end, and will not pass a lit lamp: light one, drive it up against the light, and strike the crystal at its back; at half it puts every lamp out; the Split Geode (breaking an urn gives you 3 embers); the knot lit, and its Echo gone | no (as it was) | yes |
 | 143 | 25 Dec 2026 | `e840e3f` | Phase 21, the ninth miniboss: the Lid, in the new great dome over the Flooded Levels' pockets. It lies on the water and nothing comes up through it: get out of the way of its arms, and strike the bud when it opens; strike a drowned lamp and it draws back from the light; at half it sinks, and its hands come up on the ledges; the Drowned Shift's Lamp (under water your lamp lights as far as it does in air); the dome and the pockets lit | no (as it was) | yes |
 | 144 | 25 Dec 2026 | `d0ebebd` | Phase 21, the tenth miniboss: the Shift-boss, in the new shunting yard past the Workings' long level. The cart goes where the points send it: into the buffers, and he is thrown out with no breath; from half he throws the points himself, and says so first with the arm on his back; into the pit, and he comes on, on foot; the Shift-boss's Lamp (guild lamps light as you come near them); the pit filled, and thirty-one lamps on the stair | no (as it was) | yes |
-| 145 | 30 Dec 2026 | `a478d8b` | The new hero, in moving parts, with a shape, a stance and a set of moves for each of the six weapons; every hit, given and taken, judged by what is drawn; the Cairns' glide gap closed to a running jump | no (as it was) | yes (now) |
+| 145 | 30 Dec 2026 | `a478d8b` | The new hero, in moving parts, with a shape, a stance and a set of moves for each of the six weapons; every hit, given and taken, judged by what is drawn; the Cairns' glide gap closed to a running jump | no (as it was) | yes |
+| 146 | 30 Dec 2026 | `(this)` | Phase 21, the last miniboss: the Night-Lantern, in the new dark room west of the Firmament's gnomon. Every star on his brass sky burns but one, and where that one points it is dark: keep in the dark, and strike the lamp when he lets it down to trim it; at half the globe hangs lower, there are more stars, and he turns it back; the Stopped Star (what aims at you takes half as long again) | no (as it was) | yes (now) |
 | 141 | 25 Dec 2026 | `a9339cb` | Phase 21, the seventh miniboss: the Hoistman, in the new winding-shaft beside the Great Shaft's drop. The only way to him is in the kibble he hauls, and he lets go of what he finds in it; the rope on him is his cover; from half he swings it from wall to wall; afterwards it is a lift; the Hoistman's Hook (cold air lifts you) | no (as it was) | yes |
 | 140 | 24 Dec 2026 | `cb5295f` | Phase 21, the sixth miniboss: the Shot-firer, in the new powder-room at the west end of the Hollow's circles. He sets a charge, lights the fuse and backs off: cut the fuse, or crouch in a rut while the blast goes over; his own roof can come down on him; the Shot-firer's Tin (cracked stone you break hurts what is close to it); a way up from the circles to the roof's water | no (follows) | yes |
 | 139 | 24 Dec 2026 | `c180055` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes |
@@ -161,6 +162,54 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 146: the Night-Lantern, in the dark room
+
+*Phase 21, the last of eleven (the sheet: `docs/phase21-sheet.md` 6, now as built). You: "Build the Night-Lantern."
+Pictures: `docs/nightlantern-build146.png` (desktop) and `docs/nightlantern-phone-build146.png`.*
+
+**For the player**
+
+- **A new room:** the dark room, through the west wall of the gnomon, on its half-way floor. A plate by the way in: FOR CLOUDED NIGHTS. KEEP THE CURTAIN SHUT. Past the curtain is a dome with no window, with seats along the back tipped
+  to look up. Two steps go down each side to the floor.
+- **He is shown first.** From behind the curtain you see all of it, and nothing in there reaches you. A brass globe hangs on a chain, and he hangs behind it, with a moon for a face, and turns it. Eleven of its stars throw light. One is stopped with lead.
+  Moths come in after you and go to the light, and you see what it does.
+- **The light burns.** A heart, and it throws you to where it is dark. The dark is a wedge under the lead, and it moves as he turns. Walk with it, across the floor and up the steps.
+- **He puts you out.** He looks about him, his eye narrows on you, and the cone comes down where you are standing. It is a heart, and some of your embers. Step aside, and stay in the dark. Strike the cone while it is down and it rings, and his lamp gutters.
+- **On the steps behind him** he swings out on his chain with the trimmers.
+- **The lamp flares and burns low, and he trims it.** That is when he can be hurt. He lets the globe down, and opens a little door in it: a gold ring shows where. Nothing burns then. When you have hurt it enough, or taken too long, he shuts it.
+- **At half** the chain slips and the globe hangs lower. He opens six more stars, so there is less dark. He stops the wheel, and then turns it back the other way, and the cone comes twice.
+- **When he falls** the shutter in the dome opens. The clouds have gone. He looks for a long time, puts the lamp out himself, turns the lead up to where he can reach it, and lets it fall.
+- **The Stopped Star** lies where it fell. Whatever shoots at you takes half as long again to aim: spitters, throwers, the lenses, the storm-clouds, the skimmers, and the Lookout.
+- He is in the inventory's list of creatures. Corwen has one more thing to say, by the orrery.
+- **To try:** stand behind the curtain and only watch. Walk with the dark, across and back. Stand still when his eye narrows, once. Strike the cone. Go up on the steps behind him. When it is over, take the lead and go back out past the lens.
+
+**What changed**
+
+- **His fight** (`src/side/nightlantern.js`), **what is drawn** (`nightlantern-draw.js`), **the room** (`regions/darkroom.js`, `level.js`). He was drawn before, in about 250 pieces at once, 146 pictures. His arms can now go to a place he is given (`nightlantern-rig.js`).
+- **Five new sounds** (`sfx.js`), made in code: a small bell for each star that goes over, a different note for each; the lamp low; the lamp flaring; the shutter; the chain running out. Quieter from further off.
+- **The light** (`render.js`): a room can be lit by its own lamp only. The Firmament's blue turned his brass green.
+- **A thing that lies on the floor** (`items.js`): the lead is a chest that does not look like one, is not there until he has let it fall, and says TAKE.
+- **His bar** (`hud.js`) is lower than the others', because the floor is where to look.
+- **The curtain stops the gnomon's lens,** which could see and shoot into the room (`regions/firmament.js`).
+
+**Changed from the sheet, and why.** There is no gallery to watch from: the curtain does that. The lamp's door is not always open: he opens it to trim, as the drawing had it. There is no way out by the shutter: it would have been a hard climb to a place that has a stair.
+The lead never points up over the level: he turns back before that.
+
+**What it does to a save.** Nothing. The room is added after every other in the Firmament, so a save's rooms keep their order. Twelve tiles of the gnomon's west wall are the way in, and two more for the height of it.
+
+**Checked**
+
+- The full suite, all 88 files: 868 checks, every one passed. One failed the first time: a check that looks for where the bar is drawn, which is now in two places. It was brought up to date and passed.
+- Twenty checks of his own, with no screen: the way in; the room as it was cut; in and out by every one of his six shapes; the curtain; what is shown before he is met; a star burns, once, and throws him to the dark; somewhere dark to stand all the way round, and never faster
+  than a walk; the turn back; the wheel stopping; the cone, told, and where he was; the cone struck; the trimmers; the rest of him brass; the lamp open, for so long and so much; the lead brought round without burning anybody; the half; his end, in order; him when you come again; leaving makes him whole; every picture and every sound.
+- 20 fights by machine. Reading him won 5 of 5 in about 73 seconds, for two or three hearts. Being slow to see cost more. Standing still never won, and only striking cost 17 to 21 hearts. Then every shape fought him: each won, for two to four hearts when it read him.
+- In the browser with real keys: in from the gnomon, the whole of both halves, his end, the lead taken, and its card. On desktop and at phone size: each move. No errors.
+- The lead, timed in the game: a lens takes 1.1 seconds to aim, and 1.6 with it.
+- Every mark in all eleven levels was compared with build 145: none is gone and none has moved.
+- What looking and checking found, now mended: the spear's tall shape was a pixel too tall for the way in, and stuck at the curtain; he could lose hearts while he was only being noticed; the trimmers did not reach the outer part of the step; blow after blow could hold the lamp open for ever; a hit turned
+  all of him white, which on somebody that size hid the lamp; the gnomon's lens shot in past the curtain; and on a phone he stood under the buttons at the curtain.
+- Not checked: on a real phone, and by a person's hands.
 
 ### Build 145: a shape for each weapon, and hits that go by the drawing
 

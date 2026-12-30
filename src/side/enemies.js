@@ -22,6 +22,8 @@ const ground = (x, y) => {   // the floor under (x, y): the top of the first roc
   for (let j = Math.floor((y + 0.05) / T); j >= 0; j--){ const t = tileAt(i, j); if (t === ROCK || t === LEDGE) return (j + 1) * T; }
   return -Infinity;
 };
+// what each of those that shoot is doing while it takes aim
+export const AIMS = { spitter: 'charge', thrower: 'windup', oculus: 'charge', nimbus: 'charge', skimmer: 'aim' };
 const solidAt = (x, y) => tileAt(Math.floor(x / T), Math.floor(y / T)) === ROCK;
 // ai: which way of fighting; an: its drawings' names for that way's moves; orb: what it throws
 const DEF = {
@@ -171,7 +173,7 @@ export function stepEnemies(E, P, dt, fx, events){
     if (far && rest && e.age > 0.5 && !e.d.wakeful && !(e.d.own && RULE.ring > 0)){ if (!e.asleep){ e.asleep = true; if (e.sprite) e.sprite.g.visible = false; e.stand.visible = false; } continue; }
     if (e.asleep){ e.asleep = false; if (e.sprite) e.sprite.g.visible = true; else if (!e.d.own) e.stand.visible = true; }
     if (e.stilled > 0 && !e.d.own){ e.stilled -= dt; continue; }   // stilled for a breath (the Founder's Felt: a parry rang)
-    e.tm += dt; e.age += dt;
+    e.tm += SIDE.leadstar && AIMS[e.d.ai] === e.st ? dt / 1.5 : dt; e.age += dt;   // (the Stopped Star is worn: what takes aim at him is half as long again about it)
     const ai = e.d.ai, dx = P.x - e.x, dy = P.y - e.y, dist = Math.hypot(dx, dy);
     const go = st => { e.st = st; e.tm = 0; };
     const hunts = !e.d.fly && WALK[ai];

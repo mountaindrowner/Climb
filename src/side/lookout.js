@@ -10,7 +10,7 @@
 //   The chain a bolt has come down on is live a while, and cannot be used. Enough blows in one turn and he braces.
 // He is moved by lookout-rig.js; what he and his deck look like is lookout-draw.js.
 import { T, LEVEL } from './level.js';
-import { hurt } from './motor.js';
+import { hurt, SIDE } from './motor.js';
 import { G } from './state.js';
 import { hitsAhead, hitsRound } from './hits.js';
 import { LookoutRig } from './lookout-rig.js';
@@ -113,7 +113,7 @@ export function makeLookout(scene, R, DRAW = null){
     const r = B.rig, m = B.mode; B.t += dt; if (B.off > 0) B.off -= dt; if (B.looked > 0) B.looked -= dt;
     if (B.st === 'die'){ if (!B.told && r.t > 8.2){ B.told = true; B.st = 'dead'; say('miniDead', { mini: B, at: at(cx, floor + 1) }); } return; }
     if (B.st === 'asleep') watch(P, dt);
-    if (m === 'point' || m === 'twin'){ if (!B.locked){ aimAt(); if (r.t >= H.lock){ B.locked = true; say('miniLock', { at: at(cx + B.aim.x / 16, floor), d: Math.abs(P.x - cx - B.aim.x / 16) }); } } }
+    if (m === 'point' || m === 'twin'){ if (!B.locked){ aimAt(); r.rate = SIDE.leadstar ? 1 / 1.5 : 1; if (r.t >= H.lock){ B.locked = true; r.rate = 1; say('miniLock', { at: at(cx + B.aim.x / 16, floor), d: Math.abs(P.x - cx - B.aim.x / 16) }); } } }
     else if (m !== 'live') aimAt();
     if (B.st !== 'fight') return; const comes = m === 'twin' ? 1.35 : 1.15, over = m === 'twin' ? 2.2 : 1.9;
     // a chain has been struck: whatever he is about, short of the bolt itself, he leaves it and looks

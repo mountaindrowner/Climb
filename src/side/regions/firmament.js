@@ -16,6 +16,7 @@
 //   vigil      the last shrine
 //   ascension  bare rock and the last planks
 //   zenith     the top of the mountain. The Fallen waits by the dark beacon
+import { cloth } from './darkroom.js';
 import { room, rect, door, ledge, mark, open, cave, stone, keepOver, EMPTY, SPIKES, CRACKED, GLASS_A, GLASS_B } from '../rooms.js';
 const A = GLASS_A, B = GLASS_B;
 // a trench of shards in a floor two tiles thick: a tile deep, so a fall into it is one hurt and a step out
@@ -217,7 +218,9 @@ const enemies = {
   mote: { ai: 'mote', hp: 1, w: 0.32, h: 0.75, color: 0xfee761, glow: 0x4a3a10, wake: 8.5, speed: 2.7, art: 'px_mote', fly: true, word: 'Burned by a star' },
 };
 // is there rock between two points? (a creature that has to see him)
-const sees = (c, x0, y0, x1, y1) => { const L = Math.hypot(x1 - x0, y1 - y0), n = Math.ceil(L / 0.4); for (let k = 1; k < n; k++) if (c.solidAt(x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n)) return false; return true; };
+// rock, or the dark room's curtain: neither is seen through
+const stops = (c, x, y) => c.solidAt(x, y) || cloth(x, y);
+const sees = (c, x0, y0, x1, y1) => { const L = Math.hypot(x1 - x0, y1 - y0), n = Math.ceil(L / 0.4); for (let k = 1; k < n; k++) if (stops(c, x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n)) return false; return true; };
 // a mote keeps to its own part of the sky: it will not follow him up into the next room, or along for ever
 const near = (e, P) => Math.abs(P.y + 1.2 - e.home.y) < 6 && Math.abs(P.x - e.home.x) < 15;
 const ai = {
@@ -274,7 +277,7 @@ const ai = {
     }
     else if (e.st === 'charge'){
       if (e.tm < d.charge - d.lock){ let want = Math.atan2(P.y + 1.2 - ey, P.x - ex), dA = want - e.ang; while (dA > Math.PI) dA -= Math.PI * 2; while (dA < -Math.PI) dA += Math.PI * 2; e.ang += dA * Math.min(1, dt * 9); e.face = Math.cos(e.ang) < 0 ? -1 : 1; }
-      let L = 0.5; while (L < d.range + 5 && !c.solidAt(ex + Math.cos(e.ang) * L, ey + Math.sin(e.ang) * L)) L += 0.25; e.len = L;
+      let L = 0.5; while (L < d.range + 5 && !stops(c, ex + Math.cos(e.ang) * L, ey + Math.sin(e.ang) * L)) L += 0.25; e.len = L;
       if (e.tm >= d.charge){ c.go('fire'); e.hit = false; c.events.push({ type: 'spit', e }); }
     }
     else if (e.st === 'fire'){

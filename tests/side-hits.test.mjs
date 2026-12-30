@@ -29,5 +29,5 @@ test('every blow that touches it is answered, there: in full, in part, or not at
   B = boss({ strike(p, r, d, ev){ ev.push({ type: 'miniChain', at: {} }); return true; } }); assert.deepEqual(blow(B).map(v => v.type), ['miniChain'], 'the blow was for something else'); HITS.on = false;
 });
 test('all ten say what of them is open, and which drawing is their body', () => {
-  for (const id of ['hauler', 'precentor', 'roped', 'lookout', 'topiary', 'shiftboss', 'geode', 'lid', 'hoistman', 'shotfirer']){ const s = readFileSync(new URL(`../src/side/${id}.js`, import.meta.url), 'utf8'), d = readFileSync(new URL(`../src/side/${id}-draw.js`, import.meta.url), 'utf8'); assert.match(s, /B\.tells = /, id); assert.match(d, /B\.skin = /, id); }
+  for (const id of ['hauler', 'precentor', 'roped', 'lookout', 'topiary', 'shiftboss', 'geode', 'lid', 'hoistman', 'shotfirer', 'nightlantern']){ const s = readFileSync(new URL(`../src/side/${id}.js`, import.meta.url), 'utf8'), d = readFileSync(new URL(`../src/side/${id}-draw.js`, import.meta.url), 'utf8'); assert.match(s, /B\.tells = /, id); assert.match(d, /B\.skin = /, id); }
 });
