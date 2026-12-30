@@ -111,9 +111,10 @@ function heightAbove(P){
 
 export function hurt(P, n, fromX, msg){
   if (P.inv > 0 || isRollInv(P) || SIDE.watching || (P.art && P.art.safe && !(P.art.k === 'gust' && P.art.t > ARTS.gust.safe))) return false;   // watching (main.js: the keepers' entrances) nothing touches him
-  if (TRIAL.on && TRIAL.hurt(P, n, fromX, msg)) return false;
+  let firm = false; if (TRIAL.hero){ const c = TRIAL.hurt(P, n, fromX, msg); if (c === true) return false; n = c.n; firm = c.firm; }   // what it costs the body he is in, and whether it throws him
   const spared = SIDE.leaf; if (spared) SIDE.leaf = false; else P.hp -= n;
   if (P.hp <= 0 && SIDE.hour){ SIDE.hour = false; P.hp = 1; ev(P, 'lastpage'); }   // the Almanac's last page: once each rest, the blow that would end him leaves him one heart
+  if (firm && P.hp > 0 && !spared){ P.inv = 0.9 * (SIDE.stone ? 1.6 : 1); ev(P, 'hurt', { n, msg, firm: true }); return true; }   // he stands
   P.inv = (TUNE.player.invuln || 1) * (SIDE.stone ? 1.6 : 1); P.hurtT = MV.hurtStun; P.atk = null; P.dive = null;
   const away = fromX == null ? -P.face : Math.sign(P.x - fromX) || -P.face;
   if (SIDE.pad){ P.vx = 0; P.hurtT = MV.hurtStun * 0.5; }   // the Hauler's Pad is worn: he keeps his feet, and is himself again sooner
@@ -191,19 +192,19 @@ export function stepPlayer(P, dt){
   if (P.roll <= 0 && !stunned && !P.dive && !P.art && P.plant <= 0 && consume('attack')){
     if (!P.grounded && !P.swim && H.down && weaponOf(P).down && !P.atk) startSwing(P, 0, 'down');   // the bow: a shot straight down, not a plunge
     else if (FEEL.dive && !P.grounded && !P.swim && H.down && heightAbove(P) > MV.dive.min && !weaponOf(P).shoots){ P.dive = { t: 0 }; P.atk = null; P.vx = 0; P.vy = -MV.dive.speed; P.flip = 0; ev(P, 'dive'); }   // (never begun in deep water: see below)
-    else if (!P.atk && P.grounded && H.down && weaponOf(P).low) startSwing(P, 0, 'low');   // (only a trial weapon has one)
+    else if (!P.atk && P.grounded && (H.down || P.crouch) && weaponOf(P).low) startSwing(P, 0, 'low');   // down and attack, or stooped under a low roof: the weapon's low blow
     else if (!P.atk) startSwing(P, weaponOf(P).from ? weaponOf(P).from(P, H) : 0, ((P.grounded && H.down && !weaponOf(P).shoots) || H.up) && weaponOf(P).rise ? 'rise' : null);   // from a crouch: the rising cut. With up held, on the ground or in the air: the same cut, struck upward (P.atk.up)
     else P.atk.queued = true;
   }
   if (consume('flask')) ev(P, 'flask');
-  if ((!P.atk || TRIAL.on) && !P.art && !P.dive && !stunned && consume('swap')) ev(P, 'swap');   // main.js: whether he has another to swap to
-  if (!P.art && !P.dive && !stunned && consume('art')) ev(P, 'art', { down: !!H.down, air: !P.grounded });   // (a press while he cannot waits its moment)   // main.js: which, and whether he has the embers
+  if ((!P.atk || TRIAL.hero) && !P.art && !P.dive && !stunned && consume('swap')) ev(P, 'swap');   // main.js: whether he has another to swap to
+  if (!P.art && !P.dive && !stunned && consume('art')) ev(P, 'art', { down: !!H.down, up: !!H.up, air: !P.grounded });   // (a press while he cannot waits its moment)   // main.js: which, and whether he has the embers
   if (P.art){ P.art.t += dt; if (P.art.t >= P.art.dur) P.art = null; }
 
   // ---- the swing
   if (P.atk){
     const A = P.atk, w = weaponOf(P), sw = swingOf(P, A);
-    if (TRIAL.on) TRIAL.swing(P, A, sw, dt);
+    if (TRIAL.hero) TRIAL.swing(P, A, sw, dt);
     A.t += dt;
     if (A.phase === 'wind' && A.t >= sw.wind){ A.phase = 'active'; A.t = 0; P.vx += P.face * sw.lunge / sw.active; ev(P, 'strike', { sw, finisher: !!A.special || A.i === w.combo.length - 1 }); }
     if (A.phase === 'active' && A.t >= sw.active){ A.phase = 'rec'; A.t = 0; }

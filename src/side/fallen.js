@@ -13,6 +13,7 @@
 // star-shards fall in a marked line that walks the stage, the star-glass keeps a quicker beat, and its cuts come faster.
 // It wakes when he walks out onto the summit, and starts over if he dies. When it falls the dark runs off it, and its
 // scarf goes to him.
+import { crosses } from './hits.js';
 import { T, LEVEL, PHASE, solidAt } from './level.js';
 import { hurt, isRollInv } from './motor.js';
 import { makeSprite } from './render.js';
@@ -474,7 +475,7 @@ export function makeFallen(scene, R){
     else if (free || M === 'flinch' || (dmg >= 2 && (M === 'dashTell' || M === 'leapTell' || M === 'shards' || (M === 'cut' && B.cut && B.cut.ph === 'wind')))){ B.cut = null; B.rang = false; B.vx = P.face * 2.5; go('flinch'); }
     return true;
   }
-  B.strike = (P, reach, dmg, events) => { const ahead = (B.x - P.x) * P.face; return struck(P, ahead > -0.5 && ahead < reach + 0.4 && B.y < P.y + 2.7 && B.y + 2.4 > P.y - 0.2, dmg, events, false); };
+  B.strike = (P, reach, dmg, events) => { const ahead = (B.x - P.x) * P.face; return struck(P, crosses(P, B.x - 0.42, B.x + 0.42, B.y, B.y + 2.3, ahead > -0.5 && ahead < reach + 0.4 && B.y < P.y + 2.7 && B.y + 2.4 > P.y - 0.2), dmg, events, false); };
   B.slam = (P, radius, dmg, events) => struck(P, Math.abs(B.x - P.x) < radius + 0.4 && Math.abs(B.y - P.y) < 1.6, dmg, events, true);
   return B;
 }

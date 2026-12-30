@@ -14,6 +14,7 @@
 // the fire in it comes out round it: an aura that throbs like a heart and throws off rings and embers, and stays with
 // it, lower, for the fight (dim while it lies on the stage, fiercer from half health, gone as it dies). Harmless all
 // the while. A keeper met before (G.keepers) rises in the short way: one stroke, and down.
+import { reaches } from './hits.js';
 import { T, LEVEL } from './level.js';
 import { hurt, isRollInv } from './motor.js';
 import { tex, glow, additive, ease } from './boss.js';
@@ -318,7 +319,7 @@ export function makeToll(scene, R){
     } else events.push({ type: 'block', at: { x: c.x - P.face * W.R * 0.8, y: P.y + 1.3 } });
     return true;
   }
-  B.strike = (P, reach, dmg, events) => { const c = body(), ahead = (c.x - P.x) * P.face; return struck(P, ahead > -1 && ahead < reach + W.R && Math.abs(c.y - (P.y + 1.2)) < W.R + 1.2, dmg, events); };
+  B.strike = (P, reach, dmg, events) => { const c = body(), ahead = (c.x - P.x) * P.face; return struck(P, reaches(P, c.x, c.y, W.R, ahead > -1 && ahead < reach + W.R && Math.abs(c.y - (P.y + 1.2)) < W.R + 1.2), dmg, events); };
   B.slam = (P, radius, dmg, events) => { const c = body(); return struck(P, Math.abs(c.x - P.x) < radius + W.R && P.y < c.y + W.R + 1 && P.y > c.y - W.R - 2.5, dmg + 1, events); };
   return B;
 }

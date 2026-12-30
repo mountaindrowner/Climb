@@ -27,8 +27,8 @@ export function makeHud(hud){
     px(C.ink, 5, 5, 1, 7); px(C.ink, 13, 5, 1, 7); px(C.ink, 6, 4, 7, 1); px(C.ink, 7, 13, 5, 1); px(C.ink, 7, 7, 1, 2); px(C.ink, 11, 7, 1, 2);
     const x0 = 16;
     for (let i = 0; i < P.maxHp; i++){
-      const x = x0 + i * 8, on = i < P.hp, last = i === P.hp - 1, low = P.hp <= 1 && on && Math.floor(t * 5) % 2;
-      px(C.ink, x, 6, 8, 6); px(on ? (low ? C.fire2 : C.red1) : C.deep, x, 7, 7, 4); if (on){ px(low ? C.fire3 : C.rose || '#f6757a', x, 7, 7, 1); px(C.red0, x, 10, 7, 1); if (last){ px(C.ink, x + 6, 7, 1, 1); px(C.ink, x + 6, 10, 1, 1); } }
+      const x = x0 + i * 8, on = i < P.hp, last = i === Math.ceil(P.hp) - 1, low = P.hp <= 1 && on && Math.floor(t * 5) % 2;
+      px(C.ink, x, 6, 8, 6); px(on ? (low ? C.fire2 : C.red1) : C.deep, x, 7, 7, 4); if (on){ px(low ? C.fire3 : C.rose || '#f6757a', x, 7, 7, 1); px(C.red0, x, 10, 7, 1); if (last){ px(C.ink, x + 6, 7, 1, 1); px(C.ink, x + 6, 10, 1, 1); } if (P.hp - i < 0.99){ const w = P.hp - i > 0.3 ? Math.max(2, Math.round(7 * (P.hp - i))) : 2; px(C.ink, x + w, 7, 1, 4); px(C.deep, x + w + 1, 7, 6 - w, 4); } }   // (part of a heart: some of his bodies are hurt by halves)
     }
     // the embers (build 83, docs/screens-sheet.md): a flame at the head of a bar in parts, a part to a power. A part
     // filling is orange; a full one is bright and a light runs along it; and the key that spends it stands beside the

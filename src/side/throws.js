@@ -10,6 +10,7 @@
 //   the Fallen       the dark lamp's embers go out from it in a ring with gaps: go through a gap (no block turns them)
 // Every one is warned the same way: a red mark or line where it will be, for at least WARN seconds, and the keeper's
 // own sound as the warning starts (the caller's 'bossTell').
+import { reaches } from './hits.js';
 import { hurt, isRollInv } from './motor.js';
 const THREE = window.THREE;
 export const WARN = 0.5;
@@ -69,7 +70,7 @@ export function makeThrown(scene, stageY){
     for (let i = L.length - 1; i >= 0; i--) if (L[i].dead) L.splice(i, 1);
   };
   // his blow: what it can destroy within reach in front of him (a book, a ball, a seed; the spade, a block)
-  T.strike = (P, reach, digs) => { let any = false; for (const o of L){ if (o.dead || o.t < o.warn && !o.show) continue; if (!(o.cut || (o.dig && digs))) continue; const ahead = (o.x - P.x) * P.face; if (ahead > -0.6 && ahead < reach + o.r && o.y > P.y - 0.5 && o.y < P.y + 3.2){ drop(o); any = true; } } return any; };
+  T.strike = (P, reach, digs) => { let any = false; for (const o of L){ if (o.dead || o.t < o.warn && !o.show) continue; if (!(o.cut || (o.dig && digs))) continue; const ahead = (o.x - P.x) * P.face; if (reaches(P, o.x, o.y, o.r, ahead > -0.6 && ahead < reach + o.r && o.y > P.y - 0.5 && o.y < P.y + 3.2)){ drop(o); any = true; } } return any; };
   T.slam = (P, radius, digs) => { let any = false; for (const o of L){ if (o.dead || !(o.cut || (o.dig && digs))) continue; if (Math.abs(o.x - P.x) < radius + o.r && Math.abs(o.y - P.y) < 2){ drop(o); any = true; } } return any; };
   return T;
 }

@@ -2,8 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './helpers/browser.mjs';
-const { FORMS, grown } = await import('../docs/hero-gear/forms.js'), { HeroRig, SIZE } = await import('../docs/hero-gear/hero-rig.js'), { MOVES, COMBOS } = await import('../docs/hero-gear/moves.js');
-const { BODIES, FORM, wear, back, struck, move } = await import('../src/side/trial/forms.js'), { ORDER, KIT } = await import('../src/side/trial/weapons.js'), { BODY, SCALE } = await import('../src/side/motor.js'), { TUNE } = await import('../src/config/tuning.js');
+const { FORMS, grown } = await import('../src/side/hero/shapes.js'), { HeroRig, SIZE } = await import('../src/side/hero/hero-rig.js'), { MOVES, COMBOS } = await import('../src/side/hero/moves.js');
+const { BODIES, FORM, wear, back, struck, move } = await import('../src/side/hero/bodies.js'), { ORDER, KIT } = await import('../src/side/hero/weapons.js'), { BODY, SCALE } = await import('../src/side/motor.js'), { TUNE } = await import('../src/config/tuning.js');
 const now = () => JSON.stringify([SCALE, TUNE.move, BODY]), P0 = () => ({ x: 0, y: 0, vx: 0, face: 1, dist: 0, go: 0, mv: null });
 
 test('every weapon has a body, drawn and in play, that says what it gives and what it costs', () => { for (const w of ORDER){ assert.ok(FORMS[w], w); const b = BODIES[w]; assert.ok(b.name && b.gain && b.pay, w); assert.ok(FORMS[w].extra.length || Object.keys(FORMS[w].p).length || w === 'sword', w + ' has something of its own'); } });
@@ -24,7 +24,7 @@ test('every move of every weapon can be made in its body, and while it changes',
 test('a piece grows by whole columns and rows: nothing is stretched', () => { const d = [2, 2, 'abcd', 'efgh', 'aceg'], g = grown(d, [2, 1]); assert.equal(g[2].length, 6); assert.equal(g.length - 2, 4); for (const r of g.slice(2)) assert.ok(d.slice(2).some(q => [...new Set(r)].join('') === q)); assert.equal(g[2][0], 'a'); assert.equal(g[2][5], 'd'); });
 
 test('in every blow the weapon is on the side of him that is seen, whichever way he faces', async () => {
-  const { COMBOS, MOVES } = await import('../docs/hero-gear/moves.js'), { ARTS } = await import('../docs/hero-gear/arts.js'), { HeroRig } = await import('../docs/hero-gear/hero-rig.js'), HELD = ['sw', 'of', 'ba']; let seen = 0;
+  const { COMBOS, MOVES } = await import('../src/side/hero/moves.js'), { ARTS } = await import('../src/side/hero/arts.js'), { HeroRig } = await import('../src/side/hero/hero-rig.js'), HELD = ['sw', 'of', 'ba']; let seen = 0;
   for (const w in COMBOS) for (const n of [...COMBOS[w], ...ARTS[w].map(a => a[0])]) for (const face of [1, -1]){
     const g = new HeroRig('plate', w), p = { x: 0, y: 0, vx: 0, face, dist: 0, go: 0, mv: null }; g.become(w); for (let i = 0; i < 20; i++) g.step(1 / 60, p); p.mv = { def: MOVES[n], t: 0, face };
     while (p.mv.t < MOVES[n].end){ g.step(1 / 30, p); p.mv.t += 1 / 30; g.paint(); assert.ok(!g.rear, `${n} ${face}: he never turns his back`); assert.ok(g.depth >= 0, `${n} ${face}: the blade's mark is on this side too`);
@@ -35,7 +35,7 @@ test('in every blow the weapon is on the side of him that is seen, whichever way
 });
 
 // ---- how he carries each, how he stands to fight with it, and what its weight does to him
-const { WEAPONS } = await import('../docs/hero-gear/gear.js'), { ARTS } = await import('../docs/hero-gear/arts.js');
+const { WEAPONS } = await import('../src/side/hero/gear.js'), { ARTS } = await import('../src/side/hero/arts.js');
 const stand = (w, o = {}) => { const r = new HeroRig('plate', w), p = { ...P0(), ...o }; r.become(w); for (let i = 0; i < 60; i++){ if (p.go){ p.dist += 2; p.x += 2; } r.step(1 / 60, p); } return r; };
 test('nine weapons: no two are carried, fought with or run with alike', () => { for (const [how, o] of [['carried', {}], ['ready', { near: true }], ['running', { go: 1, vx: 121 }]]){ const all = ORDER.map(w => { const a = stand(w, o).raw || {}, W = WEAPONS[w], q = how === 'carried' ? W.hold : how === 'ready' ? W.guard : W.run; assert.ok(q, `${w} ${how}`); return [w, q.ax ?? 0, q.ay ?? 0, Math.cos(q.bl ?? 0) * 8, Math.sin(q.bl ?? 0) * 8, (q.b2 ?? 0) * 6, W.off || W.chain ? 9 : 0]; });
   for (let i = 0; i < 9; i++) for (let j = i + 1; j < 9; j++){ const d = Math.hypot(...all[i].slice(1).map((v, k) => v - all[j][k + 1])); assert.ok(d > 4, `${how}: ${all[i][0]} and ${all[j][0]} are ${d.toFixed(1)} apart`); } }

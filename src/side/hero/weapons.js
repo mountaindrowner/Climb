@@ -1,8 +1,8 @@
-// The weapon trial: the nine weapons as docs/weapon-balance-sheet.md proposes them, made out of the hero's drawn moves
-// (docs/hero-gear). A blow lands when its drawing lands. Nothing here is in the game players get: trial.html opens it.
+// His weapons as docs/weapon-balance-sheet.md has them, made out of the hero's drawn moves (moves.js, arts.js). A blow
+// lands when its drawing lands. The game has six of them (AS: the game's own word for each); trial.html has all nine.
 // Every number the sheet asks for is in KIT: `blows` is what each of the three presses does, hit by hit.
-import { MOVES, COMBOS } from '../../../docs/hero-gear/moves.js';
-import { ARTS } from '../../../docs/hero-gear/arts.js';
+import { MOVES, COMBOS } from './moves.js';
+import { ARTS } from './arts.js';
 
 // low: down and attack. rise: up and attack. own: the ember key. (all three are his own attacks from the gear page)
 export const KIT = {
@@ -34,12 +34,20 @@ function swing(w, id, dmg, free){
   const t0 = at[0].t, t1 = at[at.length - 1].t + 0.05, chain = D.chain || D.end;
   return { move: id, at, wind: t0, active: t1 - t0, rec: Math.max(0.05, D.end - t1), next: Math.max(0.02, chain - t1), free: Math.max(0.05, free ? (D.end - t1) * 0.5 : chain - t1 + 0.02), lunge: 0, dmg: 1, end: D.end, big: !!D.big, trim: K.trim || 0 };
 }
+// what each does, press by press. dash: out of a roll. sky: with up held, in the air (the bow). down: the bow, straight down
+export const MADE = {};
+export const make = w => MADE[w] ||= (() => { const K = KIT[w], d = (id, k = 1.1) => K.dps * MOVES[id].end * k; return {
+  combo: COMBOS[w].map((id, i) => swing(w, id, i === 2 && w === 'shield' ? [2.3] : K.blows[i], i === 2)),
+  low: swing(w, K.low, d(K.low), true), rise: swing(w, K.rise, d(K.rise), true), own: swing(w, K.own, d(K.own, 1.5), true),
+  dash: w === 'sword' ? { ...swing(w, 'thrust', 2, true), dash: 11 } : null,
+  sky: w === 'bow' ? swing(w, 'zenith', 1.5, true) : null, down: w === 'bow' ? swing(w, 'plumb', 1.5, true) : null }; })();
 export function build(ARMS, BLADE){
-  for (const w of ORDER){ const K = KIT[w], ids = COMBOS[w];
-    ARMS[w] = { ...BLADE, id: w, name: K.name, title: K.name, pre: '', icon: { greatsword: 'blade', sword: 'blade' }[w] || 'blade', dash: null, down: null, digs: false, shoots: false, ring: 0, near: 0, round: false, narrow: false, reach: 2.4, guard: K.guard, walk: K.walk,
-      combo: ids.map((id, i) => swing(w, id, i === 2 && w === 'shield' ? [2.3] : K.blows[i], i === 2)),
-      low: swing(w, K.low, K.dps * MOVES[K.low].end * 1.1, true), rise: swing(w, K.rise, K.dps * MOVES[K.rise].end * 1.1, true), own: swing(w, K.own, K.dps * MOVES[K.own].end * 1.5, true), from: null }; }
+  for (const w of ORDER){ const K = KIT[w]; ARMS[w] = { ...BLADE, id: w, name: K.name, title: K.name, pre: '', icon: 'blade', digs: false, shoots: false, ring: 0, near: 0, round: false, narrow: false, reach: 2.4, guard: K.guard, walk: K.walk, ...make(w), dash: null, down: null, from: null }; }
 }
+// the game's six: its own names for them, and which of these each is. What the game says a weapon can and cannot do
+// (it blocks, it digs, it shoots, it bounces off what it dives on) is the game's (motor.js) and stays
+export const AS = { blade: 'sword', spade: 'hammer', clapper: 'flail', tooth: 'spear', bow: 'bow', thorns: 'hooks' }, as = w => AS[w] || w;
+export function dress(ARMS){ for (const id in AS) Object.assign(ARMS[id], make(AS[id]), { walk: KIT[AS[id]].walk }); }
 // what it does a second with nothing but presses, on something that stands still (the sheet's plain column)
 export const plain = w => { const c = COMBOS[w].map(id => MOVES[id]), t = c[0].chain + c[1].chain + c[2].end; return KIT[w].blows.flat().reduce((a, b) => a + b, 0) / t; };
 export const artOf = (w, id) => (ARTS[w].find(a => a[0] === id) || [])[1] || id;

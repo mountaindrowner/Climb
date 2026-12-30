@@ -14,6 +14,7 @@ import { makeTeach, keyName, fill, INTRO, CARDS, drawIcon } from './teach.js';
 import { makeProps } from './props.js';
 import { readable, show as showHits } from './hits.js';
 import { TRIAL } from './trial-hook.js';
+import './hero/game.js';   // (the hero in moving parts, build 145: it answers at every TRIAL.hero below)
 import { newPlayer, stepPlayer, BODY, HOOKS, BLADE, swingOf, weaponOf, CAN, SIDE, ARTS, startArt, hurt, isRollInv, ARMS, POGO, pogo, BOW } from './motor.js';
 import { width as textWidth, width as pxWidth, text as pxText } from './pixelfont.js';
 const wrapText = (str, w) => { const out = []; let line = ''; for (const word of String(str).split(' ')){ const t = line ? line + ' ' + word : word; if (textWidth(t) > w && line){ out.push(line); line = word; } else line = t; } if (line) out.push(line); return out; };
@@ -886,7 +887,7 @@ let landT = 0, CROUCH_T = 0;   // CROUCH_T: how long he has been crouched (the c
 const PLUNGE_LAND = 0.5; let PLUNGE_T = 0;   // how long the plunge's landing plays
 // which of his animations, and how far into it (and, for a climb, to place it by where it ends)
 function heroPose(P, t){
-  if (TRIAL.on) return ['stand', 0];
+  if (TRIAL.hero) return ['stand', 0];
   const A = hero.meta ? hero.meta.anims : {}, has = n => !!A[n], pick = k => MOVES[k].find(has);
   // with the hammer in hand, its own drawing where there is one (build 89: a whole set, `hm_`, made from one picture of
   // him holding it, docs/weapons-sheet.md; until then nine drawings of the spade it used to be)
@@ -1121,12 +1122,12 @@ function frame(ts){
     // the dash cut leaves afterimages and streaks, and kicks the floor up behind him
     FX2.dashGhost = Math.max(0, (FX2.dashGhost || 0) - dt);
     if (((P.atk && P.atk.special === 'dash' && P.atk.phase !== 'rec') || FX2.dashGhost > 0) && (FX2.ghostT -= dt) <= 0){
-      FX2.ghostT = 0.035; const m = hero.sprite.ghost(0x4fc8ff); if (m) FX2.ghosts.push({ m, life: 0.22 });
+      FX2.ghostT = 0.035; const m = TRIAL.hero ? TRIAL.ghost(0x4fc8ff) : hero.sprite.ghost(0x4fc8ff); if (m) FX2.ghosts.push({ m, life: 0.22 });
       fx.streak({ x: P.x, y: P.y }, P.face); if (P.grounded) fx.kick({ x: P.x, y: P.y }, -P.face, 3, 3);
     }
   }
   for (let i = FX2.ghosts.length - 1; i >= 0; i--){ const G = FX2.ghosts[i]; G.life -= dt; G.m.material.opacity = Math.max(0, G.life / 0.22) * 0.8; if (G.life <= 0){ R.scene.remove(G.m); G.m.material.map.dispose(); G.m.material.dispose(); FX2.ghosts.splice(i, 1); } }
-  if (TRIAL.on) TRIAL.draw(dt, sdt, gone);
+  if (TRIAL.hero) TRIAL.draw(dt, sdt, gone);
   landT = Math.max(0, landT - dt); PLUNGE_T = Math.max(0, PLUNGE_T - dt); CROUCH_T = P.crouch && P.grounded ? CROUCH_T + dt : 0;
   // dust at his feet as he runs, now and then
   if (P.grounded && Math.abs(P.vx) > 4 && !P.atk){ FX2.runDust += Math.abs(P.vx) * dt; if (FX2.runDust > 1.3){ FX2.runDust = 0; fx.kick({ x: P.x, y: P.y }, -Math.sign(P.vx), 3, 1.4); } }
@@ -1137,7 +1138,7 @@ function frame(ts){
   { const M = P.mantle, low = P.roll > 0 ? 0.8 : P.crouch ? 1.15 : P.dive ? 1.5 : WAKE > 0.5 ? 0.9 : 1.92;
     const ax = FLIGHT ? FLIGHT.x : M && M.wall != null ? M.wall - M.d * 0.25 : P.x - P.face * 0.14, ay = FLIGHT ? FLIGHT.y : M ? Math.min(M.y1 + 1.8, P.y + 1.9) : P.y + low - SINK, fc = FLIGHT ? FLIGHT.face : M ? M.d : P.face;
     const links = hp => SCARF.base + Math.min(5, Math.max(0, hp)) * SCARF.perHeart + Math.max(0, hp - 5) * SCARF.more, want = links(FLIGHT ? 1 : P.hp), lk = R.look(), out = (roomAt(P.x, P.y) || {}).open !== false, wind = (lk === 'spires' || lk === 'tempest') && out ? (lk === 'tempest' ? -7 : -5) : lk === 'spires' || lk === 'tempest' || lk === 'firmament' ? -1.2 : lk === 'gardens' && out ? -2 : -0.6;
-    const nk = TRIAL.on && TRIAL.neck; SCF.step(dt, nk ? nk.x : ax, nk ? nk.y : ay, fc, want, wind, MINI && MINI.rides ? MINI.tub : solidAt, P.glide ? 15 : 0); SCF.draw(!(DISS && !DISS.raised && DISS.t > 0.15), EMBER.n / EMBER.cap, G.worn); }
+    const nk = TRIAL.hero && TRIAL.neck; SCF.step(dt, nk ? nk.x : ax, nk ? nk.y : ay, fc, want, wind, MINI && MINI.rides ? MINI.tub : solidAt, P.glide ? 15 : 0); SCF.draw(!(DISS && !DISS.raised && DISS.t > 0.15), EMBER.n / EMBER.cap, G.worn); }
   // embers go to him; ten make a heart
   stepFx(fx, dt, P.hp > 0 ? { x: P.x, y: P.y + 1.3 } : null, () => {
     EMBER.n = Math.min(EMBER.cap, EMBER.n + 1); sfx.step();
@@ -1272,7 +1273,7 @@ function giftStep(dt){
 function toothStep(){
   if (!P || !E || P.weapon !== 'tooth' || P.hp <= 0) return;
   if (P.dive && !P.dive.art){
-    const out = [], seen = new Set(); hitBox(E, P.x - 0.75, P.x + 0.75, P.y - 2.0, P.y + 0.4, POGO.dmg + (G.edge ? 1 : 0), out, seen, P.x);
+    const out = [], seen = new Set(); hitBox(E, P.x - 0.75, P.x + 0.75, P.y - 2.0, P.y + 0.4, POGO.dmg, out, seen, P.x);
     let spikes = false; for (const dy of [0.3, 0.8, 1.3]) for (const dx of [-0.3, 0.3]) if (tileAt(Math.floor((P.x + dx) / T), Math.floor((P.y - dy) / T)) === SPIKES) spikes = true;
     const boss = FOE && FOE.slam && FOE.active && FOE.active() ? FOE.slam({ ...P, y: P.y - 1.2 }, 0.9, POGO.dmg, out) : false;   // a keeper under him: as a plunge lands on it
     if (seen.size || spikes || boss){ pogo(P); for (const o of out) onEvent(o); }
@@ -1423,7 +1424,7 @@ const cry = (c, what) => { if (!c) return; const d = Math.hypot(c.x - P.x, c.y -
 const lampNear = Q => Math.abs(Q.x - P.x) < 8 && Q.y > P.y - 3 && Q.y < P.y + 6 && !(MINI && MINI.st !== 'dead' && MINI.near(P));
 const near1 = (at, r) => P ? Math.max(0, 1 - Math.hypot(at.x - P.x, at.y - P.y) / r) : 0;   // how near something heard is: 1 beside him, 0 out of hearing
 function onEvent(e){
-  const at = { x: P.x, y: P.y }; TEACHER.event(e, TCTX); if (TRIAL.on && TRIAL.event(e)) return;
+  const at = { x: P.x, y: P.y }; TEACHER.event(e, TCTX); if (TRIAL.hero && TRIAL.event(e)) return;
   switch (e.type){
     case 'jump': sfx.jump(); fx.puff(at, 8, 1.6); break;
     case 'doubleJump': sfx.jump(); fx.ring(at, 0x9ff0ff); FX2.flipped = true; break;
@@ -1434,7 +1435,7 @@ function onEvent(e){
     case 'surface': sfx.splash(); fx.burst({ x: P.x, y: P.y + 1.4 }, 10, 0xdff4ff); break;
     case 'land': sfx.step(); fx.puff(at, e.hard ? 20 : 8, e.hard ? 3.2 : 2); if (e.hard) FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.12); if (e.hard || (e.drop || 0) > 0.8 || FX2.flipped){ landT = LAND_T; } FX2.flipped = false; break;
     case 'slam': { if (e.art) waves(P.x, P.y); PLUNGE_T = PLUNGE_LAND; landT = 0; sfx.slam(); fx.puff(at, 24, 3.6); R.shock(P.x, P.y + 0.3, true); fx.ring(at, 0xffd27a);
-      buzz(0.55, 0.45, 150); const storm = has('stormglass'), spade = P.weapon === 'spade', rad = MV.dive.radius * (storm ? 1.5 : 1) * (spade ? 0.8 : P.weapon === 'tooth' ? 0.5 : P.weapon === 'clapper' ? 1.5 : P.weapon === 'thorns' ? 0.7 : 1), dmg = MV.dive.dmg + (storm ? 1 : 0) + (G.edge && !spade ? 1 : 0), out = [];   // the spade's plunge: narrower, and it breaks what is under him
+      buzz(0.55, 0.45, 150); const storm = has('stormglass'), spade = P.weapon === 'spade', rad = MV.dive.radius * (storm ? 1.5 : 1) * (spade ? 0.8 : P.weapon === 'tooth' ? 0.5 : P.weapon === 'clapper' ? 1.5 : P.weapon === 'thorns' ? 0.7 : 1), dmg = MV.dive.dmg + (storm ? 1 : 0) + (G.edge && P.weapon === 'blade' ? 1 : 0), out = [];   // the spade's plunge: narrower, and it breaks what is under him
       if (storm){ sfx.thunder(); R.glint(P.x, P.y + 1, 0xcfe6ff, 1.4, 8, 0.25); FLASH = Math.max(FLASH, 0.1); for (let k = 0; k < 14; k++) fx.burst({ x: P.x + (Math.random() - 0.5) * 0.5, y: P.y + k * 0.7 }, 3, 0xcfe6ff); }
       slamEnemies(E, P, rad, dmg, out); if (FOE) FOE.slam(P, rad, dmg, out); ITEMS.slam(P, rad, out); breakRock(P.x, P.y + 0.2, 1.5, spade); for (const o of out) onEvent(o); break; }
     case 'roll': sfx.whoosh(); fx.kick(at, -P.rollDir, 10, 2.6); break;
@@ -1799,7 +1800,7 @@ function drawHud(dt){
   if (BOSS && BOSS.st === 'fight' && !BOSS.shown && !ENT.title){ BOSS.shown = true; banner('', BOSS.hint, 3.5); }   // once it is up: how it is hurt
   if (!rising && !TALK.on && !FLIGHT){
     const onKeys = DEVICE.kind !== 'touch';
-    HUD.status(P, EMBER.n, EMBER.cap, P.flaskMax, time, ARTS.cost, embersKnown(), { art: onKeys ? kname('art') : null }); HUD.weapon(weaponOf(P).icon, (G.arms || []).length && onKeys ? kname('swap') : null, drawIcon); PURSE = Math.max(0, PURSE - dt);
+    HUD.status(P, EMBER.n, EMBER.cap, P.flaskMax, time, ARTS.cost, embersKnown(), { art: onKeys ? kname('art') : null }); HUD.weapon(TRIAL.icon ? P.weapon : weaponOf(P).icon, (G.arms || []).length && onKeys ? kname('swap') : null, TRIAL.icon || drawIcon); PURSE = Math.max(0, PURSE - dt);
     HUD.purse(P, P.flaskMax, G.shards, PURSE, G.threads % THREADS_A_HEART, THREADS_A_HEART, onKeys && P.hp < P.maxHp && P.flask > 0 ? kname('flask') : null);   // the flask's key stands by it while a drink would help
     hudTips(dt);
     const room = roomAt(P.x, P.y); if (room && !MAP.seen.has(room)){ MAP.seen.add(room); const k = LEVEL.rooms.indexOf(room), list = ((G.rooms = G.rooms || {})[LEVEL.index] = G.rooms[LEVEL.index] || []); if (k >= 0 && !list.includes(k)){ list.push(k); DIRTY = DIRTY > 0 ? DIRTY : 2; } }
@@ -1813,7 +1814,7 @@ function drawHud(dt){
   if (BANNER && !TALK.on && !NOTE && !(PAUSE && SCREEN && SCREEN !== 'pause')){ BANNER.t -= dt; HUD.banner(BANNER.a, BANNER.b, Math.max(0, Math.min(1, BANNER.t, (BANNER.life - BANNER.t) * 3))); if (BANNER.t <= 0) BANNER = null; }
   { const L = TEACHER.shown(); if (L && !PAUSE && !TALK.on && !NOTE && !rising){ v.set(P.x, P.y, 0).project(R.camera); const sx = Math.round((v.x + 1) / 2 * W), sy = Math.round((1 - v.y) / 2 * HH);
     HUD.lesson(L.show.map(([a, word]) => [kname(a), word]), sx, sy > HH - 30 ? sy - 52 : sy + 6, L.a, time); } }   // under him (over him, if he is low on the screen)
-  if (TRIAL.on) TRIAL.hud(HUD, W, HH, (x, y) => { v.set(x, y, 0).project(R.camera); return [Math.round((v.x + 1) / 2 * W), Math.round((1 - v.y) / 2 * HH)]; }, dt);
+  if (TRIAL.hud) TRIAL.hud(HUD, W, HH, (x, y) => { v.set(x, y, 0).project(R.camera); return [Math.round((v.x + 1) / 2 * W), Math.round((1 - v.y) / 2 * HH)]; }, dt);
   HUD.label(TRY.on ? 'TRYING - NOT KEPT - ' + BUILD : BUILD);
   // where he is, for telling someone exactly: the room's name and his tile in it (Options: Place, or the F2 key)
   if (OPT.place){ const r = roomAt(P.x, P.y), s = r ? `${r.name.toUpperCase()} ${Math.floor(P.x / T) - r.tx0},${Math.floor(P.y / T) - r.ty0}` : `${Math.floor(P.x / T)},${Math.floor(P.y / T)}`; HUD.fine(`${Math.round(FPS.n)} FPS${DRAW.step ? ' D' + DRAW.step : ''} · ${LEVEL.index + 1} ${s}`, Math.round(HUD.W / 2), HH - 9, '#fee761', 'center'); }
@@ -1865,5 +1866,5 @@ window.__side = { get MINI(){ return MINI; }, get PROPS(){ return PROPS; }, TRYI
 import('../core/input.js').then(m => { window.__side.input = m; });
 import('../config/weapons.js').then(m => { window.__side.weapons = m.WEAPONS.sword; });
 addEventListener('pointerdown', () => ac(), { once: true });
-if (TRIAL.on) TRIAL.boot({ get P(){ return P; }, set P(v){ P = v; }, get E(){ return E; }, get BOSS(){ return BOSS; }, get MINI(){ return MINI; }, get FOE(){ return FOE; }, get ENT(){ return ENT; }, get ITEMS(){ return ITEMS; }, get fx(){ return fx; }, get SCF(){ return SCF; }, get time(){ return time; }, get drawn(){ return hero.sprite; }, set paused(v){ PAUSE = v; SCREEN = v ? 'trial' : ''; if (v) release(); }, get paused(){ return PAUSE; }, clear(){ BANNER = null; RISEN = null; NOTE = null; CARDQ.length = 0; LATER.length = 0; NAMED = true; WAKE = 0; DEATH = 0; ARROWS.length = 0; WAVES.length = 0; }, slow(v){ SLOW = Math.max(SLOW, v); }, flash(v){ FLASH = v < 0 ? 0 : Math.max(FLASH, v); }, R, G, OPT, CAM, EMBER, LEVEL, FEEL_FX, sfx, buzz, born, enter, refill, tryStart, onEvent, waves, breakRock, kname, banner, SINK });
+if (TRIAL.hero) TRIAL.boot({ has, store, get wake(){ return WAKE; }, get gift(){ return RECEIVE > 0 ? RECEIVE / RECEIVE_T : 0; }, get P(){ return P; }, set P(v){ P = v; }, get E(){ return E; }, get BOSS(){ return BOSS; }, get MINI(){ return MINI; }, get FOE(){ return FOE; }, get ENT(){ return ENT; }, get ITEMS(){ return ITEMS; }, get fx(){ return fx; }, get SCF(){ return SCF; }, get time(){ return time; }, get drawn(){ return hero.sprite; }, set paused(v){ PAUSE = v; SCREEN = v ? 'trial' : ''; if (v) release(); }, get paused(){ return PAUSE; }, clear(){ BANNER = null; RISEN = null; NOTE = null; CARDQ.length = 0; LATER.length = 0; NAMED = true; WAKE = 0; DEATH = 0; ARROWS.length = 0; WAVES.length = 0; }, slow(v){ SLOW = Math.max(SLOW, v); }, flash(v){ FLASH = v < 0 ? 0 : Math.max(FLASH, v); }, R, G, OPT, CAM, EMBER, LEVEL, FEEL_FX, sfx, buzz, born, enter, refill, tryStart, onEvent, waves, breakRock, kname, banner, SINK });
 requestAnimationFrame(frame);

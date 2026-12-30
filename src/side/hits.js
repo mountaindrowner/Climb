@@ -3,34 +3,44 @@
 //   gold round it: a blow from where he stands counts in full, now (B.tells(P)). A gold ring: only that place counts, or
 //   that is the side to be on. Green round it: a blow cuts it down and does it no harm yet (the Topiary in leaf)
 //   a blow is answered where the blade met it: in full (it goes white), in part (dull), or not at all (grey, and a clank)
-// Off in the game (HITS.on): with it off every miniboss is struck as it always was. The weapon trial turns it on.
+// P.blade (src/side/hero/blows.js): the lines the drawn blade went along. With it, what those lines touch is what is
+// hit; without it (a plunge, an ember art) a box of the reach given. HITS.on off: struck as before build 145 (?hero=old).
 export const HITS = { on: false };
 const PX = 1 / 16, LOW = -0.3, HIGH = 3.0, GOLD = 0xfee761, AMBER = 0xfeae34, GREEN = 0x63c74d;
 
 // ---- the drawing, as a thing to hit. A puppet's picture, read once: which of its pixels are there
 const READ = new Map();
-function pixels(q){
+export function pixels(q){
   const map = q.mat.map, im = map && map.image; if (!im || !im.width || im.complete === false) return null; const key = im.src || im; let r = READ.get(key); if (r) return r;
   const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data, a = new Uint8Array(c.width * c.height); for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3] > 127 ? 1 : 0;
   g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); const t = new THREE.CanvasTexture(c); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false;
   READ.set(key, r = { w: c.width, h: c.height, a, white: t }); return r; }
 // the pixel of these puppets, inside this box of the world, that is nearest the point (nx, ny); null: none is in it
 // (q.body: how many of its pieces are it. What has come off it is drawn after them, and is not)
-function meet(skin, x0, x1, y0, y1, nx, ny){
+function meet(skin, x0, x1, y0, y1, nx, ny, blade = null){
   let best = null, bd = 1e9; for (const q of skin){ if (!q.m.visible) continue; const im = pixels(q); if (!im) continue; const pos = q.m.geometry.attributes.position.array, uv = q.m.geometry.attributes.uv.array, n = Math.min(q.body ?? 1e4, q.m.geometry.drawRange.count / 6), ox = q.m.position.x, oy = q.m.position.y;
     for (let k = 0; k < n; k++){ const p = k * 12, u = k * 8, ax = pos[p] + ox, ay = pos[p + 1] + oy, ex = pos[p + 3] - pos[p], ey = pos[p + 4] - pos[p + 1], fx = pos[p + 9] - pos[p], fy = pos[p + 10] - pos[p + 1];
       if (Math.min(ax, ax + ex, ax + fx, ax + ex + fx) > x1 || Math.max(ax, ax + ex, ax + fx, ax + ex + fx) < x0 || Math.min(ay, ay + ey, ay + fy, ay + ey + fy) > y1 || Math.max(ay, ay + ey, ay + fy, ay + ey + fy) < y0) continue;
       const ni = Math.max(1, Math.ceil(Math.hypot(ex, ey) / PX / 2)), nj = Math.max(1, Math.ceil(Math.hypot(fx, fy) / PX / 2));
       for (let i = 0; i < ni; i++) for (let j = 0; j < nj; j++){ const s = (i + 0.5) / ni, t = (j + 0.5) / nj, x = ax + ex * s + fx * t, y = ay + ey * s + fy * t; if (x < x0 || x > x1 || y < y0 || y > y1) continue;
-        const d = (x - nx) ** 2 + (y - ny) ** 2; if (d >= bd) continue; const U = uv[u] + (uv[u + 2] - uv[u]) * s + (uv[u + 6] - uv[u]) * t, V = uv[u + 1] + (uv[u + 3] - uv[u + 1]) * s + (uv[u + 7] - uv[u + 1]) * t; if (!im.a[Math.min(im.h - 1, Math.floor((1 - V) * im.h)) * im.w + Math.min(im.w - 1, Math.floor(U * im.w))]) continue; best = { x, y }; bd = d; } } }
+        const d = (x - nx) ** 2 + (y - ny) ** 2; if (d >= bd) continue; const U = uv[u] + (uv[u + 2] - uv[u]) * s + (uv[u + 6] - uv[u]) * t, V = uv[u + 1] + (uv[u + 3] - uv[u + 1]) * s + (uv[u + 7] - uv[u + 1]) * t; if (!im.a[Math.min(im.h - 1, Math.floor((1 - V) * im.h)) * im.w + Math.min(im.w - 1, Math.floor(U * im.w))]) continue; if (blade && !along(blade, x, y)) continue; best = { x, y }; bd = d; } } }
   return best; }
+// how much is given him: a blade that goes by this close has touched (units)
+export const EASE = 2.5 / 16;
+const off = (s, x, y) => { const dx = s.x1 - s.x0, dy = s.y1 - s.y0, u = Math.max(0, Math.min(1, ((x - s.x0) * dx + (y - s.y0) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - s.x0 - dx * u, y - s.y0 - dy * u) - s.r; };
+const along = (blade, x, y) => blade.segs.some(s => off(s, x, y) <= EASE);
+// a keeper's struck place is round: does his blade come to it? was: what the keeper's own box says, for all that is no blade
+export const reaches = (P, x, y, r, was) => P.blade ? P.blade.segs.some(s => off(s, x, y) <= r + EASE) : was;
+// and one that is a box: x0..x1, y0..y1
+export const crosses = (P, x0, x1, y0, y1, was) => { if (!P.blade) return was; const e = EASE; return P.blade.segs.some(s => { const n = Math.max(1, Math.ceil(Math.hypot(s.x1 - s.x0, s.y1 - s.y0) * 6)); for (let i = 0; i <= n; i++){ const x = s.x0 + (s.x1 - s.x0) * i / n, y = s.y0 + (s.y1 - s.y0) * i / n; if (x + s.r + e > x0 && x - s.r - e < x1 && y + s.r + e > y0 && y - s.r - e < y1) return true; } return false; }); };
 const ready = B => HITS.on && B.skin && B.skin.every(q => pixels(q));
 // a blow forward, and a blow all round: does it meet the drawing? (was: what the miniboss's own box says, when this is off)
-const ahead = (P, reach) => { const f = P.face || 1, a = P.x - 0.5 * f, b = P.x + (reach + 0.1) * f; return [Math.min(a, b), Math.max(a, b), P.y + LOW, P.y + HIGH, P.x + f * reach * 0.6, P.y + 1.5]; };
+const byBlade = P => { const b = P.blade, e = EASE; let X = P.x, Y = P.y + 1.5, d = -1; for (const s of b.segs) if (s.tip){ const q = Math.hypot(s.x1 - P.x, s.y1 - P.y - 1.4); if (q > d){ d = q; X = s.x1; Y = s.y1; } } return [b.x0 - e, b.x1 + e, b.y0 - e, b.y1 + e, X, Y, b]; };
+const ahead = (P, reach) => { if (P.blade) return byBlade(P); const f = P.face || 1, a = P.x - 0.5 * f, b = P.x + (reach + 0.1) * f; return [Math.min(a, b), Math.max(a, b), P.y + LOW, P.y + HIGH, P.x + f * reach * 0.6, P.y + 1.5]; };
 export const hitsAhead = (B, P, reach, was, skin = B.skin) => ready(B) ? !!meet(skin, ...ahead(P, reach)) : was;
 export const hitsRound = (B, P, r, was, skin = B.skin) => ready(B) ? !!meet(skin, P.x - r, P.x + r, P.y - 1.2, P.y + 2.2, P.x, P.y) : was;
 // the same, for those that work in a box of the room's own pixels
-export const hitsBox = (B, P, x0, x1, was, skin = B.skin) => ready(B) ? !!meet(skin, B.cx + x0 * PX, B.cx + x1 * PX, P.y + LOW - 0.3, P.y + HIGH, P.x, P.y + 1.5) : was;
+export const hitsBox = (B, P, x0, x1, was, skin = B.skin) => ready(B) ? !!meet(skin, ...(P.blade ? byBlade(P) : [B.cx + x0 * PX, B.cx + x1 * PX, P.y + LOW - 0.3, P.y + HIGH, P.x, P.y + 1.5])) : was;
 
 // ---- what a blow is answered with
 const OWN = new Set(['block', 'miniRing', 'miniOff', 'miniRind', 'miniIron', 'miniSoft', 'miniThud', 'miniChip']), ELSE = new Set(['miniChain', 'miniZap', 'miniLid', 'miniYew', 'miniFlash', 'miniPoints', 'miniStuck', 'miniSnip', 'miniCut']);

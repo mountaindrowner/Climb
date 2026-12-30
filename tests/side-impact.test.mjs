@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import './helpers/browser.mjs';
 class V { constructor(){ this.position = { x: 0, y: 0, set(x, y, z){ Object.assign(this, { x, y, z }); } }; this.material = { opacity: 0, color: { setHex(){} } }; } }
 globalThis.THREE = { ...(globalThis.THREE || {}), Mesh: V, PlaneGeometry: class {}, MeshBasicMaterial: class {} }; if (globalThis.window) window.THREE = globalThis.THREE;
-const L = await import('../src/side/level.js'), IMP = await import('../src/side/trial/impact.js');
+const L = await import('../src/side/level.js'), IMP = await import('../src/side/hero/impact.js');
 const sprite = () => ({ g: { visible: true, parent: {}, position: { x: 0, y: 0 }, rotation: { z: 0 } }, mat: { emissive: { setHex(){} } } });
 const foe = (x, hp = 4, d = {}) => ({ x, y: 0, hp, alive: true, flash: 0, d: { hp, w: 1, h: 1, ...d }, sprite: sprite() });
 const world = (list = [], flash = true) => { const seen = [], no = () => {}; return { seen, FEEL_FX: { hitstop: 0, shake: 0, kick: 0 }, sfx: new Proxy({}, { get: () => no }), buzz: no, slow: no, flash: no, onEvent: e => seen.push(e), fx: new Proxy({}, { get: () => no }), R: { glint: no, ink: 0, scene: { add: no } }, OPT: { flash }, CAM: { x: 0, y: 0 }, E: { list }, P: { x: 0, y: 0, face: 1 } }; };
@@ -36,7 +36,7 @@ test('switched to as before, it does nothing at all; and the live game has none 
   assert.doesNotMatch(readFileSync(new URL('../src/side/main.js', import.meta.url), 'utf8'), /R\.ink|impact\.js/);
 });
 // ---- each weapon's own mark (src/side/trial/marks.js)
-const M = await import('../src/side/trial/marks.js'), { KIT, ORDER, build } = await import('../src/side/trial/weapons.js'), ARMS = {}; build(ARMS, {});
+const M = await import('../src/side/hero/marks.js'), { KIT, ORDER, build } = await import('../src/side/hero/weapons.js'), ARMS = {}; build(ARMS, {});
 const kinds = w => { const s = {}; [...ARMS[w].combo.map((v, i) => [i, v]), ...['low', 'rise', 'own'].map(k => [k, ARMS[w][k]])].forEach(([k, sw]) => { s[k] = sw.at.map(h => M.kindOf(w, sw, h)); }); return s; };
 test('every blow of every weapon has a kind, and every kind has a mark, bits, a sound and a way of sending them', () => {
   for (const w of ORDER) for (const [m, ks] of Object.entries(kinds(w))) for (const k of ks) assert.ok(M.KINDS.includes(k), `${w} ${m}: ${k}`);

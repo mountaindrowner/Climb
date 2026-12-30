@@ -1,0 +1,5 @@
+import { piece } from './hero-rig.js';
+import { as } from './weapons.js';
+// the weapon in his hand, in the corner's box, over the game's own picture of a sword
+const PIC = { sword: 'sword', greatsword: 'great', hammer: 'hammer', spear: 'spear', hooks: 'hook', flail: 'ball', bow: 'bow', scythe: 'scythe', shield: 'shield' }, DOTS = {};
+export function weaponIcon(px, w, x0, y0, k0 = 1){ w = as(w); if (!PIC[w]) return false; const d = DOTS[w] ||= (() => { const q = piece(PIC[w]), k = Math.max(q.w, q.h) / 15, o = [], long = q.w / q.h > 1.7; for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++){ let u, v; if (long){ const a = (x - 7.5 + 7.5 - y) / Math.SQRT2 * 1.0, b = (x - 7.5 - (7.5 - y)) / Math.SQRT2; u = q.w / 2 + a * q.w / 21; v = q.h / 2 + b * q.w / 21; } else { u = q.w / 2 + (x - 7.5) * k; v = q.h / 2 + (y - 7.5) * k; } const c = q.px(Math.floor(u), Math.floor(v)); if (c) o.push([x, y, c]); } return o; })(); for (const [x, y, c] of d) px(c, x0 + x * k0, y0 + y * k0, k0, k0); return true; }

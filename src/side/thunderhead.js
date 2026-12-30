@@ -10,6 +10,7 @@
 //            heart bared beside him. That is when it is hurt. A rod left to burn out, when it rages, throws arcs along
 //            the floor: jump them
 // It wakes when he walks out onto the stage, and starts over if he dies.
+import { reaches } from './hits.js';
 import { T, LEVEL, solidAt } from './level.js';
 import { hurt, isRollInv } from './motor.js';
 import { tex, glow, additive } from './boss.js';
@@ -362,7 +363,7 @@ export function makeThunderhead(scene, R){
     return false;
   }
   B.strike = (P, reach, dmg, events) => {
-    const ahead = x => (x - P.x) * P.face, core = ahead(B.kx) > -0.9 && ahead(B.kx) < reach + 0.9 && Math.abs(B.ky - (P.y + 1.2)) < 2.2 && B.out > 0.5;
+    const ahead = x => (x - P.x) * P.face, core = B.out > 0.5 && reaches(P, B.kx, B.ky, 0.9, ahead(B.kx) > -0.9 && ahead(B.kx) < reach + 0.9 && Math.abs(B.ky - (P.y + 1.2)) < 2.2);
     const rod = rods.find(r => ahead(r.x) > -0.4 && ahead(r.x) < reach + 0.3 && P.y < stageY + TH.rodTip && P.y > stageY - 1.5);
     return struck(P, dmg, events, core, rod);
   };

@@ -6,6 +6,7 @@
 //                       ('breaker': the Warden's weight, so cracked stone is broken; 'dash': the Toll's step; 'glide':
 //                       the Wyrm's wind). 'fallen' is not a gift: the region's keeper has fallen, so what it held is let go
 //                       (level.js RULE: holds gone, given planks there). Doors on the bell are open: he waits. Kept per region and gift set.
+//   graph(N, gifts, weapon) -> the same in the body that goes with a weapon (src/side/hero/bodies.js), already at a run where it takes him a run-up
 //   arrival(N)       -> the gifts he has when he first comes to region N (the keepers below it; the Deep: none yet)
 //   GIFTS, giftName  -> the gifts in the order he is given them, and what each is called
 //   reached(seen, room, W), goalOf(marks), nearGoal(goal), runback(...)
@@ -13,8 +14,9 @@ import { clock } from './browser.mjs';
 const { LEVEL, LEVELS, loadLevel, T, PHASE, REGION_DATA, RULE, waterAt, BREATH, setGates } = await import('../../src/side/level.js');
 const M = await import('../../src/side/motor.js');
 const I = await import('../../src/core/input.js');
+const FORMS = await import('../../src/side/hero/bodies.js');
 const { TEACH, ABILITY, ARRIVES } = await import('../../src/side/state.js');
-const H120 = 1 / 120;
+const H120 = 1 / 120, MVRUN = (await import('../../src/config/tuning.js')).TUNE.move.run;
 PHASE.all = true;   // star-glass is waited for: here it is always there
 export { LEVELS, loadLevel, LEVEL, T };
 
@@ -25,15 +27,16 @@ export const arrival = N => REGION_DATA[N] && REGION_DATA[N].deep ? [...(REGION_
 let W = 0;
 // one input program from where he stands; returns where he came to rest, by tile (grounded, not hurt). Places are kept
 // as where he really stood, not tile centres: a tile's centre can be inside a wall for a body 0.68 wide
+let ARM = null, RUNUP = 0;
 function run(x, y, prog, frames = 150, hurtOk = false){   // hurtOk: a fall that hurts him and leaves him standing still counts (the stuck-finder: he is out, if sore)
   I.release(); clock.t += 10;
-  const P = M.newPlayer(x, y), hp0 = P.hp, out = new Map();
+  const P = M.newPlayer(x, y), hp0 = P.hp; if (ARM){ P.weapon = ARM; P.vx = RUNUP; FORMS.wear(P); FORMS.leapt(''); } const out = new Map();
   // a place he comes to rest counts once he has stood there a frame unhurt (what hurts whoever stands on it, spikes or
   // a live gantry, hurts on the frame after he lands)
   let t = 0, left = false, pend = null, stop = false;
   for (let f = 0; f < frames; f++){
     prog(t, I, P);
-    for (let s = 0; s < 2; s++){ M.stepPlayer(P, H120); clock.t += H120; t += H120; }
+    for (let s = 0; s < 2; s++){ if (ARM){ FORMS.move(P); const n0 = P.events.length; M.stepPlayer(P, H120); for (const e of P.events.slice(n0)) if (e.type === 'jump') FORMS.leapt('jump'); else if (e.type === 'doubleJump') FORMS.leapt('again'); else if (e.type === 'surface') FORMS.leapt(''); } else M.stepPlayer(P, H120); clock.t += H120; t += H120; }
     I.endFrame(); P.events.length = 0;
     if (P.hp <= 0 || (P.hp < hp0 && !hurtOk)) return out;
     // in deep water he does not stand, and is somewhere all the same: where the water has him counts, every other tile of it
@@ -89,8 +92,11 @@ export { BREATH };
 export { run, PROGS, DASH, LONG, SWIMP, CLIMBP };   // for the stuck-finder (tests/helpers/stuck.mjs)
 const tileSupport = (x, y) => { const t = LEVEL.tiles[(Math.round(y / T) - 1) * W + Math.floor(x / T)]; return t === 1 || t === 2; };
 const CACHE = new Map();
-export function graph(N, gifts = []){
-  const key = N + ':' + [...gifts].sort().join(',');
+export function graph(N, gifts = [], weapon = null){
+  try { ARM = weapon; if (!weapon) FORMS.back(); return graphOf(N, gifts); } finally { ARM = null; RUNUP = 0; FORMS.wear({ weapon: 'blade' }); FORMS.back(); }
+}
+function graphOf(N, gifts){
+  const key = N + ':' + [...gifts].sort().join(',') + (ARM || '');
   BREATH.hold = 0;
   const L = loadLevel(N); W = L.W;
   const has = new Set(gifts);
@@ -124,7 +130,7 @@ export function graph(N, gifts = []){
     const take = (c, at) => { if (c === k) return; if (!nx.has(c)) nx.set(c, Math.hypot(at[0] - x, at[1] - y)); if (!pos.has(c)) pos.set(c, at); };
     for (const b of breathing && breathRoom(x, y) ? (has.has('lowwater') ? [0] : has.has('shallow') ? BREATHS.slice(0, 2) : BREATHS) : [0]){ BREATH.hold = b;   // ('lowwater': it never rises; 'shallow': it comes a quarter of the way and no more)
     const inWater = LEVEL.waters.length && (waterAt(x, y + 0.9) || waterAt(x, y + 0.05));
-    if (!inWater || tileSupport(x, y)) for (const p of progs) for (const [c, at] of run(x, y, p)) take(c, at);
+    if (!inWater || tileSupport(x, y)) for (const p of progs) for (const v of ARM === 'clapper' ? [-1, 0, 1] : [0]){ RUNUP = v * M.SCALE.run * MVRUN; for (const [c, at] of run(x, y, p)) take(c, at); RUNUP = 0; }
     if (rough && has.has('grip') && nearRough(x, y)) for (const p of CLIMBP) for (const [c, at] of run(x, y, p, 900)) take(c, at);   // up a rough face: a long way (only from where one is in his reach: build 123, when every region of the climb came to have one)
     if (inWater) for (const p of SWIMP) for (const [c, at] of run(x, y, p, 200)) take(c, at);
     if (has.has('glide') && (LEVEL.updrafts.length || (RULE.fallen && (LEVEL.gusts || []).length))) for (const p of LONG) for (const [c, at] of run(x, y, p, 420)) take(c, at);   // where there is rising air to ride

@@ -1,13 +1,13 @@
 // The weapon trial: choosing two weapons, an armour and a fight; what the menu says when one is over. Plain page parts
 // over the game's picture, big enough for a thumb.
-import { HeroRig, piece } from '../../../docs/hero-gear/hero-rig.js';
-import { MOVES, COMBOS } from '../../../docs/hero-gear/moves.js';
-import { ARMOURS } from '../../../docs/hero-gear/gear.js';
-import { KIT, ORDER, artOf } from './weapons.js';
+import { HeroRig, piece } from '../hero/hero-rig.js';
+import { MOVES, COMBOS } from '../hero/moves.js';
+import { ARMOURS } from '../hero/gear.js';
+import { KIT, ORDER, artOf } from '../hero/weapons.js';
 import { FIGHTS } from './fights.js';
-import { S } from './rules.js';
-import { I, clear } from './impact.js';
-import { FORM, BODIES } from './forms.js';
+import { S } from '../hero/blows.js';
+import { I, clear } from '../hero/impact.js';
+import { FORM, BODIES } from '../hero/bodies.js';
 
 const PIC = { sword: 'sword', greatsword: 'great', hammer: 'hammer', spear: 'spear', hooks: 'hook', flail: 'ball', bow: 'bow', scythe: 'scythe', shield: 'shield' };
 const WORN = { plate: 'Plate', pilgrim: 'Pilgrim', bone: 'Bone', bronze: 'Bronze' };

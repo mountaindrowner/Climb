@@ -29,6 +29,7 @@
 //                         music come here: B.revealAt, for entrance.js), ice up out of the ground short
 //                         of his feet, frost rolling over him
 //   then     7.08 - 7.38  its jaws shut, the ice breaks, and it comes up to fight
+import { reaches } from './hits.js';
 import { T, LEVEL, ROCK, LEDGE, EMPTY } from './level.js';
 import { hurt, isRollInv } from './motor.js';
 import { tex, glow, additive } from './boss.js';
@@ -538,8 +539,8 @@ export function makeWyrm(scene, R){
     return true;
   }
   // a shard in front of his cut goes back at its head
-  const turnShards = (P, reach, events) => { let n = 0; for (const c of B.shards){ if (c.back) continue; const ahead = (c.x - P.x) * P.face; if (ahead > -0.6 && ahead < reach + 0.6 && Math.abs(c.y - (P.y + 1.2)) < 1.6){ sendBack(c, events); n++; } } return n > 0; };
-  B.strike = (P, reach, dmg, events) => { const H = B.h, ahead = (H.x - P.x) * P.face; if (B.st === 'fight' && turnShards(P, reach, events)) return true; return struck(P, ahead > -0.9 && ahead < reach + W.headR && Math.abs(H.y - (P.y + 1.2)) < W.headR + 1.4, dmg, events); };
+  const turnShards = (P, reach, events) => { let n = 0; for (const c of B.shards){ if (c.back) continue; const ahead = (c.x - P.x) * P.face; if (reaches(P, c.x, c.y, 0.6, ahead > -0.6 && ahead < reach + 0.6 && Math.abs(c.y - (P.y + 1.2)) < 1.6)){ sendBack(c, events); n++; } } return n > 0; };
+  B.strike = (P, reach, dmg, events) => { const H = B.h, ahead = (H.x - P.x) * P.face; if (B.st === 'fight' && turnShards(P, reach, events)) return true; return struck(P, reaches(P, H.x, H.y, W.headR, ahead > -0.9 && ahead < reach + W.headR && Math.abs(H.y - (P.y + 1.2)) < W.headR + 1.4), dmg, events); };
   B.slam = (P, radius, dmg, events) => { const H = B.h; return struck(P, Math.abs(H.x - P.x) < radius + W.headR && P.y < H.y + 2.6 && P.y > H.y - 2.5, dmg + 1, events); };
   return B;
 }

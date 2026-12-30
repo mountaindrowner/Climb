@@ -4,20 +4,20 @@ import { TRIAL } from '../trial-hook.js';
 import { HITS } from '../hits.js';
 import { ARMS } from '../motor.js';
 import { LEVEL, solidAt, tileAt, ROCK, LEDGE, T } from '../level.js';
-import { build, KIT } from './weapons.js';
-import { S, wire, calm } from './rules.js';
-import { wireHero } from './hero.js';
+import { build, KIT } from '../hero/weapons.js';
+import { S, wire, calm } from '../hero/blows.js';
+import { wireHero } from '../hero/draw.js';
 import { FIGHTS } from './fights.js';
 import * as MENU from './menu.js';
-import * as IMP from './impact.js';
-import * as FORMS from './forms.js';
-import { piece } from '../../../docs/hero-gear/hero-rig.js';
+import * as IMP from '../hero/impact.js';
+import * as FORMS from '../hero/bodies.js';
+import { weaponIcon } from '../hero/icon.js';
 
-// the weapon in his hand, in the corner's box, over the game's own picture of a sword
-const PIC = { sword: 'sword', greatsword: 'great', hammer: 'hammer', spear: 'spear', hooks: 'hook', flail: 'ball', bow: 'bow', scythe: 'scythe', shield: 'shield' }, DOTS = {};
-function icon(H, w){ const d = DOTS[w] ||= (() => { const q = piece(PIC[w]), k = Math.max(q.w, q.h) / 15, o = [], long = q.w / q.h > 1.7; for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++){ let u, v; if (long){ const a = (x - 7.5 + 7.5 - y) / Math.SQRT2 * 1.0, b = (x - 7.5 - (7.5 - y)) / Math.SQRT2; u = q.w / 2 + a * q.w / 21; v = q.h / 2 + b * q.w / 21; } else { u = q.w / 2 + (x - 7.5) * k; v = q.h / 2 + (y - 7.5) * k; } const c = q.px(Math.floor(u), Math.floor(v)); if (c) o.push([x, y, c]); } return o; })(); H.px('#262b44', 6, 31, 16, 16); for (const [x, y, c] of d) H.px(c, 6 + x, 31 + y, 1, 1); }
+const icon = (H, w) => { H.px('#262b44', 6, 31, 16, 16); weaponIcon(H.px, w, 6, 31); };
 const HEARTS = 8; let X = null, WAIT = null, NOW = null, ended = 0;
-TRIAL.on = HITS.on = true; build(ARMS, ARMS.blade);
+TRIAL.on = TRIAL.hero = HITS.on = true; build(ARMS, ARMS.blade);
+TRIAL.more = (e, { say, swapTo }) => { const P = X.P; if (e.type === 'swap'){ const to = S.pair[(S.pair.indexOf(P.weapon) + 1) % 2]; swapTo(P, to); X.sfx.block(); X.fx.ring({ x: P.x, y: P.y + 1.4 }, 0xffd27a); say(P.x, P.y + (FORMS.FORM.on ? FORMS.BODIES[to].tall : 2.4) + 1.1, KIT[to].name.toUpperCase(), 0); return true; }
+  if (e.type === 'bossDead'){ if (X.ENT) X.ENT.open(); S.won = S.clock; return true; } if (e.type === 'miniDead'){ S.won = S.clock; return true; } return false; };
 // somewhere he can stand in this room near x, at about the height y
 function stand(r, x, y, tries = [0, -1, 1, -2, 2, -3, 3, -4, 4, -6, 6, -8, 8]){ for (const d of tries) for (const h of [0, 0.5, -0.5, 1, -1, 1.5, 2, -2]){ const px = x + d, py = Math.round((y + h) / T) * T; if (px < r.x0 + 1 || px > r.x1 - 1) continue; const under = tileAt(Math.floor(px / T), Math.floor((py - 0.1) / T)); if ((under === ROCK || under === LEDGE) && !solidAt(px, py + 0.3) && !solidAt(px, py + 1.2) && !solidAt(px, py + 2)) return { x: px, y: py }; } return { x, y: y + 0.5 }; }
 export function begin(f){
@@ -42,7 +42,6 @@ TRIAL.raise = () => { if (NOW && !S.stats.over) finish(false); return true; };
 TRIAL.hud = (H, W, HH, project, dt) => {
   if (WAIT){ place(); if (WAIT){ H.dark(1); H.text('GETTING THE HALL READY', W >> 1, HH >> 1, H.C.cream, 1, 'center'); } } const sw = document.getElementById('swapbtn'); if (sw && sw.style.display === 'none') sw.style.display = ''; if (!NOW || MENU.open() || !X.P) return; const P = X.P, g = H.g, C = H.C, coming = X.BOSS && X.BOSS.st === 'rise';   // a keeper's entrance: nothing of ours over it, and it is not counted
   if (!X.paused && !S.stats.over && P.hp > 0){ if (!S.won && !coming) S.stats.t += dt; if (NOW.at){ if (!X.E.list.some(e => e.alive && !e.d.prop && !e.d.harmless)) S.won ||= S.clock; } if (S.won && S.clock - S.won > (NOW.at ? 1.1 : 2.2)){ finish(true); return; } }
-  if (P.hp > 0 && P.hp % 1 > 0.01){ const i = Math.floor(P.hp); H.px('#262b44', 20 + i * 8, 7, 3, 4); H.px('#181425', 19 + i * 8, 7, 1, 4); }   // half a heart
   IMP.hud(H, W, HH, project);
   for (let i = S.texts.length - 1; i >= 0; i--){ const t = S.texts[i]; t.t += dt; const life = t.gold === 2 ? 0.95 : 0.7; if (t.t > life){ S.texts.splice(i, 1); continue; } const [x, y] = project(t.x + t.dx, t.y + t.t * 1.3); g.globalAlpha = t.t > life - 0.2 ? 0.6 : 1; H.text(t.str, x, y, t.gold ? C.fire3 || '#fee761' : '#ffffff', t.size || 1, 'center'); g.globalAlpha = 1; }
   const w = P.weapon, K = KIT[w]; if (!K || coming) return; icon(H, w); const x = 88, y = 32; let bar = null, pips = 0, of = 0;

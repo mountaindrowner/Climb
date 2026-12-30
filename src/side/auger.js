@@ -12,6 +12,7 @@
 //           fall to the next. It lands hard: free blows
 // The collar turns every blow except while the bit is stuck or it lies stunned. It wakes when he stands on its first
 // floor, and starts over (the floors back) if he falls.
+import { reaches } from './hits.js';
 import { T, LEVEL, RULE } from './level.js';
 import { hurt, isRollInv } from './motor.js';
 import { G } from './state.js';
@@ -90,7 +91,7 @@ export function makeAuger(scene, R){
     if (B.hp <= 0){ B.st = 'die'; B.tm = 0; go('idle'); B.aim = null; events.push({ type: 'bossDie' }); }
     return true;
   }
-  B.strike = (P, reach, dmg, events) => { const ahead = (B.x - P.x) * P.face, cy = deckY() + 0.4; return struck(P, ahead > -0.8 && ahead < reach + 0.8 && cy > P.y - 0.4 && cy < P.y + 3.4, dmg, events); };
+  B.strike = (P, reach, dmg, events) => { const ahead = (B.x - P.x) * P.face, cy = deckY() + 0.4; return struck(P, reaches(P, B.x, cy, 1.1, ahead > -0.8 && ahead < reach + 0.8 && cy > P.y - 0.4 && cy < P.y + 3.4), dmg, events); };
   B.slam = (P, radius, dmg, events) => struck(P, Math.abs(B.x - P.x) < radius + 0.8 && P.y > deckY() - 2.6 && P.y < deckY() + 3, dmg + 1, events);
   const debris = (fx, x, y, n) => { fx.dust({ x, y }, n, 4); fx.burst({ x, y: y + 0.3 }, Math.round(n * 0.7), 0x8b9bb4); };
   const blow = (P, x, half, events, fx, word) => { if (P.x + 0.34 > x - half && P.x - 0.34 < x + half && P.y < B.stageY + 2.4 && P.y > B.stageY - 0.6 && !isRollInv(P)) hurt(P, 1, x, word); events.push({ type: 'bossSlam', at: { x, y: B.stageY } }); debris(fx, x, B.stageY, 22); };

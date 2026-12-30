@@ -14,6 +14,7 @@
 // From half health: rows of thorns cross the whole stage, every other place first and then the places between; both
 // arms sweep, one after the other, and both slam; three seeds; and she opens for a shorter while.
 // She wakes when he walks out onto the stage, and starts over if he dies.
+import { reaches } from './hits.js';
 import { T, LEVEL } from './level.js';
 import { hurt, isRollInv } from './motor.js';
 import { tex, glow, additive } from './boss.js';
@@ -348,7 +349,7 @@ export function makeMother(scene, R){
   }
   B.strike = (P, reach, dmg, events) => {
     if (B.st !== 'fight') return false;
-    const near = (x, y, r) => { const ahead = (x - P.x) * P.face; return ahead > -0.6 - r && ahead < reach + r && Math.abs(y - (P.y + 1.2)) < 1.6 + r; };
+    const near = (x, y, r) => { const ahead = (x - P.x) * P.face; return reaches(P, x, y, r, ahead > -0.6 - r && ahead < reach + r && Math.abs(y - (P.y + 1.2)) < 1.6 + r); };
     let any = cutSmall(near, events);
     if (B.mode === 'tired' && B.open > 0.6 && near(B.heart.x, B.heart.y, 1.3)){ wound(dmg, { x: B.heart.x - P.face * 0.7, y: Math.min(B.heart.y + 0.4, P.y + 1.5) }, dmg >= 2, events); any = true; }
     else if (near(B.h.x, B.h.y + 0.8, 1.6) || (Math.abs(cx - P.x) < reach + 0.5 && P.y < stageY + 2)){ events.push({ type: 'block', at: { x: P.x + P.face * 1.2, y: P.y + 1.3 } }); any = true; }

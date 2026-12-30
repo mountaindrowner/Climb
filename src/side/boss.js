@@ -14,6 +14,7 @@
 // layer); each arm is two pieces between its shoulder and the fist, bent at the elbow, so it reaches from the depth
 // onto the stage. It breathes, its head follows him, a shoulder rises with its arm, it reels when a fist is cut, and
 // when it dies it comes apart piece by piece.
+import { reaches } from './hits.js';
 import { T, LEVEL } from './level.js';
 import { hurt, isRollInv } from './motor.js';
 import { lit } from './render.js';
@@ -305,7 +306,7 @@ export function makeWarden(scene, R){
     }
     return any;
   }
-  B.strike = (P, reach, dmg, events) => hitFist(P, a => { const ahead = (a.p.x - P.x) * P.face; return ahead > -0.8 && ahead < reach + W.fistR && Math.abs(a.p.y - (P.y + 1.2)) < W.fistR + 1.3; }, dmg, events);
+  B.strike = (P, reach, dmg, events) => hitFist(P, a => { const ahead = (a.p.x - P.x) * P.face; return reaches(P, a.p.x, a.p.y, W.fistR, ahead > -0.8 && ahead < reach + W.fistR && Math.abs(a.p.y - (P.y + 1.2)) < W.fistR + 1.3); }, dmg, events);
   B.slam = (P, radius, dmg, events) => hitFist(P, a => Math.abs(a.p.x - P.x) < radius + W.fistR && a.p.y - W.fistR < P.y + 0.6 && a.p.y > P.y - 2.5, dmg + 1, events);
   return B;
 }
