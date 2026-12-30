@@ -22,3 +22,14 @@ test('his mask is on every one of them, whole, and their feet are on the ground'
   const own = seen('sword').mask; for (const w of ORDER){ const s = seen(w); assert.ok(s.mask > own * 0.8, `${w}: ${s.mask} of ${own}`); assert.ok(s.low >= -4 && s.low <= 3, w + ' lowest ' + s.low); } });
 test('every move of every weapon can be made in its body, and while it changes', () => { ORDER.forEach((w, k) => { for (const id of [...COMBOS[w], KIT[w].low, KIT[w].rise, KIT[w].own]){ const D = MOVES[id], r = new HeroRig('plate', w), p = P0(); r.become(ORDER[(k + 4) % 9]); r.step(1 / 60, p); r.become(w, 0.34); p.mv = { def: D, t: 0, face: 1 }; for (; p.mv.t < D.end; p.mv.t += 1 / 60){ r.step(1 / 60, p); for (const q of r.parts) if (!q.line) assert.ok(Number.isFinite(q.x + q.y + q.r), w + ' ' + id + ' ' + q.n); } r.paint(); assert.equal(r.F.id, w); if (D.end > 0.36) assert.equal(r.morph, null); } }); });
 test('a piece grows by whole columns and rows: nothing is stretched', () => { const d = [2, 2, 'abcd', 'efgh', 'aceg'], g = grown(d, [2, 1]); assert.equal(g[2].length, 6); assert.equal(g.length - 2, 4); for (const r of g.slice(2)) assert.ok(d.slice(2).some(q => [...new Set(r)].join('') === q)); assert.equal(g[2][0], 'a'); assert.equal(g[2][5], 'd'); });
+
+test('in every blow the weapon is on the side of him that is seen, whichever way he faces', async () => {
+  const { COMBOS, MOVES } = await import('../docs/hero-gear/moves.js'), { ARTS } = await import('../docs/hero-gear/arts.js'), { HeroRig } = await import('../docs/hero-gear/hero-rig.js'), HELD = ['sw', 'of', 'ba']; let seen = 0;
+  for (const w in COMBOS) for (const n of [...COMBOS[w], ...ARTS[w].map(a => a[0])]) for (const face of [1, -1]){
+    const g = new HeroRig('plate', w), p = { x: 0, y: 0, vx: 0, face, dist: 0, go: 0, mv: null }; g.become(w); for (let i = 0; i < 20; i++) g.step(1 / 60, p); p.mv = { def: MOVES[n], t: 0, face };
+    while (p.mv.t < MOVES[n].end){ g.step(1 / 30, p); p.mv.t += 1 / 30; g.paint(); assert.ok(!g.rear, `${n} ${face}: he never turns his back`); assert.ok(g.depth >= 0, `${n} ${face}: the blade's mark is on this side too`);
+      const who = g.who.slice(), name = Object.fromEntries(Object.entries(g.ids).map(([k, v]) => [v, k])), all = g.parts; g.parts = all.filter(q => HELD.includes(q.g)); g.paint(1); g.parts = all; let of = 0, hid = 0; const by = {};
+      for (let i = 0; i < who.length; i++) if (g.who[i]){ of++; const k = name[who[i]] || '?'; if (k === 'h' && g.who[i] === g.ids.of && w === 'shield') continue; if (!HELD.includes(k) && !/^(na|fa2|ch|str|arr|bo)/.test(k)){ hid++; by[k] = (by[k] || 0) + 1; } }
+      assert.ok(hid <= of * 0.03, `${n} ${face} at ${p.mv.t.toFixed(2)}: ${hid} of ${of} hidden by ${JSON.stringify(by)}`); seen++; } }
+  assert.ok(seen > 2000);
+});

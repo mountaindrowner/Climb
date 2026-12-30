@@ -30,6 +30,7 @@ Measured in the running trial: top speed in units a second; how high one held ju
   - his shoulder plate is smaller than his chest, so chest and mask both show;
   - arms and legs keep a clear shape, thinner at the joints. Few bands across the armour: many bands look puffed up;
   - he stands with his feet apart and his knees bent.
+- **What he strikes with is always on the side we see.** The user: "whatever direction he's facing, the character, the weapon should be on that side of his body." In every blow it is drawn over his body, his shoulder and his head, facing right or left, and only his hand covers it (his mask still looks over the shield's rim). He never turns his back in a spin: the blade crosses in front of him low one way and high the other. The second hook and the bow come round to this side too. A test holds all 54 blows to it, both ways.
 - **The change** takes a third of a second. The red scarf winds up him from his boots to his neck, and comes away from another body. He can move and strike all through it, so changing in the middle of a combo still works.
 - **Armour still goes over any body.**
 - **The sizes are plainly different.** After the first try the user said: "maybe taller too, the great sword looks bulky but nothing else got bigger". So the giant is now big all over, and the stilts, the shade, the wall and the arm are taller too. The block and the beast stay low.
