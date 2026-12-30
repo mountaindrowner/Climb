@@ -11,6 +11,9 @@ const BIG = { horn: [2, 9, '......t', '.....tu', '.....tu', '....tuv', '....tuv'
   hood: [8, 12, '......xx.....', '....xxwwxx...', '...xwwxxyyx..', '..xwxxyyyyyx.', '.xwxxyyyyyyy.', '.xwxyyyyyyy..', 'xwxxyyyyyy...', 'xwxyyyyyy....', 'xwxyyyyyy....', 'xwxxyyyyy....', '.xwxxyyyyy...', '.xwwxxyyyyx..', '..xxwxxyyxx..', '...xxxxxxx...'],
   rag: [3.5, 1, '.xwwxx.', 'xwxxxyx', 'xwxyxyx', 'xwxyxyy', 'xxxyxyy', 'xwxyyxy', 'xwxyyxy', 'xxyyyxy', 'xxyyyyy', 'xxyxyy.', 'xyyxyy.', 'xyyxyy.', 'xyyxy..', '.yyxy..', '.yyyy..', '.y.yy..', '.y.y...', '...y...'],
   spur: [1.5, 4.5, '.....t', '....tu', '..uuv.', 'uvvw..', 'vwwx..', '.xx...'], pads: [3, 3, '.wvuw..', 'xwvuuw.', 'xwvvuv.', 'xxwvvw.', '.zxxz..'] };
+// the dwarf's beard: it hangs from under the mask, in one thick plait, with a gold band at the end
+Object.assign(BIG, { beard: [3, 0, 'fadba..', 'eabdba.', 'fabadb.', '.eabba.', '.fadab.', '..ebda.', '..fabe.', '..OYO..', '..eba..', '..fae..', '...f...'],
+  beardF: [4.5, 0, 'fab...bae', 'eadbabdaf', 'fabdbdbaf', '.eadbdae.', '.fabdbaf.', '..eadae..', '..fabaf..', '..OYYYO..', '...eba...', '...fae...', '....f....'] });
 export const PIECES = BIG;
 // a rounded plate, drawn pixel by pixel at its own size: its edge as [row, left, right] marks, its bands (each band catches
 // the light along its top and is dark along its foot), and any pixels set by hand afterwards ([x, y, letters])
@@ -38,12 +41,13 @@ export const FORMS = {
       foot: plate({ at: [3.5, 0.5], mat: 'hide', marks: [[0, 0, 6], [2, 0, 9], [3, 0, 10]] }),
       hip: plate({ at: [5, 3], mat: 'hide', marks: [[0, 1, 9], [2, 0, 10], [6, 2, 9]], bands: [[2, 'dark']] }), hipF: plate({ at: [6.5, 3], mat: 'hide', lit: 0, marks: [[0, 1, 11], [2, 0, 12], [6, 2, 10]], bands: [[2, 'dark']] }),
       tasset: plate({ at: [3.5, 0], marks: [[0, 1, 6], [3, 0, 7], [10, 1, 6]], bands: [5] }) } }),
-  // the block: no neck to speak of, a slab on his back, legs like posts
-  hammer: F({ id: 'hammer', leg: 0.8, back: 0.98, arm: 1.16, stance: 1.5, spread: 3.5, sink: 1, hunch: 0.16, neck: [2.5, -1.5], sit: [-1, 0], over: 1, cape: [0.75, 1.3, 1], grow: { elbow: [1, 1], knee: [1, 0], sash: [0, -3] },
-    p: { chest: plate({ at: [6.5, 11], lit: 0.45, marks: [[0, 3, 10], [2, 1, 12], [4, 0, 13], [8, 0, 13], [11, 1, 12]], bands: [7, [9, 'dark']] }), chestF: plate({ at: [8.5, 11], lit: 0.1, marks: [[0, 4, 13], [2, 1, 16], [4, 0, 17], [8, 0, 17], [11, 1, 16]], bands: [7, [9, 'dark']] }),
-      shoulder: plate({ at: [4.5, 3.5], marks: [[0, 2, 7], [1, 1, 8], [2, 0, 9], [5, 0, 9], [7, 1, 9]], bands: [5], set: [[2, 4, 't'], [7, 4, 'u']] }), arm: plate({ at: [3.5, 1.5], marks: [[0, 1, 5], [2, 0, 6], [8, 1, 6]] }),
-      fore: plate({ at: [3.5, 1], marks: [[0, 1, 6], [2, 0, 7], [5, 1, 7], [6, 0, 7], [9, 1, 7]], bands: [[6, 'hide']] }), thigh: plate({ at: [4, 1.5], marks: [[0, 1, 7], [2, 0, 8], [7, 1, 7]] }), shin: plate({ at: [3, 1], marks: [[0, 0, 5], [2, 0, 6], [6, 0, 6]], bands: [[3, 'hide']] }),
-      foot: plate({ at: [3.5, 0.5], mat: 'hide', marks: [[0, 0, 6], [1, 0, 7], [2, 0, 9]] }), hip: plate({ at: [6, 3], mat: 'hide', marks: [[0, 0, 11], [4, 1, 10]], bands: [[2, 'dark']] }), hipF: plate({ at: [7.5, 3], mat: 'hide', lit: 0, marks: [[0, 0, 14], [4, 1, 13]], bands: [[2, 'dark']] }), tasset: plate({ at: [3, 0], marks: [[0, 0, 6], [5, 1, 5]], bands: [3] }) }, extra: ['hump'] }),
+  // the dwarf: short thick legs under a long back, wide in the shoulder and not deep; big gloves and boots, a broad belt
+  // with a gold buckle, and his beard
+  hammer: F({ id: 'hammer', leg: 0.8, back: 1.36, arm: 1.2, stance: 1.2, spread: 1.6, sink: 0, hunch: 0.03, neck: [2, -1.5], sit: [-0.5, 0], over: 1, cape: [0.85, 1, 1], grow: { knee: [1, 0], sash: [0, -3] },
+    p: { chest: plate({ at: [5.5, 14], lit: 0.45, marks: [[0, 3, 8], [2, 1, 10], [4, 0, 11], [9, 0, 11], [14, 1, 10]], bands: [7, 11] }), chestF: plate({ at: [8, 14], lit: 0.1, marks: [[0, 3, 13], [2, 1, 15], [4, 0, 16], [9, 1, 15], [14, 2, 14]], bands: [7, 11] }),
+      shoulder: plate({ at: [4, 3.5], marks: [[0, 2, 6], [1, 1, 7], [2, 0, 8], [5, 0, 8], [6, 1, 8]], bands: [4], set: [[2, 3, 'O'], [6, 3, 'O']] }), arm: plate({ at: [3, 1.5], marks: [[0, 1, 4], [2, 0, 5], [8, 1, 5]], bands: [[5, 'hide']] }),
+      fore: plate({ at: [3.5, 1], marks: [[0, 1, 5], [2, 1, 6], [4, 0, 7], [6, 0, 7], [7, 0, 7], [10, 1, 7]], bands: [[4, 'hide']], set: [[1, 4, 'ddddd']] }), thigh: plate({ at: [3.5, 1.5], marks: [[0, 1, 6], [2, 0, 7], [7, 1, 6]], mat: 'dark' }), shin: plate({ at: [3, 1], mat: 'hide', marks: [[0, 0, 5], [2, 0, 6], [6, 0, 6]], set: [[0, 0, 'eddde.'], [0, 1, 'geddde']] }),
+      foot: plate({ at: [3.5, 0.5], mat: 'hide', marks: [[0, 0, 6], [1, 0, 7], [2, 0, 9]] }), hip: plate({ at: [5, 3], mat: 'hide', marks: [[0, 0, 10], [5, 1, 9]], bands: [[3, 'dark']], set: [[7, 0, 'OYO'], [7, 1, 'OgO'], [7, 2, 'bOb']] }), hipF: plate({ at: [6.5, 3], mat: 'hide', lit: 0, marks: [[0, 0, 12], [5, 1, 11]], bands: [[3, 'dark']], set: [[5, 0, 'OYO'], [5, 1, 'OgO'], [5, 2, 'bOb']] }), tasset: plate({ at: [3, 0], marks: [[0, 0, 5], [5, 1, 4]], bands: [3] }) }, extra: ['beard'] }),
   // on stilts: thin, most of him leg
   spear: F({ id: 'spear', leg: 1.9, back: 1, arm: 1.2, stance: 1.15, cape: [1.15, 0.75, 1],
     grow: { chest: [-1, 0], chestF: [-2, 0], shoulder: [-2, 0], arm: [-1, 1], fore: [0, 1], thigh: [-2, 7], shin: [-1, 6], hip: [-1, 0], hipF: [-2, 0] }, extra: ['spurs'] }),

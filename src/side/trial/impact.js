@@ -25,6 +25,9 @@ const spray = (x, y, a, n, v, ramp = FIRE) => { for (let i = 0; i < n; i++){ con
 export const gleam = (dx, dy) => { if (I.on) stars.push({ t: 0, life: 0.17, dx, dy }); };
 
 function bits(kind, x, y, a, way, wt){ const B = M.BITS[kind], n = B.n[wt]; for (let i = 0; i < n; i++){ const q = (B.back ? a + Math.PI : a) + (Math.random() - 0.5) * B.fan, v = B.v[wt] * (0.3 + Math.random() * 0.9); chips.push({ x: x + (Math.random() - 0.5) * 0.3, y: y + (Math.random() - 0.5) * 0.4, vx: Math.cos(q) * v + (kind === 'crunch' ? way * v * 0.4 : 0), vy: Math.sin(q) * v + 1.5 + (B.up ? v * B.up * 0.4 : 0), t: 0, life: (B.home ? 0.4 : B.g > 25 ? 0.4 : 0.2) + Math.random() * 0.25, ramp: B.ramp, big: Math.random() < 0.45, b: B.b, g: B.g, flap: B.flap, home: B.home }); } if (chips.length > 170) chips.splice(0, chips.length - 170); }
+// the ground is struck and nobody is there: it cracks all the same. And one that stood near is thrown up off it
+export const crack = (x, y, wt, way, kind) => { if (!X) return; marks.push(M.make(kind, x, y + 0.2, -Math.PI / 2 + (kind === 'cleave' ? way * 0.18 : 0), wt, way, 0, y)); if (marks.length > 14) marks.shift(); bits(kind, x, y + 0.3, Math.PI / 2, way, wt); };
+export const hop = e => { if (!thrown.some(t => t.e === e)) thrown.push({ e, vx: 0, way: 1, vy: 4.4, floor: e.y, t: 0, hit: new Set([e]) }); };
 // a blow has landed. hits: [{ e, x0, dead }], foe: { x, y } on a keeper or a miniboss, or null. way: 1 or -1. a: the way the blade was going
 export function landed({ P, wt, hits, foe, way, rule, end, own, kind = 'cut', slam = false, count = 0, ...o }){
   if (!I.on || !X) return; const F = X.FEEL_FX, n = hits.length, flat = way > 0 ? 0.1 : Math.PI - 0.1;

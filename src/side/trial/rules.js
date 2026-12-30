@@ -88,6 +88,14 @@ export function strikeAll(P, A, w, h, front, back, dmg, o = {}){
     if (w === 'hooks'){ S.cuts++; if (S.cuts >= 5 && S.frenzy < 3){ S.cuts = 0; S.frenzy++; say(P.x, P.y + P.h + 0.3, 'FASTER', 1); X.fx.ring({ x: P.x, y: P.y + 1.2 }, 0xe43b44); } } }
   return any;
 }
+// it has come down on the ground, whether or not on anyone. k: 1 the greatsword, 2 the hammer, 3 the hammer with all of him
+// behind it. Under the hammer small things that stand near are thrown off their feet a moment
+function quake(P, x, k, any){
+  const F = X.FEEL_FX, y = P.y, fx = X.fx; if (!solidAt(x, y - 0.2)) return; F.shake = Math.max(F.shake, [0, 0.2, 0.3, 0.46][k]); X.R.shock(x, y + 0.15, true); if (IMP.I.on && !any) IMP.crack(x, y, k + 1, P.face, k > 1 ? 'crunch' : 'cleave');
+  for (const d of [1, -1]){ fx.kick({ x, y }, d, 8 + k * 5, 2.4 + k * 1.3); for (let i = 1; i <= k * 2; i++) S.later.push({ t: i * 0.045, f: () => { const q = x + d * i * 0.75; if (solidAt(q, y - 0.2) && !solidAt(q, y + 0.3)) fx.kick({ x: q, y }, d, 4, 1.6 + k * 0.4); } }); }
+  if (X.sfx.slam) X.sfx.slam(); else X.sfx.impact(true); if (k > 1) X.sfx.crack(); X.buzz(...[[], [0.4, 0.5, 90], [0.8, 0.8, 160], [1, 1, 260]][k]);
+  if (k < 2) return; const far = k === 3 ? 5.5 : 3.6; for (const e of X.E.list) if (e.alive && !e.d.fly && !e.d.own && !e.d.harmless && !e.d.cling && !e.d.perch && (e.d.hp || 0) < 12 && Math.abs(e.x - x) < far && Math.abs(e.y - y) < 0.6){ e.stilled = Math.max(e.stilled || 0, k === 3 ? 0.55 : 0.32); IMP.I.on && IMP.hop(e); }
+}
 function land(P, A, sw, w, h){
   const front = Math.max(0.8, (h.hi - 14) / 16 - sw.trim + formOf().reach), back = h.lo < -20 ? (-h.lo - 14) / 16 : 0; A.span = Math.max(A.span || 0, front);
   const big = h.pow >= 3 || sw.big, any = strikeAll(P, A, w, h, front, back, h.dmg), fx = X.fx, F = X.FEEL_FX;
@@ -96,6 +104,7 @@ function land(P, A, sw, w, h){
   if (P.grounded) fx.kick({ x: P.x, y: P.y }, -P.face, big ? 10 : 5, big ? 3 : 2.2);
   F.shake = Math.max(F.shake, big ? 0.16 : 0.05); F.kick = P.face * (big ? 0.22 : 0.1);
   X.breakRock(P.x + P.face * 1.3, P.y + 1.0, 1.4, w === 'hammer');
+  const D = MOVES[sw.move]; if (D && D.quake && Math.abs(D.quake - h.t) < 0.06 && !D.skim && (w === 'hammer' || w === 'greatsword')) quake(P, P.x + P.face * Math.min(4.6, Math.max(1.6, front * 0.72)), w === 'hammer' ? (A.i === 2 || A.special ? 3 : 2) : 1, any);
   return any;
 }
 // ---- what leaves his hand

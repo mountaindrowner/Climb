@@ -19,10 +19,13 @@ const hold = (c, ease = 0.07, more = {}) => ({ keys: Object.fromEntries(Object.e
 const two = w => w === 'greatsword' || w === 'hammer' || w === 'spear' || w === 'scythe', off = w => w === 'hooks' || w === 'bow' || w === 'shield';
 // where his arms go, by what he carries: [near hand, its blade], [the other hand, what is in it]
 const arms = (w, ax, ay, bl, gx, gy, b2) => two(w) ? { ax, ay, bl, tw: 1 } : { ax, ay, bl, tw: 0, gx, gy, ...(off(w) ? { b2: b2 ?? 0 } : {}) };
+// and in the air: going up, and coming down
+const AIR = { sword: [{ ax: -5, ay: -8, bl: -2.7 }, { ax: 5, ay: 6, bl: 1.6 }], greatsword: [{ ax: -7, ay: -8, bl: -2.2, lean: 0.3 }, { ax: -3, ay: 7, bl: 2.7 }], hammer: [{ ax: 5, ay: -6, bl: 2.2 }, { ax: 3, ay: 6, bl: 2.2 }], spear: [{ ax: 4, ay: -6, bl: 0.5 }, { ax: 6, ay: 3, bl: -0.7 }], hooks: [{ ax: -8, ay: -4, bl: 2.9, gx: -6, gy: -2, b2: 2.6, lean: 0.4 }, { ax: 8, ay: 7, bl: 1.1, gx: 10, gy: 4, b2: 0.7 }],
+  scythe: [{ ax: 1, ay: -6, bl: 2.7, roll: 2 }, { ax: 3, ay: 8, bl: 2.2 }], shield: [{ ax: -6, ay: -8, bl: -2.7, gx: 8, gy: 0, b2: 0.2 }, { ax: -4, ay: 6, bl: 1.3, gx: 9, gy: -6, b2: -0.2 }] };
 const POSES = {};
 export const posesOf = w => POSES[w] ||= {
-  up: hold({ hx: 0, hy: 15.8, lean: 0.14, nod: -0.12, nx: 3.5, ny: 6.5, nr: -0.25, fx: -5, fy: 1.2, fr: -0.7, ...arms(w, 4.6, -8.6, two(w) ? 1.0 : 0.35, -4, -8, 0.2) }, 0.06, { air: 1 }),
-  down: hold({ hx: 0, hy: 15, lean: 0.05, nod: 0.12, nx: -3.4, ny: 2.6, nr: -0.55, fx: 5, fy: 4.6, fr: 0.1, ...arms(w, 5.4, -4.5, two(w) ? 1.3 : 0.9, -7, -3, 0.7) }, 0.12, { air: 1 }),
+  up: hold({ hx: 0, hy: 15.8, lean: 0.14, nod: -0.12, nx: 3.5, ny: 6.5, nr: -0.25, fx: -5, fy: 1.2, fr: -0.7, ...arms(w, 4.6, -8.6, two(w) ? 1.0 : 0.35, -4, -8, 0.2), ...(AIR[w] || [])[0] }, 0.06, { air: 1 }),
+  down: hold({ hx: 0, hy: 15, lean: 0.05, nod: 0.12, nx: -3.4, ny: 2.6, nr: -0.55, fx: 5, fy: 4.6, fr: 0.1, ...arms(w, 5.4, -4.5, two(w) ? 1.3 : 0.9, -7, -3, 0.7), ...(AIR[w] || [])[1] }, 0.12, { air: 1 }),
   flip: hold({ hx: 0, hy: 11, lean: 0.95, nod: 0.5, nx: 3, ny: 5.5, nr: -0.6, fx: 5.4, fy: 7.4, fr: -0.4, ...arms(w, 4, -7, 0.5, 5, -7, 0.4), sp: [[0, 0, 'lin'], [0.36, TAU, 'lin']] }, 0.05, { air: 1 }),
   roll: hold({ hx: 0, hy: 6.4, lean: 1.05, nod: 0.6, nx: 1.4, ny: 1.2, nr: -0.5, fx: 4.4, fy: 2.8, fr: -0.3, ...arms(w, 4.6, -5, 0.35, 5, -5, 0.3), sp: [[0.03, 0, 'lin'], [0.37, TAU, 'lin']] }, 0.05, { air: 1 }),
   guard: hold(w === 'shield' ? { hx: -1, hy: 12.8, lean: 0.14, nod: 0.06, nx: -6, fx: 5.4, ax: -4, ay: -9, bl: 0.35, gx: 10.6, gy: -3.6, b2: 0, tw: 0 } : { hx: -1.4, hy: 13, lean: -0.1, nod: 0.08, nx: -6, fx: 5.4, ...(w === 'bow' ? { ax: -1, ay: -10, bl: 0, gx: 10, gy: -4, b2: 0.5 } : w === 'spear' || w === 'scythe' ? { ax: 9, ay: -4, bl: 1.25, tw: 1 } : { ax: 9, ay: -3.4, bl: w === 'hammer' ? 1.05 : 1.2, tw: 1 }) }, 0.05),
@@ -55,6 +58,8 @@ function light(list, ramp, px, py, root = 0.3, gone = 0.13){ for (let i = 1; i <
 const mark = (l, on, a, b, px, py) => { if (on) l.push({ a: px + a.x, b: py + a.y, x: px + b.x, y: py + b.y, t: 0 }); else if (l.length && l[l.length - 1]) l.push(null); };
 const age = (l, dt) => { for (const p of l) if (p) p.t += dt; while (l.length && (!l[0] || l[0].t > 0.13)) l.shift(); };
 
+// one of them is close enough for him to stand ready
+const near = P => { const F = X.FOE; if (F && F.hp > 0 && (F.st === 'fight' || F === X.BOSS)) return true; for (const e of X.E.list) if (e.alive && !e.asleep && !e.d.harmless && Math.abs(e.x - P.x) < 7.5 && Math.abs(e.y - P.y) < 3.5) return true; return false; };
 TRIAL.draw = (dt, sdt, gone) => {
   const P = X.P; if (!P || !X.drawn) return; if (!rig) setUp(); if (mesh.parent !== X.R.scene) X.R.scene.add(mesh); X.drawn.g.visible = false;   // (a new country is a new scene)
   const step = X.paused ? 0 : Math.min(0.05, sdt); if (step > 0){ S.clock += step; flight(step); }
@@ -63,7 +68,8 @@ TRIAL.draw = (dt, sdt, gone) => {
   const W = which(P), px = P.x * 16, py = P.y * 16; if (Math.abs(px - lastX) > 60){ rig.cape = null; rig.links = null; dist = 0; trail.length = 0; } dist += Math.abs(px - lastX) * (P.grounded ? 1 : 0); lastX = px;
   if (!W) mv = null; else if (!mv || mv.key !== W[2]) mv = { key: W[2], def: W[0], t: 0, face: P.face };
   if (step > 0.0005){
-    Object.assign(Q, { x: px, y: over(P), vx: P.vx * 16, face: P.face, dist, go: P.grounded && Math.abs(P.vx) > 1.2 && !W ? 1 : 0, mv });
+    Object.assign(Q, { x: px, y: over(P), vx: P.vx * 16, face: P.face, dist, go: P.grounded && Math.abs(P.vx) > 1.2 && !W ? 1 : 0, mv, near: near(P) });
+    if (Q.go && rig.W.drag && rig.w > 0.8){ const tx = P.x + rig.tip.x / 16; if (Math.random() < step * 26 && solidAt(tx, P.y - 0.2)){ X.fx.kick({ x: tx, y: P.y }, -P.face, 1, 1.6); if (Math.random() < 0.35) X.R.glint(tx, P.y + 0.08, 0xffd27a, 0.25, 2.2, 0.1); } }
     const n = mv && W[1] != null ? Math.max(1, Math.ceil(step / 0.009)) : 1, t0 = mv ? mv.t : 0;
     for (let i = 1; i <= n; i++){ if (mv) mv.t = W[1] != null ? t0 + (W[1] - t0) * i / n : mv.t + step / n; rig.step(step / n, Q);
       if (mv && W[1] != null){ const D = mv.def, on = l => !!l && l.some(c => mv.t >= c[0] && mv.t <= c[1]); mark(trail, on(D.cuts), rig.hand, rig.tip, px, py); if (rig.tip2 && rig.in2) mark(trail2, on(D.cuts2), rig.in2, rig.tip2, px, py);
