@@ -57,9 +57,10 @@ He has three postures for each: at ease, ready to fight, and running. He makes r
 | Shield | Shield in front, sword down | Behind the shield, sword over its rim | Shield first | 0.41 |
 
 - **Weight.** The blade draws his hips, back and head after it by how fast it is going and how heavy it is (`heft`: greatsword 1, hammer 0.85, flail 0.5, scythe 0.42, the rest next to nothing), and he is slow to stop. The greatsword also makes him stumble on after its first two blows, and sticks in the ground after the third until he pulls it out.
-- **The hammer** ends all three of its blows on the ground, and each shakes the view, cracks the floor and throws up dust, hit or miss. Small creatures standing near lose their footing: 0.3 seconds, and half a second for the leap. It is slower than it was (about a third of a second more to a blow), and each blow does more, so what it does in a second is the same.
+- **The hammer** ends all three of its blows on the ground, and each shakes the view, cracks the floor and throws up dust, hit or miss. Small creatures standing near lose their footing: 0.3 seconds, and half a second for the leap. It is a little slower than it was (all three blows took 3.55 seconds and now take 4.07, most of it in the last), and each blow does more, so what it does in a second is the same.
 - **A slam reaches the ground** in any body: the angle is worked out from where his hands are (`thick`).
 - **The hooks** are a fifth quicker, and each cut does a fifth less.
+- **Not changed:** the swings and the timing of the sword, spear, flail, bow, scythe and shield. Only their postures are new, and the little the blade's weight now pulls him.
 - **The dwarf** took the block's place. The user, of the block: "he just doesn't look good. Maybe make him a little bit taller, a little bit thinner, and more dwarfish."
 
 ## What it means, and is never said
