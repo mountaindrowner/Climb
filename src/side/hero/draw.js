@@ -134,5 +134,7 @@ TRIAL.at = (x, y, r = 0) => { if (!drawnNow()) return true; const S = skin(), P 
 TRIAL.inside = (x0, y0, x1, y1) => { if (!drawnNow()) return true; const S = skin(), P = X.P; for (let i = 0; i < S.o.length; i += 2){ const a = S.o[i] + P.x, b = S.o[i + 1] + P.y; if (a > x0 && a < x1 && b > y0 && b < y1) return true; } return false; };
 TRIAL.meets = e => { if (!drawnNow()) return true; const D = drawnOf(e); if (D.box) return true; const S = skin(), P = X.P; if (D.x0 - EASY > P.x + S.x1 || D.x1 + EASY < P.x + S.x0 || D.y0 - EASY > P.y + S.y1 || D.y1 + EASY < P.y + S.y0) return false;
   for (let i = 0; i < S.o.length; i += 2){ const a = S.o[i] + P.x, b = S.o[i + 1] + P.y; if (a < D.x0 - EASY || a > D.x1 + EASY || b < D.y0 - EASY || b > D.y1 + EASY) continue; if (D.has(a, b) || D.has(a + EASY, b) || D.has(a - EASY, b) || D.has(a, b + EASY) || D.has(a, b - EASY)) return true; } return false; };
+// is any of a creature's drawing inside this box of the world? (a plunge, an arrow, an ember art: enemies.js hitBox)
+TRIAL.fills = (e, x0, x1, y0, y1) => { const D = drawnOf(e), a = Math.max(x0, D.x0), b = Math.min(x1, D.x1), c = Math.max(y0, D.y0), d = Math.min(y1, D.y1); if (a > b || c > d) return false; if (D.box) return true; for (let y = c; y <= d; y += 0.125) for (let x = a; x <= b; x += 0.125) if (D.has(x, y)) return true; return false; };
 TRIAL.rig = () => rig;   // (for the checks: his pieces as they are drawn this moment)
 export const redress = () => { if (rig){ rig.wear(S.armour); rig.cape = null; } };

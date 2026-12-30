@@ -16,7 +16,7 @@
 // the while. A keeper met before (G.keepers) rises in the short way: one stroke, and down.
 import { reaches } from './hits.js';
 import { T, LEVEL } from './level.js';
-import { hurt, isRollInv } from './motor.js';
+import { hurt, isRollInv, onHim } from './motor.js';
 import { tex, glow, additive, ease } from './boss.js';
 import { lit as litMat } from './render.js';
 import { G } from './state.js';
@@ -243,7 +243,7 @@ export function makeToll(scene, R){
     for (let i = B.cinders.length - 1; i >= 0; i--){
       const c = B.cinders[i]; c.t += dt; c.mark.material.opacity = 0.5 + 0.4 * Math.sin(c.t * 24);
       if (c.t >= W.toll.warn){ c.m.visible = true; c.y -= W.toll.fall * dt; c.m.position.set(c.x, c.y, 0.3); if (Math.random() < 0.6) fx.burst({ x: c.x, y: c.y + 0.4 }, 1, 0xff9040);
-        if (Math.abs(P.x - c.x) < 0.6 && c.y < P.y + P.h && c.y > P.y && !isRollInv(P)){ hurt(P, 1, c.x, 'Burned'); c.y = -1e9; }
+        if (Math.abs(P.x - c.x) < 0.6 && c.y < P.y + P.h && c.y > P.y && !isRollInv(P) && onHim(c.x, c.y, 0.3)){ hurt(P, 1, c.x, 'Burned'); c.y = -1e9; }
         if (c.y <= stageY + 0.3){ if (c.y > -1e8){ events.push({ type: 'rockLand', at: { x: c.x, y: stageY } }); fx.burst({ x: c.x, y: stageY + 0.3 }, 10, 0xffa040); } scene.remove(c.m); scene.remove(c.mark); B.cinders.splice(i, 1); } }
     }
     // draw it

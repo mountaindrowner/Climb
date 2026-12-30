@@ -122,6 +122,8 @@ export function hurt(P, n, fromX, msg){
   ev(P, spared ? 'spared' : 'hurt', { n, msg });
   return true;
 }
+// is a point (or a thing r across) on his body as it is drawn? (src/side/hero/draw.js; without the new hero, each thing's own box is all there is)
+export const onHim = (x, y, r = 0) => !TRIAL.at || TRIAL.at(x, y, r);
 export const isRollInv = P => P.roll > 0 && (MV.roll.time - P.roll) >= MV.roll.iframeFrom && (MV.roll.time - P.roll) <= MV.roll.iframeTo;
 
 export function stepPlayer(P, dt){

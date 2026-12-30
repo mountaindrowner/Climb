@@ -137,7 +137,7 @@ export function flight(dt){   // arrows, what he has thrown, what he has knocked
   for (let i = S.shots.length - 1; i >= 0; i--){ const s = S.shots[i]; let done = false;
     if (s.k === 'arrow'){ s.vy -= (s.g || 0) * dt; const v = Math.hypot(s.vx, s.vy), n = Math.max(1, Math.ceil(v * dt / 0.3)), h = dt / n; s.m.rotation.z = Math.atan2(s.vy, s.vx);
       for (let k = 0; k < n && !done; k++){ s.x += s.vx * h; s.y += s.vy * h; s.left -= v * h; const was = s.seen.size, dir = Math.sign(s.vx) || 1;
-        if (!s.show) strikeAll({ x: s.x, y: s.y - 1.3, face: dir, grounded: true }, s.A, s.w, null, 0.8, 0, s.dmg, { seen: s.seen, third: s.third, a: Math.atan2(s.vy, s.vx), box: [s.x - 0.5, s.x + 0.5, s.y - 0.5, s.y + 0.5, s.x - dir], from: { x: s.x - dir * 0.4, y: s.y - 1.3, face: dir, grounded: true } });
+        if (!s.show) strikeAll({ x: s.x, y: s.y - 1.3, face: dir, grounded: true }, s.A, s.w, null, 0.8, 0, s.dmg, { seen: s.seen, third: s.third, a: Math.atan2(s.vy, s.vx), box: [s.x - 0.45, s.x + 0.45, s.y - 0.25, s.y + 0.25, s.x - dir], from: { x: s.x - dir * 0.4, y: s.y - 1.3, face: dir, grounded: true } });
         if (s.seen.size > was){ X.fx.burst({ x: s.x, y: s.y }, 8, 0x2ce8f5); if (!s.pierce) done = true; }
         if (s.left <= 0) done = true; else if (solidAt(s.x, s.y)){ X.fx.burst({ x: s.x, y: s.y }, 6, 0xdff4ff); done = true; } } }
     else { s.t += dt; const u = Math.min(1, s.t / s.dur), out = s.stays ? Math.min(1, u * 3.2) : Math.sin(u * Math.PI); if (!s.back && u > 0.5){ s.back = true; s.seen = new Set(); }

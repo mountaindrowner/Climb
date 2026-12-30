@@ -15,7 +15,7 @@
 // scarf goes to him.
 import { crosses } from './hits.js';
 import { T, LEVEL, PHASE, solidAt } from './level.js';
-import { hurt, isRollInv } from './motor.js';
+import { hurt, isRollInv, onHim } from './motor.js';
 import { makeSprite } from './render.js';
 import { glow, additive } from './boss.js';
 import { makeScarf, SCARF } from './scarf.js';
@@ -286,7 +286,7 @@ export function makeFallen(scene, R){
       const s = B.shards[i], S = D.shards; s.t += dt;
       if (s.t < S.warn){ const a = 0.45 + 0.4 * Math.sin(s.t * 26); s.mark.material.opacity = a; s.line.material.opacity = a * 0.5; }
       else { s.mark.material.opacity = 0.9; s.line.material.opacity = 0; s.m.visible = true; s.y -= S.fall * dt; s.m.position.set(s.x, s.y, 0.3);
-        if (!s.hit && Math.abs(P.x - s.x) < 0.55 && s.y - 0.8 < P.y + P.h && s.y + 0.8 > P.y && !isRollInv(P) && P.hp > 0){ s.hit = true; hurt(P, 1, s.x, 'Pierced by a star'); }
+        if (!s.hit && Math.abs(P.x - s.x) < 0.55 && s.y - 0.8 < P.y + P.h && s.y + 0.8 > P.y && !isRollInv(P) && P.hp > 0 && (onHim(s.x, s.y - 0.5, 0.25) || onHim(s.x, s.y, 0.25))){ s.hit = true; hurt(P, 1, s.x, 'Pierced by a star'); }
         if (s.y <= stageY + 0.6){ events.push({ type: 'rockLand', at: { x: s.x, y: stageY } }); fx.burst({ x: s.x, y: stageY + 0.4 }, 10, 0xbff4ff); R.glint(s.x, stageY + 0.5, COLD, 0.6, 3, 0.2); kill([s]); B.shards.splice(i, 1); } }
     }
     for (let i = B.ghosts.length - 1; i >= 0; i--){ const G = B.ghosts[i]; G.life -= dt; G.m.material.opacity = Math.max(0, G.life / 0.26) * 0.7; if (G.life <= 0){ scene.remove(G.m); G.m.material.map.dispose(); G.m.material.dispose(); B.ghosts.splice(i, 1); } }
@@ -475,7 +475,7 @@ export function makeFallen(scene, R){
     else if (free || M === 'flinch' || (dmg >= 2 && (M === 'dashTell' || M === 'leapTell' || M === 'shards' || (M === 'cut' && B.cut && B.cut.ph === 'wind')))){ B.cut = null; B.rang = false; B.vx = P.face * 2.5; go('flinch'); }
     return true;
   }
-  B.strike = (P, reach, dmg, events) => { const ahead = (B.x - P.x) * P.face; return struck(P, crosses(P, B.x - 0.42, B.x + 0.42, B.y, B.y + 2.3, ahead > -0.5 && ahead < reach + 0.4 && B.y < P.y + 2.7 && B.y + 2.4 > P.y - 0.2), dmg, events, false); };
+  B.strike = (P, reach, dmg, events) => { const ahead = (B.x - P.x) * P.face; return struck(P, crosses(P, B.x - 0.6, B.x + 0.6, B.y, B.y + 2.3, ahead > -0.5 && ahead < reach + 0.4 && B.y < P.y + 2.7 && B.y + 2.4 > P.y - 0.2), dmg, events, false); };
   B.slam = (P, radius, dmg, events) => struck(P, Math.abs(B.x - P.x) < radius + 0.4 && Math.abs(B.y - P.y) < 1.6, dmg, events, true);
   return B;
 }

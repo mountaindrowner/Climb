@@ -16,7 +16,7 @@
 // when it dies it comes apart piece by piece.
 import { reaches } from './hits.js';
 import { T, LEVEL } from './level.js';
-import { hurt, isRollInv } from './motor.js';
+import { hurt, isRollInv, onHim } from './motor.js';
 import { lit } from './render.js';
 const THREE = window.THREE;
 export const WARDEN = {
@@ -254,7 +254,7 @@ export function makeWarden(scene, R){
       const r = B.rocks[i]; r.t += dt;
       if (r.st === 'warn'){ if (Math.random() < 0.4) fx.dust({ x: r.x + (Math.random() - 0.5) * 0.4, y: roofY - 0.2 }, 1, 0.6); if (r.t >= W.rocks.warn){ r.st = 'fall'; r.m.visible = true; } }
       else { r.y -= W.rocks.fall * dt; r.m.position.set(r.x, r.y, 0.1); r.m.rotation.x += dt * 5; r.m.rotation.y += dt * 3;
-        if (Math.abs(P.x - r.x) < 0.65 && r.y < P.y + 1.8 && r.y > P.y) { hurt(P, 1, r.x, 'Stoned'); r.y = -1e9; }
+        if (Math.abs(P.x - r.x) < 0.65 && r.y < P.y + P.h && r.y > P.y && onHim(r.x, r.y, 0.35)) { hurt(P, 1, r.x, 'Stoned'); r.y = -1e9; }
         if (r.y <= stageY + 0.4){ if (r.y > -1e8) events.push({ type: 'rockLand', at: { x: r.x, y: stageY } }); scene.remove(r.m); B.rocks.splice(i, 1); }
       }
     }

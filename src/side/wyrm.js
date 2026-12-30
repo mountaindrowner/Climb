@@ -31,7 +31,7 @@
 //   then     7.08 - 7.38  its jaws shut, the ice breaks, and it comes up to fight
 import { reaches } from './hits.js';
 import { T, LEVEL, ROCK, LEDGE, EMPTY } from './level.js';
-import { hurt, isRollInv } from './motor.js';
+import { hurt, isRollInv, onHim } from './motor.js';
 import { tex, glow, additive } from './boss.js';
 import { lit as litMat } from './render.js';
 import { sfx } from '../audio/sfx.js';
@@ -420,7 +420,7 @@ export function makeWyrm(scene, R){
       // its head against him
       if ((M === 'pass' || M === 'dive' || M === 'upGo' || M === 'up') && !B.hit && !isRollInv(P)){
         const nx = Math.max(P.x - 0.34, Math.min(P.x + 0.34, H.x)), ny = Math.max(P.y, Math.min(P.y + P.h, H.y));
-        if (Math.hypot(nx - H.x, ny - H.y) < W.headR){ if (hurt(P, 1, H.x - Math.sign(H.vx || 1), 'Bitten')) B.hit = true; }
+        if (Math.hypot(nx - H.x, ny - H.y) < W.headR && onHim(H.x, H.y, W.headR)){ if (hurt(P, 1, H.x - Math.sign(H.vx || 1), 'Bitten')) B.hit = true; }
       }
     }
     // where the head has been: a point every quarter unit; the rings sit along it
@@ -449,7 +449,7 @@ export function makeWyrm(scene, R){
         // back at its head: it takes it whatever it is doing
         if (B.st === 'fight' && Math.hypot(c.x - H.x, c.y - H.y) < W.headR + 0.4){ wound(W.shards.back, { x: c.x, y: c.y }, events, W.shards.back); fx.burst({ x: c.x, y: c.y }, 16, 0xfee761); sfx.iceCrack(); gone = true; }
       }
-      else if (!gone && Math.abs(P.x - c.x) < 0.45 && c.y > P.y && c.y < P.y + P.h && P.hp > 0){
+      else if (!gone && Math.abs(P.x - c.x) < 0.45 && c.y > P.y && c.y < P.y + P.h && P.hp > 0 && onHim(c.x, c.y, 0.2)){
         // his guard, facing it, sends it back; otherwise it goes in
         if (P.blocking && Math.sign(c.x - P.x) === P.face) sendBack(c, events);
         else if (!isRollInv(P)){ hurt(P, 1, c.x, 'Pierced'); fx.burst({ x: c.x, y: c.y }, 10, 0xe8fbff); gone = true; }

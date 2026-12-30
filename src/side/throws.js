@@ -11,7 +11,7 @@
 // Every one is warned the same way: a red mark or line where it will be, for at least WARN seconds, and the keeper's
 // own sound as the warning starts (the caller's 'bossTell').
 import { reaches } from './hits.js';
-import { hurt, isRollInv } from './motor.js';
+import { hurt, isRollInv, onHim } from './motor.js';
 const THREE = window.THREE;
 export const WARN = 0.5;
 const cnv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -62,7 +62,7 @@ export function makeThrown(scene, stageY){
       if (o.harmless || P.hp <= 0) continue;
       // does it touch him: its middle within r of his body's box
       const nx = Math.max(P.x - 0.34, Math.min(P.x + 0.34, o.x)), ny = Math.max(P.y, Math.min(P.y + P.h, o.y));
-      if (Math.hypot(o.x - nx, o.y - ny) > o.r) continue;
+      if (Math.hypot(o.x - nx, o.y - ny) > o.r || !onHim(o.x, o.y, o.r)) continue;
       if (o.block && P.blocking && (P.face === Math.sign(o.x - P.x) || P.face === -Math.sign(o.vx || 0) || Math.abs(o.vx || 0) < Math.abs(o.vy || 0))){ events.push({ type: 'block', at: { x: o.x, y: o.y }, mine: true, shot: true }); drop(o); continue; }
       if (!o.noRoll && isRollInv(P)) continue;
       if (hurt(P, o.dmg || 1, o.x - Math.sign(o.vx || 0), o.word || 'Struck')){ if (!o.stay && !o.through) drop(o); }
