@@ -1,6 +1,6 @@
 # A body for each weapon
 
-Trying it out: this is in the Weapon Trial only, not in the game.
+In the game since build 145, for its six weapons (sword, hammer, flail, spear, bow, hooks). The giant, the shade and the wall are in the Weapon Trial only.
 
 The user: "Any way to have him change his form a little bit when he changes weapon?... His body shape, his size, his speed, his jump height... there's also a pro and con to each side. And it also kind of reflects our original purpose of trying to make this the struggle of anxiety or mental health, and the more tools we gather, the better. But no tool alone is perfect. It needs to be used in combination."
 
@@ -76,8 +76,9 @@ A body is only a tool if there is somewhere it is needed. Ideas, none built:
 - a wind that throws the feather and cannot move the wall;
 - a fight that starts at a distance and ends up close, so that no one body does for all of it.
 
-## Still to settle
+## Settled for the game (build 145)
 
-- Two weapons are carried at a time in the trial. If he is to be used in combination, it may want to be three.
-- In the game now, weapons can be changed at any time and there are six. All six would need bodies.
-- Jumps differ, so every wall in the game that is there to be out of reach would have to be checked against the beast and the feather.
+- **All the weapons he has are carried**, as before, and changed at any time. In the air too.
+- **No shape goes higher than himself.** Out of reach has to stay out of reach. All his jumps together make 4.3 units at most, whatever he changes to on the way. So in the game the hooks' three jumps are quick ones, and the bow's gift is hanging, not height. (The table above is the trial before this.)
+- **The air dash is as long in every shape**, and the flail's great speed is for the ground: off it he goes about as fast as himself.
+- **Hits, given and taken, go by the drawing**: `sweep.js`, `touch.js`, `draw.js` (`TRIAL.meets`, `at`, `inside`, `fills`). Check: `tests/side-hitboxes.test.mjs`.

@@ -8,19 +8,9 @@ const R = await import('./helpers/reach.mjs');
 const LV = await import('../src/side/level.js');
 const { RULES } = await import('../src/side/seams.js');
 const { HOLD, DOOR, GIVEN } = LV, count = (L, v) => L.tiles.reduce((n, t) => n + (t === v ? 1 : 0), 0);
-const way = (N, gifts) => { const G = R.graph(N, gifts), pool = G.marks.find(m => m.type === 'pool' && !m.plain); return R.runback(G, { x: pool.x + 4, y: pool.y + 1 }, R.nearGoal(R.goalOf(G.marks))); };
 
-for (const N of Object.keys(RULES).map(Number)){
-  const NAME = R.LEVELS[N].name;
-  test(`${NAME}: with its keeper standing and what he has when he comes, the keeper can be come to from the water`, () => {
-    assert.ok(way(N, R.arrival(N)), 'a way from the raising water to the keeper');
-  });
-  test(`${NAME}: with its keeper fallen the way from the water to its hall is no longer, and a quick way is marked`, () => {
-    const a = way(N, R.GIFTS), b = way(N, [...R.GIFTS, 'fallen']); assert.ok(a && b);
-    assert.ok(b.units <= a.units + 6, `fallen ${Math.round(b.units)} units, standing ${Math.round(a.units)}`);
-    assert.ok({ ...R.loadLevel(N) }.rooms.some(r => r.quick), 'a room of the quick way');
-  });
-}
+// (each region's own: tests/helpers/rule.mjs. side-rule-b has the later regions, so that the two run side by side)
+const { rules } = await import('./helpers/rule.mjs'); rules(N => N < 2);
 test('the Roots: slabs in three doorways (three tiles left under each), and the well\'s foot stone at both ends', () => {
   const L = { ...R.loadLevel(0) }, W = L.W; let low = 0;
   for (let k = 0; k < L.tiles.length; k++) if (L.tiles[k] === HOLD && L.tiles[k - W] === 0 && L.tiles[k - 2 * W] === 0 && L.tiles[k - 3 * W] === 0 && L.tiles[k - 4 * W] === 1) low++;

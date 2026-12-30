@@ -1,9 +1,9 @@
 # The hero's gear (a trial, 29 Dec 2026)
 
 Your word: "we're just trying stuff right now. Can we try different weapons, different armor, different abilities?"
-A page to mix them on. **Nothing in the game uses it.**
+A page to mix them on. His parts are in the game since build 145 (`src/side/hero/`).
 
-- `hero-gear.html`: the page, in one file. `build.py` makes it from `page.html`, `show.js`, `gear.js`, `hero-rig.js`, `moves.js`, `arts.js`.
+- `hero-gear.html`: the page, in one file. `build.py` makes it from `page.html`, `show.js`, and his parts in `src/side/hero/` (`gear.js`, `hero-rig.js`, `shapes.js`, `moves.js`, `arts.js`).
 - `gear.js`: what he carries and wears, drawn piece by piece. **A new weapon or suit is an entry here.** A weapon says
   where he holds it, how long it is and how he stands with it; a suit says which of his pieces it draws afresh, what
   colours the rest take, and its cape. His mask and his red scarf stay his in every one.

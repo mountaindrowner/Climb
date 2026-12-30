@@ -40,7 +40,7 @@ const MV = TUNE.move;
 // Where the game is, set with every build: the build's number, the day, which phase of the plan (docs/roadmap.md) it
 // is in, and the last thing built. Shown on the title and the opening (top right), over the pause screen, and (the
 // number alone) in the corner in play, so a stale copy is easy to spot
-const VERSION = { build: 144, date: '25 DEC 2026', phase: 21, phases: 22, last: 'THE SHIFT-BOSS, IN HIS YARD' };
+const VERSION = { build: 145, date: '30 DEC 2026', phase: 21, phases: 22, last: 'A SHAPE FOR EACH WEAPON' };
 const BUILD = 'SIDE ' + VERSION.build, VERSION_LINES = [`BUILD ${VERSION.build} - ${VERSION.date}`, `PHASE ${VERSION.phase} OF ${VERSION.phases} - ${VERSION.last}`];
 
 const canvas = document.getElementById('gl'), hud = document.getElementById('hud'), hx = hud.getContext('2d');
@@ -853,7 +853,7 @@ const GATE = (() => {
   const music = manifestReady().then(() => Promise.all(['title', 'roots'].map(k => SCORE.prefetch(k)))).then(() => { mus = 1; });
   // his drawings for the first minute: the rest are asked for once the opening is in
   const FIRST = ['stand', 'idle', 'run', 'jump', 'air', 'crouch', 'crouch_walk', 'fall', 'getup', 'land_px', 'roll2_px', 'block', 'atk_slam_px', 'atk_spin_px', 'atk_rise_px', 'atk_dash_px', 'hurt', 'climb_own'];
-  const heroIn = HERO_P.then(() => { if (hero.sprite) hero.sprite.warm(FIRST); }).then(() => new Promise(res => { const chk = () => (!hero.sprite || hero.sprite.in()) ? res() : setTimeout(chk, 80); chk(); })).then(() => { heroOk = 1; });
+  const heroIn = HERO_P.then(() => { if (hero.sprite) hero.sprite.warm(TRIAL.hero ? ['stand'] : FIRST); }).then(() => new Promise(res => { const chk = () => (!hero.sprite || hero.sprite.in()) ? res() : setTimeout(chk, 80); chk(); })).then(() => { heroOk = 1; });
   // the textures all in, and nothing new asked for in a moment
   const quiet = () => new Promise(res => { const chk = () => (got >= tot && performance.now() - last > 350) ? res() : setTimeout(chk, 80); chk(); });
   const G0 = { ready: false, waiting: false };
@@ -861,7 +861,7 @@ const GATE = (() => {
   const at = k => () => { G0.times[k] = Math.round(performance.now()); };   // when each part came in (a check: window.__side.gate.times)
   G0.times = {};
   const all = Promise.all([storyImages().ready.then(at('story')), R.ready.then(at('roots')), heroIn.then(at('hero')), music.then(at('music'))]).then(quiet).then(at('quiet'));
-  G0.p = Promise.race([all, new Promise(r => setTimeout(r, GATE_MAX))]).then(() => { G0.ready = true; warm(); if (hero.sprite) hero.sprite.warm(); });
+  G0.p = Promise.race([all, new Promise(r => setTimeout(r, GATE_MAX))]).then(() => { G0.ready = true; warm(); if (hero.sprite && !TRIAL.hero) hero.sprite.warm(); });   // (the hero in moving parts needs none of the old one's drawings)
   return G0;
 })();
 bindInput(); marks();
@@ -1109,7 +1109,8 @@ function frame(ts){
     if (P.swim && CAN.glide && P.under) rot = -P.face * Math.min(1, Math.abs(P.vx) / 5) * 0.75;   // carried under the water: he lies along the way he is going
     if (P.under && !PAUSE && Math.random() < 0.06) fx.burst({ x: P.x + P.face * 0.2, y: P.y + 2.1 }, 1, 0xbfe8ff);
     if (P.flip > 0 && !MOVES.flip.includes(anim)){ const q = 1 - P.flip / MV.flip; rot = -Math.PI * 2 * Math.min(1, q * 1.1) * (P.face < 0 ? -1 : 1); }   // no drawn flip: turn the sprite
-    if (anchor && anchor.ledge) hero.sprite.show(anim, frac, P.mantle.wall, P.mantle.y1 - SINK, P.mantle.d, 0.05, 0, anchor);   // the climb, on the ledge's corner
+    if (TRIAL.hero) hero.sprite.show('stand', 0, P.x, P.y - SINK, P.face, 0.05, 0);   // (not seen: hero/draw.js draws him)
+    else if (anchor && anchor.ledge) hero.sprite.show(anim, frac, P.mantle.wall, P.mantle.y1 - SINK, P.mantle.d, 0.05, 0, anchor);   // the climb, on the ledge's corner
     else if (anchor && typeof anchor === 'object') hero.sprite.show(anim, frac, P.x, P.y - SINK, P.face, 0.05, 0, anchor);
     else if (anchor === 'last'){
       // the climb is drawn rising a little under a unit; what the ledge is higher than that, he is eased up through

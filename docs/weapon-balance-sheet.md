@@ -175,7 +175,7 @@ The user asked for combat with more impact, and to learn it from their recording
 
 Being hit is felt as well now: a short stop, a red line from the side it came from, and the picture pushed that way. A blow that is turned aside comes back at him.
 
-**Each weapon's own mark** (`src/side/trial/marks.js`). The first version drew the same line of light for all nine. The user: "Maybe not slashes on the hammer, right?... more of like a crunch. Same thing with the rest of the weapons." It goes by the blow and not only the weapon, so a sword's thrust pierces and a shield's edge knocks.
+**Each weapon's own mark** (`src/side/hero/marks.js`). The first version drew the same line of light for all nine. The user: "Maybe not slashes on the hammer, right?... more of like a crunch. Same thing with the rest of the weapons." It goes by the blow and not only the weapon, so a sword's thrust pierces and a shield's edge knocks.
 
 | Mark | Whose | What is seen | What flies | How the struck go |
 |---|---|---|---|---|
@@ -215,4 +215,4 @@ The hammer came out a fifth slower on the Sexton in three runs. Read blow by blo
 
 **Not built, worth trying later:** breaking out of a swing into a roll once it has landed; a reward for rolling at the last moment. Their game has both.
 
-Code: `src/side/trial/impact.js`. Check: `tests/side-impact.test.mjs`. The game players get has none of it.
+Code: `src/side/hero/impact.js`. Check: `tests/side-impact.test.mjs`. In the game since build 145.

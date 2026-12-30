@@ -1,5 +1,5 @@
 // him standing: every armour (side, front, back, running), then every weapon: node stand.mjs out.ppm
-import { HeroRig, SIZE } from './hero-rig.js'; import { WEAPONS, ARMOURS } from './gear.js'; import { writeFileSync } from 'fs';
+import { HeroRig, SIZE } from '../../src/side/hero/hero-rig.js'; import { WEAPONS, ARMOURS } from '../../src/side/hero/gear.js'; import { writeFileSync } from 'fs';
 const A = Object.keys(ARMOURS), W = Object.keys(WEAPONS), w = 84, h = 72, C = 9, rows = 5, d = new Uint8Array(w * C * h * rows * 4).fill(0); for (let i = 0; i < d.length; i += 4){ d[i] = 120; d[i + 1] = 130; d[i + 2] = 150; }
 const put = (r, c, j, y = 12) => { const s = new Uint8Array(w * h * 4); r.paint(); r.blit(s, w, h, 38, h - y); for (let a = 0; a < h; a++) for (let b = 0; b < w; b++){ const i = (a * w + b) * 4, k = ((j * h + a) * w * C + c * w + b) * 4; if (s[i + 3]) for (let q = 0; q < 3; q++) d[k + q] = s[i + q]; } };
 const make = (a, wp, go, yaw) => { const r = new HeroRig(a, wp), P = { x: 0, y: 0, vx: 0, face: 1, dist: 0, go: 0, mv: null }; for (let i = 0; i < 260; i++){ if (go){ P.go = 1; P.vx = 121.6; P.x += P.vx / 240; P.dist += P.vx / 240; } r.step(1 / 240, P); } if (yaw){ r.Y = r.yaw = yaw; r.joints(P); r.cloth(0.001, P); } return r; };

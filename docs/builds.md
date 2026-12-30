@@ -57,7 +57,8 @@ The plain summary for a reader is in `CHANGELOG.md`.
 |---|---|---|---|---|---|
 | 142 | 25 Dec 2026 | `52d9f09` | Phase 21, the eighth miniboss: the Geode, in the new ring east of the Vein's knot. It runs from you round a ring with no end, and will not pass a lit lamp: light one, drive it up against the light, and strike the crystal at its back; at half it puts every lamp out; the Split Geode (breaking an urn gives you 3 embers); the knot lit, and its Echo gone | no (as it was) | yes |
 | 143 | 25 Dec 2026 | `e840e3f` | Phase 21, the ninth miniboss: the Lid, in the new great dome over the Flooded Levels' pockets. It lies on the water and nothing comes up through it: get out of the way of its arms, and strike the bud when it opens; strike a drowned lamp and it draws back from the light; at half it sinks, and its hands come up on the ledges; the Drowned Shift's Lamp (under water your lamp lights as far as it does in air); the dome and the pockets lit | no (as it was) | yes |
-| 144 | 25 Dec 2026 | `d0ebebd` | Phase 21, the tenth miniboss: the Shift-boss, in the new shunting yard past the Workings' long level. The cart goes where the points send it: into the buffers, and he is thrown out with no breath; from half he throws the points himself, and says so first with the arm on his back; into the pit, and he comes on, on foot; the Shift-boss's Lamp (guild lamps light as you come near them); the pit filled, and thirty-one lamps on the stair | no (as it was) | yes (now) |
+| 144 | 25 Dec 2026 | `d0ebebd` | Phase 21, the tenth miniboss: the Shift-boss, in the new shunting yard past the Workings' long level. The cart goes where the points send it: into the buffers, and he is thrown out with no breath; from half he throws the points himself, and says so first with the arm on his back; into the pit, and he comes on, on foot; the Shift-boss's Lamp (guild lamps light as you come near them); the pit filled, and thirty-one lamps on the stair | no (as it was) | yes |
+| 145 | 30 Dec 2026 | `HASH` | The new hero, in moving parts, with a shape, a stance and a set of moves for each of the six weapons; every hit, given and taken, judged by what is drawn; the Cairns' glide gap closed to a running jump | no (as it was) | yes (now) |
 | 141 | 25 Dec 2026 | `a9339cb` | Phase 21, the seventh miniboss: the Hoistman, in the new winding-shaft beside the Great Shaft's drop. The only way to him is in the kibble he hauls, and he lets go of what he finds in it; the rope on him is his cover; from half he swings it from wall to wall; afterwards it is a lift; the Hoistman's Hook (cold air lifts you) | no (as it was) | yes |
 | 140 | 24 Dec 2026 | `cb5295f` | Phase 21, the sixth miniboss: the Shot-firer, in the new powder-room at the west end of the Hollow's circles. He sets a charge, lights the fuse and backs off: cut the fuse, or crouch in a rut while the blast goes over; his own roof can come down on him; the Shot-firer's Tin (cracked stone you break hurts what is close to it); a way up from the circles to the roof's water | no (follows) | yes |
 | 139 | 24 Dec 2026 | `c180055` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes |
@@ -160,6 +161,49 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 145: a shape for each weapon, and hits that go by the drawing
+
+*You: "Let's add the new hero and let's test and perfect all the hitboxes and everything." The sheet: `docs/forms-sheet.md`.
+Pictures: `docs/hero-build145.png`, `docs/hero-phone-build145.png`.*
+
+**For the player**
+
+- **The hero is made of moving parts now,** like the Hauler and the rest. Every stance, step, climb, dive and fall is his own.
+- **Change weapon and he changes shape.** His scarf winds round him and comes away from someone else. His mask and his scarf stay.
+  - **The sword:** himself. Best at nothing, worst at nothing. The only one that can block.
+  - **The hammer:** short and heavy. Hits cost half and do not throw him. Slow, and one low jump.
+  - **The flail:** one great arm. Slow to start, then faster than anything along the ground. The end of the chain does double.
+  - **The spear:** tall. One jump half as high again, and no second. Double to whatever is attacking. Hits cost half as much again.
+  - **The bow:** light. Hangs in the air and falls slowly. Hits throw him far.
+  - **The hooks:** small, and the fastest. Three jumps. Hits cost double.
+- **Each has its own blows:** three in a row, one low ({down} and attack), one rising ({up} and attack), and one of its own for 10 embers ({up} and the ember key). The shockwave, the rush and the gust are as they were.
+- **Each leaves its own mark:** the sword cuts, the hammer crunches, the spear goes through, the hooks tear, the flail bursts.
+- **A hit is where it looks like a hit.** The blade is followed along its whole path, and what it goes through is struck. What it misses is missed. The same for arrows, plunges and ember powers.
+- **He is hurt only when something is really on him.** Creatures' lunges and dives, shots, falling stones and stars all have to meet his drawn body. Crouch and what goes over you goes over you.
+- **Half hearts.** The bar shows them.
+- **A miniboss wears a gold line** while a blow counts in full, and answers every blow: white in full, dull in part, a clank for none.
+- **To try:** change weapon standing still. Run with the flail to the end of a long floor. Jump once with the spear, three times with the hooks. Let a crawler hit you as the hammer, then as the hooks. Shoot over a low creature, then crouch and shoot. Block with the sword at the last moment, then cut.
+
+**What changed**
+
+- **`src/side/hero/`** is new: his body (`hero-rig.js`, `shapes.js`), what he holds (`gear.js`), his moves (`moves.js`), what each shape can do (`bodies.js`), his blows (`blows.js`), where a blade goes (`sweep.js`), what it touches (`touch.js`), what is seen of it (`impact.js`, `marks.js`), and how he is drawn (`draw.js`).
+- **The old hero is still there:** `side.html?hero=old`.
+- **No room is opened early.** Every shape was played through the regions by the reach tool. No jump, and no change of shape in the air, goes higher than he does himself, and the air dash is as long in every shape. Two fast shapes could still have crossed the Cairns' gap without the glide, and so could he, with a run-up: that was an old gap. Its far edge is two tiles higher now.
+- **What goes under the floor is not drawn:** a hook at the end of a swing went through it.
+- **Drawing him takes half the time it did** (about 1 ms of a frame's 16 for his body on the test machine). 5,040 pictures of him, before and after, are the same to the pixel. The old hero's drawings are no longer loaded.
+- **The slow tests are in parts** (`side-edges`, `side-physics`, `side-rule`), by region, so they run side by side. The same checks.
+
+**Save:** nothing moved, nothing added.
+
+**Checked**
+
+- **Automated:** RESULTS
+- **Blows:** about 660, every weapon against every creature of six regions, each compared with the picture. They agree. A worm under the ground cannot be struck, as before.
+- **Hits taken:** every creature let at him, and the pixels between them measured at the moment it hurt. The worst were 17 (the Corrector's sword) and 11 (the Squall's thrust); now none is more than 4.
+- **Keepers and minibosses:** a picture at the moment of each hit, and where each can be struck drawn over it. The minibosses were right to the pixel. The Fallen could be struck in a strip thinner than he is: widened.
+
+**Not checked:** by hand, on a real phone. How hard each shape makes each keeper: a robot fought them in the trial, not a person.
 
 ### Build 144: the Shift-boss, in his yard
 
