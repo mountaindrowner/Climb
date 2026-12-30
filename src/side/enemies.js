@@ -15,6 +15,7 @@
 import { T, ROCK, LEDGE, LEVEL, tileAt, REGION_DATA, RULE, waterAt, moverAt, PHASE } from './level.js';
 import { hurt, isRollInv, shove, SIDE } from './motor.js';
 import { makeSprite, lit as litMat } from './render.js';
+import { TRIAL } from './trial-hook.js';
 const THREE = window.THREE;
 const ground = (x, y) => {   // the floor under (x, y): the top of the first rock or ledge tile at or below y
   const i = Math.floor(x / T);
@@ -201,7 +202,7 @@ export function stepEnemies(E, P, dt, fx, events){
       else if (e.st === 'windup'){ if (e.tm >= e.d.windup){ go('lunge'); e.hit = false; } }
       else if (e.st === 'lunge'){
         const nx = e.x + e.face * e.d.lungeDist / e.d.lunge * dt; if (!solidAt(nx + e.face * e.d.w, e.y + 0.3)) e.x = nx;
-        if (!e.hit && Math.abs(P.x - e.x) < (e.d.hitR || 0.75) && P.y < e.y + 1.2 && P.y > e.y - 0.6){
+        if (!e.hit && Math.abs(P.x - e.x) < (e.d.hitR || 0.75) && P.y < e.y + 1.2 && P.y > e.y - 0.6 && onHim(e)){
           e.hit = true;
           if (P.blocking && P.face === -e.face){ const parry = performance.now() / 1000 - (P.blockAt || -9) < 0.18; go('stunned'); e.stun = parry ? 1.4 : 0.7; e.x -= e.face * 0.25; e.vx = -e.face * (parry ? 7 : 4); e.flash = parry ? 0.2 : 0.08; events.push({ type: parry ? 'parry' : 'block', at: { x: P.x + P.face * 0.5, y: P.y + 1.2 }, mine: true, e }); }
           else hurt(P, e.d.dmg || 1, e.x, e.d.word || 'Bitten');
@@ -232,7 +233,7 @@ export function stepEnemies(E, P, dt, fx, events){
       else if (e.st === 'dive'){
         if (e.tm < e.d.dive - e.d.commit){ e.tx = P.x; e.ty = P.y + 1.3; }   // it tracks you, then commits
         const k = Math.min(1, dt * 7); e.x += (e.tx - e.x) * k; e.y += (e.ty - e.y) * k;
-        if (!e.hit && Math.abs(P.x - e.x) < 0.5 && Math.abs(P.y + 1.3 - e.y) < 1.0){ e.hit = true; if (!(P.blocking && P.face === Math.sign(e.x - P.x))) hurt(P, 1, e.x, e.d.word || 'Bitten'); }
+        if (!e.hit && Math.abs(P.x - e.x) < 0.5 && Math.abs(P.y + 1.3 - e.y) < 1.0 && onHim(e)){ e.hit = true; if (!(P.blocking && P.face === Math.sign(e.x - P.x))) hurt(P, 1, e.x, e.d.word || 'Bitten'); }
         if (e.tm >= e.d.dive + 0.15){ e.hit = false; if (--e.left > 0){ go('leave'); e.again = true; } else { go('leave'); e.again = false; } }
       }
       else if (e.st === 'leave'){ e.y += dt * 3; e.x -= e.face * dt * 2; if (e.tm > (e.again ? 0.3 : e.d.leave)){ if (e.again){ go('dive'); e.tx = P.x; e.ty = P.y + 1.3; e.again = false; events.push({ type: 'tell', e }); } else { go('circle'); e.left = e.d.dives || 1; } } }
@@ -275,7 +276,7 @@ export function stepEnemies(E, P, dt, fx, events){
       }
       else if (e.st === 'windup'){ e.face = Math.sign(dx) || e.face; if (e.tm >= e.d.windup){ shoot(E, e, P, true); events.push({ type: 'spit', e }); go('recover'); e.cd = e.d.cooldown; } }
       else if (e.st === 'swat'){
-        if (e.tm >= 0.42 && !e.hit){ e.hit = true; if (Math.abs(P.x - e.x) < 1.7 && (P.x - e.x) * e.face > -0.3 && P.y < e.y + 1.6 && P.y > e.y - 0.8 && !isRollInv(P)){
+        if (e.tm >= 0.42 && !e.hit){ if (Math.abs(P.x - e.x) < 1.7 && (P.x - e.x) * e.face > -0.3 && P.y < e.y + 1.6 && P.y > e.y - 0.8 && !isRollInv(P) && onHim(e)){ e.hit = true;
           if (P.blocking && P.face === -e.face){ e.flash = 0.08; events.push({ type: 'block', at: { x: P.x + P.face * 0.5, y: P.y + 1.2 }, mine: true, e }); } else hurt(P, e.d.dmg || 1, e.x, 'Swatted'); } }
         if (e.tm >= 0.6){ go('recover'); e.hit = false; }
       }
@@ -298,7 +299,7 @@ export function stepEnemies(E, P, dt, fx, events){
       else if (e.st === 'windup'){ e.x -= e.face * dt * 0.8; if (e.tm >= e.d.windup){ go('rush'); e.hit = false; const L = Math.hypot(dx, dy + 1.2) || 1; e.rx = dx / L; e.ry = (dy + 1.2) / L; e.face = Math.sign(dx) || e.face; } }
       else if (e.st === 'rush'){
         e.x += e.rx * e.d.rushSpeed * dt; e.y += e.ry * e.d.rushSpeed * dt;
-        if (!e.hit && Math.abs(P.x - e.x) < 0.6 && Math.abs(P.y + 1.2 - e.y) < 1.1 && !isRollInv(P)){ e.hit = true; if (P.blocking && P.face === -e.face){ e.flash = 0.08; events.push({ type: 'block', at: { x: P.x + P.face * 0.5, y: P.y + 1.2 }, mine: true, e }); } else hurt(P, 1, e.x, e.d.word); }
+        if (!e.hit && Math.abs(P.x - e.x) < 0.9 && Math.abs(P.y + 1.2 - e.y) < 1.1 && !isRollInv(P) && onHim(e)){ e.hit = true; if (P.blocking && P.face === -e.face){ e.flash = 0.08; events.push({ type: 'block', at: { x: P.x + P.face * 0.5, y: P.y + 1.2 }, mine: true, e }); } else hurt(P, 1, e.x, e.d.word); }
         if (e.tm >= e.d.rush) go('spent');
       }
       else if (e.st === 'spent'){ e.y += Math.sin(e.age * 6) * dt * 0.2; if (e.tm >= e.d.recover) go('drift'); }
@@ -338,9 +339,9 @@ export function stepEnemies(E, P, dt, fx, events){
       // a region's own way of fighting. ctx: go(state), dx, dy, dist (to him), events, fx, E (E.scene, E.R the renderer),
       // anim(e, name, frac, dy, z), shoot(E, e, P, lob), hurt(P, n, fromX, word), isRollInv(P), ground(x, y), solidAt(x, y),
       // kill(e, events), tileAt, T; hit(x0, y0, x1, y1, word, fromX): hurts him if his body is in that box and he is not
-      // rolling through (true if it did)
-      CUSTOM[ai](e, P, dt, { go, dx, dy, dist, events, fx, E, anim, shoot, hurt: e.d.heavy ? (Q, n, x, w) => hurt(Q, Math.max(n, e.d.heavy), x, w) : hurt, isRollInv, ground, solidAt, kill: killEnemy, tileAt, T, RULE, lit: litMat, rooms: LEVEL.rooms, marks: LEVEL.marks, flows: LEVEL.flows, movers: LEVEL.movers, moverAt, time: PHASE.t, waterAt, SIDE,
-        hit: (x0, y0, x1, y1, word, fromX) => P.x + 0.34 > x0 && P.x - 0.34 < x1 && P.y + P.h > y0 && P.y < y1 && !isRollInv(P) && hurt(P, e.d.heavy || 1, fromX == null ? (x0 + x1) / 2 : fromX, word || e.d.word || 'Struck') });
+      // rolling through (true if it did). onHim(e): its drawn body is on his; at(x, y, r): his body is within r of there
+      CUSTOM[ai](e, P, dt, { onHim, at: atHim, go, dx, dy, dist, events, fx, E, anim, shoot, hurt: e.d.heavy ? (Q, n, x, w) => hurt(Q, Math.max(n, e.d.heavy), x, w) : hurt, isRollInv, ground, solidAt, kill: killEnemy, tileAt, T, RULE, lit: litMat, rooms: LEVEL.rooms, marks: LEVEL.marks, flows: LEVEL.flows, movers: LEVEL.movers, moverAt, time: PHASE.t, waterAt, SIDE,
+        hit: (x0, y0, x1, y1, word, fromX) => P.x + 0.34 > x0 && P.x - 0.34 < x1 && P.y + P.h > y0 && P.y < y1 && !isRollInv(P) && (!TRIAL.inside || TRIAL.inside(x0, y0, x1, y1)) && hurt(P, e.d.heavy || 1, fromX == null ? (x0 + x1) / 2 : fromX, word || e.d.word || 'Struck') });
     }
     // what it threw, in flight: a glob or a bolt goes straight, a chunk of ice falls in its arc
     // a shot flies until it meets rock or a plank (or is far out of sight)
@@ -348,7 +349,7 @@ export function stepEnemies(E, P, dt, fx, events){
       const O = e.orb; O.t += dt; O.vy -= O.g * dt; O.x += O.vx * dt; O.y += O.vy * dt; O.m.position.set(O.x, O.y, 0.1);
       if (Math.random() < 0.6) fx.burst({ x: O.x, y: O.y }, 1, O.col);
       const tile = tileAt(Math.floor(O.x / T), Math.floor(O.y / T));
-      if (Math.abs(O.x - P.x) < 0.45 && O.y > P.y && O.y < P.y + P.h){
+      if (Math.abs(O.x - P.x) < 0.45 + (TRIAL.at ? 0.5 : 0) && O.y > P.y - (TRIAL.at ? 0.2 : 0) && O.y < P.y + P.h + (TRIAL.at ? 0.3 : 0) && atHim(O.x, O.y, 0.12)){
         if (P.blocking && P.face === -Math.sign(O.vx)){ const parry = performance.now() / 1000 - (P.blockAt || -9) < 0.18; events.push({ type: parry ? 'parry' : 'block', at: { x: O.x, y: O.y }, mine: true, shot: true }); if (parry && !O.g){ killEnemy(e, events); } }
         else if (!isRollInv(P)) hurt(P, 1, O.x, e.d.word || 'Spat on');
         E.scene.remove(O.m); e.orb = null;
@@ -361,6 +362,8 @@ export function stepEnemies(E, P, dt, fx, events){
 // the Topiarist's Shears (build 139): the first blow that lands on a creature counts twice
 const first = (e, dmg) => { if (e.met) return dmg; e.met = true; return SIDE.shears ? dmg * 2 : dmg; };
 export function killEnemy(e, events){ e.alive = false; e.dead = 0; if (e.d.onKill) e.d.onKill(e); events.push({ type: 'kill', e, at: { x: e.x, y: e.y + e.d.h / 2 } }); if (e.sprite) e.sprite.g.visible = false; e.stand.visible = false; }
+// is it really on him, as the two are drawn? (src/side/hero/draw.js; without it, what each asks for itself is enough)
+const onHim = e => !TRIAL.meets || TRIAL.meets(e), atHim = (x, y, r) => !TRIAL.at || TRIAL.at(x, y, r);
 // a sword cut: everything in front of the blade, within its reach and his height
 export function strikeEnemies(E, P, reach, dmg, events, up = false, heavy = null){   // up: struck upward: what is over him, not what is in front. heavy: the hammer ({ wide, knock, stagger }): a wider arc, and what it hits is knocked back and stopped a breath
   let any = false;

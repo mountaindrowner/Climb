@@ -2,7 +2,7 @@
 // changes weapon he changes, and what he gains by it he pays for somewhere else (docs/forms-sheet.md).
 //   run, jump, second: his speed and his two jumps against his own. air: jumps in the air. fall: how fast he comes down.
 //   grip: how quickly he gets up to speed and stops. tall: his height. hurt: what a hit costs him; front, behind: the same
-//   by where it came from. firm: a hit does not throw him. thrown: how far it does. reach: added to every blow (units), as far as the drawing goes.
+//   by where it came from. leap: the most of his own speed he keeps in the air. firm: a hit does not throw him. thrown: how far it does. reach: added to every blow (units), as far as the drawing goes.
 // It changes the motor's own numbers while a form is worn, and puts them back. No body of his goes higher off the ground
 // than he does himself (HIGH: his two jumps together), and changing in the air does not either: the mountain is made to
 // that height, and what it keeps for later is kept by it (tests/side-forms.test.mjs)
@@ -19,7 +19,7 @@ export const BODIES = {
   hammer: { ...plain, name: 'The dwarf', gain: 'Hits cost half and never throw him. He hurts what he lands beside.', pay: 'The slowest. One low jump.', run: 0.74, jump: 0.8, air: 0, fall: 1.35, grip: 0.8, tall: 2.2, hurt: 0.5, firm: true, stamp: 1 },
   spear: { ...plain, name: 'The stilts', gain: 'A long stride, and a jump half as high again.', pay: 'No second jump. Hits cost half as much again.', run: 1.12, jump: 1.5, air: 0, tall: 3.05, hurt: 1.5, reach: 0.3 },
   hooks: { ...plain, name: 'The beast', gain: 'The fastest, and the smallest. Three quick jumps.', pay: 'Hits cost double.', run: 1.27, jump: 0.86, second: 0.58, air: 2, grip: 1.3, tall: 1.9, hurt: 2, reach: 0.25 },
-  flail: { ...plain, name: 'The arm', gain: 'Runs up to a great speed. At full speed nothing throws him.', pay: 'Slow to start, and he slides.', run: 1.36, jump: 0.97, grip: 0.34, tall: 2.45, reach: 0.25, rush: true },
+  flail: { ...plain, name: 'The arm', gain: 'Runs up to a great speed. At full speed nothing throws him.', pay: 'Slow to start, he slides, and his speed stays on the ground.', run: 1.36, jump: 0.97, grip: 0.34, tall: 2.45, reach: 0.25, rush: true, leap: 1.05 },
   bow: { ...plain, name: 'The feather', gain: 'Hangs in the air, and falls slowly.', pay: 'Hits cost half as much again and throw him far.', run: 1.06, jump: 1.05, second: 0.94, fall: 0.6, tall: 2.35, hurt: 1.5, thrown: 1.7, hang: true },
   scythe: { ...plain, name: 'The shade', gain: 'Hold jump and he drifts down.', pay: 'Slow on the ground.', run: 0.82, jump: 1.08, tall: 3.05, reach: 0.45, drift: 2.4 },
   shield: { ...plain, name: 'The wall', gain: 'Hits from the front cost half and do not throw him.', pay: 'Slow. Hits from behind cost half as much again.', run: 0.8, jump: 0.88, second: 0.9, tall: 2.5, reach: 0.1, front: 0.5, behind: 1.5 },
@@ -40,6 +40,7 @@ export function move(P){ const b = body();
   BODY.stand = P.grounded || room(P, b.tall) ? b.tall : [OWN.stand, 1.9].find(h => h < b.tall && room(P, h)) || BODY.crouch;
   if (FORM.was && !P.grounded && P.airJumps === 1) P.airJumps = b.air; FORM.was = P.grounded || !!P.mantle || !!P.cling;   // (the motor gives him one as he leaves the ground)
   if (P.grounded || P.mantle || P.cling || P.swim) used = 0; else { const left = HIGH - used; MV.airJumpHeight = Math.max(0.2, Math.min(SECOND * b.second, left)) / SCALE.jump; if (P.airJumps > b.air) P.airJumps = b.air; }   // (changed in the air: no more jumps than the new body has, nor higher in all)
+  if (b.leap && !P.grounded && !(P.roll > 0) && !P.art){ const m = MV.run * OWN.run * b.leap; if (Math.abs(P.vx) > m) P.vx = Math.sign(P.vx) * m; }
   if (b.drift && !P.grounded && IN.held.jump && !P.dive && P.vy < -b.drift){ P.vy = -b.drift; P.airTop = Math.min(P.airTop, P.y + 0.5); } }
 // what a hit costs this body, and whether it throws him
 export function struck(P, n, fromX){ const b = body(), dir = fromX == null ? 0 : Math.sign(fromX - P.x), front = dir === P.face, k = b.front ? dir === 0 ? 1 : front ? b.front : b.behind : b.hurt; return { n: n * k, firm: !!(b.firm || b.front && front || b.rush && Math.abs(P.vx) > MV.run * SCALE.run * 0.85) }; }

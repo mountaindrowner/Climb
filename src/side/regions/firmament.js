@@ -236,7 +236,7 @@ const ai = {
     else if (e.st === 'swing'){
       // the halberd comes down along the floor in front of it
       const x0 = Math.min(e.x, e.x + e.face * d.reach), x1 = Math.max(e.x, e.x + e.face * d.reach);
-      if (!e.hit && e.tm > 0.04 && P.x + 0.34 > x0 && P.x - 0.34 < x1 && P.y < e.y + 2.7 && P.y + P.h > e.y && !c.isRollInv(P)){
+      if (!e.hit && e.tm > 0.04 && P.x + 0.34 > x0 && P.x - 0.34 < x1 && P.y < e.y + 2.7 && P.y + P.h > e.y && !c.isRollInv(P) && c.onHim(e)){
         e.hit = true;
         if (P.blocking && P.face === -e.face){ const parry = performance.now() / 1000 - (P.blockAt || -9) < 0.18;
           c.events.push({ type: parry ? 'parry' : 'block', at: { x: P.x + P.face * 0.5, y: P.y + 1.3 } });

@@ -159,7 +159,7 @@ const ai = {
       else if (!walkable(c, nx + e.face * 0.3, e.y)) c.go('recover');                                                                              // an edge, or thorns: it pulls up
       else {
         e.x = nx; if (Math.random() < 0.6) c.fx.kick({ x: e.x - e.face * 0.6, y: e.y }, -e.face, 1, 3);
-        if (!e.hit && Math.abs(P.x - e.x) < 0.95 && P.y < e.y + 1.1 && P.y > e.y - 0.6 && !c.isRollInv(P)){
+        if (!e.hit && Math.abs(P.x - e.x) < 1.2 && P.y < e.y + 1.1 && P.y > e.y - 0.6 && !c.isRollInv(P) && c.onHim(e)){
           e.hit = true;
           if (P.blocking && P.face === -e.face){ c.events.push({ type: 'block', at: { x: P.x, y: P.y + 1 } }); P.vx = e.face * 7; c.go('recover'); }
           else c.hurt(P, 1, e.x - e.face, d.word);

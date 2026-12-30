@@ -240,7 +240,7 @@ const ai = {
     }
     else if (e.st === 'windup'){ e.warn = true; if (e.tm >= d.windup){ go('thrust'); e.hit = false; c.fx.burst({ x: e.x + e.face * 1.4, y: e.y + 1.0 }, 10, 0xfee761); if (c.E.R) c.E.R.glint(e.x + e.face * 1.4, e.y + 1, 0xfee761, 0.8, 4, 0.2); } }
     else if (e.st === 'thrust'){
-      if (!e.hit && (P.x - e.x) * e.face > -0.2 && (P.x - e.x) * e.face < d.reach && P.y < e.y + 1.5 && P.y + P.h > e.y + 0.4 && !c.isRollInv(P)){
+      if (!e.hit && (P.x - e.x) * e.face > -0.2 && (P.x - e.x) * e.face < d.reach && P.y < e.y + 1.5 && P.y + P.h > e.y + 0.4 && !c.isRollInv(P) && c.onHim(e)){
         e.hit = true;
         if (P.blocking && P.face === -e.face){ const parry = performance.now() / 1000 - (P.blockAt || -9) < 0.18; events.push({ type: parry ? 'parry' : 'block', at: { x: P.x, y: P.y + 1 } }); go('stunned'); e.stun = parry ? 1.5 : 0.8; }
         else c.hurt(P, 1, e.x, d.word);

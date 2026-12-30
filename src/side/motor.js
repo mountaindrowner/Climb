@@ -15,7 +15,7 @@ const MV = TUNE.move;
 export const BODY = { hw: 0.34, stand: 2.4, crouch: 1.4, roll: 1.25 };
 // against the climb's tuning (TUNE.move, shared with the 3D game): he jumps higher and runs faster for his height, and
 // rises and falls quicker (grav), so the same arc takes less time: a snappier jump, not a floatier one
-export const SCALE = { jump: 1.48, run: 1.38, grav: 1.22 };
+export const SCALE = { jump: 1.48, run: 1.38, grav: 1.22, dash: 1.38 };
 const MANTLE = 2.6, STEP = T + 0.02;
 // taking an edge is for the way up (build 77, from a playtest: with shelves close together he hauled himself onto
 // every lip he passed). He takes one while he is rising, or in the first moment after the top of a jump (`top`,
@@ -228,7 +228,7 @@ export function stepPlayer(P, dt){
   if (P.dive){ P.vx = 0; }
   else if (P.art && P.art.k === 'cleave'){ P.vx = P.art.dir * ARTS.cleave.speed; }
   else if (P.art && P.art.k === 'slam'){ P.vx = 0; }
-  else if (P.roll > 0){ P.vx = P.rollDir * MV.roll.speed * SCALE.run * (P.dashT > 0 ? AIRDASH.speed : P.roll > MV.roll.time * 0.25 ? 1 : 0.5); }
+  else if (P.roll > 0){ P.vx = P.rollDir * MV.roll.speed * (P.dashT > 0 ? SCALE.dash * AIRDASH.speed : SCALE.run * (P.roll > MV.roll.time * 0.25 ? 1 : 0.5)); }   // (the dash through the air is as long in every body of his: SCALE.dash)
   else if (P.plant > 0){ target = 0; accel = MV.decel; }
   else if (P.atk && P.atk.drive != null){ target = P.atk.drive; accel = 1e4; }   // (a trial weapon's own step)
   else if (P.atk && P.atk.phase !== 'rec' && swingOf(P, P.atk).dash){ target = P.face * swingOf(P, P.atk).dash; accel = 1e4; }   // the dash cut's drive

@@ -12,6 +12,7 @@ import { KIT, as } from './weapons.js';
 import * as IMP from './impact.js';
 import { TRAIL } from './marks.js';
 import { FORM, wear, move } from './bodies.js';
+import { drawnOf } from './touch.js';
 
 const { N, OX, OY } = SIZE, TAU = Math.PI * 2, SINK = 2 / 16;
 let worn = null, X = null, rig = null, cv = null, g = null, img = null, tex = null, mesh = null, mv = null, dist = 0, trail = [], trail2 = [], ghosts = [], lastX = 0; const Q = { x: 0, y: 0, vx: 0, face: 1, dist: 0, go: 0, mv: null };
@@ -122,4 +123,16 @@ TRIAL.draw = (dt, sdt, gone) => {
 // what is left behind him where he dashes: himself as he is now, in one colour. (main.js fades it and takes it away)
 TRIAL.ghost = color => { if (!mesh || !cv) return null; const c = document.createElement('canvas'); c.width = c.height = N; const q = c.getContext('2d'); q.drawImage(cv, 0, 0); const t = new THREE.CanvasTexture(c); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false;
   const m = new THREE.Mesh(mesh.geometry, new THREE.MeshBasicMaterial({ map: t, color, transparent: true, alphaTest: 0.5, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })); m.position.copy(mesh.position); m.position.z -= 0.01; X.R.scene.add(m); return m; };
+// ---- being touched: his drawn body, pixel by pixel (not what he holds, nor what hangs off him loose), as main.js last drew it.
+// What is only near him has not touched him. EASY: how near still counts (units): three pixels
+const LOOSE = /^(sw|of|ba|ch|c|str|arr|bo)$/, SKIN = { of: null, at: null }; const EASY = 3 / 16;
+function skin(){ if (SKIN.of === rig.ids) return SKIN.at; const no = new Set(Object.entries(rig.ids).filter(([k]) => LOOSE.test(k)).map(([, v]) => v)), W = rig.who, o = []; let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+  for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++){ const i = y * N + x, v = W[i]; if (!v || no.has(v)) continue; const a = (x + 0.5 - OX) / 16, b = (y + 0.5 - OY) / 16 - SINK; x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b); if ((x + y) & 1 || !W[i - 1] || !W[i + 1] || !W[i - N] || !W[i + N]) o.push(a, b); }   // (every other one inside, all of them round the edge)
+  SKIN.of = rig.ids; return SKIN.at = { o, x0, x1, y0, y1 }; }
+const drawnNow = () => rig && rig.ids && mesh && X.P && !(X.P.roll > 0);
+TRIAL.at = (x, y, r = 0) => { if (!drawnNow()) return true; const S = skin(), P = X.P, a = x - P.x, b = y - P.y, e = r + EASY; if (a < S.x0 - e || a > S.x1 + e || b < S.y0 - e || b > S.y1 + e) return false; for (let i = 0; i < S.o.length; i += 2) if ((S.o[i] - a) ** 2 + (S.o[i + 1] - b) ** 2 < e * e) return true; return false; };
+TRIAL.inside = (x0, y0, x1, y1) => { if (!drawnNow()) return true; const S = skin(), P = X.P; for (let i = 0; i < S.o.length; i += 2){ const a = S.o[i] + P.x, b = S.o[i + 1] + P.y; if (a > x0 && a < x1 && b > y0 && b < y1) return true; } return false; };
+TRIAL.meets = e => { if (!drawnNow()) return true; const D = drawnOf(e); if (D.box) return true; const S = skin(), P = X.P; if (D.x0 - EASY > P.x + S.x1 || D.x1 + EASY < P.x + S.x0 || D.y0 - EASY > P.y + S.y1 || D.y1 + EASY < P.y + S.y0) return false;
+  for (let i = 0; i < S.o.length; i += 2){ const a = S.o[i] + P.x, b = S.o[i + 1] + P.y; if (a < D.x0 - EASY || a > D.x1 + EASY || b < D.y0 - EASY || b > D.y1 + EASY) continue; if (D.has(a, b) || D.has(a + EASY, b) || D.has(a - EASY, b) || D.has(a, b + EASY) || D.has(a, b - EASY)) return true; } return false; };
+TRIAL.rig = () => rig;   // (for the checks: his pieces as they are drawn this moment)
 export const redress = () => { if (rig){ rig.wear(S.armour); rig.cape = null; } };

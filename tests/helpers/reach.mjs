@@ -130,7 +130,7 @@ function graphOf(N, gifts){
     const take = (c, at) => { if (c === k) return; if (!nx.has(c)) nx.set(c, Math.hypot(at[0] - x, at[1] - y)); if (!pos.has(c)) pos.set(c, at); };
     for (const b of breathing && breathRoom(x, y) ? (has.has('lowwater') ? [0] : has.has('shallow') ? BREATHS.slice(0, 2) : BREATHS) : [0]){ BREATH.hold = b;   // ('lowwater': it never rises; 'shallow': it comes a quarter of the way and no more)
     const inWater = LEVEL.waters.length && (waterAt(x, y + 0.9) || waterAt(x, y + 0.05));
-    if (!inWater || tileSupport(x, y)) for (const p of progs) for (const v of ARM === 'clapper' ? [-1, 0, 1] : [0]){ RUNUP = v * M.SCALE.run * MVRUN; for (const [c, at] of run(x, y, p)) take(c, at); RUNUP = 0; }
+    if (!inWater || tileSupport(x, y)) for (const p of progs) for (const v of ARM === 'clapper' || ARM === 'blade' ? [-1, 0, 1] : [0]){ RUNUP = v * M.SCALE.run * MVRUN; for (const [c, at] of run(x, y, p)) take(c, at); RUNUP = 0; }
     if (rough && has.has('grip') && nearRough(x, y)) for (const p of CLIMBP) for (const [c, at] of run(x, y, p, 900)) take(c, at);   // up a rough face: a long way (only from where one is in his reach: build 123, when every region of the climb came to have one)
     if (inWater) for (const p of SWIMP) for (const [c, at] of run(x, y, p, 200)) take(c, at);
     if (has.has('glide') && (LEVEL.updrafts.length || (RULE.fallen && (LEVEL.gusts || []).length))) for (const p of LONG) for (const [c, at] of run(x, y, p, 420)) take(c, at);   // where there is rising air to ride

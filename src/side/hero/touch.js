@@ -6,7 +6,7 @@ export { EASE };
 export function drawnOf(e){
   const s = e.sprite, m = s && s.g.visible && s.plane && s.mat.map, im = m && m.image && m.image.width ? pixels({ mat: s.mat }) : null;
   if (!im){ const w = e.d.w, y0 = e.d.fly ? e.y - e.d.h / 2 : e.y, y1 = e.y + (e.d.fly ? e.d.h / 2 : e.d.h); return { box: true, x0: e.x - w, x1: e.x + w, y0, y1, has: (x, y) => x > e.x - w && x < e.x + w && y > y0 && y < y1 }; }
-  const p = s.plane, g = s.g, gr = g.rotation.z, c0 = Math.cos(gr), s0 = Math.sin(gr), cx = g.position.x + p.position.x * c0 - p.position.y * s0, cy = g.position.y + p.position.x * s0 + p.position.y * c0, r = gr + p.rotation.z, co = Math.cos(r), si = Math.sin(r), sx = p.scale.x, sy = p.scale.y, u0 = m.offset.x, uw = m.repeat.x;
+  const p = s.plane, g = s.g, gr = g.rotation.z, c0 = Math.cos(gr), s0 = Math.sin(gr), cx = g.position.x + p.position.x * c0 - p.position.y * s0, cy = g.position.y + p.position.x * s0 + p.position.y * c0, r = gr + p.rotation.z, co = Math.cos(r), si = Math.sin(r), sx = p.scale.x * (g.scale ? g.scale.x : 1), sy = p.scale.y * (g.scale ? g.scale.y : 1), u0 = m.offset.x, uw = m.repeat.x;
   const has = (x, y) => { const dx = x - cx, dy = y - cy, a = (dx * co + dy * si) / sx + 0.5, b = (-dx * si + dy * co) / sy + 0.5; if (a < 0 || a >= 1 || b < 0 || b >= 1) return false; return !!im.a[Math.floor((1 - b) * im.h) * im.w + Math.floor((u0 + a * uw) * im.w)]; };
   const hw = (Math.abs(sx * co) + Math.abs(sy * si)) / 2, hh = (Math.abs(sx * si) + Math.abs(sy * co)) / 2;
   return { x0: cx - hw, x1: cx + hw, y0: cy - hh, y1: cy + hh, has }; }

@@ -80,6 +80,7 @@ function turned(){
   door(r, 'top', 30, 35); for (const y of [19, 15]) ledge(r, 30, 35, y); flue(r, 30, 35, 19, 20);   // down from the reasons, onto the slope below him
   door(r, 'left', 15, 20);                                         // uphill, past him: his cairn
   rect(r, 70, 0, 75, 4, EMPTY);                                    // downhill: the hole to the scree. Nothing stops him leaving
+  rect(r, 76, 3, 79, 4);                                           // its far edge, two tiles over the slope's foot: from the doorway's sill under it, a step back, two jumps and his hands got him up here without the wind (build 145)
   mark(r, 'turned', 20, slopeTop(20) + 1, { dir: 1 });
 
   reason(r, 44, slopeTop(44) + 1, 'GO DOWN.');

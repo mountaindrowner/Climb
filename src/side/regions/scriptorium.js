@@ -199,13 +199,13 @@ export const ai = {
       if (Math.abs(dx) > 18 || Math.abs(dy) > 8) go('idle'); }
     else if (e.st === 'draw'){ e.warn = true; c.anim(e, 'attack', Math.min(0.4, e.tm / 0.5 * 0.4)); if (e.tm >= 0.5){ go('slash'); e.hitDone = false; } }
     else if (e.st === 'slash'){ e.warn = false; c.anim(e, 'attack', Math.min(0.99, 0.4 + e.tm / 0.35 * 0.59));
-      if (!e.hitDone && e.tm > 0.06){ e.hitDone = true; const x0 = e.face > 0 ? e.x : e.x - 3.6;
-        if (P.x + 0.34 > x0 && P.x - 0.34 < x0 + 3.6 && P.y + P.h > e.y + 0.4 && P.y < e.y + 2.6 && !c.isRollInv(P)){
+      if (!e.hitDone && e.tm > 0.06 && e.tm < 0.32){ const x0 = e.face > 0 ? e.x : e.x - 3.6;
+        if (P.x + 0.34 > x0 && P.x - 0.34 < x0 + 3.6 && P.y + P.h > e.y + 0.4 && P.y < e.y + 2.6 && !c.isRollInv(P) && c.onHim(e)){ e.hitDone = true;
           if (P.blocking && P.face === -e.face){ e.flash = 0.08; events.push({ type: 'block', at: { x: P.x + P.face * 0.5, y: P.y + 1.2 }, mine: true, e }); } else c.hurt(P, d.dmg, e.x, d.word); } }
       if (e.tm > 0.75){ e.n++; go('stalk'); } }
     else if (e.st === 'raise'){ e.warn = true; c.anim(e, 'strike', Math.min(0.55, e.tm / 0.9 * 0.55)); line(0.2 + 0.3 * Math.abs(Math.sin(e.tm * 22))); if (e.tm >= 0.9){ go('strike'); e.hitDone = false; } }
     else if (e.st === 'strike'){ e.warn = false; c.anim(e, 'strike', Math.min(0.99, 0.55 + e.tm / 0.3 * 0.44)); line(e.tm < 0.14 ? 1 : 0);
-      if (!e.hitDone && e.tm > 0.05){ e.hitDone = true; if (Math.abs(P.x - e.x) < 13 && P.y + P.h > e.y + 1.5 && P.y < e.y + 2.1 && !c.isRollInv(P)) c.hurt(P, 1, e.x, d.word); if (c.E.R && c.E.R.glint) c.E.R.glint(e.x, e.y + 1.8, 0xff4050, 2, 12, 0.15); }
+      if (!e.hitDone && e.tm > 0.05){ e.hitDone = true; if (Math.abs(P.x - e.x) < 13 && P.y + P.h > e.y + 1.5 && P.y < e.y + 2.1 && !c.isRollInv(P) && c.at(P.x, e.y + 1.8, 0.1)) c.hurt(P, 1, e.x, d.word); if (c.E.R && c.E.R.glint) c.E.R.glint(e.x, e.y + 1.8, 0xff4050, 2, 12, 0.15); }
       if (e.tm > 0.9){ e.n++; go('stalk'); } }
     else go('idle');
   },
