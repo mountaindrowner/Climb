@@ -10,7 +10,7 @@ const { RULES } = await import('../src/side/seams.js');
 const { HOLD, DOOR, GIVEN } = LV, count = (L, v) => L.tiles.reduce((n, t) => n + (t === v ? 1 : 0), 0);
 
 // (each region's own: tests/helpers/rule.mjs. side-rule-b has the later regions, so that the two run side by side)
-const { rules } = await import('./helpers/rule.mjs'); rules(N => N < 2);
+const { rules, way } = await import('./helpers/rule.mjs'); rules(N => N < 2);
 test('the Roots: slabs in three doorways (three tiles left under each), and the well\'s foot stone at both ends', () => {
   const L = { ...R.loadLevel(0) }, W = L.W; let low = 0;
   for (let k = 0; k < L.tiles.length; k++) if (L.tiles[k] === HOLD && L.tiles[k - W] === 0 && L.tiles[k - 2 * W] === 0 && L.tiles[k - 3 * W] === 0 && L.tiles[k - 4 * W] === 1) low++;

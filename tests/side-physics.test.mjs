@@ -10,6 +10,6 @@
 //     real walk back but not a punishing one: within RUNBACK seconds at a run (phase 2: one raising pool a region)
 // (A keeper's own gift is never needed to reach it: the first test plays each region without it.) tools/gifts-report.mjs
 // writes what each gift opens from the same graphs, to docs/gifts-report.md
-// (The three files, side-physics, -b and -c, take the regions between them, so that they run side by side.)
+// (The four files, side-physics, -b, -c and -d, take the regions between them, so that they run side by side.)
 import { play } from './helpers/physics.mjs';
-play(0, 2);
+play(0, 0);

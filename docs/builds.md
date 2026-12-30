@@ -198,7 +198,8 @@ Pictures: `docs/hero-build145.png`, `docs/hero-phone-build145.png`.*
 
 **Checked**
 
-- **Automated:** RESULTS
+- **Automated:** 848 checks, all passing. New: `tests/side-hitboxes.test.mjs` (no gap in a swing; a plunge, an arrow and an ember art hit the drawing; what hurts him has to meet his; no shape jumps higher than he does), and the tests for his shapes, his blows and how they land.
+- **Played:** the packed game from its title with the keys; each shape fighting in a region of its own; a phone screen with its buttons. No errors.
 - **Blows:** about 660, every weapon against every creature of six regions, each compared with the picture. They agree. A worm under the ground cannot be struck, as before.
 - **Hits taken:** every creature let at him, and the pixels between them measured at the moment it hurt. The worst were 17 (the Corrector's sword) and 11 (the Squall's thrust); now none is more than 4.
 - **Keepers and minibosses:** a picture at the moment of each hit, and where each can be struck drawn over it. The minibosses were right to the pixel. The Fallen could be struck in a strip thinner than he is: widened.
