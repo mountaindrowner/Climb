@@ -255,7 +255,7 @@ cut into the same levels (question 5).
 3. **The Spires, the Cairns, the Glacier:** blocks on the ice, a cairn for a step, a fire in the ice. *Built: build 149 (as built, below).*
 4. **The Tempest, the Works, the Eye:** the tallest rod, stopping an arm, the weight that falls while he waits. *Built: build 150 (as built, below).*
 5. **The Gardens, the Aqueducts, the Houses:** the bud in the shade, "Carried off", "Let it in". *Built: build 151 (as built, below).*
-6. **The Firmament and the Orrery Wing:** the lens, the hour after.
+6. **The Firmament and the Orrery Wing:** the lens, the hour after. *Built: build 152 (as built, below).*
 7. **The Deep, its upper three:** which prop, two plates, the flap.
 8. **The Deep, its lower two:** the missing mark, the camp's lamp.
 9. **The great puzzle's pieces:** the six stones, the floor's picture changed, the pool's hollows filling. Nothing is
@@ -395,3 +395,13 @@ Where they are is at the top of `src/side/regions/gardenspuzzles.js`.
 - **Let it in.** The cupboard shows three cups on their hooks. The Housekeeper comes within about fourteen seconds of the bar being drawn, sets the cup on its saucer, and goes back to its round. There is a step at the passage's end, out of its reach, to wait on. The cupboard also waits for anything he has knocked over in the hall; the cup counts for the cupboard only, never for the Housekeeper's house or the Last House.
 - **What it asks of him:** any shape for the cup and for the keeper; any but the hammer's for the vine's root.
 - **For the next ones:** a chest that can be seen before it can be had needs `within`, or a blow from below or beside will open it: blows at chests do not ask what is between. A lever should be at least a tile and a half wide to the blade (`w: 1.5`), whatever is drawn. Try real blows in the browser with the game's own names for the weapons (`blade`, `spade`, `clapper`, `tooth`, `bow`, `thorns`); the forms' names (`sword`, `hammer`…) are taken without complaint and give the wrong blows.
+
+### The Firmament's two (build 152, 31 Dec 2026)
+
+Where they are is at the top of `src/side/regions/firmamentpuzzles.js`.
+
+- **The lens.** Changed. The sheet has him cross the run himself, but any run in this room can be waited for and jumped. So a clock under the roof lets out a small world each time the first kind of star-glass lights (every 4.8 seconds), and it rolls over four planks, 0.8 of a second on each, to a cup on a chain. The planks are two of one kind and then two of the other, so the third is always out when a world gets to it, and it falls and breaks. The beam lies on the fourth when he comes in: that one stays while the others come and go. A blow turns it one notch along the run, and past the last it swings back to the first. Three blows bring it to the third. The cup sinks and draws the closet's door up. Turned away afterwards, the door stays up.
+  He cannot stand on these planks himself; the roof is too low over them.
+- **The hour after.** The dial has three hours and turns every seven seconds, as a planet comes to the foot of its turn. The hatch has the second cut over it and opens at the third, for about three seconds, as a planet goes up past it. At any other hour the planet only knocks the pin beside it. So it opens for one pass in three, and a rider is by it every fourteen seconds. It is never shut on him, and once he is in it stays open. A shaft runs from the dial to the hatch, and that is the only sign that the two belong together.
+- **What it asks of him:** any shape for either.
+- **For the next ones:** `RULE.beam` is the plank a light holds. A mark's `cuts` says where a run of star-glass is to be drawn as separate planks. A creature's own code has the beat now (`c.PHASE`).

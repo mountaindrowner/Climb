@@ -40,7 +40,7 @@ const MV = TUNE.move;
 // Where the game is, set with every build: the build's number, the day, which phase of the plan (docs/roadmap.md) it
 // is in, and the last thing built. Shown on the title and the opening (top right), over the pause screen, and (the
 // number alone) in the corner in play, so a stale copy is easy to spot
-const VERSION = { build: 151, date: '31 DEC 2026', phase: 22, phases: 22, last: 'THE GARDENS PUZZLES' };
+const VERSION = { build: 152, date: '31 DEC 2026', phase: 22, phases: 22, last: 'THE FIRMAMENT PUZZLES' };
 const BUILD = 'SIDE ' + VERSION.build, VERSION_LINES = [`BUILD ${VERSION.build} - ${VERSION.date}`, `PHASE ${VERSION.phase} OF ${VERSION.phases} - ${VERSION.last}`];
 
 const canvas = document.getElementById('gl'), hud = document.getElementById('hud'), hx = hud.getContext('2d');
@@ -1534,6 +1534,9 @@ function onEvent(e){
     // the Gardens' three (regions/gardenspuzzles.js): a vine cut, and growing; a fall held, and let go; a channel; a bar; a cup; a cupboard that is kept
     case 'gardened': { const w = e.what; if (w === 'cut' || w === 'root'){ sfx.swing(); sfx.creep(); fx.burst(e.at, w === 'root' ? 22 : 14, 0x3e8948); fx.burst(e.at, 6, 0x63c74d); } if (w === 'grow') sfx.creep(); if (w === 'stop' || w === 'run'){ sfx.creak(); if (w === 'run') sfx.splash(); fx.burst(e.at, 10, 0xbfe8ff); }
       if (w === 'start'){ sfx.creak(); sfx.splash(); fx.burst(e.at, 16, 0xbfe8ff); } if (w === 'swept'){ sfx.splash(); fx.burst(e.at, 22, 0xbfe8ff); fx.dust(e.at, 8, 3); } if (w === 'dry') sfx.door(); if (w === 'bar'){ sfx.creak(); sfx.slam(); fx.dust({ x: e.at.x, y: e.at.y - 1 }, 8, 2); } if (w === 'cup') sfx.block(); if (w === 'shut'){ sfx.block(); sfx.creak(); } break; }
+    // the Firmament's two (phase 22; regions/firmamentpuzzles.js): the telescope turned and what the clock lets out; the dial and the hatch
+    case 'lens': if (e.what === 'notch'){ sfx.clang(); sfx.creak(); fx.burst(e.at, 6, 0xfeae34); } if (e.what === 'out') sfx.tink(0.12); if (e.what === 'slip') sfx.whoosh(); if (e.what === 'smash'){ sfx.glass(); fx.burst(e.at, 12, 0x2ce8f5); fx.burst(e.at, 5, 0xfeae34); } if (e.what === 'cup'){ sfx.clang(); sfx.chainrun(); fx.burst(e.at, 10, 0x9fe8ff); R.glint(e.at.x, e.at.y, 0x9fe8ff, 1, 6, 0.4); } break;
+    case 'dial': if (e.what === 'hour') sfx.crackbell(false); if (e.what === 'knock') sfx.tink(0.16); if (e.what === 'open') sfx.chainrun(); if (e.what === 'shut') sfx.creak(); break;
     case 'missed': sfx.block(); sfx.creak(); fx.burst(e.at, 6, 0xc0cbdc); break;   // struck, and there is nothing in it to hold
     case 'bier': if (e.what === 'haul' || e.what === 'drop') sfx.chainrun(); if (e.what === 'laid') sfx.creep(); if (e.what === 'up' || e.what === 'down') sfx.creak(); if (e.what === 'thud'){ sfx.slam(); fx.dust(e.at, 14, 3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.14); } break;
     // the Pilgrims' Cairns: a wind-break knocked down. The wind goes through, for good; his save keeps it

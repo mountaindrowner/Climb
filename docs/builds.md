@@ -65,6 +65,7 @@ The plain summary for a reader is in `CHANGELOG.md`.
 | 149 | 31 Dec 2026 | `PENDING` | Phase 22, the Spires' three puzzles: blocks on the ice, in the ice store (a new room behind the ice cave); a cairn for a step, in the fold (a new cave under the horn); and a fire in the ice, on the deep ice's lowest floor. A chest of shards behind each. A blow that carries him past a fire, a lever or a rope strikes it now | two more things a level's opened gates can name (`blocks`, `step`), and two more fires; nothing moved | yes (now) |
 | 150 | 31 Dec 2026 | `PENDING150` | Phase 22, the Tempest's three puzzles: the tallest rod, on the anchorage's deck; stopping an arm, in the Wreck of the Works (a new room past the cranes, the far pier); and the weight that falls while he waits, in the Eye of the Storm. A chest of shards behind each | three more things a level's opened gates can name (`rods`, `arm`, `weight`); nothing moved | yes |
 | 151 | 31 Dec 2026 | `PENDING151` | Phase 22, the Gardens' three puzzles: the bud in the shade, in the canopy; "Carried off", in the Aqueducts' sluices; and "Let it in", at the end of the Keepers' Houses' long table, with a small new room there, the pantry, and a passage over it. A chest of shards behind each | four more things a level's opened gates can name (`bud`, `carried`, `servbar`, `cupboard`); nothing moved | yes |
+| 152 | 31 Dec 2026 | `PENDING152` | Phase 22, the Firmament's two puzzles: the lens, in the lens room, and the hour after, in the Orrery Wing's arms. A chest of shards behind each | two more things a level's opened gates can name (`lens`, `hourhatch`); nothing moved | yes |
 | 141 | 25 Dec 2026 | `a9339cb` | Phase 21, the seventh miniboss: the Hoistman, in the new winding-shaft beside the Great Shaft's drop. The only way to him is in the kibble he hauls, and he lets go of what he finds in it; the rope on him is his cover; from half he swings it from wall to wall; afterwards it is a lift; the Hoistman's Hook (cold air lifts you) | no (as it was) | yes |
 | 140 | 24 Dec 2026 | `cb5295f` | Phase 21, the sixth miniboss: the Shot-firer, in the new powder-room at the west end of the Hollow's circles. He sets a charge, lights the fuse and backs off: cut the fuse, or crouch in a rut while the blast goes over; his own roof can come down on him; the Shot-firer's Tin (cracked stone you break hurts what is close to it); a way up from the circles to the roof's water | no (follows) | yes |
 | 139 | 24 Dec 2026 | `c180055` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes |
@@ -167,6 +168,44 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 152: the Firmament's two puzzles
+
+*Phase 22, the sixth of its ten builds (the sheet: `docs/phase22-sheet.md`, now as built).
+Pictures: `docs/puzzles-build152.png` (desktop) and `docs/puzzles-phone-build152.png`. In both, the lens room's sentinel and its
+two eyes were taken out so that the puzzle can be seen; in the game they are there.*
+
+**For the player**
+
+- **The lens** (the Firmament, the lens room). The great telescope stands on the floor and throws a beam of starlight up at the roof. There is a run of star-glass there, and on every beat a clock at one end lets out a small world to roll down it. Something always goes wrong before it gets to the end. Behind a door in the wall there is a chest.
+- **The hour after** (the Orrery Wing, the arms). Under the east shelf there is a closet with a hatch of brass slats, and an hour is cut over it. An arm carries you past it once a turn. On the wall below a dial shows the hour that is called.
+- **Nothing is lost by getting one wrong.** Another world is let out on every beat, and the telescope comes round again. The hatch costs you a turn, and a drop to the floor if you jump at it shut. Once done, each stays done.
+- **To try:** as before, only watch for one round first. In the arms, ride past the hatch once before you jump.
+
+**What changed**
+
+- **The two of them** (`src/side/regions/firmamentpuzzles.js`): cut into the rooms last of all. In the lens room a closet is built out of the west wall under the roof. In the arms the rock under the east shelf comes out as far as the planets' way. A star-lamp in the lens room is three tiles along, because the telescope stands where it did, and the room's two eyes hang a few tiles from where they did, because they hid the cup and the clock. No other thing has moved.
+- **Star-glass in a beam** (`level.js`, `props.js`): a plank the telescope's light lies on is there on both halves of the beat, to stand on and to look at. A run of star-glass can be drawn as several short planks.
+- **The dial** turns to the next hour as each planet comes to the foot of its turn. There are three hours and two planets, so whichever you ride, the hour is another each time round.
+
+**Changed from the sheet, and why.** *The lens:* in the sheet he crosses the run himself. In the room as built he can wait for any plank and jump, and from the planks that are there he gets to anywhere under the roof, so a run he crosses is a jump and not a puzzle. So a small world crosses it. It cannot wait and cannot jump. The one idea is kept: star-glass in the beam stays, and he turns the beam to the plank that breaks the run. What it opens is a door, not a shelf.
+*The hour after:* nothing in its idea. The walls are far from the arms, so the rock comes out to meet them.
+
+**Checked**
+
+- 971 checks, all pass. 11 new ones in `tests/side-puzzles-firmament.test.mjs`. They play each by its own rule with the real motor, half-done and turned away and done again, and walk the whole Firmament with nothing worked out and with everything.
+- **The whole set was run once, on builds 149 to 152 together**, since the four were finished at the same time: 968 of 971 passed, the other three were put right, and their files run again pass in full (what they were: build 149).
+- The sheet's own two: a plank in the beam is there on both halves of the beat, wherever the beam is turned; the hatch is open only at the hour after its own, and only as a planet passes.
+- **What the checks found, and is put right:** the dial had four hours at first. Each planet then only ever saw two of them, so a rider on the wrong one could go round for ever and never find the hatch open. It has three.
+- **What the pictures found, and is put right:** two planks side by side were drawn as one, so the light seemed to hold both. Each is drawn by itself now. The room's eyes hung in front of the cup and the clock.
+- **Every shape can do both.** All six weapons turn the wheel, from either side, one notch a blow. All six get aboard an arm and into the hatch. With the spear he should walk off the planet and not leap: its one leap carries him over the hatch to the shelf above. (In the walk of the whole level with the spear and nothing else he never gets into the Orrery Wing. It was so before this build: he has to come in with another weapon.)
+- Each was played in the test browser from the first look to the chest, on a desktop screen and a phone's, with no errors. The room's creatures were taken out for that, and he was put down at the foot of each climb.
+
+**Save:** each solve is one more name in the list of gates opened in the Firmament (`lens`, `hourhatch`). A save from before loads as it did.
+
+**Not checked:** by a person's hands, or on a real phone, or with the lens room's sentinel fighting him while he works.
+
+**Cost:** nothing. All of it is painted in code.
 
 ### Build 151: the Gardens' three puzzles
 

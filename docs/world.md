@@ -615,7 +615,7 @@ unhurried), Corwen in the archive.
 
 **Underneath.** The self it builds: the Fallen thinks it is him.
 
-**Rooms.** threshold · terrace · meridian · orrery (*the Orrery Wing opens off it*) · gnomon (*the dark room*, behind a curtain in its west wall: the Night-Lantern, build 146) · archive · lens · transit ·
+**Rooms.** threshold · terrace · meridian · orrery (*the Orrery Wing opens off it*) · gnomon (*the dark room*, behind a curtain in its west wall: the Night-Lantern, build 146) · archive · lens (*a telescope that holds the star-glass its light lies on*, build 152) · transit ·
 ascension · vigil · aphelion · zenith (*the cradle*: the stone the flame stood in, empty, scorched; the beacon above it).
 The Fallen carries a dark lamp, and does not put it down even to fight; when it is spent, the lamp goes out of its hand.
 
@@ -634,7 +634,7 @@ engraved on the floor, hundreds of them, all past.
 
 **Underneath.** Prediction: if it can be worked out it can be survived. The dates on the floor are all wrong.
 
-**Rooms.** *the escapement* · *the arms* (riding the orrery) · *the hours* (the floor of dates) · *the Almanac* · *the
+**Rooms.** *the escapement* · *the arms* (riding the orrery; *a closet with an hour over its hatch*, build 152) · *the hours* (the floor of dates) · *the Almanac* · *the
 winding room* (a shortcut).
 
 ### The Shard
