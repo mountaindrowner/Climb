@@ -35,12 +35,12 @@ function carveIce(cut){ const I = ICE, F = I.floor;
 function fold(){
   const r = room(1, 2); for (const row of r.tiles) row.fill(ROCK); carveFold((x0, y0, x1, y1, v) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) r.tiles[y][x] = v; });
   const S = STEP; mark(r, 'chest', S.chest, S.ledge, { holds: 'shards' });
-  for (const [x, y] of [[4, S.floor], [36, S.floor + 3], [21, S.ledge], [26, S.ledge]]) mark(r, 'deco', x, y, { kind: 'cairn' });
+  for (const [x, y] of [[4, S.floor], [36, S.floor + 4], [21, S.ledge], [26, S.ledge]]) mark(r, 'deco', x, y, { kind: 'cairn' });
   mark(r, 'crystal', 32, S.floor); mark(r, 'torch', 36, 32); mark(r, 'torch', 32, S.floor + 5); mark(r, 'torch', 10, S.floor + 9); mark(r, 'torch', 22, S.ledge + 4);
   r.title = 'THE PILGRIMS\' CAIRNS'; r.gate = 'glide'; return r;
 }
 function carveFold(cut){ const S = STEP, F = S.floor;
-  cut(31, F, 37, S.ledge + 7, EMPTY); cut(38, S.ledge, 39, S.ledge + 5, EMPTY); cut(35, F, 37, F + 2, ROCK); cut(31, 22, 33, 22, ROCK);   // (down it by two steps of the rock, seven rows between them: the spear's body is six)
+  cut(31, F, 37, S.ledge + 7, EMPTY); cut(38, S.ledge, 39, S.ledge + 5, EMPTY); cut(35, F, 37, F + 3, ROCK); cut(31, 22, 33, 22, ROCK);   // (down it by two steps of the rock, six rows between them, as an ordinary door has)
   cut(17, F, 30, F + 5, EMPTY); cut(S.hall[0], F, S.hall[1], S.ledge + 9, EMPTY); cut(2, F, S.hall[0] - 1, F + 5, EMPTY); cut(S.niche[0], S.ledge, S.niche[1], S.ledge + 6, EMPTY); cut(S.hall[0], S.ledge + 10, S.hall[1] - 2, S.ledge + 11, EMPTY); }
 
 export const far = { left: 0, right: 0, build(X){

@@ -74,9 +74,9 @@ test('led by hand from the way in, with his own feet, start to end', () => {
 
 test('in at the door, down the two steps to the floor, and out again the same way, in every shape', () => {
   for (const w of SHAPES){ const E = start(2), r = room(S0.room), P = man(r, 38, S0.ledge); P.weapon = w; let ph = 0, st = { n: -9 }; const none = { only: () => false };
-    play(E, P, (t, I) => { dress(P); const [x, y] = where(r, P); if (ph === 0 && y < 24) ph = 1; if (ph === 1 && y < 16) ph = 2; I.hold('left', ph !== 1); I.hold('right', ph === 1); }, { secs: 8, ...none, until: () => P.grounded && where(r, P)[1] < S0.floor + 0.5 && where(r, P)[0] < 30 }); assert.ok(where(r, P)[1] < S0.floor + 0.5 && where(r, P)[0] < 30, `${w}: in (${where(r, P).map(v => v.toFixed(1))})`);
+    play(E, P, (t, I) => { dress(P); const [x, y] = where(r, P); if (ph === 0 && y < 24) ph = 1; if (ph === 1 && y < 16.5) ph = 2; I.hold('left', ph !== 1); I.hold('right', ph === 1); }, { secs: 8, ...none, until: () => P.grounded && where(r, P)[1] < S0.floor + 0.5 && where(r, P)[0] < 30 }); assert.ok(where(r, P)[1] < S0.floor + 0.5 && where(r, P)[0] < 30, `${w}: in (${where(r, P).map(v => v.toFixed(1))})`);
     const hop = (from, to, y, over = 0) => { const q = at(r, ...from); P.x = q.x; P.y = q.y; P.vx = P.vy = 0; st.n = -9; const go = leap(r, P, to, st, w), up = leap(r, P, from[0], st, w); play(E, P, (t, I) => (where(r, P)[1] > over || P.mantle ? go : up)(t, I), { secs: 6, ...none, until: () => P.grounded && where(r, P)[1] >= y - 0.05 }); assert.ok(where(r, P)[1] >= y - 0.05, `${w}: up to ${y} (${where(r, P).map(v => v.toFixed(1))})`); };
-    hop([32.5, S0.floor], 36, S0.floor + 3); hop([35.6, S0.floor + 3], 32, 23, 18);   /* (up beside it, and then over on to it) */ hop([33, 23], 38.5, S0.ledge); undress(); }
+    hop([32.5, S0.floor], 36, S0.floor + 4); hop([35.6, S0.floor + 4], 32, 23, 18);   /* (up beside it, and then over on to it) */ hop([33, 23], 38.5, S0.ledge); undress(); }
 });
 
 // ---- a fire in the ice
