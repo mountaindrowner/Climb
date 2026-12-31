@@ -312,10 +312,12 @@ export function makeRenderer(canvas){
   const sc = document.createElement('canvas'); sc.width = 16; sc.height = 64;
   { const gg = sc.getContext('2d'); gg.fillStyle = TM.shaft || 'rgba(0,0,0,0)'; for (let y = 0; y < 64; y++) for (let x = 0; x < 16; x++){ const a = (1 - y / 64) * (1 - Math.abs(x - 7.5) / 8) * 0.7; if (B4[(y & 3) * 4 + (x & 3)] / 16 < a) gg.fillRect(x, y, 1, 1); } }
   const shaftTex = canvasTex(sc);
+  const lit = (i, j) => { if (j < 2 || j >= LEVEL.H - 1 || paintAt(i - 1, j + 1) === 0) return false; for (let k = -1; k < 8; k++) if (paintAt(i, j + k) !== 0) return false; return true; };
   if (TM.shaft) for (let i = 1; i < LEVEL.W - 1; i++) for (let j = 2; j < LEVEL.H - 1; j++){
     if (paintAt(i, j) !== 0 || paintAt(i, j + 1) !== 0 || paintAt(i - 1, j + 1) === 0 || i % 3) continue;
     let up = 0; while (up < 8 && paintAt(i, j + up) === 0) up++;
     if (up < 8 || paintAt(i, j - 1) !== 0) continue;
+    if (lit(i, j + 4)){ let n = 5; for (let k = j - 1; lit(i, k); k--) n++; for (let k = j + 5; lit(i, k); k++) n++; if (n >= 10) continue; }   // (build 148: beside a tall straight wall there was one for every row of it, and together they burned out to a solid strip: only the top few)
     const sh = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 7), new THREE.MeshBasicMaterial({ map: shaftTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.4 }));
     sh.position.set((i + 0.5) * T, (j + 1) * T - 3.5, -1); sh.rotation.z = 0.18; scene.add(sh);
   }

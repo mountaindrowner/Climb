@@ -59,10 +59,10 @@ export const far = { left: 0, right: 0, build(X){
 } };
 
 // ---- what is in them, painted
-const three = () => { const T3 = typeof window !== 'undefined' && window.THREE; return T3 && T3.Group && T3.CanvasTexture && typeof document !== 'undefined' ? T3 : null; };
-const pix = (T3, w, h, paint) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); paint((col, x, y, ww = 1, hh = 1) => { g.fillStyle = col; g.fillRect(x, y, ww, hh); }, (x, y, ww = 1, hh = 1) => g.clearRect(x, y, ww, hh)); const t = new T3.CanvasTexture(c); t.magFilter = t.minFilter = T3.NearestFilter; t.generateMipmaps = false; return t; };
-const mesh = (T3, map, w, h, lit) => new T3.Mesh(new T3.PlaneGeometry(w / 16, h / 16), lit ? lit({ map, transparent: true, alphaTest: 0.5 }) : new T3.MeshBasicMaterial({ map, transparent: true, alphaTest: 0.5 }));
-const INK = '#181425', hash = (a, b) => { let n = (a * 374761393 + b * 668265263) | 0; n = (n ^ (n >>> 13)) * 1274126177 | 0; return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
+export const three = () => { const T3 = typeof window !== 'undefined' && window.THREE; return T3 && T3.Group && T3.CanvasTexture && typeof document !== 'undefined' ? T3 : null; };
+export const pix = (T3, w, h, paint) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); paint((col, x, y, ww = 1, hh = 1) => { g.fillStyle = col; g.fillRect(x, y, ww, hh); }, (x, y, ww = 1, hh = 1) => g.clearRect(x, y, ww, hh)); const t = new T3.CanvasTexture(c); t.magFilter = t.minFilter = T3.NearestFilter; t.generateMipmaps = false; return t; };
+export const mesh = (T3, map, w, h, lit) => new T3.Mesh(new T3.PlaneGeometry(w / 16, h / 16), lit ? lit({ map, transparent: true, alphaTest: 0.5 }) : new T3.MeshBasicMaterial({ map, transparent: true, alphaTest: 0.5 }));
+export const INK = '#181425', hash = (a, b) => { let n = (a * 374761393 + b * 668265263) | 0; n = (n ^ (n >>> 13)) * 1274126177 | 0; return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
 let TEX = null;
 const texes = T3 => TEX || (TEX = {
   // the crust: dried silt, split into plates that have curled at their edges, ragged underneath

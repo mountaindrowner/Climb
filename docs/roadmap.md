@@ -592,6 +592,8 @@ of phase 20 (the phone, the polish passes) does not depend on it.
 
 **30 Dec 2026: begun.** The first three are in the game (build 147): the delver's crust, the float, and "Counted". Nine builds to go, in the sheet's order.
 
+**31 Dec 2026:** the Cloister's three are in (build 148): the ringers' rope, "Let it stand", and the alarm, used. Eight builds to go; next, the Spires, the Cairns and the Glacier.
+
 *Added 2026-11-19, on your word: "I'd like to have some puzzles... every section to have a puzzle", and "some big
 puzzles that unlock really cool stuff... a more cryptic, hinted-at puzzle that has to be pieced together".*
 

@@ -325,7 +325,7 @@ Corwen in the library.
 
 **Underneath.** Compulsion and ritual, done for a light that cannot see it.
 
-**Rooms.** undercroft · nave · belfry (*the Chapter-house, off its stair*) · stairwell · cells · library (*the Scriptorium opens off it*) · cloister · chapel ·
+**Rooms.** undercroft · nave · belfry (*the Chapter-house, off its stair; the ringers' loft near its top*, build 148) · stairwell · cells · library (*the Scriptorium opens off it*) · cloister · chapel ·
 *the refectory* (new: a long table set for pilgrims, bread turned to stone) · *the slype* (new: the passage to the
 Bell-Foundry).
 
@@ -347,7 +347,7 @@ where he steps). Elite: *the Corrector*, a tall figure with a knife for scraping
 **Underneath.** Perfectionism: nothing is ever right enough to keep. The book's first page is blank because no one has
 dared write on it. Corwen says one line about it and nothing more.
 
-**Rooms.** *the stacks of spoils* · *the copying hall* (rows of desks; climb across them) · *the furnace* · *the
+**Rooms.** *the stacks of spoils* · *the copying hall* (rows of desks; climb across them; *a leaf across a carrel*, build 148) · *the furnace* · *the
 rubrication* (a red room; the elite) · *the lectern* (the blank book; a relic) · *the chute* (a shortcut down the paper
 chute to the undercroft).
 
@@ -368,7 +368,7 @@ every hit it takes rings through the whole section, waking everything.
 
 **Underneath.** The alarm that will not stop, rung until it broke.
 
-**Rooms.** *the casting floor* · *the molds* · *the slag runs* · *the pit* (the Cracked Bell) · *the bell-rope climb*
+**Rooms.** *the casting floor* · *the founders' gallery* over it (build 148) · *the molds* · *the slag runs* · *the pit* (the Cracked Bell) · *the bell-rope climb*
 (a shortcut up to the belfry).
 
 ### The Bell Road

@@ -1,6 +1,6 @@
 # Phase 22: a puzzle in every section, and one great one (the sheet)
 
-*Written 28 Nov, for your yes before anything is built (`docs/roadmap.md`, "The finish line"). **The first three puzzles are built: build 147, 30 Dec.**
+*Written 28 Nov, for your yes before anything is built (`docs/roadmap.md`, "The finish line"). **The first six puzzles are built: builds 147 and 148, 30 and 31 Dec.**
 It puts together the roadmap's phase 22 ("a puzzle in every section... and one great puzzle, across the whole
 mountain"), the summoning item from "Ideas kept for later", and your three rulings on it: decision 0.23 (a puzzle is
 one of the challenges a gift can stand behind), 0.27 (a hint is never a giveaway and never a poem) and 0.28 (the great
@@ -251,7 +251,7 @@ numbers are given when they are built. **When:** after phase 21, as the roadmap 
 cut into the same levels (question 5).
 
 1. **The Roots, the Drowned Galleries, the Ossuary:** the delver's crust, the float, "Counted". *Built: build 147 (as built, below).*
-2. **The Cloister, the Scriptorium, the Bell-Foundry:** the ringers' rope, "Let it stand", the alarm, used.
+2. **The Cloister, the Scriptorium, the Bell-Foundry:** the ringers' rope, "Let it stand", the alarm, used. *Built: build 148 (as built, below).*
 3. **The Spires, the Cairns, the Glacier:** blocks on the ice, a cairn for a step, a fire in the ice.
 4. **The Tempest, the Works, the Eye:** the tallest rod, stopping an arm, the weight that falls while he waits.
 5. **The Gardens, the Aqueducts, the Houses:** the bud in the shade, "Carried off", "Let it in".
@@ -348,3 +348,16 @@ Where they are, in each room's own tiles, is at the top of `src/side/regions/roo
 - **Counted.** Changed. The sheet's shelf is one he can climb to in the room as built, and a wall he cannot climb does not fit in it (he gets up fourteen tiles and a half). So the counted lie in a loft over the roof, through a hatch, and the Tallyman there hauls a bier up to it. One round is about eight seconds and is seen
   from the door. Standing on the bier, he is waited for. Crouched and still for about a second, he is laid straight, and hauled. If he stirs he is let down with a bump, and not hurt. The hatch is open for him from then on, and is the way down.
 - **The rule for the next ones:** what opens is a gate with a key and `puzzle: true`, drawn by the thing that opens it; the thing says `{ type: 'solved', key }` and `main.js` does the rest. Creatures can be played in the checks now (`tests/helpers/creatures.mjs`).
+
+### The Cloister's three (build 148, 31 Dec 2026)
+
+Where they are is at the top of `src/side/regions/cloisterpuzzles.js`.
+
+- **The ringers' rope.** The loft is built out of the belfry's west wall, over the landing to the cloister walk. The rope hangs before the door, so a blow made facing the door strikes it. A stroke holds the door for 2.8 seconds, which is when the bell strikes next; it is never shut on him. Once he is in, it stays open.
+  The door carries the rope's red wool, and that is the only sign that the two belong together.
+- **Let it stand.** The leaf fills a carrel's mouth on the floor of the middle bay. Struck, or dashed at, it is scraped and begun again. Left alone the novice finds a fault by himself and begins again, so it is never finished. A blot throws its ink a little way ahead of where it lands: stand by the leaf until it gathers itself, then be elsewhere.
+  Blotted and not touched for three seconds, it is taken down and burned in a pot, and the frame is empty for about four seconds. If he goes in, no other is hung: the blotted leaf goes on the wall and is written on, blot and all, and the other novice lets his next blot stand too.
+- **The alarm, used.** The gallery is seventeen rows over the hoist's west landing, three more than any shape of his gets up. The shelf is six rows up it. A touch of iron rings for 3.6 seconds, the Bell for 4.6; the shelf's weight takes 4.5 to wind and the shelf 1.1 more to come out. The long tongue rings its bell eight times in about fifteen seconds.
+  It does not start by itself when something else rings, as the wing's other tongues do.
+- **What it asks of him:** any shape for the leaf; any but the hammer's for the other two, whose one low jump is not enough for the ringers' sill or the shelf.
+- **For the next ones:** before a puzzle is cut into a room, run `tests/side-level.test.mjs` for the region: it holds that every room beyond is still reached. A door or an opening is six rows; what stands in it need be no taller. In a check, `dress(P)` gives him the whole body that goes with his weapon. A mover with `out: true` is where its puzzle leaves it once its key is in his save, so the walker finds it there. A gate with `fallen: true` stands open when the region's keeper has fallen.

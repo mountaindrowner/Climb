@@ -40,7 +40,7 @@ const MV = TUNE.move;
 // Where the game is, set with every build: the build's number, the day, which phase of the plan (docs/roadmap.md) it
 // is in, and the last thing built. Shown on the title and the opening (top right), over the pause screen, and (the
 // number alone) in the corner in play, so a stale copy is easy to spot
-const VERSION = { build: 147, date: '30 DEC 2026', phase: 22, phases: 22, last: 'THE FIRST THREE PUZZLES' };
+const VERSION = { build: 148, date: '31 DEC 2026', phase: 22, phases: 22, last: 'THE CLOISTER PUZZLES' };
 const BUILD = 'SIDE ' + VERSION.build, VERSION_LINES = [`BUILD ${VERSION.build} - ${VERSION.date}`, `PHASE ${VERSION.phase} OF ${VERSION.phases} - ${VERSION.last}`];
 
 const canvas = document.getElementById('gl'), hud = document.getElementById('hud'), hx = hud.getContext('2d');
@@ -1517,6 +1517,11 @@ function onEvent(e){
       else if (e.key === 'float'){ sfx.clang(); sfx.creak(); fx.burst(e.at, 14, 0xfeae34); R.glint(e.at.x, e.at.y, 0xfeae34, 0.9, 5, 0.3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.12); }
       else { sfx.door(); sfx.creak(); fx.dust(e.at, 14, 2.5); }
       break; }
+    // the Cloister's three (build 148; regions/cloisterpuzzles.js): the bell rung by its rope; what is done to a leaf; the slow shutter and its long tongue
+    case 'pull': RULE.pulled = true; sfx.chainrun(); sfx.bell(0.5); sfx.door(); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.12); break;
+    case 'leaf': if (e.what === 'scrape'){ sfx.swing(); sfx.creep(); fx.burst(e.at, 10, 0xfff2d0); } if (e.what === 'blot' || e.what === 'drip'){ sfx.spit(); fx.burst(e.at, e.what === 'blot' ? 16 : 5, 0x3a4466); } if (e.what === 'take' || e.what === 'hang') sfx.creak(); if (e.what === 'burn') sfx.flareup(); break;
+    case 'shelf': if (e.what === 'wind') sfx.creak(); if (e.what === 'out' || e.what === 'in') sfx.chainrun(); if (e.what === 'there'){ sfx.clang(); fx.dust(e.at, 8, 2); } break;
+    case 'tongue': sfx.creak(); break;
     case 'missed': sfx.block(); sfx.creak(); fx.burst(e.at, 6, 0xc0cbdc); break;   // struck, and there is nothing in it to hold
     case 'bier': if (e.what === 'haul' || e.what === 'drop') sfx.chainrun(); if (e.what === 'laid') sfx.creep(); if (e.what === 'up' || e.what === 'down') sfx.creak(); if (e.what === 'thud'){ sfx.slam(); fx.dust(e.at, 14, 3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.14); } break;
     // the Pilgrims' Cairns: a wind-break knocked down. The wind goes through, for good; his save keeps it
@@ -1557,7 +1562,7 @@ function onEvent(e){
       // the Cracked Bell falls: the wing is still, for good. Nothing in it rings again; the shutters stay up; the grates lift
       if (e.e && e.e.type === 'crackedbell'){ RULE.still = true; RULE.ring = 0; (G.still = G.still || {})[LEVEL.index] = 1; store(); PROPS.show(); sfx.crackbell(true); sfx.slam(); sfx.door(); FEEL_FX.shake = 0.7; SLOW = Math.max(SLOW, 0.9); FLASH = Math.max(FLASH, 0.3);
         const fy = e.e.floor != null ? e.e.floor : e.at.y; fx.dust({ x: e.e.x, y: fy }, 40, 6); R.shock(e.e.x, fy + 1, true); ITEMS.spill(e.e.x, fy + 1.5, 30); for (const B of PROPS.grates) fx.dust({ x: B.x, y: B.y }, 14, 3); banner('The Cracked Bell is beaten', 'Everything that answered it has stopped too.', 5.5); }
-      if (e.e){ (G.slain = G.slain || {})[e.e.type] = (G.slain[e.e.type] || 0) + 1; (G.seen = G.seen || {})[e.e.type] = 1; DIRTY = DIRTY > 0 ? DIRTY : 2; } sfx.kill(); cry(e.e, 'death'); ITEMS.spill(e.at.x, e.at.y, 1 + Math.min(5, e.e ? e.e.d.hp : 1)); fx.burst(e.at, 26, 0xff70d0); fx.ring(e.at, 0xffc0ff);
+      if (e.e){ (G.slain = G.slain || {})[e.e.type] = (G.slain[e.e.type] || 0) + 1; (G.seen = G.seen || {})[e.e.type] = 1; DIRTY = DIRTY > 0 ? DIRTY : 2; } sfx.kill(); cry(e.e, 'death'); if (!(e.e && e.e.again)) ITEMS.spill(e.at.x, e.at.y, 1 + Math.min(5, e.e ? e.e.d.hp : 1)); fx.burst(e.at, 26, 0xff70d0); fx.ring(e.at, 0xffc0ff);
       if (e.e && e.e.d.ai === 'spitter'){ const col = e.e.d.orb || 0x9dff70; fx.burst(e.at, 30, col); fx.ring(e.at, col); for (let k = 0; k < 8; k++) fx.burst({ x: e.at.x + Math.cos(k * 0.785) * 0.7, y: e.at.y + Math.sin(k * 0.785) * 0.7 }, 3, col); R.glint(e.at.x, e.at.y, col, 1, 5, 0.3); }   // a spitter bursts, in its own colour
       FEEL_FX.hitstop = 0.1; fx.ember(e.at, 2 + Math.min(5, e.e ? e.e.d.hp : 2) + (has('stylus') ? 2 : 0)); R.glint(e.at.x, e.at.y, 0xff9040, 1, 5, 0.35); break;
     // his guard turns a blow: it is seen to bounce off. A block: sparks off the blade, a flash, he gives a step, the

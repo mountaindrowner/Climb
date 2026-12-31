@@ -4,7 +4,7 @@
 // keeps it. Build 147: the Roots' (the delver's crust), the Drowned Galleries' (the float), the Ossuary's (counted).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { start, play, LV, M } from './helpers/creatures.mjs';
+import { start, play, dress, undress, LV, M } from './helpers/creatures.mjs';
 const PZ = await import('../src/side/regions/rootspuzzles.js');
 const T = LV.T, room = n => LV.LEVEL.rooms.find(r => r.name === n), at = (r, x, y) => ({ x: (r.tx0 + x) * T, y: (r.ty0 + y) * T });
 const man = (r, x, y, hp = 99) => { const p = at(r, x, y), P = M.newPlayer(p.x, p.y); P.hp = P.maxHp = hp; return P; };
@@ -98,19 +98,19 @@ test('he cannot leap up through the hatch after the bones: it is only open as th
 
 // ---- whatever he is carrying (build 145: each weapon is a shape of its own, and the spear's is over six tiles tall)
 test('in every weapon\'s shape he gets out of the hollow and out of the pit, and is counted', async () => {
-  const B = await import('../src/side/hero/bodies.js'); const up = (P, r, jumpAt, x, floor) => { let n = -9; return (t, I) => { B.wear(P); const X = P.x / T - r.tx0, Y = P.y / T - r.ty0; walk(I, P, at(r, P.grounded && Y < floor - 0.1 ? jumpAt : x, 0).x);
+  const B = await import('../src/side/hero/bodies.js'); const up = (P, r, jumpAt, x, floor) => { let n = -9; return (t, I) => { dress(P); const X = P.x / T - r.tx0, Y = P.y / T - r.ty0; walk(I, P, at(r, P.grounded && Y < floor - 0.1 ? jumpAt : x, 0).x);
     if (P.grounded && Y < floor - 0.1 && Math.abs(X - jumpAt) < 0.6 && !P.mantle){ I.tap('jump'); n = t; } if (Math.abs(t - n - 0.3) < 0.009) I.tap('jump'); I.hold('jump', !P.grounded); }; };
   for (const w of ['sword', 'hammer', 'flail', 'spear', 'bow', 'hooks']){
     let E = start(0), r = room('tunnel'); LV.RULE.gates.add('crust'); let P = man(r, 27, PZ.CRUST.hollow[1]); P.weapon = w; play(E, P, up(P, r, 27.6, 30.2, PZ.CRUST.floor), { secs: 8, only: e => e.type === 'crust', until: () => P.grounded && where(r, P)[1] >= PZ.CRUST.floor });
     assert.ok(where(r, P)[1] >= PZ.CRUST.floor, `${w}: out of the hollow (${where(r, P).map(v => v.toFixed(1))})`);
     E = start(0); r = room('drownedhall'); LV.RULE.gates.add('float'); P = man(r, PZ.FLOAT.x + 2, PZ.FLOAT.pit); P.weapon = w; play(E, P, up(P, r, PZ.FLOAT.x + 2.5, PZ.FLOAT.x + 6, PZ.FLOAT.floor), { secs: 3.8, only: e => e.type === 'gauge', until: () => P.grounded && where(r, P)[1] >= PZ.FLOAT.floor });
     assert.ok(where(r, P)[1] >= PZ.FLOAT.floor, `${w}: out of the pit`);
-    E = start(0); r = room('sorting'); P = man(r, 32.5, PZ.BIER.floor); P.weapon = w; const R = play(E, P, (t, I) => { B.wear(P); I.hold('down', true); }, { secs: 14, only: e => e.type === 'teller', until: solved }); assert.ok(solved(P, E, R.log), `${w}: counted`); B.back(); }
+    E = start(0); r = room('sorting'); P = man(r, 32.5, PZ.BIER.floor); P.weapon = w; const R = play(E, P, (t, I) => { dress(P); I.hold('down', true); }, { secs: 14, only: e => e.type === 'teller', until: solved }); assert.ok(solved(P, E, R.log), `${w}: counted`); undress(); }
 });
 test('with the crust gone the way up to the Warden is still a way: over the hole from either side, in every shape, at more than one timing', async () => {
   const B = await import('../src/side/hero/bodies.js'), E = start(0), r = room('tunnel'); LV.RULE.gates.add('crust');
   for (const w of ['sword', 'hammer', 'flail', 'spear', 'bow', 'hooks']) for (const [name, x0, d, runs, over] of [['up', 30.2, -1, [0, 0.08, 0.15], x => x < PZ.CRUST.x + 0.4], ['down', 21.5, 1, [0.1, 0.2, 0.3], x => x > PZ.CRUST.x + PZ.CRUST.w - 0.4]]){ let n = 0;
     for (const run of runs) for (const dj of [0.2, 0.3, 0.4, 0.5]){ const P = man(r, x0, PZ.CRUST.floor); P.weapon = w; let ok = false;
-      play(E, P, (t, I) => { B.wear(P); I.hold(d < 0 ? 'left' : 'right', true); if (Math.abs(t - run) < 0.009 || Math.abs(t - run - dj) < 0.009) I.tap('jump'); I.hold('jump', t > run && t < run + dj + 0.5); }, { secs: 2.6, only: () => false, until: () => { const [x, y] = where(r, P); return ok = P.grounded && y >= PZ.CRUST.floor && over(x); } }); if (ok) n++; }
-    assert.ok(n >= 3, `${w}, going ${name}: ${n} of 12`); B.back(); }
+      play(E, P, (t, I) => { dress(P); I.hold(d < 0 ? 'left' : 'right', true); if (Math.abs(t - run) < 0.009 || Math.abs(t - run - dj) < 0.009) I.tap('jump'); I.hold('jump', t > run && t < run + dj + 0.5); }, { secs: 2.6, only: () => false, until: () => { const [x, y] = where(r, P); return ok = P.grounded && y >= PZ.CRUST.floor && over(x); } }); if (ok) n++; }
+    assert.ok(n >= 3, `${w}, going ${name}: ${n} of 12`); undress(); }
 });

@@ -13,7 +13,7 @@ const GOAL = marks.find(m => m.type === 'boss') || marks.find(m => m.type === 'e
 let BROKE = false; const GATED = rooms.some(r => r.gate || r.after || r.needs);   // after: the way on past the keeper's hall, behind stone until the keeper falls (phase 9)
 // what moves and can be stood on (the Orrery Wing): he waits for it, so it is a plank everywhere it goes
 // (a chain goes the length of its way, build 116; a thing on a rail from where it stands to where it is sent, build 117. Here each is everywhere on its way: the real motor's checks hold what he must turn or strike first)
-const MOVING = new Set(); for (const m of marks) if (m.type === 'mover') for (let k = 0; k < 96; k++){ const a = k / 96 * Math.PI * 2, f = k / 95, line = m.kind === 'chain' ? [m.x + 0.5 + (m.ax || 0) * (2 * f - 1), m.y + (m.ay || 0) * (2 * f - 1)] : m.kind === 'rail' ? [m.x + 0.5 + (m.dx || 0) * f, m.y + (m.dy || 0) * f] : null, x = line ? line[0] : m.kind === 'slide' ? m.x + 0.5 + Math.sin(a) * (m.ax || 0) : m.x + 0.5 + Math.cos(a) * (m.r || 8), y = line ? line[1] : m.kind === 'slide' ? m.y + Math.sin(a) * (m.ay || 0) : m.y + Math.sin(a) * (m.r || 8), w = (m.w || 5) / 2; for (let i = Math.ceil(x - w); i <= Math.floor(x + w - 1); i++) MOVING.add((Math.round(y) - 1) * W + i); }
+const MOVING = new Set(); for (const m of marks) if (m.type === 'mover') for (let k = 0; k < 96; k++){ const a = k / 96 * Math.PI * 2, f = k / 95, line = m.kind === 'chain' ? [m.x + 0.5 + (m.ax || 0) * (2 * f - 1), m.y + (m.ay || 0) * (2 * f - 1)] : m.kind === 'rail' ? [m.x + 0.5 + (m.dx || 0) * f, m.y + (m.dy || 0) * f] : m.out ? [m.x + 0.5, m.y] : null, x = line ? line[0] : m.kind === 'slide' ? m.x + 0.5 + Math.sin(a) * (m.ax || 0) : m.x + 0.5 + Math.cos(a) * (m.r || 8), y = line ? line[1] : m.kind === 'slide' ? m.y + Math.sin(a) * (m.ay || 0) : m.y + Math.sin(a) * (m.r || 8), w = (m.w || 5) / 2; for (let i = Math.ceil(x - w); i <= Math.floor(x + w - 1); i++) MOVING.add((Math.round(y) - 1) * W + i); }
 // a pane on the climb itself (build 87: a room that `asks` for a gift he has by the time he is here, state.js ARRIVES):
 // open. He cannot be here, going on, without it; tests/side-gifts.test.mjs holds that it stops one who has not
 const ASKED = new Set(); for (const r of rooms) if (r.asks){ if (!(ARRIVES[r.asks] <= N)) throw new Error(`${NAME}: ${r.name} asks for ${r.asks}, which he does not have by here`); for (let j = r.ty0; j < r.ty1; j++) for (let i = r.tx0; i < r.tx1; i++) if (tiles[j * W + i] === 11) ASKED.add(j * W + i); }
@@ -21,6 +21,9 @@ const at = (i, j) => { if (i < 0 || j < 0 || i >= W || j >= H) return ROCK; cons
 const solid = (i, j) => at(i, j) === ROCK;
 // a fall of water whose wheel is behind a wing's keeper (the Aqueducts' spill): nothing stands in it, or climbs it, until BROKE
 const BARRED = new Set(); { const late = new Set(marks.filter(m => m.type === 'wheel' && m.after).map(m => m.key)); for (const m of marks) if (m.type === 'flow' && m.dir === 'd' && late.has(m.key)) for (let j = m.y; j < m.y + (m.h || 2); j++) for (let i = m.x; i < m.x + (m.w || 4); i++) BARRED.add(j * W + i); }
+// a shelf that comes out of a wall (the Cloister's alarm, build 148): from it he leaps for the edge over it and hauls
+// himself up, which this stand-in does nowhere else. tests/side-puzzles-cloister.test.mjs does it with the motor, in every shape but the hammer's
+const SHELVES = new Set(); for (const m of marks) if (m.type === 'mover' && m.out) for (let i = Math.floor(m.x + 0.5 - (m.w || 4) / 2); i < m.x + 0.5 + (m.w || 4) / 2; i++) SHELVES.add(m.y * W + i);
 const support = (i, j) => { const t = at(i, j); return t === ROCK || t === LEDGE; };
 const BODY = 5;   // tiles tall, rounded up (he is 2.4 units: 4.8 tiles)
 const roomy = (i, j) => { for (let d = 0; d < BODY; d++) if (solid(i, j + d)) return false; return true; };
@@ -61,7 +64,7 @@ function reach(edges){
       for (const dj of [1, 0]) if (roomy(i + dir, j + dj) && (dj === 0 || roomy(i, j + 1))) push(i + dir, j + dj);
       if (roomy(i + dir, j)) { const fj = fall(i + dir, j); push(i + dir, fj); }
       // jump: up, across, down onto a floor or ledge
-      for (let dx = 1; dx <= 9; dx++) for (let dy = -12; dy <= 7; dy++){   // a double jump now rises 3.8 (seven tiles)
+      for (let dx = 1; dx <= 9; dx++) for (let dy = -12; dy <= (BROKE && SHELVES.has(j * W + i) ? 11 : 7); dy++){   // a double jump now rises 3.8 (seven tiles)
         const ti = i + dir * dx, tj = j + dy; if (!stand(ti, tj)) continue;
         const peak = Math.max(j, tj);   // feet just clear the higher of the two
         // he rises where he stands; or, from the lip of a shelf with another over it, in the open column beyond the lip

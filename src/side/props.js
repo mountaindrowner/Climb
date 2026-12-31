@@ -476,6 +476,7 @@ export function makeProps(scene, R){
       for (const W of pools) if (W.lamp) R.glint(W.lx, W.ly, 0xffb060, 0.3, 3.2);   // Ordric's lamp over the water, small and warm
       // the doors on the bell's beat: every toll they turn, shut to open and back; one will not shut on him (the toll
       // waits until he is clear). props.toll(shut) is main.js's, for the sound
+      if (RULE.pulled){ RULE.pulled = false; if (doors.length && !RULE.fallen){ RULE.shut = false; RULE.strokes = (RULE.strokes || 0) + 1; bellT = 2.8; showHeld(); } if (API.toll) API.toll(false, doors); }   // (build 148: rung by hand. The house's doors turn on the stroke, and the beat goes on from it)
       if (doors.length && !RULE.fallen){ bellT -= dt; RULE.toll = bellT;
         if (bellT <= 0){ const to = !RULE.shut, inWay = to && P && doors.some(B => P.x + 0.5 > B.x0 && P.x - 0.5 < B.x1 && P.y + 2.5 > B.y0 && P.y < B.y1);
           if (!inWay){ RULE.shut = to; RULE.strokes = (RULE.strokes || 0) + 1; bellT = to ? 2.2 : 2.8; showHeld(); if (API.toll) API.toll(to, doors); } } }

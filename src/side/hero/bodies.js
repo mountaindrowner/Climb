@@ -12,16 +12,17 @@ import { BODY, SCALE } from '../motor.js';
 import { solidAt } from '../level.js';
 import { as } from './weapons.js';
 const MV = TUNE.move, OWN = { run: SCALE.run, jump: SCALE.jump, air: MV.airJumpHeight, accel: MV.accel, decel: MV.decel, airAccel: MV.airAccel, down: MV.gravityDown, max: MV.maxFall, apex: MV.apexMul, stand: BODY.stand };
+// (an ordinary door is six rows, 3 units: the stilts and the shade are a hair under it, or they would be stopped at every one. build 148)
 const plain = { run: 1, jump: 1, second: 1, air: 1, fall: 1, grip: 1, tall: OWN.stand, hurt: 1, thrown: 1, reach: 0 };
 export const BODIES = {
   sword: { ...plain, name: 'Himself', gain: 'Nothing slows him and nothing hurts more.', pay: 'He is not the best at anything.' },
   greatsword: { ...plain, name: 'The giant', gain: 'Half as tall again. Every blow reaches much further, and higher.', pay: 'Slow, easy to hit, and he has to stoop in low places.', run: 0.76, jump: 0.93, grip: 0.6, tall: 3.5, reach: 1.7, high: 1 },
   hammer: { ...plain, name: 'The dwarf', gain: 'Hits cost half and never throw him. He hurts what he lands beside.', pay: 'The slowest. One low jump.', run: 0.74, jump: 0.8, air: 0, fall: 1.35, grip: 0.8, tall: 2.2, hurt: 0.5, firm: true, stamp: 1 },
-  spear: { ...plain, name: 'The stilts', gain: 'A long stride, and a jump half as high again.', pay: 'No second jump. Hits cost half as much again.', run: 1.12, jump: 1.5, air: 0, tall: 3.05, hurt: 1.5, reach: 0.3 },
+  spear: { ...plain, name: 'The stilts', gain: 'A long stride, and a jump half as high again.', pay: 'No second jump. Hits cost half as much again.', run: 1.12, jump: 1.5, air: 0, tall: 2.98, hurt: 1.5, reach: 0.3 },
   hooks: { ...plain, name: 'The beast', gain: 'The fastest, and the smallest. Three quick jumps.', pay: 'Hits cost double.', run: 1.27, jump: 0.86, second: 0.58, air: 2, grip: 1.3, tall: 1.9, hurt: 2, reach: 0.25 },
   flail: { ...plain, name: 'The arm', gain: 'Runs up to a great speed. At full speed nothing throws him.', pay: 'Slow to start, he slides, and his speed stays on the ground.', run: 1.36, jump: 0.97, grip: 0.34, tall: 2.45, reach: 0.25, rush: true, leap: 1.05 },
   bow: { ...plain, name: 'The feather', gain: 'Hangs in the air, and falls slowly.', pay: 'Hits cost half as much again and throw him far.', run: 1.06, jump: 1.05, second: 0.94, fall: 0.6, tall: 2.35, hurt: 1.5, thrown: 1.7, hang: true },
-  scythe: { ...plain, name: 'The shade', gain: 'Hold jump and he drifts down.', pay: 'Slow on the ground.', run: 0.82, jump: 1.08, tall: 3.05, reach: 0.45, drift: 2.4 },
+  scythe: { ...plain, name: 'The shade', gain: 'Hold jump and he drifts down.', pay: 'Slow on the ground.', run: 0.82, jump: 1.08, tall: 2.98, reach: 0.45, drift: 2.4 },
   shield: { ...plain, name: 'The wall', gain: 'Hits from the front cost half and do not throw him.', pay: 'Slow. Hits from behind cost half as much again.', run: 0.8, jump: 0.88, second: 0.9, tall: 2.5, reach: 0.1, front: 0.5, behind: 1.5 },
 };
 export const FORM = { on: true, now: 'sword', was: true };

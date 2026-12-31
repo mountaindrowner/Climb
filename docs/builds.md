@@ -60,7 +60,8 @@ The plain summary for a reader is in `CHANGELOG.md`.
 | 144 | 25 Dec 2026 | `d0ebebd` | Phase 21, the tenth miniboss: the Shift-boss, in the new shunting yard past the Workings' long level. The cart goes where the points send it: into the buffers, and he is thrown out with no breath; from half he throws the points himself, and says so first with the arm on his back; into the pit, and he comes on, on foot; the Shift-boss's Lamp (guild lamps light as you come near them); the pit filled, and thirty-one lamps on the stair | no (as it was) | yes |
 | 145 | 30 Dec 2026 | `a478d8b` | The new hero, in moving parts, with a shape, a stance and a set of moves for each of the six weapons; every hit, given and taken, judged by what is drawn; the Cairns' glide gap closed to a running jump | no (as it was) | yes |
 | 146 | 30 Dec 2026 | `2793eb1` | Phase 21, the last miniboss: the Night-Lantern, in the new dark room west of the Firmament's gnomon. Every star on his brass sky burns but one, and where that one points it is dark: keep in the dark, and strike the lamp when he lets it down to trim it; at half the globe hangs lower, there are more stars, and he turns it back; the Stopped Star (what aims at you takes half as long again) | no (as it was) | yes |
-| 147 | 30 Dec 2026 | `fd4ba1d` | Phase 22, the first three puzzles: the delver's crust in the Roots' tunnel, the float in the drowned hall, and "Counted" in the Ossuary's sorting. Each is worked out from what the room shows; nobody says how. A chest of shards behind each | three more things a level's opened gates can name (`crust`, `float`, `counted`); nothing moved | yes (now) |
+| 147 | 30 Dec 2026 | `fd4ba1d` | Phase 22, the first three puzzles: the delver's crust in the Roots' tunnel, the float in the drowned hall, and "Counted" in the Ossuary's sorting. Each is worked out from what the room shows; nobody says how. A chest of shards behind each | three more things a level's opened gates can name (`crust`, `float`, `counted`); nothing moved | yes |
+| 148 | 31 Dec 2026 | `PENDING` | Phase 22, the Cloister's three puzzles: the ringers' rope in the belfry, "Let it stand" in the copying hall, and "The alarm, used" on the casting floor, with a small new room over it, the founders' gallery. A chest of shards behind each | three more things a level's opened gates can name (`ringers`, `leaf`, `alarm`); nothing moved | yes (now) |
 | 141 | 25 Dec 2026 | `a9339cb` | Phase 21, the seventh miniboss: the Hoistman, in the new winding-shaft beside the Great Shaft's drop. The only way to him is in the kibble he hauls, and he lets go of what he finds in it; the rope on him is his cover; from half he swings it from wall to wall; afterwards it is a lift; the Hoistman's Hook (cold air lifts you) | no (as it was) | yes |
 | 140 | 24 Dec 2026 | `cb5295f` | Phase 21, the sixth miniboss: the Shot-firer, in the new powder-room at the west end of the Hollow's circles. He sets a charge, lights the fuse and backs off: cut the fuse, or crouch in a rut while the blast goes over; his own roof can come down on him; the Shot-firer's Tin (cracked stone you break hurts what is close to it); a way up from the circles to the roof's water | no (follows) | yes |
 | 139 | 24 Dec 2026 | `c180055` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes |
@@ -163,6 +164,49 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 148: the Cloister's three puzzles
+
+*Phase 22, the second of its ten builds (the sheet: `docs/phase22-sheet.md`, now as built). You: "Go."
+Pictures: `docs/puzzles-build148.png` (desktop) and `docs/puzzles-phone-build148.png`.*
+
+**For the player**
+
+- **The ringers' rope** (the Cloister, the belfry, near the top). There is a door on a sill with red wool nailed to it. Every other door in the house opens and shuts as the bell strikes. This one does not. A rope hangs in front of it, with red wool round its end, and goes over a wheel to the bell.
+- **Let it stand** (the Scriptorium, the copying hall, the floor of the middle bay). A great leaf is stretched in a frame across an alcove with a chest in it, and a novice is writing it. Across the bay another novice writes one under a jar of ink that drips.
+- **The alarm, used** (the Bell-Foundry, the casting floor). A shaft goes up through the roof at the west end. The end of an iron shelf sticks out of a slot in its wall, and beside it a weight hangs on a wheel. Across the floor a long bell-tongue hangs beside a bell that was never sent out.
+- **Nothing is lost by getting one wrong.** The bell can be rung again, the leaf is begun again, the tongue comes to rest and can be struck again. Once done, each stays done.
+- **The spear walks through doors again.** With the spear in his hands he was stopped at ordinary doorways, in every region, unless you held down to duck. That has been so since the new hero went in (build 145). He was a pixel too tall. Now he is a pixel shorter.
+- **To try:** as with the last three, only watch for one round first. In the copying hall, watch the other novice. Then tell me which you had before you did anything, and which took a few goes.
+
+**What changed**
+
+- **The three of them** (`src/side/regions/cloisterpuzzles.js`): cut into the rooms last of all, so nothing that was there has moved, except an urn (up on to the ledge over the bay), one of the blots (one tile), and the floor of that bay in the copying hall (one row down).
+- **The bell rung by hand** (`props.js`): every door in the house turns on the stroke, and the bell's beat goes on from it.
+- **The founders' gallery:** one new room, one screen, over the casting floor.
+- **A blot that gathers again:** the one in the bay does, about seven seconds after it is put down, so the puzzle can always be done. It leaves no shards the second time.
+- **When a keeper has fallen:** with the Toll down, the ringers' door stands open like every other. With the Cracked Bell down, the shelf is out for good.
+
+- **The spear's body** (`hero/bodies.js`): 2.98 units tall, not 3.05. An ordinary door is 3. The scythe's, on the test page only, is the same.
+- **Light down a tall shaft** (`render.js`): the soft light beside a straight wall more than ten rows high was painted once a row, and piled up into a solid pale strip. Only the top few are painted now. It was so in about twenty places in other levels too.
+
+**Changed from the sheet, and why.** *The leaf:* the furnace is a floor away and out of sight, so the spoiled leaf is burned in a pot in the same bay, and a second novice does the whole of it over and over where you can see. The copyists are only drawn sitting, so the two who keep the leaves are novices of the house.
+*The alarm:* as the wing is built, one touch of iron rings for three and a half seconds, long enough to reach a shelf. So this one is slow: its weight has to be wound up first, and that takes four and a half. *The tongue* strikes a finished bell, not a mold, because a bell is what you would expect to ring.
+
+**Checked**
+
+- 902 checks in 91 files, all pass; 18 of them are new (sixteen in `tests/side-puzzles-cloister.test.mjs`, one in `tests/side-puzzles-reach.test.mjs`, one in `tests/side-forms.test.mjs`). They play each puzzle by its own rule with the real motor and the real creatures, and walk the whole Cloister with nothing worked out and with everything.
+- **What the checks found, and is put right:** the end of the shelf that shows in its slot could be stood on, and the hammer's shape got up the shaft by it without ringing anything. The spear's shape, which has no second jump, could not reach the shelf: it is a row lower.
+- **And one that was a real fault of mine.** The first full run found the copying hall's way on shut: to make the alcove tall enough I had put the ledge over it up by two rows, and that ledge is the only way through to the rooms beyond. My own checks for the puzzle had not asked. The ledge is back where it was, the bay's floor is a row lower instead, and every shape now has to walk through and climb it.
+- **The checks' player had only half of each body's rules,** so the spear leapt twice in them, which he cannot. It has all of them now (`tests/helpers/creatures.mjs`), and the first three puzzles pass with them too.
+- **The hammer's shape** cannot reach the ringers' sill or the shelf with its one low jump. The other five can, and he always has the sword.
+- Each was played in the test browser from the first look to the chest, on a desktop screen and a phone's, with no errors.
+
+**Save:** each solve is one more name in the list of gates opened in the Cloister. A save from before loads as it did.
+
+**Not checked:** by a person's hands, or on a real phone. Whether they are too easy or too hard is again the thing to find out.
+
+**Cost:** nothing. All of it is painted in code; the novices are the acolyte's drawings, in paler cloth.
 
 ### Build 147: the first three puzzles
 
