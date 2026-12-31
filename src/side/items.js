@@ -132,7 +132,7 @@ export function makeItems(scene, R, n){
     else if (mk.type === 'chest'){
       const prize = !!mk.prize || /^gift:/.test(mk.holds || ''), lone = mk.look === 'lead', rich = prize || /^relic|^thread/.test(mk.holds || ''), tex = lone ? leadTex() : prize ? prizeTex() : chestTex(rich), open = took(n, id), m = lone ? flat(tex, 15, 12) : prize ? flat(tex, 26, 20) : flat(tex, 18, 14); m.position.set(x, y, 0.025); if (lone) m.visible = !open && !!RULE[mk.prize]; else if (open) tex.offset.x = 0.5;
       const gl = rich && !open ? halo(prize ? 0xfee761 : 0xffd27a, prize ? 3.4 : 2.2, 0.3) : null; if (gl) gl.position.set(x, y + (prize ? 0.7 : 0.5), 0.02);
-      list.push({ type: 'chest', lone, id, x, y, m, tex, gl, open, holds: mk.holds || 'shards', prize: prize ? mk.prize || 'still' : null, w: prize ? 0.85 : 0.6, h: prize ? 1.2 : 0.85 });
+      list.push({ type: 'chest', lone, id, x, y, m, tex, gl, open, within: mk.within || null, holds: mk.holds || 'shards', prize: prize ? mk.prize || 'still' : null, w: prize ? 0.85 : 0.6, h: prize ? 1.2 : 0.85 });
     }
     else if (mk.type === 'thread'){ if (took(n, id)) continue; const m = flat(tt, 9, 13), gl = halo(0xff5040, 1.6, 0.45); m.position.set(x, y + 0.5, 0.04); gl.position.set(x, y + 0.9, 0.03); list.push({ type: 'thread', id, x, y, m, gl, ph: rnd() * 6 }); }
     else if (mk.type === 'npc'){
@@ -167,6 +167,7 @@ export function makeItems(scene, R, n){
   for (let i = 0; i < SN; i++){ const m = new THREE.Mesh(sgeo, new THREE.MeshBasicMaterial({ color: 0x2ce8f5 })); m.rotation.z = Math.PI / 4; m.visible = false; scene.add(m); shards.push({ m, on: false }); }
   const spill = (x, y, total) => { let left = total; while (left > 0){ const v = left >= 12 && rnd() < 0.6 ? 5 : 1; left -= v; const s = shards[sk]; sk = (sk + 1) % SN; const a = Math.PI * (0.15 + 0.7 * rnd());
     Object.assign(s, { on: true, x, y: y + 0.3, vx: Math.cos(a) * (2 + rnd() * 3), vy: Math.sin(a) * (4 + rnd() * 3), v, t: 0, rest: false }); s.m.visible = true; s.m.material.color.setHex(v > 1 ? 0xfee761 : 0x2ce8f5); s.m.scale.setScalar(v > 1 ? 1.4 : 1); } };
+  const shut = it => !!it.within && !RULE.gates.has(it.within);   // (within: in a cupboard, or under a fall: no blow reaches it through the doors or the water. regions/gardenspuzzles.js)
   const give = (it, evs) => {
     const at = { x: it.x, y: it.y + 0.6 };
     // an urn: two to four shards (build 88: it was three to six; "I feel like I have so much cash")
@@ -204,13 +205,13 @@ export function makeItems(scene, R, n){
     }
   };
   // a cut: what is in front of the blade
-  I.strike = (from, reach, evs) => { for (const it of list){ if (it.gone || it.type === 'thread' || (it.type === 'chest' && it.open)) continue; const ahead = (it.x - from.x) * from.face; if (ahead > -0.4 && ahead < reach + it.w && it.y + it.h > from.y - 0.2 && it.y < from.y + 2.7) give(it, evs); } };
-  I.slam = (P, radius, evs) => { for (const it of list){ if (it.gone || it.type === 'thread' || (it.type === 'chest' && it.open)) continue; if (Math.abs(it.x - P.x) < radius + it.w && Math.abs(it.y - P.y) < 1.2) give(it, evs); } };
+  I.strike = (from, reach, evs) => { for (const it of list){ if (it.gone || it.type === 'thread' || (it.type === 'chest' && (it.open || shut(it)))) continue; const ahead = (it.x - from.x) * from.face; if (ahead > -0.4 && ahead < reach + it.w && it.y + it.h > from.y - 0.2 && it.y < from.y + 2.7) give(it, evs); } };
+  I.slam = (P, radius, evs) => { for (const it of list){ if (it.gone || it.type === 'thread' || (it.type === 'chest' && (it.open || shut(it)))) continue; if (Math.abs(it.x - P.x) < radius + it.w && Math.abs(it.y - P.y) < 1.2) give(it, evs); } };
   // what he can use where he stands: a person to talk to, or a shut chest
   // the station he is beside, if any (for the place's name)
   I.people = people;   // for tests and checks
   I.station = P => { for (const N of people) if (Math.abs(N.x - P.x) < 4.5 && Math.abs(N.y - P.y) < 2.5) return N; return null; };
-  I.near = P => { for (const N of people) if (Math.abs(P.x - N.x) < 1.3 && Math.abs(P.y - N.y) < 1.2) return N; for (const it of list) if (it.type === 'chest' && !it.open && !(it.lone && !RULE[it.prize]) && Math.abs(P.x - it.x) < 1 && Math.abs(P.y - it.y) < 1) return it; return null; };
+  I.near = P => { for (const N of people) if (Math.abs(P.x - N.x) < 1.3 && Math.abs(P.y - N.y) < 1.2) return N; for (const it of list) if (it.type === 'chest' && !it.open && !shut(it) && !(it.lone && !RULE[it.prize]) && Math.abs(P.x - it.x) < 1 && Math.abs(P.y - it.y) < 1) return it; return null; };
   I.open = (it, evs) => give(it, evs);
   // what is still to be found here
   I.left = () => ({ threads: list.filter(i => !i.gone && (i.type === 'thread' || (i.type === 'chest' && !i.open && i.holds === 'thread'))).length, chests: list.filter(i => i.type === 'chest' && !i.open).length, relic: list.some(i => i.type === 'chest' && !i.open && i.holds.startsWith('relic:')), all: list.filter(i => !i.gone && (i.type === 'thread' || (i.type === 'chest' && !i.open))) });

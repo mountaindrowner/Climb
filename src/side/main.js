@@ -1522,6 +1522,9 @@ function onEvent(e){
     case 'leaf': if (e.what === 'scrape'){ sfx.swing(); sfx.creep(); fx.burst(e.at, 10, 0xfff2d0); } if (e.what === 'blot' || e.what === 'drip'){ sfx.spit(); fx.burst(e.at, e.what === 'blot' ? 16 : 5, 0x3a4466); } if (e.what === 'take' || e.what === 'hang') sfx.creak(); if (e.what === 'burn') sfx.flareup(); break;
     case 'shelf': if (e.what === 'wind') sfx.creak(); if (e.what === 'out' || e.what === 'in') sfx.chainrun(); if (e.what === 'there'){ sfx.clang(); fx.dust(e.at, 8, 2); } break;
     case 'tongue': sfx.creak(); break;
+    // the Gardens' three (regions/gardenspuzzles.js): a vine cut, and growing; a fall held, and let go; a channel; a bar; a cup; a cupboard that is kept
+    case 'gardened': { const w = e.what; if (w === 'cut' || w === 'root'){ sfx.swing(); sfx.creep(); fx.burst(e.at, w === 'root' ? 22 : 14, 0x3e8948); fx.burst(e.at, 6, 0x63c74d); } if (w === 'grow') sfx.creep(); if (w === 'stop' || w === 'run'){ sfx.creak(); if (w === 'run') sfx.splash(); fx.burst(e.at, 10, 0xbfe8ff); }
+      if (w === 'start'){ sfx.creak(); sfx.splash(); fx.burst(e.at, 16, 0xbfe8ff); } if (w === 'swept'){ sfx.splash(); fx.burst(e.at, 22, 0xbfe8ff); fx.dust(e.at, 8, 3); } if (w === 'dry') sfx.door(); if (w === 'bar'){ sfx.creak(); sfx.slam(); fx.dust({ x: e.at.x, y: e.at.y - 1 }, 8, 2); } if (w === 'cup') sfx.block(); if (w === 'shut'){ sfx.block(); sfx.creak(); } break; }
     case 'missed': sfx.block(); sfx.creak(); fx.burst(e.at, 6, 0xc0cbdc); break;   // struck, and there is nothing in it to hold
     case 'bier': if (e.what === 'haul' || e.what === 'drop') sfx.chainrun(); if (e.what === 'laid') sfx.creep(); if (e.what === 'up' || e.what === 'down') sfx.creak(); if (e.what === 'thud'){ sfx.slam(); fx.dust(e.at, 14, 3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.14); } break;
     // the Pilgrims' Cairns: a wind-break knocked down. The wind goes through, for good; his save keeps it
