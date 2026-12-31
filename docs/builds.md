@@ -63,6 +63,7 @@ The plain summary for a reader is in `CHANGELOG.md`.
 | 147 | 30 Dec 2026 | `fd4ba1d` | Phase 22, the first three puzzles: the delver's crust in the Roots' tunnel, the float in the drowned hall, and "Counted" in the Ossuary's sorting. Each is worked out from what the room shows; nobody says how. A chest of shards behind each | three more things a level's opened gates can name (`crust`, `float`, `counted`); nothing moved | yes |
 | 148 | 31 Dec 2026 | `b4e0d96` | Phase 22, the Cloister's three puzzles: the ringers' rope in the belfry, "Let it stand" in the copying hall, and "The alarm, used" on the casting floor, with a small new room over it, the founders' gallery. A chest of shards behind each | three more things a level's opened gates can name (`ringers`, `leaf`, `alarm`); nothing moved | yes |
 | 149 | 31 Dec 2026 | `PENDING` | Phase 22, the Spires' three puzzles: blocks on the ice, in the ice store (a new room behind the ice cave); a cairn for a step, in the fold (a new cave under the horn); and a fire in the ice, on the deep ice's lowest floor. A chest of shards behind each. A blow that carries him past a fire, a lever or a rope strikes it now | two more things a level's opened gates can name (`blocks`, `step`), and two more fires; nothing moved | yes (now) |
+| 150 | 31 Dec 2026 | `PENDING150` | Phase 22, the Tempest's three puzzles: the tallest rod, on the anchorage's deck; stopping an arm, in the Wreck of the Works (a new room past the cranes, the far pier); and the weight that falls while he waits, in the Eye of the Storm. A chest of shards behind each | three more things a level's opened gates can name (`rods`, `arm`, `weight`); nothing moved | yes |
 | 141 | 25 Dec 2026 | `a9339cb` | Phase 21, the seventh miniboss: the Hoistman, in the new winding-shaft beside the Great Shaft's drop. The only way to him is in the kibble he hauls, and he lets go of what he finds in it; the rope on him is his cover; from half he swings it from wall to wall; afterwards it is a lift; the Hoistman's Hook (cold air lifts you) | no (as it was) | yes |
 | 140 | 24 Dec 2026 | `cb5295f` | Phase 21, the sixth miniboss: the Shot-firer, in the new powder-room at the west end of the Hollow's circles. He sets a charge, lights the fuse and backs off: cut the fuse, or crouch in a rut while the blast goes over; his own roof can come down on him; the Shot-firer's Tin (cracked stone you break hurts what is close to it); a way up from the circles to the roof's water | no (follows) | yes |
 | 139 | 24 Dec 2026 | `c180055` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes |
@@ -165,6 +166,43 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 150: the Tempest's three puzzles
+
+*Phase 22, the fourth of its ten builds (the sheet: `docs/phase22-sheet.md`, now as built).
+Pictures: `docs/puzzles-build150.png` (desktop) and `docs/puzzles-phone-build150.png`.*
+
+**For the player**
+
+- **The tallest rod** (the Tempest, the anchorage). Three of the Wrights' rods stand on the hung deck, each taller than the last, and the lightning keeps coming down. A copper wire runs from the shortest along the edge of the boards to an iron locker in the rock, with a coil across its door.
+- **Stopping an arm** (the Wreck of the Works, a new room past the end of the cranes). A Wright's-arm swings an iron plate out over a drop, sparking, toward a pier with a chest on it that is too high to climb. There is a lever on your side.
+- **The weight that falls while he waits** (the Eye of the Storm, the upper still). A gate shuts a cell in the rock over one of the doors of cloud. A chain goes from it over two wheels to a hanging weight.
+- **Nothing is lost by getting one wrong.** The rods stand again after a rest, the lever can be thrown as often as you like, and the weight keeps what it has sunk until you rest. Once done, each stays done.
+- **To try:** as before, only watch for one round first. Then tell me which you had before you did anything, and which took a few goes.
+
+**What changed**
+
+- **The three of them** (`src/side/regions/tempestpuzzles.js`): cut into the rooms last of all. In the anchorage the stub of rock at the deck's west end is taller, and the locker is in it. In the upper still there is a stepped stone on the middle section's floor, a sill and a cell over its western door of cloud, and a higher roof there. One bank of cloud there has moved nine tiles east.
+- **The far pier:** one new room, one screen, in the rock between the cranes and the anchorage. Its door is at the east end of the cranes' floor, past the foot of the way up.
+- **When a keeper has fallen:** with the Thunderhead down there is no more lightning, and the locker stands open. With the Jar broken, the arm is left over the far pier. The weight works as it did.
+- **Sounds and light** for them in `main.js`. No new words: the first lever thrown still says what it always said.
+
+**Changed from the sheet, and why.** *The arm is in a room of its own.* In the cranes as built the piers are joined by decks, and he can glide over any gap, so there is no pier there he needs an arm for. The new room is next door. *Its plate cannot be stood on while the current is in it:* otherwise he could ride it across and never touch the lever. *The lever is on the ground he sets out from,* not on another pier: anything higher to stand on, and the hooks' shape got up without the arm. *The weight* hangs in the open middle of the room and not in the cell, so that he sees it sink from wherever he is waiting.
+
+**Checked**
+
+- 941 checks, all pass; 22 of them are new (`tests/side-puzzles-tempest.test.mjs`). They play each puzzle by its own rule with the real motor and the real creatures, half done and done again, and walk the whole Tempest with every gift, with nothing worked out and with everything.
+- **The whole set was run once, on builds 149 to 152 together**, since the four were finished at the same time: 968 of 971 passed, the other three were put right, and their files run again pass in full (what they were: build 149).
+- **What the checks found, and is put right:** in the hooks' shape he crossed the drop with three jumps and a dash and reached the pier without the arm, twice, until the ground there was made flat and lower. The spear's shape struck its head on the roof as it leapt for the plate: the roof there is higher.
+- **What playing it found, and is put right:** the locker opened by itself while he was in the next room. A rod far from him is asleep, and had not said how tall it was, so the lightning took the short one. It goes by the rod's real height now, and a check holds it from the next rooms.
+- **The hammer's shape** cannot reach the arm's plate, or the sill in the still, with its one low jump. The other five can, and he always has the sword. Any shape can do the rods. In the test browser each of the six weapons bent the rods and threw the arm's lever with its own blow; the checks themselves strike both directly, and try only how each shape moves.
+- Each was played in the test browser from the first look to the open chest, on a desktop screen and a phone's, with no errors.
+
+**Save:** each solve is one more name in the list of gates opened in the Tempest (`rods`, `arm`, `weight`). A save from before loads as it did.
+
+**Not checked:** by a person's hands, or on a real phone. In the test browser the Squall Knight, the Nimbus, the sparks and the cranes' hooks were taken out of the way for the play of the rods and the arm; the Hush were left in. A script played it: it set him down at the start of each step, kept his hearts up, and pressed keys on the phone's screen too, so the touch buttons themselves were not tried on these. Whether they are too easy or too hard is again the thing to find out.
+
+**Cost:** nothing. All of it is painted in code.
 
 ### Build 149: the Spires' three puzzles
 

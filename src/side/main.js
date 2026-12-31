@@ -40,7 +40,7 @@ const MV = TUNE.move;
 // Where the game is, set with every build: the build's number, the day, which phase of the plan (docs/roadmap.md) it
 // is in, and the last thing built. Shown on the title and the opening (top right), over the pause screen, and (the
 // number alone) in the corner in play, so a stale copy is easy to spot
-const VERSION = { build: 149, date: '31 DEC 2026', phase: 22, phases: 22, last: 'THE SPIRES PUZZLES' };
+const VERSION = { build: 150, date: '31 DEC 2026', phase: 22, phases: 22, last: 'THE TEMPEST PUZZLES' };
 const BUILD = 'SIDE ' + VERSION.build, VERSION_LINES = [`BUILD ${VERSION.build} - ${VERSION.date}`, `PHASE ${VERSION.phase} OF ${VERSION.phases} - ${VERSION.last}`];
 
 const canvas = document.getElementById('gl'), hud = document.getElementById('hud'), hx = hud.getContext('2d');
@@ -1527,6 +1527,10 @@ function onEvent(e){
     case 'ice': { const near = Math.hypot(e.at.x - P.x, e.at.y - P.y) < 24; if (!near) break; if (e.what === 'knock'){ sfx.clang(); sfx.whoosh(); fx.burst(e.at, 8, 0xcfeaff); } if (e.what === 'held') sfx.block(); if (e.what === 'stop'){ sfx.block(); sfx.tink(); fx.burst(e.at, 8, 0xcfeaff); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.08); }
       if (e.what === 'land' || e.what === 'in'){ sfx.slam(); fx.dust({ x: e.at.x, y: e.at.y - 0.6 }, 16, 3); fx.burst(e.at, 8, 0xcfeaff); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.16); }
       if (e.what === 'break'){ sfx.glass(); sfx.crack(); sfx.slam(); fx.burst(e.at, 30, 0xcfeaff); fx.burst(e.at, 16, 0xffffff); fx.dust(e.at, 18, 4); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.24); } break; }
+    // the Tempest's three (build 150; regions/tempestpuzzles.js): a rod struck, bent over, or struck by lightning; the arm; the weight
+    case 'skyrod': if (e.what === 'hit' || e.what === 'bent'){ sfx.clang(); fx.burst(e.at, 6, 0xc0cbdc); } if (e.what === 'bent'){ sfx.creak(); sfx.slam(); fx.dust({ x: e.at.x, y: e.at.y - 1.2 }, 10, 3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.12); } if (e.what === 'bolt'){ sfx.zap(); sfx.thunder(); fx.burst(e.at, 12, 0xdff0ff); R.glint(e.at.x, e.at.y, 0xdff0ff, 1.2, 8, 0.25); } break;
+    case 'livearm': if (e.what === 'stop'){ sfx.slam(); sfx.creak(); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.1); } if (e.what === 'go') sfx.chainrun(); if (e.what === 'shock') sfx.zap(); break;
+    case 'sinkweight': sfx.creak(); if (e.what === 'full') sfx.clang(); break;
     case 'missed': sfx.block(); sfx.creak(); fx.burst(e.at, 6, 0xc0cbdc); break;   // struck, and there is nothing in it to hold
     case 'bier': if (e.what === 'haul' || e.what === 'drop') sfx.chainrun(); if (e.what === 'laid') sfx.creep(); if (e.what === 'up' || e.what === 'down') sfx.creak(); if (e.what === 'thud'){ sfx.slam(); fx.dust(e.at, 14, 3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.14); } break;
     // the Pilgrims' Cairns: a wind-break knocked down. The wind goes through, for good; his save keeps it

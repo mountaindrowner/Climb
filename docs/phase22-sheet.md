@@ -253,7 +253,7 @@ cut into the same levels (question 5).
 1. **The Roots, the Drowned Galleries, the Ossuary:** the delver's crust, the float, "Counted". *Built: build 147 (as built, below).*
 2. **The Cloister, the Scriptorium, the Bell-Foundry:** the ringers' rope, "Let it stand", the alarm, used. *Built: build 148 (as built, below).*
 3. **The Spires, the Cairns, the Glacier:** blocks on the ice, a cairn for a step, a fire in the ice. *Built: build 149 (as built, below).*
-4. **The Tempest, the Works, the Eye:** the tallest rod, stopping an arm, the weight that falls while he waits.
+4. **The Tempest, the Works, the Eye:** the tallest rod, stopping an arm, the weight that falls while he waits. *Built: build 150 (as built, below).*
 5. **The Gardens, the Aqueducts, the Houses:** the bud in the shade, "Carried off", "Let it in".
 6. **The Firmament and the Orrery Wing:** the lens, the hour after.
 7. **The Deep, its upper three:** which prop, two plates, the flap.
@@ -373,3 +373,15 @@ Where they are is at the top of `src/side/regions/spirespuzzles.js`.
 - **A fire in the ice.** As the sheet has it. The far fire is on the west side of the pane, so the shut one's ice is seen to go from across it. Struck too soon, the shut fire gives only the sound of a blow on ice.
 - **What it asks of him:** any shape for the first and the last; any but the hammer's for the cairn.
 - **For the next ones:** a mark `chest` with `after: '<key>'` is not there until that puzzle is worked out. A `brazier` with `iced: [x0, y0, x1, y1]` is shut in that ice, and its ice answers to the next nearest fire. Rock is worn when a room is set in, so cut its true edges again after `addRoom`. And try every blow in the browser as well as in the checks: a check that calls the blow by hand does not find out that the blade goes over it.
+
+### The Tempest's three (build 150, 31 Dec 2026)
+
+Where they are is at the top of `src/side/regions/tempestpuzzles.js`.
+
+- **The tallest rod.** The locker is cut into the stub of rock at the deck's west end, level with the boards, with the wire along their edge. A bolt comes down every 3.8 seconds, always on the tallest rod standing, and the ball at its tip glows for 0.9 first. It hurts only somebody right against that rod. Three blows bend one over, away from whoever struck it. When the bolt finds the short one, a bright bead runs down the wire and the locker goes up.
+  Bend the short one too and nothing is struck until he has rested. When the Thunderhead has fallen there is no lightning and the locker stands open.
+- **Stopping an arm.** Changed: it has a room of its own past the cranes, because there the piers are joined by decks. The pier is fifteen rows over the ground, more than any shape of his gets up. The arm swings from over the near side of the drop to the far pier's face and back in 6.4 seconds. Live, its plate throws him off; dead, it holds him, wherever it stopped.
+  Stopped near the end of its swing it serves the five shapes that can reach it; from the middle of the swing only some of them get up, and from the near half none do. He can throw the lever again. It goes with the rust-red half of the iron. If the current was already gone from that half when he came in, it waits on the near side.
+- **The weight that falls while he waits.** The gate goes up six rows in a little under ten seconds of standing still, anywhere in the middle of the room. It counts from a fifth of a second after he stops, as the Hush do. They are on him well before it is high enough, so it takes more than one stand, or he puts them down first. It never sinks back while he is there; after a rest it is shut again, unless he was in.
+- **What it asks of him:** any shape for the rods; any but the hammer's for the other two.
+- **For the next ones:** a creature more than 24 units from him is asleep and does nothing, so one that asks another what it is doing must be able to do without the answer. With the hooks he has three jumps and a dash: a prize kept from him by height alone has to be fifteen rows over everything he can stand on in the room, not only over what is under it. A new room is worn by `addRoom` after it is drawn, so what must be clear is cleared again after.

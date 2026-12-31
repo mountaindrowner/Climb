@@ -594,7 +594,9 @@ of phase 20 (the phone, the polish passes) does not depend on it.
 
 **31 Dec 2026:** the Cloister's three are in (build 148): the ringers' rope, "Let it stand", and the alarm, used. Eight builds to go; next, the Spires, the Cairns and the Glacier.
 
-**31 Dec 2026:** the Spires' three are in (build 149): blocks on the ice, a cairn for a step, and a fire in the ice. Seven builds to go; the Tempest's, the Gardens' and the Firmament's are being built.
+**31 Dec 2026:** the Spires' three are in (build 149): blocks on the ice, a cairn for a step, and a fire in the ice. Seven builds to go.
+
+**31 Dec 2026:** the Tempest's three are in (build 150): the tallest rod, stopping an arm, and the weight that falls while he waits. Six builds to go.
 
 *Added 2026-11-19, on your word: "I'd like to have some puzzles... every section to have a puzzle", and "some big
 puzzles that unlock really cool stuff... a more cryptic, hinted-at puzzle that has to be pieced together".*

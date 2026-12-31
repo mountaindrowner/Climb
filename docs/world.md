@@ -475,11 +475,11 @@ gantry (her pack left behind: she cannot carry it here), Corwen in the stacks.
 
 **Underneath.** Dread: the storm always about to break. And the answer is in the storm itself: the rising air carries him.
 
-**Rooms.** landing · rigging · anchorage · stacks · watch · gantry (*the Wreck opens off it*) · flue · crossing (*the Lookout's deck
+**Rooms.** landing · rigging · anchorage (*three rods and a Wrights' locker*, build 150) · stacks · watch · gantry (*the Wreck opens off it*) · flue · crossing (*the Lookout's deck
 opens off its last plank*) · masthead (*the Eye's way opens above it*) · gale.
 
 ### The Wreck of the Works
-*Tempest, west · 9 screens · open · built (build 66, `docs/phase12-sheet.md`)*
+*Tempest, west · 10 screens · open · built (build 66, `docs/phase12-sheet.md`)*
 
 **History.** The Wrights built a works on the storm's edge to catch the lightning in jars and coils and keep it, and so
 make their own flame. The storm took it apart.
@@ -494,7 +494,7 @@ caught lightning, which lets it go all at once.
 
 **Underneath.** Control: keeping the thing that frightens you in a jar.
 
-**Rooms.** *the yard* · *the coils* · *the cranes* · *the jar-house* (the elite) · *the drafting room* (the Wrights' plans;
+**Rooms.** *the yard* · *the coils* · *the cranes* · *the far pier* past them (an arm that swings while its iron is live, build 150) · *the jar-house* (the elite) · *the drafting room* (the Wrights' plans;
 a relic) · *the cable run* (a shortcut along a cable to the anchorage).
 
 ### The Eye of the Storm
@@ -510,7 +510,7 @@ a relic) · *the cable run* (a shortcut along a cable to the anchorage).
 
 **Underneath.** The calm that is worse. He must go through it moving.
 
-**Rooms.** *the wall* (the storm's wall, gone through on the wind) · *the still* · *the seat* · *the way out* (falling
+**Rooms.** *the wall* (the storm's wall, gone through on the wind) · *the still* (*a gate and a weight on one chain*, build 150) · *the seat* · *the way out* (falling
 back into the storm; a shortcut to the gale).
 
 ### The Breach
