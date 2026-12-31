@@ -17,7 +17,10 @@ test('the Spires: a column further west and one further east, eight screens', ()
   assert.equal(cr.tx0, se.tx1, 'the crevasse is the column east of the Seated\'s hall'); assert.equal(cr.tx1, L2.W, 'at the level\'s east edge'); assert.equal(cr.ty1, se.ty1, 'from his hall down'); assert.equal(bb.ty1, cr.ty0, 'its bottom under it');
   assert.ok([wd, lb].every(r => r.gate === 'glide' && r.title === 'THE WAY DOWN'), 'gated as the Cairns are'); assert.ok([cr, bb].every(r => r.gate === 'dash' && r.title === 'THE CREVASSE' && r.look === 'glacier'), 'and as the Galleries are');
   // the new column west is the mountain's rock but for these rooms: nothing is open beside the field or the reasons
-  for (const n of ['field', 'reasons']){ const r = room2(n); for (let y = r.ty0; y < r.ty1; y++) for (let x = 0; x < r.tx0; x++) assert.equal(L2.tiles[y * L2.W + x], LV.ROCK, 'rock west of the ' + n); }
+  // but the cave under the horn (build 149, a puzzle's), which has one way in: from the field, and none from the reasons
+  const fd = room2('fold'), inFold = (x, y) => x >= fd.tx0 && x < fd.tx1 && y >= fd.ty0 && y < fd.ty1;
+  for (const n of ['field', 'reasons']){ const r = room2(n), ways = []; for (let y = r.ty0; y < r.ty1; y++) for (let x = 0; x < r.tx0; x++){ if (!inFold(x, y)) assert.equal(L2.tiles[y * L2.W + x], LV.ROCK, 'rock west of the ' + n); else if (x === r.tx0 - 1 && L2.tiles[y * L2.W + x] !== LV.ROCK) ways.push(y - r.ty0); }
+    assert.deepEqual(ways, n === 'field' ? [5, 6, 7, 8, 9, 10] : [], 'the way into the cave from the ' + n); }
 });
 
 test('the Way Down: each ledge too far under the last to climb back, and no further than he drops unhurt; the wall at the bottom keeps a wind off all of it', () => {

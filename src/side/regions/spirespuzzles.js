@@ -36,7 +36,7 @@ function fold(){
   const r = room(1, 2); for (const row of r.tiles) row.fill(ROCK); carveFold((x0, y0, x1, y1, v) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) r.tiles[y][x] = v; });
   const S = STEP; mark(r, 'chest', S.chest, S.ledge, { holds: 'shards' });
   for (const [x, y] of [[4, S.floor], [36, S.floor + 4], [21, S.ledge], [26, S.ledge]]) mark(r, 'deco', x, y, { kind: 'cairn' });
-  mark(r, 'crystal', 32, S.floor); mark(r, 'torch', 36, 32); mark(r, 'torch', 32, S.floor + 5); mark(r, 'torch', 10, S.floor + 9); mark(r, 'torch', 22, S.ledge + 4);
+  mark(r, 'crystal', 32, S.floor); mark(r, 'torch', 36, 34); mark(r, 'torch', 32, S.floor + 5); mark(r, 'torch', 10, S.floor + 9); mark(r, 'torch', 22, S.ledge + 4);
   r.title = 'THE PILGRIMS\' CAIRNS'; r.gate = 'glide'; return r;
 }
 function carveFold(cut){ const S = STEP, F = S.floor;
