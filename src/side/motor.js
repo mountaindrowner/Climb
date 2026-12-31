@@ -65,6 +65,10 @@ function unstick(P){
 }
 // what holds his feet up at height y: rock, or a ledge (unless he is dropping through ledges)
 const onMover = (P, m) => P.x + BODY.hw > m.x - m.w / 2 && P.x - BODY.hw < m.x + m.w / 2;
+// (build 153) a thing that lies aslant (sl: a slab of roof with one end down; tilt: how far it rises, for each unit along):
+// what is under his feet is the height of it where he is, and he walks up it and down it
+const topOf = (P, m) => m.tilt ? m.y + m.tilt * Math.max(-m.w / 2, Math.min(m.w / 2, P.x - m.x)) : m.y;
+const lean = P => { const m = P.ride, y = topOf(P, m); if (y > P.y){ if (boxRock(P, P.x, y)){ if (y - P.y > 0.02 && y - P.y < 0.3) return false; P.ride = null; P.grounded = false; P.vy = 0; } else P.y = y; } else if (y < P.y - 1e-6){ P.grounded = false; moveY(P, y - P.y, P.y + 0.05); if (!P.grounded){ P.y = y; P.grounded = true; P.ride = m; } else if (P.y > y + 1e-3) P.ride = null; } return true; };
 function support(P, x, y){
   const j = ty(y - 0.02); if (Math.abs((j + 1) * T - y) > 0.03) return null;
   for (let i = tx(x - BODY.hw + 1e-3); i <= tx(x + BODY.hw - 1e-3); i++){ const t = tileAt(i, j); if (t === ROCK || (t === LEDGE && P.drop <= 0) || t === SPIKES) return t; }
@@ -310,16 +314,16 @@ export function stepPlayer(P, dt){
   // stops him and it goes on without him; going down it sets him on whatever floor it passes
   const MS = moversNow();
   if (P.ride && P.ride.kind === 'raft') P.ride.load = 0.12;
-  if (P.ride){ const m = P.ride; if (!P.grounded || m.ghost || !MS.length || m.jump) P.ride = null; else { const dx = m.x - P.rideX, dy = m.y - P.rideY; P.rideX = m.x; P.rideY = m.y; if (dx) moveX(P, dx);
-      if (dy > 0){ if (boxRock(P, P.x, P.y + dy)){ P.ride = null; P.grounded = false; P.vy = 0; } else P.y = m.y; } else if (dy < 0){ P.grounded = false; moveY(P, m.y - P.y, P.y + 0.05); if (!P.grounded){ P.y = m.y; P.grounded = true; } else if (P.y > m.y + 1e-3) P.ride = null; } } }
+  if (P.ride){ const m = P.ride; if (!P.grounded || m.ghost || !MS.length || m.jump) P.ride = null; else { const dx = m.x - P.rideX, dy = m.y - P.rideY; P.rideX = m.x; P.rideY = m.y; if (dx && !m.sl) moveX(P, dx);
+      if (m.sl) lean(P); else if (dy > 0){ if (boxRock(P, P.x, P.y + dy)){ P.ride = null; P.grounded = false; P.vy = 0; } else P.y = m.y; } else if (dy < 0){ P.grounded = false; moveY(P, m.y - P.y, P.y + 0.05); if (!P.grounded){ P.y = m.y; P.grounded = true; } else if (P.y > m.y + 1e-3) P.ride = null; } } }
   // ---- move: across (climbing steps on the way), then up or down
   const wasGrounded = P.grounded, y0 = P.y;
-  moveX(P, P.vx * dt);
+  const x0 = P.x; moveX(P, P.vx * dt); if (P.grounded && P.ride && P.ride.sl && onMover(P, P.ride) && !lean(P)){ P.x = x0; P.vx = 0; }   // (up a slab till his head meets the roof, and no further)
   // (build 135) one that comes up through the floor he stands on takes him up with it (scoop: the well's bucket)
-  if (P.grounded && !P.ride && P.drop <= 0) for (const m of MS) if (m.scoop && m.y > P.y && m.y < P.y + 0.3 && m.py <= P.y + 0.03 && onMover(P, m) && !boxRock(P, P.x, m.y)){ P.y = m.y; P.ride = m; P.rideX = m.x; P.rideY = m.y; break; }
+  if (P.grounded && !P.ride && P.drop <= 0) for (const m of MS) if ((m.sl ? m.tilt && topOf(P, m) > P.y && topOf(P, m) < P.y + 0.3 : m.scoop && m.y > P.y && m.y < P.y + 0.3 && m.py <= P.y + 0.03) && onMover(P, m) && !boxRock(P, P.x, topOf(P, m))){ P.y = topOf(P, m); P.ride = m; P.rideX = m.x; P.rideY = m.y; break; }
   if (P.grounded){
     const on = P.ride && onMover(P, P.ride) && P.drop <= 0; if (P.ride && !on) P.ride = null;
-    if (!on && !support(P, P.x, P.y)){ const m = MS.length && P.drop <= 0 ? MS.find(q => Math.abs(q.y - P.y) < 0.03 && onMover(P, q)) : null; if (m){ P.ride = m; P.rideX = m.x; P.rideY = m.y; } else { P.grounded = false; P.vy = 0; P.coyote = MV.coyote; P.airTop = P.y; } }
+    if (!on && !support(P, P.x, P.y)){ const m = MS.length && P.drop <= 0 ? MS.find(q => Math.abs(topOf(P, q) - P.y) < (q.tilt ? 0.3 : 0.03) && onMover(P, q)) : null; if (m){ P.ride = m; P.rideX = m.x; P.rideY = m.y; } else { P.grounded = false; P.vy = 0; P.coyote = MV.coyote; P.airTop = P.y; } }
   }
   if (!P.grounded){ moveY(P, P.vy * dt, y0); P.airTop = Math.max(P.airTop, P.y); }
   if (P.grounded && !wasGrounded) landed(P);
@@ -375,7 +379,7 @@ function moveY(P, dy, yStart){
         if (hit){ P.y = top; P.vy = 0; P.grounded = true; return; }
       }
       // landing on a thing that moves: he was over its top (as it is, or as it was a step ago) and comes down to it
-      if (P.drop <= 0){ const MS = moversNow(); for (const m of MS) if (ny <= m.y && P.y >= Math.min(m.y, m.py) - 0.02 && yStart >= Math.min(m.y, m.py) - 0.06 && onMover(P, m)){ P.y = m.y; P.vy = 0; P.grounded = true; P.ride = m; P.rideX = m.x; P.rideY = m.y; return; } }
+      if (P.drop <= 0){ const MS = moversNow(); for (const m of MS){ if (!onMover(P, m)) continue; const top = topOf(P, m), was = m.tilt ? top - 0.1 : Math.min(m.y, m.py); if (ny <= top && P.y >= was - 0.02 && yStart >= was - 0.06){ P.y = top; P.vy = 0; P.grounded = true; P.ride = m; P.rideX = m.x; P.rideY = m.y; return; } } }
       P.y = ny;
     } else {
       if (boxRock(P, P.x, ny)){ P.y = ty(ny + P.h) * T - P.h - 1e-4; P.vy = 0; ev(P, 'bonk'); return; }   // a ceiling

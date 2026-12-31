@@ -40,7 +40,7 @@ const MV = TUNE.move;
 // Where the game is, set with every build: the build's number, the day, which phase of the plan (docs/roadmap.md) it
 // is in, and the last thing built. Shown on the title and the opening (top right), over the pause screen, and (the
 // number alone) in the corner in play, so a stale copy is easy to spot
-const VERSION = { build: 152, date: '31 DEC 2026', phase: 22, phases: 22, last: 'THE FIRMAMENT PUZZLES' };
+const VERSION = { build: 153, date: '31 DEC 2026', phase: 22, phases: 22, last: 'THE DEEP: UPPER PUZZLES' };
 const BUILD = 'SIDE ' + VERSION.build, VERSION_LINES = [`BUILD ${VERSION.build} - ${VERSION.date}`, `PHASE ${VERSION.phase} OF ${VERSION.phases} - ${VERSION.last}`];
 
 const canvas = document.getElementById('gl'), hud = document.getElementById('hud'), hx = hud.getContext('2d');
@@ -1515,7 +1515,7 @@ function onEvent(e){
     case 'solved': { if (RULE.gates.has(e.key)) break; RULE.gates.add(e.key); ((G.gates = G.gates || {})[LEVEL.index] = G.gates[LEVEL.index] || {})[e.key] = 1; store(); PROPS.show(); LEVEL.moverGhosts = null;
       if (e.key === 'crust'){ sfx.crack(); sfx.slam(); sfx.rumble(); fx.dust(e.at, 34, 5); fx.burst(e.at, 26, 0xe4a672); fx.burst(e.at, 14, 0xc28569); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.3); }
       else if (e.key === 'float'){ sfx.clang(); sfx.creak(); fx.burst(e.at, 14, 0xfeae34); R.glint(e.at.x, e.at.y, 0xfeae34, 0.9, 5, 0.3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.12); }
-      else if (e.key === 'blocks' || e.key === 'step') sfx.chime();   // (nothing opens: a block has broken, and that is heard already; he is on the ledge)
+      else if (e.key === 'blocks' || e.key === 'step' || e.key === 'slab') sfx.chime();   // (nothing opens: a block has broken, and that is heard already; he is on the ledge)
       else { sfx.door(); sfx.creak(); fx.dust(e.at, 14, 2.5); }
       break; }
     // the Cloister's three (build 148; regions/cloisterpuzzles.js): the bell rung by its rope; what is done to a leaf; the slow shutter and its long tongue
@@ -1537,6 +1537,10 @@ function onEvent(e){
     // the Firmament's two (phase 22; regions/firmamentpuzzles.js): the telescope turned and what the clock lets out; the dial and the hatch
     case 'lens': if (e.what === 'notch'){ sfx.clang(); sfx.creak(); fx.burst(e.at, 6, 0xfeae34); } if (e.what === 'out') sfx.tink(0.12); if (e.what === 'slip') sfx.whoosh(); if (e.what === 'smash'){ sfx.glass(); fx.burst(e.at, 12, 0x2ce8f5); fx.burst(e.at, 5, 0xfeae34); } if (e.what === 'cup'){ sfx.clang(); sfx.chainrun(); fx.burst(e.at, 10, 0x9fe8ff); R.glint(e.at.x, e.at.y, 0x9fe8ff, 1, 6, 0.4); } break;
     case 'dial': if (e.what === 'hour') sfx.crackbell(false); if (e.what === 'knock') sfx.tink(0.16); if (e.what === 'open') sfx.chainrun(); if (e.what === 'shut') sfx.creak(); break;
+    // the Deep's (builds 153, 154; regions/deeppuzzles.js, deeplower.js): a prop cracked, out, the slab down; plates and the ore-door; the flap
+    case 'deep': { const w = e.what; if (w === 'crack' || w === 'knock'){ sfx.block(); sfx.creak(); fx.burst(e.at, w === 'crack' ? 12 : 5, 0xb86f50); if (w === 'crack') FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.08); } if (w === 'snap'){ sfx.crack(); sfx.creak(); sfx.rumble(); fx.burst(e.at, 22, 0xb86f50); fx.burst(e.at, 8, 0xfeae34); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.14); }
+      if (w === 'down' || w === 'flat'){ sfx.slam(); sfx.rumble(); fx.dust(e.at, 34, 6); fx.burst(e.at, 14, 0x8b9bb4); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.34); } if (w === 'click') sfx.tink(0.2); if (w === 'unclick') sfx.block(); if (w === 'rise') sfx.chainrun();
+      if (w === 'stir') sfx.creak(); if (w === 'thud'){ sfx.block(); fx.burst(e.at, 5, 0xbfe8ff); } if (w === 'swing'){ sfx.clang(); sfx.creak(); sfx.splash(); fx.burst(e.at, 18, 0xbfe8ff); } break; }
     case 'missed': sfx.block(); sfx.creak(); fx.burst(e.at, 6, 0xc0cbdc); break;   // struck, and there is nothing in it to hold
     case 'bier': if (e.what === 'haul' || e.what === 'drop') sfx.chainrun(); if (e.what === 'laid') sfx.creep(); if (e.what === 'up' || e.what === 'down') sfx.creak(); if (e.what === 'thud'){ sfx.slam(); fx.dust(e.at, 14, 3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.14); } break;
     // the Pilgrims' Cairns: a wind-break knocked down. The wind goes through, for good; his save keeps it
