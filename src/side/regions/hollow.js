@@ -34,7 +34,7 @@ function roof(){
 function camp(){
   const r = mass(2, 1); rect(r, 2, 4, 77, 20, EMPTY); door(r, 'left', 4, 9); door(r, 'bottom', 70, 75); rect(r, 70, 2, 75, 3, EMPTY); ledge(r, 70, 75, 3);
   deco(r, 'tent', 14, 4); deco(r, 'tent', 30, 4); deco(r, 'tent', 58, 4); deco(r, 'deadfire', 22, 4); deco(r, 'tally', 44, 4);
-  mark(r, 'chest', 48, 4, { holds: 'relic:tallysend' }); ledge(r, 62, 68, 11); mark(r, 'chest', 65, 12, { holds: 'thread' });
+  mark(r, 'chest', 48, 4, { holds: 'relic:tallysend' }); ledge(r, 62, 68, 10); mark(r, 'chest', 65, 11, { holds: 'thread' });
   mark(r, 'echo', 36, 6); mark(r, 'echo', 52, 6);
   for (const x of [8, 24, 40, 56, 72]) lamp(r, x, 12);
   mark(r, 'urn', 10, 4); mark(r, 'urn', 34, 4); mark(r, 'urn', 62, 4);

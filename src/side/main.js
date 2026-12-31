@@ -40,7 +40,7 @@ const MV = TUNE.move;
 // Where the game is, set with every build: the build's number, the day, which phase of the plan (docs/roadmap.md) it
 // is in, and the last thing built. Shown on the title and the opening (top right), over the pause screen, and (the
 // number alone) in the corner in play, so a stale copy is easy to spot
-const VERSION = { build: 153, date: '31 DEC 2026', phase: 22, phases: 22, last: 'THE DEEP: UPPER PUZZLES' };
+const VERSION = { build: 154, date: '31 DEC 2026', phase: 22, phases: 22, last: 'THE DEEP: LOWER PUZZLES' };
 const BUILD = 'SIDE ' + VERSION.build, VERSION_LINES = [`BUILD ${VERSION.build} - ${VERSION.date}`, `PHASE ${VERSION.phase} OF ${VERSION.phases} - ${VERSION.last}`];
 
 const canvas = document.getElementById('gl'), hud = document.getElementById('hud'), hx = hud.getContext('2d');
@@ -265,7 +265,7 @@ function wingStep(dt){
     if (dark && P.grounded) for (const m of LEVEL.marks){ if (m.type !== 'deco') continue; const near = Math.abs((m.x + 0.5) * T - P.x) < 2.2 && Math.abs(m.y * T - P.y) < 2;
       if (m.kind === 'tally' && near && !G.tallySeen){ G.tallySeen = 1; store(); banner('The last page of the tally', 'The guild\'s last entries: SHOT-FIRER. CHARGES SET, 6. FIRED, 5. Then a depth, and under it one word.', 8); }
       if (m.kind === 'sourceflame'){ R.glint((m.x + 0.5) * T, m.y * T + 0.7, 0xff9a40, 1.9 + 0.15 * Math.sin(time * 2.1), 13, 0); if (Math.abs((m.x + 0.5) * T - P.x) < 16 && Math.random() < 0.08) fx.burst({ x: (m.x + 0.5) * T + (Math.random() - 0.5) * 0.3, y: m.y * T + 1 }, 1, 0xfee761);
-        if (Math.abs((m.x + 0.5) * T - P.x) < 6 && !G.source){ G.source = 1; G.flasks = (G.flasks || 0) + 1; P.flaskMax = maxFlask(); P.flask = P.flaskMax; P.hp = P.maxHp; store(); sfx.shrine(); fx.ring({ x: P.x, y: P.y + 1 }, 0xffd9a0); R.glint(P.x, P.y + 1.2, 0xfff0d0, 1.4, 10, 1.5);
+        if (Math.abs((m.x + 0.5) * T - P.x) < 6 && Math.abs(m.y * T - P.y) < 4 && !G.source){ G.source = 1; G.flasks = (G.flasks || 0) + 1; P.flaskMax = maxFlask(); P.flask = P.flaskMax; P.hp = P.maxHp; store(); sfx.shrine(); fx.ring({ x: P.x, y: P.y + 1 }, 0xffd9a0); R.glint(P.x, P.y + 1.2, 0xfff0d0, 1.4, 10, 1.5);
           card({ head: 'THE BOTTOM OF THE MOUNTAIN', title: 'The Source', icon: 'flask', does: 'Your flask now holds one more drink, for good.', how: ['This is a pool: you can rest here and travel from here.'], lore: 'A spring rises here. Beside it burns a small flame that no one tends. All the water in the mountain comes up from this place.' }); } } }
     if (!G.lipSeen && dark && P.grounded) for (const m of LEVEL.marks) if (m.type === 'deco' && m.kind === 'shaft' && Math.abs(m.x * T - P.x) < 12 && P.y > m.y * T + 3 && P.y < m.y * T + 10 /* (build 120: on the lip, not anywhere over it. It was said in the glitter, four screens up) */){ G.lipSeen = 1; store(); banner('The lip', 'The Great Shaft. It goes down further than your lamp reaches.', 7); } }
   // the Orrery Wing: the hours cut in the wall, the first time he stands by them
@@ -1515,7 +1515,7 @@ function onEvent(e){
     case 'solved': { if (RULE.gates.has(e.key)) break; RULE.gates.add(e.key); ((G.gates = G.gates || {})[LEVEL.index] = G.gates[LEVEL.index] || {})[e.key] = 1; store(); PROPS.show(); LEVEL.moverGhosts = null;
       if (e.key === 'crust'){ sfx.crack(); sfx.slam(); sfx.rumble(); fx.dust(e.at, 34, 5); fx.burst(e.at, 26, 0xe4a672); fx.burst(e.at, 14, 0xc28569); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.3); }
       else if (e.key === 'float'){ sfx.clang(); sfx.creak(); fx.burst(e.at, 14, 0xfeae34); R.glint(e.at.x, e.at.y, 0xfeae34, 0.9, 5, 0.3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.12); }
-      else if (e.key === 'blocks' || e.key === 'step' || e.key === 'slab') sfx.chime();   // (nothing opens: a block has broken, and that is heard already; he is on the ledge)
+      else if (e.key === 'blocks' || e.key === 'step' || e.key === 'slab' || e.key === 'mark' || e.key === 'camplamp') sfx.chime();   // (nothing opens: a block has broken, and that is heard already; he is on the ledge)
       else { sfx.door(); sfx.creak(); fx.dust(e.at, 14, 2.5); }
       break; }
     // the Cloister's three (build 148; regions/cloisterpuzzles.js): the bell rung by its rope; what is done to a leaf; the slow shutter and its long tongue
@@ -1540,7 +1540,10 @@ function onEvent(e){
     // the Deep's (builds 153, 154; regions/deeppuzzles.js, deeplower.js): a prop cracked, out, the slab down; plates and the ore-door; the flap
     case 'deep': { const w = e.what; if (w === 'crack' || w === 'knock'){ sfx.block(); sfx.creak(); fx.burst(e.at, w === 'crack' ? 12 : 5, 0xb86f50); if (w === 'crack') FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.08); } if (w === 'snap'){ sfx.crack(); sfx.creak(); sfx.rumble(); fx.burst(e.at, 22, 0xb86f50); fx.burst(e.at, 8, 0xfeae34); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.14); }
       if (w === 'down' || w === 'flat'){ sfx.slam(); sfx.rumble(); fx.dust(e.at, 34, 6); fx.burst(e.at, 14, 0x8b9bb4); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.34); } if (w === 'click') sfx.tink(0.2); if (w === 'unclick') sfx.block(); if (w === 'rise') sfx.chainrun();
-      if (w === 'stir') sfx.creak(); if (w === 'thud'){ sfx.block(); fx.burst(e.at, 5, 0xbfe8ff); } if (w === 'swing'){ sfx.clang(); sfx.creak(); sfx.splash(); fx.burst(e.at, 18, 0xbfe8ff); } break; }
+      if (w === 'stir') sfx.creak(); if (w === 'thud'){ sfx.block(); fx.burst(e.at, 5, 0xbfe8ff); } if (w === 'swing'){ sfx.clang(); sfx.creak(); sfx.splash(); fx.burst(e.at, 18, 0xbfe8ff); }
+      // the lower two (deeplower.js): the plate on its peg; the cleat, the lamp on its way, and lit
+      if (w === 'plate'){ sfx.clang(); sfx.creak(); fx.burst(e.at, 14, 0xc0cbdc); fx.dust(e.at, 10, 2); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.12); } if (w === 'lower' || w === 'haul'){ sfx.block(); sfx.chainrun(); fx.burst(e.at, 6, 0xe4a672); }
+      if (w === 'hung' || w === 'home'){ sfx.tink(0.2); sfx.creak(); } if (w === 'light'){ sfx.relic(); fx.burst(e.at, 20, 0xffd9a0); R.glint(e.at.x, e.at.y, 0xffffff, 1.6, 10, 0.6); } break; }
     case 'missed': sfx.block(); sfx.creak(); fx.burst(e.at, 6, 0xc0cbdc); break;   // struck, and there is nothing in it to hold
     case 'bier': if (e.what === 'haul' || e.what === 'drop') sfx.chainrun(); if (e.what === 'laid') sfx.creep(); if (e.what === 'up' || e.what === 'down') sfx.creak(); if (e.what === 'thud'){ sfx.slam(); fx.dust(e.at, 14, 3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.14); } break;
     // the Pilgrims' Cairns: a wind-break knocked down. The wind goes through, for good; his save keeps it

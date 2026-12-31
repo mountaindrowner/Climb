@@ -49,6 +49,7 @@ import * as SHUNTINGYARD from './regions/shuntingyard.js';
 import * as DARKROOM from './regions/darkroom.js';
 import * as FIRMAMENTPUZZLES from './regions/firmamentpuzzles.js';
 import * as DEEPPUZZLES from './regions/deeppuzzles.js';
+import * as DEEPLOWER from './regions/deeplower.js';
 import * as CLOISTERPUZZLES from './regions/cloisterpuzzles.js';
 import * as SPIRESPUZZLES from './regions/spirespuzzles.js';
 import * as TEMPESTPUZZLES from './regions/tempestpuzzles.js';
@@ -59,7 +60,7 @@ import * as ROOTSPUZZLES from './regions/rootspuzzles.js';   // (phase 22: the p
 const WINGS = { 0: [DROWNED.wing, OSSUARY.after], 1: [SCRIPTORIUM.wing, FOUNDRY.wing, REFECTORY.wing], 2: [CAIRNS.wing, GLACIER.wing], 3: [WORKS.wing, EYE.wing], 4: [AQUEDUCTS.wing, HOUSES.wing], 5: [ORRERY.wing] };   // a region's wings: each `left` columns added west of it or `right` columns east, and what it builds there
 // (build 116) what is built past a wing's far end, or under or over a region, in the rows the lift left for it (docs/edges-sheet.md).
 // Built last, after the keeper's rule, so that the rooms there were keep their order (a save keeps the rooms he has seen by it)
-const EDGES = { 0: [ROOTSFAR.far, DRAWHOUSE.far, ROOTSPUZZLES.far], 1: [CLOISTERFAR.far, FACES.far, CHAPTERHOUSE.far, CLOISTERPUZZLES.far], 2: [SPIRESFAR.far, FACES.far, FACES.cliffs, ROPEBRIDGE.far, SPIRESPUZZLES.far], 3: [TEMPESTFAR.far, FACES.far, FACES.cliffs, LOOKDECK.far, TEMPESTPUZZLES.far], 4: [GARDENSFAR.far, FACES.far, WALLEDGARDEN.far, GARDENSPUZZLES.far], 5: [FIRMAMENTFAR.far, FACES.far, SHARD.far, DARKROOM.far, FIRMAMENTPUZZLES.far], 6: [WORKINGSFAR.far, SHUNTINGYARD.far, DEEPPUZZLES.workings], 7: [VEINFAR.far, RINGROOM.far, DEEPPUZZLES.vein], 8: [FLOODEDFAR.far, DOMEROOM.far, DEEPPUZZLES.flooded], 9: [SHAFTFAR.far, WINDINGSHAFT.far], 10: [HOLLOWFAR.far, POWDERROOM.far] };
+const EDGES = { 0: [ROOTSFAR.far, DRAWHOUSE.far, ROOTSPUZZLES.far], 1: [CLOISTERFAR.far, FACES.far, CHAPTERHOUSE.far, CLOISTERPUZZLES.far], 2: [SPIRESFAR.far, FACES.far, FACES.cliffs, ROPEBRIDGE.far, SPIRESPUZZLES.far], 3: [TEMPESTFAR.far, FACES.far, FACES.cliffs, LOOKDECK.far, TEMPESTPUZZLES.far], 4: [GARDENSFAR.far, FACES.far, WALLEDGARDEN.far, GARDENSPUZZLES.far], 5: [FIRMAMENTFAR.far, FACES.far, SHARD.far, DARKROOM.far, FIRMAMENTPUZZLES.far], 6: [WORKINGSFAR.far, SHUNTINGYARD.far, DEEPPUZZLES.workings], 7: [VEINFAR.far, RINGROOM.far, DEEPPUZZLES.vein], 8: [FLOODEDFAR.far, DOMEROOM.far, DEEPPUZZLES.flooded], 9: [SHAFTFAR.far, WINDINGSHAFT.far, DEEPLOWER.shaft], 10: [HOLLOWFAR.far, POWDERROOM.far, DEEPLOWER.hollow] };
 export { T, ROOM, EMPTY, ROCK, LEDGE, SPIKES, CRACKED, GLASS_A, GLASS_B, HOLD, DOOR, GIVEN, LIVE, VELLUM, SHUTTER, STILLED, FACED, MELT, IRON_A, IRON_B, CALM, KEPT, ROUGH, TIER_A, TIER_B, SLUICE };
 
 // ---- the first region: up from the bottom of the mountain
@@ -465,8 +466,8 @@ const REGIONS = [
   { ...workings, enemies: { ...(workings.enemies || {}), ...WORKINGSFAR.enemies, winch: CLOISTERFAR.enemies.winch, windlass: DROWNED.enemies.windlass, slabprop: DEEPPUZZLES.enemies.slabprop, roofslab: DEEPPUZZLES.enemies.roofslab }, ai: { ...(workings.ai || {}), ...WORKINGSFAR.ai, winch: CLOISTERFAR.ai.winch, windlass: DROWNED.ai.windlass, slabprop: DEEPPUZZLES.ai.slabprop, roofslab: DEEPPUZZLES.ai.roofslab }, deco: (px, PAL) => ({ ...(workings.deco ? workings.deco(px, PAL) : {}), ...WORKINGSFAR.decoDef(px, PAL) }) },   // the Deep: off the climb, under it (deep: true). With its far end (build 120): the cage, its winches, its engine
   { ...vein, enemies: { ...vein.enemies, oredoor: DEEPPUZZLES.enemies.oredoor }, ai: { ...vein.ai, oredoor: DEEPPUZZLES.ai.oredoor } },       // and under that, behind the guild's seal (dark: true)
   { ...flooded, enemies: { ...flooded.enemies, flap: DEEPPUZZLES.enemies.flap }, ai: { ...flooded.ai, flap: DEEPPUZZLES.ai.flap } },    // under the Workings' cistern, down its sump: deep water (needs the Wyrm's wind)
-  greatshaft, // below the Vein's lip: the Auger's hole
-  thehollow,  // under the Shaft's floor: the Auger, and the Source
+  { ...greatshaft, enemies: { ...(greatshaft.enemies || {}), guildplate: DEEPLOWER.enemies.guildplate }, ai: { ...(greatshaft.ai || {}), guildplate: DEEPLOWER.ai.guildplate } }, // below the Vein's lip: the Auger's hole
+  { ...thehollow, enemies: { ...(thehollow.enemies || {}), cleat: DEEPLOWER.enemies.cleat, greatlamp: DEEPLOWER.enemies.greatlamp }, ai: { ...(thehollow.ai || {}), cleat: DEEPLOWER.ai.cleat, greatlamp: DEEPLOWER.ai.greatlamp } },  // under the Shaft's floor: the Auger, and the Source
 ];
 export const LEVELS = REGIONS.map(r => ({ name: r.name, theme: r.theme, sub: r.sub || '', card: r.card || '', epithet: r.epithet || '' }));
 export const REGION_DATA = REGIONS;
@@ -818,7 +819,7 @@ function nooks(tiles, W, H, marks, rooms, S, M, n){
 }
 // each is moved to the best place in its room: a flat floor seven tiles wide with six of air over it, clear of the other
 // markers. Ordric stands four tiles from the room's flame (on the side with room); the others as near the room's middle as fits
-const NOT_FOE = new Set(['crust', 'gauge', 'catch', 'teller', 'bellpull', 'leaf', 'novice', 'longshelf', 'longtongue', 'iceyard', 'iceblock', 'broadcairn', 'skyrod', 'skylock', 'livearm', 'sinkweight', 'bud', 'vinetip', 'vineroot', 'limewheel', 'limekeeper', 'sluicecock', 'doorbar', 'spiltcup', 'cupboard', 'telescope', 'hourhatch', 'slabprop', 'roofslab', 'oredoor', 'flap', 'spawn', 'torch', 'crystal', 'shrine', 'boss', 'exit', 'npc', 'pass', 'arrive', 'urn', 'chest', 'thread', 'bloom', 'updraft', 'pool', 'bell', 'keep', 'deco', 'runnel', 'gust', 'rod', 'flow', 'mover', 'glamp', 'water', 'raft', 'dlamp', 'valve', 'gate']);
+const NOT_FOE = new Set(['crust', 'gauge', 'catch', 'teller', 'bellpull', 'leaf', 'novice', 'longshelf', 'longtongue', 'iceyard', 'iceblock', 'broadcairn', 'skyrod', 'skylock', 'livearm', 'sinkweight', 'bud', 'vinetip', 'vineroot', 'limewheel', 'limekeeper', 'sluicecock', 'doorbar', 'spiltcup', 'cupboard', 'telescope', 'hourhatch', 'slabprop', 'roofslab', 'oredoor', 'flap', 'guildplate', 'cleat', 'greatlamp', 'spawn', 'torch', 'crystal', 'shrine', 'boss', 'exit', 'npc', 'pass', 'arrive', 'urn', 'chest', 'thread', 'bloom', 'updraft', 'pool', 'bell', 'keep', 'deco', 'runnel', 'gust', 'rod', 'flow', 'mover', 'glamp', 'water', 'raft', 'dlamp', 'valve', 'gate']);
 function stations(tiles, W, H, marks, rooms, S){
   if (!S) return;
   const at = (i, j) => i < 0 || j < 0 || i >= W || j >= H ? ROCK : tiles[j * W + i], solid = t => t === ROCK || t === LEDGE;
@@ -1047,7 +1048,7 @@ const slabUp = (tx, ty) => { const k = LEVEL.gateOf.get(ty * LEVEL.W + tx); if (
 export const liftOf = (key, load) => { const g = (LEVEL.marks || []).find(m => m.type === 'gate' && m.key === key); return !g ? 0 : (g.h || 1) > 1 ? Math.round(Math.max(0, Math.min(3, load)) * g.h / 3) : load >= 3 ? 1 : 0; };
 export function setPan(key, load, eff = load){ RULE.pan[key] = Math.max(0, Math.min(3, load)); RULE.lift[key] = liftOf(key, eff); }
 export function setGates(left = {}, pans = {}, walls = [], rails = {}){ RULE.rail = {}; for (const m of LEVEL.marks || []) if (m.type === 'mover' && m.kind === 'rail' && m.key && !RULE.rail[m.key]) RULE.rail[m.key] = { at: rails[m.key] ? 1 : 0, t0: null, half: m.secs || 3 };
-  RULE.gates = new Set(); RULE.beam = null; RULE.sway = 0; RULE.t0 = {}; RULE.stop = {}; if (LEVEL) LEVEL.moverGhosts = null; RULE.held = {}; RULE.pan = {}; RULE.lift = {}; RULE.walls = new Set(walls); RULE.stacks = {}; for (const m of LEVEL.marks || []) if (m.type === 'pan'){ setPan(m.key, pans[m.key] || 0); RULE.stacks[m.key] = (pans[m.key + '#'] || []).slice(); }   // (stacks: which of a scale's single stacks have gone over, in the order they went: the Unsorted, build 116)
+  RULE.gates = new Set(); RULE.beam = null; RULE.great = null; RULE.sway = 0; RULE.t0 = {}; RULE.stop = {}; if (LEVEL) LEVEL.moverGhosts = null; RULE.held = {}; RULE.pan = {}; RULE.lift = {}; RULE.walls = new Set(walls); RULE.stacks = {}; for (const m of LEVEL.marks || []) if (m.type === 'pan'){ setPan(m.key, pans[m.key] || 0); RULE.stacks[m.key] = (pans[m.key + '#'] || []).slice(); }   // (stacks: which of a scale's single stacks have gone over, in the order they went: the Unsorted, build 116)
   for (const m of LEVEL.marks || []) if (m.type === 'gate'){ const v = left[m.key]; if (v === 1) RULE.gates.add(m.key); else if (m.holds) RULE.held[m.key] = v && v.held != null ? v.held : (m.at || 0); }
   for (const m of LEVEL.marks || []) if (m.type === 'mover' && m.key && m.kind !== 'rail' && left[m.key] === 1) RULE.gates.add(m.key);
   for (const m of LEVEL.marks || []) if (m.type === 'mover' && m.needs && left[m.needs] === 1) RULE.gates.add(m.needs);

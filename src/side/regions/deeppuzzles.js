@@ -62,7 +62,7 @@ function flapAt(x, y){ const D = FLAP;
 const cutAll = (D, at, set) => { for (let y = 0; y < D.h; y++) for (let x = 0; x < D.w; x++) set(x, y, at(x, y)); };
 const cut = (D, at, title) => { const r = { w: D.w, h: D.h, marks: [], tiles: Array.from({ length: D.h }, () => new Array(D.w).fill(ROCK)), title }; cutAll(D, at, (x, y, v) => { r.tiles[y][x] = v; }); return r; };
 function propstope(){ const r = cut(PROPS, propAt, 'THE HANGING STOPE'), D = PROPS; mark(r, 'chest', D.chest, D.top, { holds: 'shards' }); mark(r, 'torch', 21, 8); mark(r, 'torch', D.end, D.top + 3); mark(r, 'crystal', 63, D.top); mark(r, 'urn', 24, D.floor); return r; }
-function orehouse(){ const r = cut(PLATES, plateAt, 'THE ORE-HOUSE'), D = PLATES; mark(r, 'chest', D.chest, D.floor, { holds: 'shards' }); mark(r, 'crystal', 6, D.floor); mark(r, 'crystal', 20, D.floor); mark(r, 'crystal', 30, D.up); mark(r, 'echo', 30, D.up); return r; }
+function orehouse(){ const r = cut(PLATES, plateAt, 'THE ORE-HOUSE'), D = PLATES; mark(r, 'chest', D.chest, D.floor, { holds: 'shards', within: 'plates' }); mark(r, 'crystal', 6, D.floor); mark(r, 'crystal', 20, D.floor); mark(r, 'crystal', 30, D.up); mark(r, 'echo', 30, D.up); return r; }
 function flapwater(){ const r = cut(FLAP, flapAt, 'THE TWO WATERS'), D = FLAP; mark(r, 'chest', D.chest, D.land, { holds: 'shards' }); mark(r, 'glamp', 4, 18); mark(r, 'glamp', 35, 18); mark(r, 'dlamp', 17, 6); mark(r, 'dlamp', 26, 6); mark(r, 'urn', 3, D.land); return r; }
 
 const tools = X => ({

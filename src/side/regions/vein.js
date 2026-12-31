@@ -117,7 +117,7 @@ const texes = T3 => TEX || (TEX = {
   beam: pix(T3, 96, 5, f => { f('#181425', 0, 0, 96, 5); f('#b86f50', 1, 1, 94, 3); f('#feae34', 1, 1, 94, 1); f('#181425', 46, 0, 4, 5); f('#ffffff', 47, 1, 2, 2); }),
   pan: pix(T3, 28, 26, f => { f('#8b9bb4', 13, 0, 2, 16); f('#181425', 3, 15, 22, 2); f('#181425', 0, 17, 28, 9); f('#b86f50', 1, 18, 26, 7); f('#feae34', 1, 18, 26, 2); f('#743f39', 1, 23, 26, 2); }),
 });
-const lampsLit = c => { if (c.LL && c.LL.n === c.RULE.lit.size) return c.LL.a; const a = (c.marks || []).filter(m => m.type === 'glamp' && (c.RULE.litAll || c.RULE.lit.has(m.x + ',' + m.y))).map(m => [(m.x + 0.5) * c.T, m.y * c.T]); return a; };
+const lampsLit = c => { if (c.LL && c.LL.n === c.RULE.lit.size) return c.LL.a; const a = (c.marks || []).filter(m => m.type === 'glamp' && (c.RULE.litAll || c.RULE.lit.has(m.x + ',' + m.y))).map(m => [(m.x + 0.5) * c.T, m.y * c.T]); return c.RULE.great ? a.concat(c.RULE.great) : a; };   // (RULE.great: the camp's great lamp, deeplower.js: [x, y, how far its light goes])
 export const ECHO = { delay: 2.6, speed: 10, shy: 4.5, keep: 7 };
 export const ASSAY = { hp: 26, pan: 5, half: 1.7, tell: 0.85, down: 0.5, rest: [1.5, 1.1, 0.9], second: 0.5 };
 
@@ -162,10 +162,11 @@ const ai = {
     if (!here || late){ e.trail = null; e.shown = false; }
     else { const T0 = e.trail || (e.trail = []); e.clock = (e.clock || 0) + dt; T0.push([e.clock, P.x, P.y]); while (T0.length && T0[0][0] < e.clock - ECHO.keep) T0.shift();
       let s = null; for (const q of T0){ if (q[0] <= e.clock - ECHO.delay) s = q; else break; }
-      if (s){ const lit = lampsLit(c), inLight = lit.some(l => Math.hypot(l[0] - s[1], l[1] - (s[2] + 1.2)) < ECHO.shy);
-        if (!e.shown){ e.x = s[1]; e.y = s[2]; e.shown = true; } else if (!inLight){ const L = Math.hypot(s[1] - e.x, s[2] - e.y), k = Math.min(L, ECHO.speed * dt); if (L > 1e-4){ e.x += (s[1] - e.x) / L * k; e.y += (s[2] - e.y) / L * k; e.face = Math.sign(s[1] - e.x) || e.face; } }
+      if (s){ const lit = lampsLit(c), inLight = lit.some(l => Math.hypot(l[0] - s[1], l[1] - (s[2] + 1.2)) < (l[2] || ECHO.shy));
+        if (e.shown && (c.RULE.great || []).some(l => Math.hypot(l[0] - e.x, l[1] - (e.y + 1.2)) < l[2] - 0.8)) e.shown = false;   // (the great lamp's light has come over it where it stood: it is gone out of it)
+        if (!e.shown && inLight && c.RULE.great) ; else if (!e.shown){ e.x = s[1]; e.y = s[2]; e.shown = true; } else if (!inLight){ const L = Math.hypot(s[1] - e.x, s[2] - e.y), k = Math.min(L, ECHO.speed * dt); if (L > 1e-4){ e.x += (s[1] - e.x) / L * k; e.y += (s[2] - e.y) / L * k; e.face = Math.sign(s[1] - e.x) || e.face; } }
         e.held = inLight;
-        if (Math.hypot(P.x - e.x, P.y - e.y) < 0.7 && !c.isRollInv(P) && !lit.some(l => Math.hypot(l[0] - P.x, l[1] - (P.y + 1.2)) < ECHO.shy) && (c.SIDE && c.SIDE.tally ? ((c.SIDE.tally = false), c.events.push({ type: 'turned', e }), true) : c.hurt(P, 1, e.x, e.d.word))){ e.trail = null; e.shown = false; e.clock = 0; } } }
+        if (e.shown && Math.hypot(P.x - e.x, P.y - e.y) < 0.7 && !c.isRollInv(P) && !lit.some(l => Math.hypot(l[0] - P.x, l[1] - (P.y + 1.2)) < (l[2] || ECHO.shy)) && (c.SIDE && c.SIDE.tally ? ((c.SIDE.tally = false), c.events.push({ type: 'turned', e }), true) : c.hurt(P, 1, e.x, e.d.word))){ e.trail = null; e.shown = false; e.clock = 0; } } }
     const T3 = three(); if (!T3) return;
     if (!e.g){ e.g = mesh(T3, texes(T3).ghost, 14 / 16, 38 / 16, { alphaTest: 0, depthWrite: false, opacity: 0 }); c.E.scene.add(e.g); }
     e.g.position.set(e.x, e.y + 1.19, 0.05); e.g.scale.x = e.face || 1; e.g.material.opacity += ((e.shown ? (e.held ? 0.25 : 0.6) : 0) - e.g.material.opacity) * Math.min(1, dt * 6);

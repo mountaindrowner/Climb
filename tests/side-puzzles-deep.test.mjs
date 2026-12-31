@@ -16,7 +16,7 @@ const D = PZ.PROPS, A = PZ.PLATES, F = PZ.FLAP, WHERE = { slab: [6, D.room, D.ch
 const near = (G, r, x, y) => [...G.seen].some(k => Math.abs(k % G.W - r.tx0 - x) <= 2 && Math.abs(Math.floor(k / G.W) - r.ty0 - y) <= 1);
 
 test('each has a key of its own and a chest of shards, and is shut as he finds it; his save keeps it', () => {
-  for (const [k, [n, nm, x, y]] of Object.entries(WHERE)){ start(n); const r = room(nm), m = LV.LEVEL.marks.find(q => q.type === 'chest' && q.x === r.tx0 + x && q.y === r.ty0 + y); assert.ok(m && m.holds === 'shards', `the chest in ${nm}`);
+  for (const [k, [n, nm, x, y]] of Object.entries(WHERE)){ start(n); const r = room(nm), m = LV.LEVEL.marks.find(q => q.type === 'chest' && q.x === r.tx0 + x && q.y === r.ty0 + y); assert.ok(m && m.holds === 'shards' && (k !== 'plates' || m.within === k), `the chest in ${nm}, and no blow through what shuts it`);
     if (k === 'slab'){ const B = LV.LEVEL.movers.find(q => q.key === k); assert.ok(LV.moverAt(B, 0)[1] < 0, 'nothing leans yet'); LV.setGates({ slab: 1 }); assert.deepEqual(LV.moverAt(B, 0), [B.cx, B.cy]); assert.ok(B.tilt > 0.5); }
     else { const g = gate(k); assert.ok(g && g.puzzle && !open(g), k); LV.setGates({ [k]: 1 }); assert.ok(open(g, g.h - 1)); } LV.setGates(); }
 });
