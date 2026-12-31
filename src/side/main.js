@@ -1522,6 +1522,10 @@ function onEvent(e){
     case 'leaf': if (e.what === 'scrape'){ sfx.swing(); sfx.creep(); fx.burst(e.at, 10, 0xfff2d0); } if (e.what === 'blot' || e.what === 'drip'){ sfx.spit(); fx.burst(e.at, e.what === 'blot' ? 16 : 5, 0x3a4466); } if (e.what === 'take' || e.what === 'hang') sfx.creak(); if (e.what === 'burn') sfx.flareup(); break;
     case 'shelf': if (e.what === 'wind') sfx.creak(); if (e.what === 'out' || e.what === 'in') sfx.chainrun(); if (e.what === 'there'){ sfx.clang(); fx.dust(e.at, 8, 2); } break;
     case 'tongue': sfx.creak(); break;
+    // the Tempest's three (build 150; regions/tempestpuzzles.js): a rod struck, bent over, or struck by lightning; the arm; the weight
+    case 'skyrod': if (e.what === 'hit' || e.what === 'bent'){ sfx.clang(); fx.burst(e.at, 6, 0xc0cbdc); } if (e.what === 'bent'){ sfx.creak(); sfx.slam(); fx.dust({ x: e.at.x, y: e.at.y - 1.2 }, 10, 3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.12); } if (e.what === 'bolt'){ sfx.zap(); sfx.thunder(); fx.burst(e.at, 12, 0xdff0ff); R.glint(e.at.x, e.at.y, 0xdff0ff, 1.2, 8, 0.25); } break;
+    case 'livearm': if (e.what === 'stop'){ sfx.slam(); sfx.creak(); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.1); } if (e.what === 'go') sfx.chainrun(); if (e.what === 'shock') sfx.zap(); break;
+    case 'sinkweight': sfx.creak(); if (e.what === 'full') sfx.clang(); break;
     case 'missed': sfx.block(); sfx.creak(); fx.burst(e.at, 6, 0xc0cbdc); break;   // struck, and there is nothing in it to hold
     case 'bier': if (e.what === 'haul' || e.what === 'drop') sfx.chainrun(); if (e.what === 'laid') sfx.creep(); if (e.what === 'up' || e.what === 'down') sfx.creak(); if (e.what === 'thud'){ sfx.slam(); fx.dust(e.at, 14, 3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.14); } break;
     // the Pilgrims' Cairns: a wind-break knocked down. The wind goes through, for good; his save keeps it

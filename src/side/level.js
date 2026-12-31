@@ -48,13 +48,14 @@ import * as DOMEROOM from './regions/dome.js';
 import * as SHUNTINGYARD from './regions/shuntingyard.js';
 import * as DARKROOM from './regions/darkroom.js';
 import * as CLOISTERPUZZLES from './regions/cloisterpuzzles.js';
+import * as TEMPESTPUZZLES from './regions/tempestpuzzles.js';
 import * as ROOTSPUZZLES from './regions/rootspuzzles.js';   // (phase 22: the puzzles)
 // the wings set into a region after it is built (so the region itself is not changed): by region, { left: columns added
 // to its west, build(X) }
 const WINGS = { 0: [DROWNED.wing, OSSUARY.after], 1: [SCRIPTORIUM.wing, FOUNDRY.wing, REFECTORY.wing], 2: [CAIRNS.wing, GLACIER.wing], 3: [WORKS.wing, EYE.wing], 4: [AQUEDUCTS.wing, HOUSES.wing], 5: [ORRERY.wing] };   // a region's wings: each `left` columns added west of it or `right` columns east, and what it builds there
 // (build 116) what is built past a wing's far end, or under or over a region, in the rows the lift left for it (docs/edges-sheet.md).
 // Built last, after the keeper's rule, so that the rooms there were keep their order (a save keeps the rooms he has seen by it)
-const EDGES = { 0: [ROOTSFAR.far, DRAWHOUSE.far, ROOTSPUZZLES.far], 1: [CLOISTERFAR.far, FACES.far, CHAPTERHOUSE.far, CLOISTERPUZZLES.far], 2: [SPIRESFAR.far, FACES.far, FACES.cliffs, ROPEBRIDGE.far], 3: [TEMPESTFAR.far, FACES.far, FACES.cliffs, LOOKDECK.far], 4: [GARDENSFAR.far, FACES.far, WALLEDGARDEN.far], 5: [FIRMAMENTFAR.far, FACES.far, SHARD.far, DARKROOM.far], 6: [WORKINGSFAR.far, SHUNTINGYARD.far], 7: [VEINFAR.far, RINGROOM.far], 8: [FLOODEDFAR.far, DOMEROOM.far], 9: [SHAFTFAR.far, WINDINGSHAFT.far], 10: [HOLLOWFAR.far, POWDERROOM.far] };
+const EDGES = { 0: [ROOTSFAR.far, DRAWHOUSE.far, ROOTSPUZZLES.far], 1: [CLOISTERFAR.far, FACES.far, CHAPTERHOUSE.far, CLOISTERPUZZLES.far], 2: [SPIRESFAR.far, FACES.far, FACES.cliffs, ROPEBRIDGE.far], 3: [TEMPESTFAR.far, FACES.far, FACES.cliffs, LOOKDECK.far, TEMPESTPUZZLES.far], 4: [GARDENSFAR.far, FACES.far, WALLEDGARDEN.far], 5: [FIRMAMENTFAR.far, FACES.far, SHARD.far, DARKROOM.far], 6: [WORKINGSFAR.far, SHUNTINGYARD.far], 7: [VEINFAR.far, RINGROOM.far], 8: [FLOODEDFAR.far, DOMEROOM.far], 9: [SHAFTFAR.far, WINDINGSHAFT.far], 10: [HOLLOWFAR.far, POWDERROOM.far] };
 export { T, ROOM, EMPTY, ROCK, LEDGE, SPIKES, CRACKED, GLASS_A, GLASS_B, HOLD, DOOR, GIVEN, LIVE, VELLUM, SHUTTER, STILLED, FACED, MELT, IRON_A, IRON_B, CALM, KEPT, ROUGH, TIER_A, TIER_B, SLUICE };
 
 // ---- the first region: up from the bottom of the mountain
@@ -454,7 +455,7 @@ const REGIONS = [
     layout: [[0, 0, mouth], [1, 0, saddle, 2, 1], [0, 1, massif], [1, 1, nest], [2, 1, spire, 1, 2], [0, 2, hollow], [1, 2, ropeway], [0, 3, chimney], [1, 3, brow], [0, 4, icecave, 2, 1], [2, 3, teeth, 1, 2],
       [0, 5, eyrie, 2, 1], [2, 5, span], [0, 6, crown, 2, 2]], cols: 3 },
   // each in its own file (regions/); the Tempest with what its wing brings (regions/works.js)
-  { ...tempest, quiet: [...tempest.quiet, ...WORKS.QUIET, ...EYE.QUIET], enemies: { ...tempest.enemies, ...WORKS.enemies, ...EYE.enemies, ladder: CLOISTERFAR.enemies.ladder, winch: CLOISTERFAR.enemies.winch }, ai: { ...tempest.ai, ...WORKS.ai, ...EYE.ai, ladder: CLOISTERFAR.ai.ladder, winch: CLOISTERFAR.ai.winch }, deco: (px, PAL) => ({ ...tempest.deco(px, PAL), ...WORKS.decoDef(px, PAL), ...EYE.decoDef(px, PAL), ...TEMPESTFAR.decoDef(px, PAL) }), looksDef: EYE.looks },
+  { ...tempest, quiet: [...tempest.quiet, ...WORKS.QUIET, ...EYE.QUIET], enemies: { ...tempest.enemies, ...WORKS.enemies, ...EYE.enemies, ladder: CLOISTERFAR.enemies.ladder, winch: CLOISTERFAR.enemies.winch, ...TEMPESTPUZZLES.enemies }, ai: { ...tempest.ai, ...WORKS.ai, ...EYE.ai, ladder: CLOISTERFAR.ai.ladder, winch: CLOISTERFAR.ai.winch, ...TEMPESTPUZZLES.ai }, deco: (px, PAL) => ({ ...tempest.deco(px, PAL), ...WORKS.decoDef(px, PAL), ...EYE.decoDef(px, PAL), ...TEMPESTFAR.decoDef(px, PAL) }), looksDef: EYE.looks },
   { ...gardens, quiet: [...(gardens.quiet || []), ...AQUEDUCTS.QUIET, ...HOUSES.QUIET], enemies: { ...gardens.enemies, ...AQUEDUCTS.enemies, ...HOUSES.enemies }, ai: { ...gardens.ai, ...AQUEDUCTS.ai, ...HOUSES.ai }, deco: (px, PAL) => ({ ...gardens.deco(px, PAL), ...AQUEDUCTS.decoDef(px, PAL), ...HOUSES.decoDef(px, PAL), ...GARDENSFAR.decoDef(px, PAL) }), looksDef: { ...AQUEDUCTS.looks, ...HOUSES.looks } },   // the Gardens with what their wing brings (regions/aqueducts.js)
   { ...firmament, quiet: [...(firmament.quiet || []), ...ORRERY.QUIET], enemies: { ...firmament.enemies, ...ORRERY.enemies, windlass: DROWNED.enemies.windlass }, ai: { ...firmament.ai, ...ORRERY.ai, windlass: DROWNED.ai.windlass }, deco: (px, PAL) => ({ ...firmament.deco(px, PAL), ...ORRERY.decoDef(px, PAL), ...FIRMAMENTFAR.decoDef(px, PAL), ...SHARD.decoDef(px, PAL) }), looksDef: { ...ORRERY.looksOf(firmament.themeDef), ...SHARD.looksOf(firmament.themeDef) } },   // the Firmament with what its wing brings (regions/orrery.js)
   { ...workings, enemies: { ...(workings.enemies || {}), ...WORKINGSFAR.enemies, winch: CLOISTERFAR.enemies.winch, windlass: DROWNED.enemies.windlass }, ai: { ...(workings.ai || {}), ...WORKINGSFAR.ai, winch: CLOISTERFAR.ai.winch, windlass: DROWNED.ai.windlass }, deco: (px, PAL) => ({ ...(workings.deco ? workings.deco(px, PAL) : {}), ...WORKINGSFAR.decoDef(px, PAL) }) },   // the Deep: off the climb, under it (deep: true). With its far end (build 120): the cage, its winches, its engine
@@ -810,7 +811,7 @@ function nooks(tiles, W, H, marks, rooms, S, M, n){
 }
 // each is moved to the best place in its room: a flat floor seven tiles wide with six of air over it, clear of the other
 // markers. Ordric stands four tiles from the room's flame (on the side with room); the others as near the room's middle as fits
-const NOT_FOE = new Set(['crust', 'gauge', 'catch', 'teller', 'bellpull', 'leaf', 'novice', 'longshelf', 'longtongue', 'spawn', 'torch', 'crystal', 'shrine', 'boss', 'exit', 'npc', 'pass', 'arrive', 'urn', 'chest', 'thread', 'bloom', 'updraft', 'pool', 'bell', 'keep', 'deco', 'runnel', 'gust', 'rod', 'flow', 'mover', 'glamp', 'water', 'raft', 'dlamp', 'valve', 'gate']);
+const NOT_FOE = new Set(['crust', 'gauge', 'catch', 'teller', 'bellpull', 'leaf', 'novice', 'longshelf', 'longtongue', 'skyrod', 'skylock', 'livearm', 'sinkweight', 'spawn', 'torch', 'crystal', 'shrine', 'boss', 'exit', 'npc', 'pass', 'arrive', 'urn', 'chest', 'thread', 'bloom', 'updraft', 'pool', 'bell', 'keep', 'deco', 'runnel', 'gust', 'rod', 'flow', 'mover', 'glamp', 'water', 'raft', 'dlamp', 'valve', 'gate']);
 function stations(tiles, W, H, marks, rooms, S){
   if (!S) return;
   const at = (i, j) => i < 0 || j < 0 || i >= W || j >= H ? ROCK : tiles[j * W + i], solid = t => t === ROCK || t === LEDGE;
