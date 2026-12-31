@@ -40,7 +40,7 @@ const MV = TUNE.move;
 // Where the game is, set with every build: the build's number, the day, which phase of the plan (docs/roadmap.md) it
 // is in, and the last thing built. Shown on the title and the opening (top right), over the pause screen, and (the
 // number alone) in the corner in play, so a stale copy is easy to spot
-const VERSION = { build: 148, date: '31 DEC 2026', phase: 22, phases: 22, last: 'THE CLOISTER PUZZLES' };
+const VERSION = { build: 149, date: '31 DEC 2026', phase: 22, phases: 22, last: 'THE SPIRES PUZZLES' };
 const BUILD = 'SIDE ' + VERSION.build, VERSION_LINES = [`BUILD ${VERSION.build} - ${VERSION.date}`, `PHASE ${VERSION.phase} OF ${VERSION.phases} - ${VERSION.last}`];
 
 const canvas = document.getElementById('gl'), hud = document.getElementById('hud'), hx = hud.getContext('2d');
@@ -1515,6 +1515,7 @@ function onEvent(e){
     case 'solved': { if (RULE.gates.has(e.key)) break; RULE.gates.add(e.key); ((G.gates = G.gates || {})[LEVEL.index] = G.gates[LEVEL.index] || {})[e.key] = 1; store(); PROPS.show(); LEVEL.moverGhosts = null;
       if (e.key === 'crust'){ sfx.crack(); sfx.slam(); sfx.rumble(); fx.dust(e.at, 34, 5); fx.burst(e.at, 26, 0xe4a672); fx.burst(e.at, 14, 0xc28569); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.3); }
       else if (e.key === 'float'){ sfx.clang(); sfx.creak(); fx.burst(e.at, 14, 0xfeae34); R.glint(e.at.x, e.at.y, 0xfeae34, 0.9, 5, 0.3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.12); }
+      else if (e.key === 'blocks' || e.key === 'step') sfx.chime();   // (nothing opens: a block has broken, and that is heard already; he is on the ledge)
       else { sfx.door(); sfx.creak(); fx.dust(e.at, 14, 2.5); }
       break; }
     // the Cloister's three (build 148; regions/cloisterpuzzles.js): the bell rung by its rope; what is done to a leaf; the slow shutter and its long tongue
@@ -1522,6 +1523,10 @@ function onEvent(e){
     case 'leaf': if (e.what === 'scrape'){ sfx.swing(); sfx.creep(); fx.burst(e.at, 10, 0xfff2d0); } if (e.what === 'blot' || e.what === 'drip'){ sfx.spit(); fx.burst(e.at, e.what === 'blot' ? 16 : 5, 0x3a4466); } if (e.what === 'take' || e.what === 'hang') sfx.creak(); if (e.what === 'burn') sfx.flareup(); break;
     case 'shelf': if (e.what === 'wind') sfx.creak(); if (e.what === 'out' || e.what === 'in') sfx.chainrun(); if (e.what === 'there'){ sfx.clang(); fx.dust(e.at, 8, 2); } break;
     case 'tongue': sfx.creak(); break;
+    // the Spires' (build 149; regions/spirespuzzles.js): a block of ice knocked, stopped, over an edge, down
+    case 'ice': { const near = Math.hypot(e.at.x - P.x, e.at.y - P.y) < 24; if (!near) break; if (e.what === 'knock'){ sfx.clang(); sfx.whoosh(); fx.burst(e.at, 8, 0xcfeaff); } if (e.what === 'held') sfx.block(); if (e.what === 'stop'){ sfx.block(); sfx.tink(); fx.burst(e.at, 8, 0xcfeaff); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.08); }
+      if (e.what === 'land' || e.what === 'in'){ sfx.slam(); fx.dust({ x: e.at.x, y: e.at.y - 0.6 }, 16, 3); fx.burst(e.at, 8, 0xcfeaff); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.16); }
+      if (e.what === 'break'){ sfx.glass(); sfx.crack(); sfx.slam(); fx.burst(e.at, 30, 0xcfeaff); fx.burst(e.at, 16, 0xffffff); fx.dust(e.at, 18, 4); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.24); } break; }
     case 'missed': sfx.block(); sfx.creak(); fx.burst(e.at, 6, 0xc0cbdc); break;   // struck, and there is nothing in it to hold
     case 'bier': if (e.what === 'haul' || e.what === 'drop') sfx.chainrun(); if (e.what === 'laid') sfx.creep(); if (e.what === 'up' || e.what === 'down') sfx.creak(); if (e.what === 'thud'){ sfx.slam(); fx.dust(e.at, 14, 3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.14); } break;
     // the Pilgrims' Cairns: a wind-break knocked down. The wind goes through, for good; his save keeps it

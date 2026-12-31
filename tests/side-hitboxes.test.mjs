@@ -26,3 +26,9 @@ test('no body, and no change of body in the air, jumps higher than he does himse
   assert.ok(BODIES.flail.leap < BODIES.flail.run, 'the flail\'s great speed is for the ground'); });
 
 test('every weapon\'s card says what shape he takes with it, in short lines', async () => { const { TEACH } = await import('../src/side/state.js'); for (const t of TEACH.filter(t => t.arm)){ const all = [t.does, ...t.how, ...(t.more || [])]; assert.ok(all.some(l => /change weapon, and shape/.test(l)), t.name); assert.ok(all.some(l => /[Yy]ou (are|stand|run)/.test(l)), t.name); for (const l of all){ assert.ok(l.length <= 110, l); assert.doesNotMatch(l, /anxi|fear|worry|panic|calm|peace/i); } } });
+
+// ---- things that stand where they are (build 149): fires, levers, ropes
+test('a fire his own step carries him through is struck by that blow; one behind him, or that he never reached, is not; and no creature is, that way', async () => { const { ranThrough } = await import('../src/side/hero/blows.js');
+  const thing = (x, more = {}) => ({ x, y: 0, d: { w: 0.5, h: 1, prop: true, ...more } }), at = (x, face = 1) => ({ x, y: 0, h: 2.4, face });
+  assert.ok(ranThrough(at(2), { x0: 0 }, thing(1))); assert.ok(ranThrough(at(-2, -1), { x0: 0 }, thing(-1))); assert.ok(!ranThrough(at(2), { x0: 0 }, thing(-0.5)), 'behind where he began'); assert.ok(!ranThrough(at(2), { x0: 0 }, thing(3)), 'not come to: that is for the blade'); assert.ok(!ranThrough(at(2), { x0: 0 }, thing(1, { prop: false })), 'a creature'); assert.ok(!ranThrough({ ...at(2), y: 4 }, { x0: 0 }, thing(1)), 'over it'); assert.ok(!ranThrough(at(0), { x0: 0 }, thing(0.1)), 'no step'); });
+test('an arrow or an ember art does not push a thing along; it does a creature', () => { for (const prop of [true, false]){ const e = foe(); e.d.prop = prop; const x = e.x; hitBox({ list: [e] }, -1, 1, 0, 1, 1, [], new Set(), -5); assert.equal(e.x === x, prop); } });

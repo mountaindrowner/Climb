@@ -401,7 +401,7 @@ export function hitBox(E, x0, x1, y0, y1, dmg, events, seen, fromX, lift = 0){
     if (!e.alive || e.d.harmless || seen.has(e) || (e.d.ai === 'burrower' && !(e.st === 'rise' || e.st === 'up'))) continue;
     const top = e.y + e.d.h, bottom = e.d.fly ? e.y - e.d.h / 2 : e.y;
     if (TRIAL.fills ? !TRIAL.fills(e, x0, x1, y0, y1) : e.x + e.d.w < x0 || e.x - e.d.w > x1 || top < y0 || bottom > y1) continue;
-    seen.add(e); e.hp -= first(e, dmg); e.flash = 0.15; if (WALK[e.d.ai] && RESTING.has(e.st)){ e.st = WALK[e.d.ai]; e.tm = 0; e.unseen = 0; } e.x += Math.sign(e.x - fromX || 1) * 0.8; if (lift && e.d.fly) e.y += lift; if (e.d.onHit) e.d.onHit(e, dmg, { x: fromX, y: y0, face: Math.sign(e.x - fromX) || 1 }, true);
+    seen.add(e); e.hp -= first(e, dmg); e.flash = 0.15; if (WALK[e.d.ai] && RESTING.has(e.st)){ e.st = WALK[e.d.ai]; e.tm = 0; e.unseen = 0; } if (!e.d.prop) e.x += Math.sign(e.x - fromX || 1) * 0.8;   /* (a thing that stands where it is stays there: build 149) */ if (lift && e.d.fly && !e.d.prop) e.y += lift; if (e.d.onHit) e.d.onHit(e, dmg, { x: fromX, y: y0, face: Math.sign(e.x - fromX) || 1 }, true);
     if (e.d.ai === 'crawler' || e.d.ai === 'thrower'){ e.st = 'stunned'; e.tm = 0; e.stun = 0.9; }
     events.push({ type: 'hit', e, at: { x: e.x, y: e.y + e.d.h / 2 }, heavy: true, art: true });
     if (e.hp <= 0) killEnemy(e, events);

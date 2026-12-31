@@ -137,7 +137,8 @@ export const SEATED = { takes: [0, 0.5, 1, 1.5], reach: 5, windup: 0.7, call: 0.
 
 export const enemies = {
   // a brazier: cold, until a blow lights it. Not a creature. Its fire melts the ice nearest it in its room (rooms.js MELT)
-  brazier: { ai: 'brazier', own: true, prop: true, hp: 99, w: 0.5, h: 1.0, color: 0x5a6988, fly: false,
+  brazier: { ai: 'brazier', own: true, prop: true, hp: 99, w: 0.5, h: 1.7,   // (as high as its flame stands: build 149. An arrow lights it too)
+    color: 0x5a6988, fly: false,
     guard(e){ e.struck = true; return true; }, onHit(e){ e.hp = e.d.hp; e.struck = true; } },
   // one who sat down to rest, and stopped. In the ice he is only a shape; when his fire melts it he is one of the
   // Stopped, and comes as they come (enemies.js: the wraith's way)
@@ -153,10 +154,11 @@ export const enemies = {
 export const ai = {
   brazier(e, P, dt, c){
     const R = c.RULE, key = e.mk ? e.mk.x + ',' + e.mk.y : '', lit = isLit(R, key); e.st = 'idle';
-    if (e.struck){ e.struck = false; if (!lit && key) c.events.push({ type: 'thaw', e, key, at: { x: e.x, y: e.y + 0.9 } }); }
+    if (e.struck){ e.struck = false; if (e.mk && e.mk.shutBy && !isLit(R, e.mk.shutBy)) ; /* (it is shut in ice itself: he strikes the ice) */ else if (!lit && key) c.events.push({ type: 'thaw', e, key, at: { x: e.x, y: e.y + 0.9 } }); }
     const T3 = three(); if (!T3) return;
     if (!e.g){ const X = texes(T3), g = new T3.Group(), mk = (map, w, h, more) => new T3.Mesh(new T3.PlaneGeometry(w, h), new T3.MeshBasicMaterial({ map, transparent: true, alphaTest: 0.5, ...more }));
       const bowl = mk(X.bowl, 1.0, 0.875); bowl.position.y = 0.44; const fl = mk(X.flame, 0.75, 1.0, { alphaTest: 0.1, depthWrite: false }); fl.position.set(0, 1.25, 0.001); g.add(bowl); g.add(fl); g.position.set(e.x, e.y, 0.04); c.E.scene.add(g); e.g = g; e.fl = fl; }
+    if (e.mk && e.mk.shutBy){ const shut = !isLit(R, e.mk.shutBy); e.g.position.z = shut ? 0.0462 : 0.04; e.g.children[0].material.opacity = shut ? 0.72 : 1; }   // (in its own ice: seen through it, and plainly)
     e.fl.visible = lit; if (lit){ e.fl.scale.set(0.9 + 0.15 * Math.sin(e.age * 17), 0.92 + 0.14 * Math.sin(e.age * 23 + 1), 1); if (c.E.R && c.E.R.glint && Math.floor(e.age * 6) !== Math.floor((e.age - dt) * 6)) c.E.R.glint(e.x, e.y + 1.2, 0xfeae34, 0.5, 4.5, 0.4); }
   },
   sitter(e, P, dt, c){

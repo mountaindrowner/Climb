@@ -61,7 +61,8 @@ The plain summary for a reader is in `CHANGELOG.md`.
 | 145 | 30 Dec 2026 | `a478d8b` | The new hero, in moving parts, with a shape, a stance and a set of moves for each of the six weapons; every hit, given and taken, judged by what is drawn; the Cairns' glide gap closed to a running jump | no (as it was) | yes |
 | 146 | 30 Dec 2026 | `2793eb1` | Phase 21, the last miniboss: the Night-Lantern, in the new dark room west of the Firmament's gnomon. Every star on his brass sky burns but one, and where that one points it is dark: keep in the dark, and strike the lamp when he lets it down to trim it; at half the globe hangs lower, there are more stars, and he turns it back; the Stopped Star (what aims at you takes half as long again) | no (as it was) | yes |
 | 147 | 30 Dec 2026 | `fd4ba1d` | Phase 22, the first three puzzles: the delver's crust in the Roots' tunnel, the float in the drowned hall, and "Counted" in the Ossuary's sorting. Each is worked out from what the room shows; nobody says how. A chest of shards behind each | three more things a level's opened gates can name (`crust`, `float`, `counted`); nothing moved | yes |
-| 148 | 31 Dec 2026 | `b4e0d96` | Phase 22, the Cloister's three puzzles: the ringers' rope in the belfry, "Let it stand" in the copying hall, and "The alarm, used" on the casting floor, with a small new room over it, the founders' gallery. A chest of shards behind each | three more things a level's opened gates can name (`ringers`, `leaf`, `alarm`); nothing moved | yes (now) |
+| 148 | 31 Dec 2026 | `b4e0d96` | Phase 22, the Cloister's three puzzles: the ringers' rope in the belfry, "Let it stand" in the copying hall, and "The alarm, used" on the casting floor, with a small new room over it, the founders' gallery. A chest of shards behind each | three more things a level's opened gates can name (`ringers`, `leaf`, `alarm`); nothing moved | yes |
+| 149 | 31 Dec 2026 | `PENDING` | Phase 22, the Spires' three puzzles: blocks on the ice, in the ice store (a new room behind the ice cave); a cairn for a step, in the fold (a new cave under the horn); and a fire in the ice, on the deep ice's lowest floor. A chest of shards behind each. A blow that carries him past a fire, a lever or a rope strikes it now | two more things a level's opened gates can name (`blocks`, `step`), and two more fires; nothing moved | yes (now) |
 | 141 | 25 Dec 2026 | `a9339cb` | Phase 21, the seventh miniboss: the Hoistman, in the new winding-shaft beside the Great Shaft's drop. The only way to him is in the kibble he hauls, and he lets go of what he finds in it; the rope on him is his cover; from half he swings it from wall to wall; afterwards it is a lift; the Hoistman's Hook (cold air lifts you) | no (as it was) | yes |
 | 140 | 24 Dec 2026 | `cb5295f` | Phase 21, the sixth miniboss: the Shot-firer, in the new powder-room at the west end of the Hollow's circles. He sets a charge, lights the fuse and backs off: cut the fuse, or crouch in a rut while the blast goes over; his own roof can come down on him; the Shot-firer's Tin (cracked stone you break hurts what is close to it); a way up from the circles to the roof's water | no (follows) | yes |
 | 139 | 24 Dec 2026 | `c180055` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes |
@@ -164,6 +165,40 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 149: the Spires' three puzzles
+
+*Phase 22, the third of its ten builds (the sheet: `docs/phase22-sheet.md`, now as built). You: "Yes, build the spires
+puzzle". Pictures: `docs/puzzles-build149.png` (desktop) and `docs/puzzles-phone-build149.png`.*
+
+**For the player**
+
+- **Blocks on the ice** (the ice store, a new room through the west wall of the ice cave, on the bank where the chest is). Two blocks of ice stand in it, and there is a chest frozen in one of them. A third went into a hole in the floor a long time ago and is still there, level with it. At the far end the floor stops at a drop, with rocks at the bottom and broken ice among them.
+- **A cairn for a step** (the fold, a new cave in the rock under the horn, at the west end of the cairn-field). A chest on a ledge, higher than any shape of yours gets up. At the back of the cave there is a broad cairn with a flat stone laid on its top.
+- **A fire in the ice** (the deep ice, its lowest floor). A chest shut in ice, a cold fire near it that is shut in ice as well, and another cold fire a long way off, on the other side of the pane.
+- **Nothing is lost by getting one wrong.** Go out of the ice store and both blocks are back where they were. The cairn can be led again as often as you like. Once done, each stays done.
+- **A fire is lit by the blow that reaches it.** Since the new hero went in (build 145) his own step into a blow could carry him past a cold fire, a lever or a rope before the blade came down, and it struck nothing. From some places all three cuts of the sword missed. Now what he goes through is struck. This is for things that stand still. The fights are as they were.
+- **To try:** as before, only watch first. In the ice store, look at what is in the floor before you strike anything. Then tell me which you had before you did anything, and which took a few goes.
+
+**What changed**
+
+- **The three of them** (`src/side/regions/spirespuzzles.js`): two new rooms, cut into rock that was solid (`icestore`, `fold`), and the deep ice's floor. Two doors were cut, in the ice cave's west wall and through the foot of the horn. An urn and a crystal on the deep ice's floor moved a few tiles to make room.
+- **Not the sheet's versions, for the first two.** The ice cave has no place for a shelf he could not simply jump to, and in the open cairn-field any ledge is one he can glide to. So each has a room of its own, and the first is turned round: the chest is in one of the blocks.
+- **A brazier shut in ice** (`level.js`, `regions/glacier.js`): its own ice answers to the next nearest fire. Until that one is lit, a blow does nothing to it. All other ice answers to the fire it did before.
+- **A chest that is not there yet** (`items.js`, `after`): neither seen nor opened until its puzzle is worked out.
+- **What he runs through is struck** (`hero/blows.js`, `ranThrough`), and **a thing that stands still stays where it is** (`enemies.js`): an arrow or an ember art used to push a fire or a lever along by most of a body's width each time, away from where it is drawn. A brazier can be hit as high as its flame stands, so an arrow lights it.
+
+**Save:** `blocks` and `step` can be in the list of a level's opened gates, and the two new fires in its list of lit ones. Nothing in a save was moved.
+
+**Checked:** @@COUNT@@ New: each puzzle played by its own rule with the real motor (a block stopping, dropping, filling the pit; the wrong way about, and both back; the block that comes down where he stands; the cairn led by hand from the way in, start to end; the shut fire struck first), up to the shelf in every shape, in and out of the fold in every shape, no shape up to the ledge without the cairn, and that the ledge in the fold is not come to with every gift in the game unless the cairn is used. In the browser: all three from start to end, on the desktop and at a phone's size, no errors.
+
+**What the checks found, and is put right:** the two steps down into the fold hung too close, one over the other: his head met the upper one, and he could not get down to the cairn at all.
+
+**Not checked:** on a real phone. Whether they are too easy or too hard: that needs someone who has not seen the answer.
+
+**Known:** the hammer cannot get from the cairn's top up to the ledge. As with the Cloister's, he always has the sword. The hammer needs a run to get up to the shelf in the ice store.
+
+**Cost:** nothing. All drawn in code.
 
 ### Build 148: the Cloister's three puzzles
 

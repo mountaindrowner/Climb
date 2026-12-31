@@ -18,3 +18,10 @@ test('the Cloister: the same, of its three (the copying hall is past the dash, a
   for (const n of ['belfry', 'hall', 'casting']) assert.ok(R.reached(no.seen, rooms.find(r => r.name === n), no.W), `${n} itself is come to`);
   const yes = R.graph(1, ['breaker', 'dash']); for (const [k, [n, x, y]] of Object.entries(HERE)){ assert.ok(yes.gates.includes(k), `${k} is come to`); assert.ok(near(yes, rooms.find(r => r.name === n), x, y), `${k}: its prize`); }
 });
+const SP = await import('../src/side/regions/spirespuzzles.js');
+const UP = { blocks: [SP.ICE.room, SP.ICE.chest, SP.ICE.foot], step: [SP.STEP.room, SP.STEP.chest, SP.STEP.ledge] };
+test('the Spires: the ledge in the fold is come to with the cairn and not without; both rooms are come to; and the bottom of the drop is, always (there is nothing there until a block has broken)', () => {
+  const no = R.graph(2, [...R.GIFTS, 'unsolved']), rooms = no.rooms, [n, x, y] = UP.step; assert.ok(!near(no, rooms.find(r => r.name === n), x, y), 'come to without it'); for (const q of [SP.ICE.room, SP.STEP.room, SP.FIRE.room]) assert.ok(R.reached(no.seen, rooms.find(r => r.name === q), no.W), `${q} itself is come to`);
+  const m = no.marks.find(q => q.type === 'chest' && q.after === 'blocks'); assert.ok(m, 'the chest in the ice is not there until then');
+  const yes = R.graph(2, R.GIFTS); for (const [k, [n2, a, b]] of Object.entries(UP)){ assert.ok(yes.gates.includes(k), `${k} is come to`); assert.ok(near(yes, rooms.find(r => r.name === n2), a, b), `${k}: its prize`); }
+});

@@ -1,6 +1,6 @@
 # Phase 22: a puzzle in every section, and one great one (the sheet)
 
-*Written 28 Nov, for your yes before anything is built (`docs/roadmap.md`, "The finish line"). **The first six puzzles are built: builds 147 and 148, 30 and 31 Dec.**
+*Written 28 Nov, for your yes before anything is built (`docs/roadmap.md`, "The finish line"). **The first nine puzzles are built: builds 147, 148 and 149, 30 and 31 Dec.**
 It puts together the roadmap's phase 22 ("a puzzle in every section... and one great puzzle, across the whole
 mountain"), the summoning item from "Ideas kept for later", and your three rulings on it: decision 0.23 (a puzzle is
 one of the challenges a gift can stand behind), 0.27 (a hint is never a giveaway and never a poem) and 0.28 (the great
@@ -252,7 +252,7 @@ cut into the same levels (question 5).
 
 1. **The Roots, the Drowned Galleries, the Ossuary:** the delver's crust, the float, "Counted". *Built: build 147 (as built, below).*
 2. **The Cloister, the Scriptorium, the Bell-Foundry:** the ringers' rope, "Let it stand", the alarm, used. *Built: build 148 (as built, below).*
-3. **The Spires, the Cairns, the Glacier:** blocks on the ice, a cairn for a step, a fire in the ice.
+3. **The Spires, the Cairns, the Glacier:** blocks on the ice, a cairn for a step, a fire in the ice. *Built: build 149 (as built, below).*
 4. **The Tempest, the Works, the Eye:** the tallest rod, stopping an arm, the weight that falls while he waits.
 5. **The Gardens, the Aqueducts, the Houses:** the bud in the shade, "Carried off", "Let it in".
 6. **The Firmament and the Orrery Wing:** the lens, the hour after.
@@ -361,3 +361,15 @@ Where they are is at the top of `src/side/regions/cloisterpuzzles.js`.
   It does not start by itself when something else rings, as the wing's other tongues do.
 - **What it asks of him:** any shape for the leaf; any but the hammer's for the other two, whose one low jump is not enough for the ringers' sill or the shelf.
 - **For the next ones:** before a puzzle is cut into a room, run `tests/side-level.test.mjs` for the region: it holds that every room beyond is still reached. A door or an opening is six rows; what stands in it need be no taller. In a check, `dress(P)` gives him the whole body that goes with his weapon. A mover with `out: true` is where its puzzle leaves it once its key is in his save, so the walker finds it there. A gate with `fallen: true` stands open when the region's keeper has fallen.
+
+### The Spires' three (build 149, 31 Dec 2026)
+
+Where they are is at the top of `src/side/regions/spirespuzzles.js`.
+
+- **Blocks on the ice.** Changed. Any shelf that fits in the ice cave is one he can jump to (he gets up fourteen rows), so it has a room of its own behind the cave, and the chest is in one of the two blocks. A block is five tiles wide and three high, and so is the pit. The plain one stands on a shelf over the pit: struck east, it slides off the shelf's end and fills it. Then the other, struck west, goes over it and off the
+  edge at the far end, and breaks on the rocks. The wrong way about, the chest is in the pit under the ice. Both are back once he is out of the door. An old block already lies level in the floor by the way in, and there is broken ice at the bottom of the drop: those are the two halves of the rule.
+- **A cairn for a step.** Changed in its place, not its rule. Every ledge over the open field is one he can glide to, so it is in a cave under the horn. The ledge is sixteen rows up, two more than any shape gets. The cairn is five tiles wide and four rows high, with a flat stone on its top so that it is plainly for standing on. It comes after him while his back is to it, as every cairn does, and it hurts if it catches him. When he is up on the
+  ledge it does not stir again.
+- **A fire in the ice.** As the sheet has it. The far fire is on the west side of the pane, so the shut one's ice is seen to go from across it. Struck too soon, the shut fire gives only the sound of a blow on ice.
+- **What it asks of him:** any shape for the first and the last; any but the hammer's for the cairn.
+- **For the next ones:** a mark `chest` with `after: '<key>'` is not there until that puzzle is worked out. A `brazier` with `iced: [x0, y0, x1, y1]` is shut in that ice, and its ice answers to the next nearest fire. Rock is worn when a room is set in, so cut its true edges again after `addRoom`. And try every blow in the browser as well as in the checks: a check that calls the blow by hand does not find out that the blade goes over it.

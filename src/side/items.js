@@ -130,9 +130,9 @@ export function makeItems(scene, R, n){
     const x = (mk.x + 0.5) * T, y = mk.y * T, id = mk.type[0] + mk.x + ',' + mk.y;
     if (mk.type === 'urn'){ if (took(n, id)) continue; const m = flat(ut, 9, 11); m.position.set(x, y, 0.025); list.push({ type: 'urn', id, x, y, m, w: 0.4, h: 0.7 }); }
     else if (mk.type === 'chest'){
-      const prize = !!mk.prize || /^gift:/.test(mk.holds || ''), lone = mk.look === 'lead', rich = prize || /^relic|^thread/.test(mk.holds || ''), tex = lone ? leadTex() : prize ? prizeTex() : chestTex(rich), open = took(n, id), m = lone ? flat(tex, 15, 12) : prize ? flat(tex, 26, 20) : flat(tex, 18, 14); m.position.set(x, y, 0.025); if (lone) m.visible = !open && !!RULE[mk.prize]; else if (open) tex.offset.x = 0.5;
+      const prize = !!mk.prize || /^gift:/.test(mk.holds || ''), lone = mk.look === 'lead', rich = prize || /^relic|^thread/.test(mk.holds || ''), tex = lone ? leadTex() : prize ? prizeTex() : chestTex(rich), open = took(n, id), m = lone ? flat(tex, 15, 12) : prize ? flat(tex, 26, 20) : flat(tex, 18, 14); m.position.set(x, y, 0.025); if (lone) m.visible = !open && !!RULE[mk.prize]; else if (open) tex.offset.x = 0.5; else if (mk.after && !RULE.gates.has(mk.after)) m.visible = false;   // (after: it is not there until that puzzle is worked out. build 149)
       const gl = rich && !open ? halo(prize ? 0xfee761 : 0xffd27a, prize ? 3.4 : 2.2, 0.3) : null; if (gl) gl.position.set(x, y + (prize ? 0.7 : 0.5), 0.02);
-      list.push({ type: 'chest', lone, id, x, y, m, tex, gl, open, holds: mk.holds || 'shards', prize: prize ? mk.prize || 'still' : null, w: prize ? 0.85 : 0.6, h: prize ? 1.2 : 0.85 });
+      list.push({ type: 'chest', lone, id, x, y, m, tex, gl, open, holds: mk.holds || 'shards', after: mk.after || null, prize: prize ? mk.prize || 'still' : null, w: prize ? 0.85 : 0.6, h: prize ? 1.2 : 0.85 });
     }
     else if (mk.type === 'thread'){ if (took(n, id)) continue; const m = flat(tt, 9, 13), gl = halo(0xff5040, 1.6, 0.45); m.position.set(x, y + 0.5, 0.04); gl.position.set(x, y + 0.9, 0.03); list.push({ type: 'thread', id, x, y, m, gl, ph: rnd() * 6 }); }
     else if (mk.type === 'npc'){
@@ -172,6 +172,7 @@ export function makeItems(scene, R, n){
     // an urn: two to four shards (build 88: it was three to six; "I feel like I have so much cash")
     if (it.type === 'urn'){ it.gone = true; scene.remove(it.m); take(n, it.id); spill(it.x, it.y, Math.round((2 + Math.floor(rnd() * 3)) * (has('tally') ? 1.5 : 1))); evs.push({ type: 'urn', at }); }
     else if (it.lone && !it.open && !RULE[it.prize]) return;
+    else if (it.after && !it.open && !RULE.gates.has(it.after)) return;
     else if (it.type === 'chest' && !it.open && it.prize && !RULE[it.prize]){ evs.push({ type: 'held', at }); }   // a wing's prize: held shut while its keeper stands
     else if (it.type === 'chest' && !it.open){ it.open = true; if (it.lone) it.m.visible = false; else it.tex.offset.x = 0.5; if (it.gl){ scene.remove(it.gl); it.gl = null; } take(n, it.id); it.t = 0;
       evs.push({ type: 'chest', at });
@@ -185,6 +186,7 @@ export function makeItems(scene, R, n){
       if (it.gone) continue;
       if (it.type === 'thread'){ it.m.position.y = it.y + 0.5 + Math.sin(t * 2 + it.ph) * 0.12; it.gl.material.opacity = 0.35 + Math.sin(t * 3 + it.ph) * 0.12; if (P.hp > 0 && Math.abs(P.x - it.x) < 0.7 && P.y < it.y + 1.6 && P.y + P.h > it.y + 0.3){ it.gone = true; scene.remove(it.m); scene.remove(it.gl); take(n, it.id); evs.push({ type: 'thread', at: { x: it.x, y: it.y + 0.8 } }); } }
       else if (it.type === 'urn' && P.roll > 0 && Math.abs(P.x - it.x) < 0.55 && Math.abs(P.y - it.y) < 0.6) give(it, evs);   // rolled through
+      else if (it.after && !it.m.visible){ if (RULE.gates.has(it.after)) it.m.visible = true; }
       else if (it.type === 'chest' && it.gl){ if (it.lone) it.m.visible = !!RULE[it.prize]; it.gl.material.opacity = it.prize ? (RULE[it.prize] ? 0.42 + Math.sin(t * 2.4) * 0.14 : 0) : 0.26 + Math.sin(t * 2.4) * 0.08; }   // a prize glows once it can be opened
     }
     for (const N of people){

@@ -48,13 +48,14 @@ import * as DOMEROOM from './regions/dome.js';
 import * as SHUNTINGYARD from './regions/shuntingyard.js';
 import * as DARKROOM from './regions/darkroom.js';
 import * as CLOISTERPUZZLES from './regions/cloisterpuzzles.js';
+import * as SPIRESPUZZLES from './regions/spirespuzzles.js';
 import * as ROOTSPUZZLES from './regions/rootspuzzles.js';   // (phase 22: the puzzles)
 // the wings set into a region after it is built (so the region itself is not changed): by region, { left: columns added
 // to its west, build(X) }
 const WINGS = { 0: [DROWNED.wing, OSSUARY.after], 1: [SCRIPTORIUM.wing, FOUNDRY.wing, REFECTORY.wing], 2: [CAIRNS.wing, GLACIER.wing], 3: [WORKS.wing, EYE.wing], 4: [AQUEDUCTS.wing, HOUSES.wing], 5: [ORRERY.wing] };   // a region's wings: each `left` columns added west of it or `right` columns east, and what it builds there
 // (build 116) what is built past a wing's far end, or under or over a region, in the rows the lift left for it (docs/edges-sheet.md).
 // Built last, after the keeper's rule, so that the rooms there were keep their order (a save keeps the rooms he has seen by it)
-const EDGES = { 0: [ROOTSFAR.far, DRAWHOUSE.far, ROOTSPUZZLES.far], 1: [CLOISTERFAR.far, FACES.far, CHAPTERHOUSE.far, CLOISTERPUZZLES.far], 2: [SPIRESFAR.far, FACES.far, FACES.cliffs, ROPEBRIDGE.far], 3: [TEMPESTFAR.far, FACES.far, FACES.cliffs, LOOKDECK.far], 4: [GARDENSFAR.far, FACES.far, WALLEDGARDEN.far], 5: [FIRMAMENTFAR.far, FACES.far, SHARD.far, DARKROOM.far], 6: [WORKINGSFAR.far, SHUNTINGYARD.far], 7: [VEINFAR.far, RINGROOM.far], 8: [FLOODEDFAR.far, DOMEROOM.far], 9: [SHAFTFAR.far, WINDINGSHAFT.far], 10: [HOLLOWFAR.far, POWDERROOM.far] };
+const EDGES = { 0: [ROOTSFAR.far, DRAWHOUSE.far, ROOTSPUZZLES.far], 1: [CLOISTERFAR.far, FACES.far, CHAPTERHOUSE.far, CLOISTERPUZZLES.far], 2: [SPIRESFAR.far, FACES.far, FACES.cliffs, ROPEBRIDGE.far, SPIRESPUZZLES.far], 3: [TEMPESTFAR.far, FACES.far, FACES.cliffs, LOOKDECK.far], 4: [GARDENSFAR.far, FACES.far, WALLEDGARDEN.far], 5: [FIRMAMENTFAR.far, FACES.far, SHARD.far, DARKROOM.far], 6: [WORKINGSFAR.far, SHUNTINGYARD.far], 7: [VEINFAR.far, RINGROOM.far], 8: [FLOODEDFAR.far, DOMEROOM.far], 9: [SHAFTFAR.far, WINDINGSHAFT.far], 10: [HOLLOWFAR.far, POWDERROOM.far] };
 export { T, ROOM, EMPTY, ROCK, LEDGE, SPIKES, CRACKED, GLASS_A, GLASS_B, HOLD, DOOR, GIVEN, LIVE, VELLUM, SHUTTER, STILLED, FACED, MELT, IRON_A, IRON_B, CALM, KEPT, ROUGH, TIER_A, TIER_B, SLUICE };
 
 // ---- the first region: up from the bottom of the mountain
@@ -450,7 +451,7 @@ const REGIONS = [
     layout: [[0, 0, start], [1, 0, corridor], [2, 0, pithead], [2, 1, oldshaft], [1, 1, shaft], [0, 1, tunnel], [0, 2, chamber], [1, 2, ascent], [2, 2, gallery], [3, 2, well, 1, 2], [0, 3, roost], [1, 3, bridge], [2, 3, grotto], [2, 4, arena, 2, 2], ...OSSUARY.LAYOUT], looks: OSSUARY.LOOKS },
   { name: 'The Cloister', theme: 'cloister', sub: 'a monastery that rang its bell for the flame', card: 'The caves are below you. Keep climbing.', epithet: 'IT RINGS FOR A LIGHT IT CANNOT SEE', quiet: ['chapel', ...SCRIPTORIUM.QUIET, ...FOUNDRY.QUIET, ...REFECTORY.QUIET], enemies: { ...SCRIPTORIUM.enemies, ...FOUNDRY.enemies, ...CLOISTERFAR.enemies, ...CLOISTERPUZZLES.enemies }, ai: { ...SCRIPTORIUM.ai, ...FOUNDRY.ai, ...CLOISTERFAR.ai, ...CLOISTERPUZZLES.ai }, deco: (px, PAL) => ({ ...SCRIPTORIUM.decoDef(px, PAL), ...FOUNDRY.decoDef(px, PAL), ...REFECTORY.decoDef(px, PAL), ...CLOISTERFAR.decoDef(px, PAL) }), looksDef: { ...SCRIPTORIUM.looks, ...FOUNDRY.looks, ...CLOISTERFAR.looks }, seed: 7654321, wear: { sag: 0.55, swell: 0.5, humps: 0.4 },
     layout: [[0, 0, undercroft], [1, 0, nave, 2, 1], [3, 0, belfry, 1, 3], [0, 1, stairwell, 1, 2], [1, 1, cells], [2, 1, library], [1, 2, cloister, 2, 1], [1, 3, chapel, 2, 1]] },
-  { name: 'The Spires', theme: 'spires', sub: 'the open air, and the high pass', card: 'Out of the stone, into the cold and the open sky.', epithet: 'IT COILS ON THE PASS, AND LETS NONE BY', quiet: ['crown', ...CAIRNS.QUIET, ...GLACIER.QUIET], enemies: { ...CAIRNS.enemies, ...GLACIER.enemies }, ai: { ...CAIRNS.ai, ...GLACIER.ai }, deco: (px, PAL) => ({ ...CAIRNS.decoDef(px, PAL), ...GLACIER.decoDef(px, PAL) }), looksDef: GLACIER.looks, seed: 2468102, fill: EMPTY, sky: true, wear: { sag: 1.1, swell: 0.5, humps: 0.6 },
+  { name: 'The Spires', theme: 'spires', sub: 'the open air, and the high pass', card: 'Out of the stone, into the cold and the open sky.', epithet: 'IT COILS ON THE PASS, AND LETS NONE BY', quiet: ['crown', ...CAIRNS.QUIET, ...GLACIER.QUIET], enemies: { ...CAIRNS.enemies, ...GLACIER.enemies, ...SPIRESPUZZLES.enemies }, ai: { ...CAIRNS.ai, ...GLACIER.ai, ...SPIRESPUZZLES.ai }, deco: (px, PAL) => ({ ...CAIRNS.decoDef(px, PAL), ...GLACIER.decoDef(px, PAL) }), looksDef: GLACIER.looks, seed: 2468102, fill: EMPTY, sky: true, wear: { sag: 1.1, swell: 0.5, humps: 0.6 },
     layout: [[0, 0, mouth], [1, 0, saddle, 2, 1], [0, 1, massif], [1, 1, nest], [2, 1, spire, 1, 2], [0, 2, hollow], [1, 2, ropeway], [0, 3, chimney], [1, 3, brow], [0, 4, icecave, 2, 1], [2, 3, teeth, 1, 2],
       [0, 5, eyrie, 2, 1], [2, 5, span], [0, 6, crown, 2, 2]], cols: 3 },
   // each in its own file (regions/); the Tempest with what its wing brings (regions/works.js)
@@ -734,7 +735,10 @@ function finish(L){
   const meltOf = new Map(), braziers = L.marks.filter(m => m.type === 'brazier'), roomAt = (x, y) => (L.rooms || []).find(r => !r.ghost && x >= r.tx0 && x < r.tx1 && y >= r.ty0 && y < r.ty1);
   const nearest = (x, y) => { const R0 = roomAt(x, y); let best = null, bd = 1e9; for (const b of braziers){ if (roomAt(b.x, b.y) !== R0) continue; const d = Math.hypot(b.x - x, b.y - y); if (d < bd){ bd = d; best = b; } } return best && best.x + ',' + best.y; };
   if (braziers.length){ for (let k = 0; k < L.tiles.length; k++) if (L.tiles[k] === MELT){ const key = nearest(k % L.W, Math.floor(k / L.W)); if (key) meltOf.set(k, key); }
-    for (const m of L.marks) if (m.ice) m.fire = nearest(m.x, m.y); }
+    for (const m of L.marks) if (m.ice) m.fire = nearest(m.x, m.y);
+    // a brazier that is itself shut in ice (build 149): that ice is not its own, but the next nearest one's; until that one is lit a blow only rings on it
+    for (const b of braziers) if (b.iced){ const [x0, y0, x1, y1] = b.iced; let best = null, bd = 1e9; for (const q of braziers){ if (q === b || q.iced || roomAt(q.x, q.y) !== roomAt(b.x, b.y)) continue; const d = Math.hypot(q.x - b.x, q.y - b.y); if (d < bd){ bd = d; best = q; } }
+      if (best){ b.shutBy = best.x + ',' + best.y; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (L.tiles[y * L.W + x] === MELT) meltOf.set(y * L.W + x, b.shutBy); } } }
   // the gates (rooms.js SLUICE): each tile of one answers to its gate's key
   const gateOf = new Map(), gateBase = {}, gateFloat = {}, gateFallen = {}; for (const m of L.marks) if (m.type === 'gate'){ if (m.fallen) gateFallen[m.key] = true; gateBase[m.key] = m.y; if (m.float) gateFloat[m.key] = m.float; }   // (gateFloat: a lid hung on a float: up while the water that breathes is over this height. build 147)
   for (const m of L.marks) if (m.type === 'gate') for (let y = m.y; y < m.y + (m.h || 1); y++) for (let x = m.x; x < m.x + (m.w || 1); x++) if (L.tiles[y * L.W + x] === SLUICE) gateOf.set(y * L.W + x, m.key);
@@ -810,7 +814,7 @@ function nooks(tiles, W, H, marks, rooms, S, M, n){
 }
 // each is moved to the best place in its room: a flat floor seven tiles wide with six of air over it, clear of the other
 // markers. Ordric stands four tiles from the room's flame (on the side with room); the others as near the room's middle as fits
-const NOT_FOE = new Set(['crust', 'gauge', 'catch', 'teller', 'bellpull', 'leaf', 'novice', 'longshelf', 'longtongue', 'spawn', 'torch', 'crystal', 'shrine', 'boss', 'exit', 'npc', 'pass', 'arrive', 'urn', 'chest', 'thread', 'bloom', 'updraft', 'pool', 'bell', 'keep', 'deco', 'runnel', 'gust', 'rod', 'flow', 'mover', 'glamp', 'water', 'raft', 'dlamp', 'valve', 'gate']);
+const NOT_FOE = new Set(['crust', 'gauge', 'catch', 'teller', 'bellpull', 'leaf', 'novice', 'longshelf', 'longtongue', 'iceyard', 'iceblock', 'broadcairn', 'spawn', 'torch', 'crystal', 'shrine', 'boss', 'exit', 'npc', 'pass', 'arrive', 'urn', 'chest', 'thread', 'bloom', 'updraft', 'pool', 'bell', 'keep', 'deco', 'runnel', 'gust', 'rod', 'flow', 'mover', 'glamp', 'water', 'raft', 'dlamp', 'valve', 'gate']);
 function stations(tiles, W, H, marks, rooms, S){
   if (!S) return;
   const at = (i, j) => i < 0 || j < 0 || i >= W || j >= H ? ROCK : tiles[j * W + i], solid = t => t === ROCK || t === LEDGE;

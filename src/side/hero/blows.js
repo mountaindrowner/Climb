@@ -48,12 +48,16 @@ function worth(w, P, A, e, d, met){
 function gifts(P, A, w, sw, h){ if (TRIAL.on || !A || !sw || !X.has) return 0; const last = A.special || A.i === 2, n = sw.at.length || 1, e = w === 'sword' ? X.G.edge || 0 : 0; return ((e >= 2 || e && last ? 1 : 0) + (last && X.has('whetstone') ? 1 : 0)) / n; }
 // one blow, over everything it could touch. blade: the lines it went along (sweep.js); or o.box, a place. from: where it
 // is struck from. front, back: how far it goes either way, for what is not a creature
+// a thing that stands where it is (a fire, a lever, a rope: prop) and that his own step took him through on the way to this
+// blow: it is struck. The blade comes down past it, and he had it in front of him when he began (build 149; a creature is not
+// a thing: what gets past his guard there is the fight)
+export const ranThrough = (P, A, e) => { if (!A || A.x0 == null || !e.d.prop) return false; const y0 = e.d.fly ? e.y - e.d.h / 2 : e.y, y1 = e.y + (e.d.fly ? e.d.h / 2 : e.d.h), f = P.face || 1; return (e.x - A.x0) * f > 0 && (P.x - e.x) * f > -0.2 && Math.abs(P.x - A.x0) > 0.2 && y1 > P.y && y0 < P.y + 2.2; };
 export function strikeAll(P, A, w, h, front, back, dmg, o = {}){
   const K = KIT[w], out = [], H = { ...(K.heavy || {}), sure: true }, third = A && !A.special && A.i === 2 && w === 'hammer', seen = o.seen || new Set(); let any = false; const sw = A && MADE[w] ? A.special ? MADE[w][A.special] : MADE[w].combo[A.i] : null, moved = []; let wt = 0, ruled = false, touched = null; const kind = kindOf(w, sw, h), slam = !!(h && (h.k === 'rocks' || sw && MOVES[sw.move].quake && Math.abs(MOVES[sw.move].quake - h.t) < 0.09));
   H.near = 0; if (third){ H.knock = 1.8; H.stagger = 1.3; } dmg += gifts(P, A, w, sw, h);
   const Q = P, E = X.E, blade = o.blade || null;
   for (const e of [...E.list]){ if (!e.alive || seen.has(e) || Math.abs(e.x - P.x) > 14 || Math.abs(e.y - P.y) > 12) continue;
-    const met = blade ? touches(blade, drawnOf(e)) : null; if (!met && !o.box) continue;
+    let met = blade ? touches(blade, drawnOf(e)) : null; if (!met && blade && ranThrough(P, A, e)) met = { x: e.x, y: e.y + (e.d.fly ? 0 : e.d.h * 0.6), tip: false }; if (!met && !o.box) continue;
     const d = Math.abs((met ? met.x : e.x) - P.x), [m, by] = worth(w, P, A || {}, e, d, met), hp = e.hp, x0 = e.x, one = { ...E, list: [e] }, one0 = out.length; let guard = null, was = false;
     if (third && e.d.guard){ guard = e.d.guard; was = guard(e, P); if (was) e.d.guard = null; }
     let hit = false;
@@ -166,7 +170,7 @@ TRIAL.swing = (P, A, sw, dt) => {
   // the greatsword, held behind him
   if (K.hold && !A.special && A.phase === 'wind' && IN.held.attack && A.held < most && A.t >= sw.wind * 0.68){ A.held += dt; const was = A.charge; A.charge = Math.min(1, A.held / HOLD); A.t -= dt; A.holding = true; A.drive = 0; A.lift = null;
     if (was < 1 && A.charge >= 1){ X.fx.ring({ x: P.x - P.face * 1.2, y: P.y + 1.4 }, 0xffd27a); X.R.glint(P.x - P.face, P.y + 1.6, 0xffd27a, 1.2, 5, 0.3); X.sfx.parry(); } return; }
-  A.holding = false; const t0 = A.T, t1 = A.T = t0 + dt, D = root(sw.move), a = pose(D, t0, { mx: 0, y: 0 }), b = pose(D, t1, { mx: 0, y: 0 });
+  A.holding = false; if (A.x0 == null) A.x0 = P.x; const t0 = A.T, t1 = A.T = t0 + dt, D = root(sw.move), a = pose(D, t0, { mx: 0, y: 0 }), b = pose(D, t1, { mx: 0, y: 0 });
   if (A.sky){ A.drive = null; A.lift = null; } else {
     A.drive = (b.mx - a.mx) / dt / 16 * P.face; const y0 = a.y || 0, y1 = b.y || 0;
     if (y1 > 0 && P.grounded && y0 < y1){ P.grounded = false; P.airTop = P.y; }

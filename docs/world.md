@@ -404,7 +404,7 @@ Corwen on the saddle.
 
 **Underneath.** The fear of falling: height and exposure.
 
-**Rooms.** mouth · saddle · nest · spire · hollow · ropeway (*the rope bridge: the Roped*) · chimney · icecave (*the Glacier Galleries open off it*) ·
+**Rooms.** mouth · saddle · nest · spire · hollow · ropeway (*the rope bridge: the Roped*) · chimney · icecave (*the Glacier Galleries open off it; the ice store behind it*, build 149) ·
 teeth · eyrie · span · crown · *the cairn-field* (new: the way to the Cairns).
 
 ### The Pilgrims' Cairns
@@ -423,7 +423,7 @@ facing downhill, who will not let anyone go up past him.
 **Underneath.** Avoidance, with good reasons. Among the cairns there is one with his name on it, from before he fell. He
 can knock it down.
 
-**Rooms.** *the wind gap* · *the cairn-field* · *the reasons* (the stones' words) · *the Turned* · *his cairn* · *the
+**Rooms.** *the wind gap* · *the cairn-field* (*the fold, a cave under its horn*, build 149) · *the reasons* (the stones' words) · *the Turned* · *his cairn* · *the
 scree run* (a shortcut down to the mouth).
 
 ### The Glacier Galleries
@@ -441,7 +441,7 @@ drift.
 
 **Underneath.** Freezing: the rest that becomes stopping. Mirel sits here once, and gets up.
 
-**Rooms.** *the shelter* · *the sitters* · *the deep ice* · *the Seated* · *the meltwater* (a stream running out; a shortcut).
+**Rooms.** *the shelter* · *the sitters* · *the deep ice* (*a fire shut in ice on its lowest floor*, build 149) · *the Seated* · *the meltwater* (a stream running out; a shortcut).
 
 ### The Last Hut
 *Seam, Spires to Tempest · 6 screens*
