@@ -326,7 +326,7 @@ export function stepPlayer(P, dt){
   // a bloom underfoot throws him high (and gives him his air jump back)
   if (P.grounded && LEVEL.pads.size && P.hp > 0){
     const m = LEVEL.pads.get(ty(P.y + 0.01) * LEVEL.W + tx(P.x));
-    if (m){ P.vy = launchSpeed(BLOOM.height, MV.launch.ground); P.launch = MV.launch.ground; P.jumpT = 0; P.grounded = false; P.crouch = false; P.roll = 0; P.plant = 0; P.atk = null; P.bounce = true; P.airJumps = FEEL.doubleJump ? 1 : 0; P.airTop = P.y; ev(P, 'bloom', { m }); }
+    if (m && (m.type !== 'bud' || RULE.gates.has(m.key))){ P.vy = launchSpeed(BLOOM.height, MV.launch.ground); P.launch = MV.launch.ground; P.jumpT = 0; P.grounded = false; P.crouch = false; P.roll = 0; P.plant = 0; P.atk = null; P.bounce = true; P.airJumps = FEEL.doubleJump ? 1 : 0; P.airTop = P.y; ev(P, 'bloom', { m }); }
   }
   // ---- catching an edge in the air: a wall just ahead whose top is within reach above his feet, and he pressing
   // toward it. Only on the way up (GRAB): never while he is coming down, dropping through a plank, or holding down.

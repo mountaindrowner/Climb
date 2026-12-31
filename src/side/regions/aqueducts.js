@@ -133,7 +133,7 @@ const pix = (T3, w, h, paint) => { const c = document.createElement('canvas'); c
 const mesh = (T3, map, w, h, more = {}) => new T3.Mesh(new T3.PlaneGeometry(w, h), new T3.MeshBasicMaterial({ map, transparent: true, alphaTest: 0.5, ...more }));
 const spokes = (f, n, rim, hub, dark) => { const c = n / 2; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++){ const d = Math.hypot(x + 0.5 - c, y + 0.5 - c); if (d < c && d > c - 1.2) f(dark, x, y, 1, 1); else if (d <= c - 1.2 && d > c - 3.2) f(rim, x, y, 1, 1); } for (let a = 1; a < n - 1; a++){ f(rim, a, Math.floor(c) - 1, 1, 2); f(rim, Math.floor(c) - 1, a, 2, 1); } f(dark, Math.floor(c) - 2, Math.floor(c) - 2, 4, 4); f(hub, Math.floor(c) - 1, Math.floor(c) - 1, 2, 2); };
 let TEX = null;
-const texes = T3 => TEX || (TEX = {
+export const texes = T3 => TEX || (TEX = {
   post: pix(T3, 10, 14, f => { f('#181425', 2, 0, 6, 14); f('#8b9bb4', 3, 1, 4, 13); f('#c0cbdc', 3, 1, 1, 13); f('#181425', 0, 11, 10, 3); f('#5a6988', 1, 12, 8, 2); }),
   wheel: pix(T3, 14, 14, f => spokes(f, 14, '#d77643', '#feae34', '#181425')),
   frame: pix(T3, 22, 56, f => { f('#181425', 0, 0, 22, 56); f('#5a6988', 1, 1, 20, 54); f('#8b9bb4', 1, 1, 3, 54); f('#3a4466', 17, 1, 4, 54); for (let y = 8; y < 56; y += 9) f('#3a4466', 1, y, 20, 1); f('#181425', 5, 30, 12, 26); f('#262b44', 6, 31, 10, 25); for (let x = 7; x < 16; x += 3) f('#181425', x, 31, 1, 25); }),

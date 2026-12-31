@@ -96,7 +96,7 @@ test('the Assayer\'s grate, from under it: a ring on its bar, in the flue below;
   LV.setGates({ unbar: 1 }); assert.ok(LV.RULE.gates.has('unbar'), 'his save keeps it unbarred'); LV.setGates(); assert.ok(!LV.RULE.gates.has('unbar'));
   const props = readFileSync(new URL('../src/side/props.js', import.meta.url), 'utf8'); assert.ok(/for \(const B of grates\) B\.m\.visible = !\(RULE\.still \|\| RULE\.gates\.has\('unbar'\)\);/.test(props), 'and it is not drawn when it is open');
   // no other level has such a ring: a grate anywhere else opens only when its keeper falls
-  for (let n = 0; n < LV.LEVELS.length; n++) if (n !== 7) assert.equal(LV.loadLevel(n).marks.filter(m => m.bars).length, 0, LV.LEVELS[n].name);
+  for (let n = 0; n < LV.LEVELS.length; n++) if (n !== 7) assert.equal(LV.loadLevel(n).marks.filter(m => m.type === 'ring' && m.bars).length, 0, LV.LEVELS[n].name);
 });
 
 test('the long way out, played without the grip and with no keeper down: the Hollow, the Shaft, the Vein, the Workings', () => {

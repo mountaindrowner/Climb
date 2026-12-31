@@ -182,21 +182,23 @@ export const ai = {
     const d = e.d, R = c.RULE, T = c.T, K = KEEPER; e.fr = e.fr || 0; e.dirn = e.dirn || 1;
     if (!e.doors){ e.doors = (c.marks || []).filter(m => m.type === 'deco' && m.kind === 'servdoor').map(m => ({ x: (m.x + 0.5) * T, y: m.y * T })); const mine = e.doors.filter(q => Math.abs(q.y - e.home.y) < 1 && Math.abs(q.x - e.home.x) < 30); e.lo = Math.min(e.home.x, ...mine.map(q => q.x)); e.hi = Math.max(e.home.x, ...mine.map(q => q.x)); }
     if (e.wronged && !wingRoom(c, P.x, P.y + 1)) e.wronged = false;      // he is out of the houses: it lets him go
-    const things = ((c.E && c.E.list) || []).filter(s => s.type === 'setting' && s.broken), after = e.wronged, sameFloor = y => Math.abs(y - e.y) < K.floor;
+    if (e.pantry === undefined) e.pantry = (c.rooms || []).find(r => r.name === 'pantry') || null;   // (a wall is between the pantry and the hall, near as their floors are)
+    const shut = (x, y) => !!e.pantry && x > e.pantry.x0 && x < e.pantry.x1 && y < e.pantry.y1;
+    const things = ((c.E && c.E.list) || []).filter(s => (s.type === 'setting' || (s.type === 'spiltcup' && R.gates.has('servbar'))) && s.broken), after = e.wronged, sameFloor = (y, x = e.x) => Math.abs(y - e.y) < K.floor && shut(x, y) === shut(e.x, e.y);   // (the cup in the pantry is its to set right once its door there is unbarred: regions/gardenspuzzles.js)
     const hide = on => { e.gone = on; if (e.sprite) e.sprite.g.visible = !on; if (e.stand && !e.sprite) e.stand.visible = !on; };
     // where it is wanted: the nearest thing out of its place (one on its own floor first); else him, if he struck it; else its round
-    let goal = null; if (things.length){ const near = things.slice().sort((a, b) => (sameFloor(a.y) ? 0 : 50) + Math.abs(a.x - e.x) - (sameFloor(b.y) ? 0 : 50) - Math.abs(b.x - e.x))[0]; goal = { x: near.x, y: near.y, thing: near }; } else if (after) goal = { x: P.x, y: P.y }; else if (!sameFloor(e.home.y) || e.x < e.lo - 1 || e.x > e.hi + 1) goal = { x: e.home.x, y: e.home.y, home: true };
+    let goal = null; if (things.length){ const near = things.slice().sort((a, b) => (sameFloor(a.y, a.x) ? 0 : 50) + Math.abs(a.x - e.x) - (sameFloor(b.y, b.x) ? 0 : 50) - Math.abs(b.x - e.x))[0]; goal = { x: near.x, y: near.y, thing: near }; } else if (after) goal = { x: P.x, y: P.y }; else if (!sameFloor(e.home.y, e.home.x) || e.x < e.lo - 1 || e.x > e.hi + 1) goal = { x: e.home.x, y: e.home.y, home: true };
     if (e.st === 'away'){ if (e.tm >= K.away){ const to = e.dest || e.doors[0]; e.x = to.x; e.y = to.y; hide(false); c.events.push({ type: 'servdoor', e, at: { x: e.x, y: e.y + 1 } }); c.go('walk'); } return; }
     const P1 = Math.abs(P.x - e.x) < K.reach && sameFloor(P.y) && (things.length || after);
     if (e.st === 'wind'){ c.anim(e, 'attack', Math.min(1, e.tm / K.wind) * 0.7);
       if (e.tm >= K.wind){ if (Math.abs(P.x - e.x) < K.reach + 0.3 && Math.sign(P.x - e.x) !== -e.face && sameFloor(P.y) && !c.isRollInv(P)){ if (P.blocking && P.face === -e.face){ e.flash = 0.08; c.events.push({ type: 'block', at: { x: P.x + P.face * 0.5, y: P.y + 1.2 }, mine: true, e }); } else c.hurt(P, 1, e.x, d.word); } c.events.push({ type: 'swept', e, at: { x: e.x + e.face * 1.2, y: e.y + 0.3 } }); c.go('rest'); } return; }
     if (e.st === 'rest'){ c.anim(e, 'attack', 0.9); if (e.tm >= K.rest) c.go('walk'); return; }
     if (P1 && e.st !== 'tend'){ e.face = Math.sign(P.x - e.x) || e.face; c.go('wind'); c.events.push({ type: 'tell', e }); return; }
-    if (e.st === 'tend'){ c.anim(e, 'attack', (e.tm / K.tend * 2) % 1 * 0.4); if (!goal || !goal.thing || Math.abs(goal.x - e.x) > 1.2 || !sameFloor(goal.y)) c.go('walk'); else if (e.tm >= K.tend){ goal.thing.right = true; c.go('walk'); } return; }
+    if (e.st === 'tend'){ c.anim(e, 'attack', (e.tm / K.tend * 2) % 1 * 0.4); if (!goal || !goal.thing || Math.abs(goal.x - e.x) > 1.2 || !sameFloor(goal.y, goal.x)) c.go('walk'); else if (e.tm >= K.tend){ goal.thing.right = true; c.go('walk'); } return; }
     if (!goal){ const tx = e.dirn > 0 ? e.hi : e.lo; if (Math.abs(tx - e.x) < 0.15) e.dirn = -e.dirn; const s = Math.sign(tx - e.x); e.face = s || e.face; e.x += s * Math.min(Math.abs(tx - e.x), K.speed * dt); e.fr = (e.fr + dt * 0.8) % 1; if (e.st !== 'round') c.go('round'); c.anim(e, 'walk', e.fr); return; }
     // on its floor: go to it. On another: to the nearest servants' door here, and out by the one nearest it there
     let tx = goal.x;
-    if (!sameFloor(goal.y)){ const here = e.doors.filter(q => sameFloor(q.y)).sort((a, b) => Math.abs(a.x - e.x) - Math.abs(b.x - e.x))[0], there = e.doors.filter(q => Math.abs(q.y - goal.y) < K.floor && Math.abs(q.x - goal.x) < 24).sort((a, b) => Math.abs(a.x - goal.x) - Math.abs(b.x - goal.x))[0];
+    if (!sameFloor(goal.y, goal.x)){ const here = e.doors.filter(q => sameFloor(q.y, q.x)).sort((a, b) => Math.abs(a.x - e.x) - Math.abs(b.x - e.x))[0], there = e.doors.filter(q => Math.abs(q.y - goal.y) < K.floor && Math.abs(q.x - goal.x) < 24 && shut(q.x, q.y) === shut(goal.x, goal.y)).sort((a, b) => Math.abs(a.x - goal.x) - Math.abs(b.x - goal.x))[0];
       if (!here || !there){ c.anim(e, 'stand', 0); return; }   // no door of its own to where he is: it waits
       if (Math.abs(here.x - e.x) < 0.2){ e.dest = there; hide(true); c.events.push({ type: 'servdoor', e, at: { x: e.x, y: e.y + 1 } }); c.go('away'); return; } tx = here.x; }
     else if (goal.thing && Math.abs(goal.x - e.x) < 0.9){ e.face = Math.sign(goal.x - e.x) || e.face; c.go('tend'); return; }

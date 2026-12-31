@@ -64,6 +64,7 @@ The plain summary for a reader is in `CHANGELOG.md`.
 | 148 | 31 Dec 2026 | `b4e0d96` | Phase 22, the Cloister's three puzzles: the ringers' rope in the belfry, "Let it stand" in the copying hall, and "The alarm, used" on the casting floor, with a small new room over it, the founders' gallery. A chest of shards behind each | three more things a level's opened gates can name (`ringers`, `leaf`, `alarm`); nothing moved | yes |
 | 149 | 31 Dec 2026 | `PENDING` | Phase 22, the Spires' three puzzles: blocks on the ice, in the ice store (a new room behind the ice cave); a cairn for a step, in the fold (a new cave under the horn); and a fire in the ice, on the deep ice's lowest floor. A chest of shards behind each. A blow that carries him past a fire, a lever or a rope strikes it now | two more things a level's opened gates can name (`blocks`, `step`), and two more fires; nothing moved | yes (now) |
 | 150 | 31 Dec 2026 | `PENDING150` | Phase 22, the Tempest's three puzzles: the tallest rod, on the anchorage's deck; stopping an arm, in the Wreck of the Works (a new room past the cranes, the far pier); and the weight that falls while he waits, in the Eye of the Storm. A chest of shards behind each | three more things a level's opened gates can name (`rods`, `arm`, `weight`); nothing moved | yes |
+| 151 | 31 Dec 2026 | `PENDING151` | Phase 22, the Gardens' three puzzles: the bud in the shade, in the canopy; "Carried off", in the Aqueducts' sluices; and "Let it in", at the end of the Keepers' Houses' long table, with a small new room there, the pantry, and a passage over it. A chest of shards behind each | four more things a level's opened gates can name (`bud`, `carried`, `servbar`, `cupboard`); nothing moved | yes |
 | 141 | 25 Dec 2026 | `a9339cb` | Phase 21, the seventh miniboss: the Hoistman, in the new winding-shaft beside the Great Shaft's drop. The only way to him is in the kibble he hauls, and he lets go of what he finds in it; the rope on him is his cover; from half he swings it from wall to wall; afterwards it is a lift; the Hoistman's Hook (cold air lifts you) | no (as it was) | yes |
 | 140 | 24 Dec 2026 | `cb5295f` | Phase 21, the sixth miniboss: the Shot-firer, in the new powder-room at the west end of the Hollow's circles. He sets a charge, lights the fuse and backs off: cut the fuse, or crouch in a rut while the blast goes over; his own roof can come down on him; the Shot-firer's Tin (cracked stone you break hurts what is close to it); a way up from the circles to the roof's water | no (follows) | yes |
 | 139 | 24 Dec 2026 | `c180055` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes |
@@ -166,6 +167,53 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 151: the Gardens' three puzzles
+
+*Phase 22, the fifth of its ten builds (the sheet: `docs/phase22-sheet.md`, now as built).
+Pictures: `docs/puzzles-build151.png` (desktop) and `docs/puzzles-phone-build151.png`.*
+
+**For the player**
+
+- **The bud in the shade** (the Gardens, the canopy, its west end). The blooms in the garden stand open in the sun. Here is one that is shut. There is a roof light over it, and a vine has grown across the light and hangs down almost to the bud.
+- **Carried off** (the Aqueducts, the sluices, the top landing). A chest stands on a ledge under a fall of water. The fall has a wheel, of lead, and beside the wheel a keeper stands in a dry channel. Turn the wheel and it turns it back.
+- **Let it in** (the Keepers' Houses, past the end of the long table). There is a small pantry there now, with a cupboard, and a cup lying on its side on a little table. The servants' door at the far end is barred, and the bar is on the other side.
+- **Nothing is lost by getting one wrong.** The vine grows back, the wheel is turned back, the channel fills again and its keeper is back when you have rested. Once done, each stays done.
+- **To try:** look for what is different before you strike anything. Then tell me which you had at once, and which took a few goes.
+
+**What changed**
+
+- **The three of them** (`src/side/regions/gardenspuzzles.js`): cut into the rooms last of all. Moved to make room: the canopy's crystal (from where the bud is, seven tiles east). The landing's own sluice-keeper walks six tiles, not eleven, so it does not stand in front of the new one. One painted gate on the wall of the sluices is gone; a real one is near it.
+- **The pantry:** one new room, one screen, east of the long table's stair, and over it a servants' passage from the lane's stair.
+- **A bloom that is shut** (`motor.js`): does not throw him until it has opened.
+- **A fall that can be stopped for good** (`level.js`, `until`): it runs until its puzzle is worked out.
+- **A chest that no blow reaches** (`items.js`, `within`): the one in the cupboard until its doors open, and the one under the fall until the water stops. Before this he could stand under the ledge and break it open through the water.
+- **The Housekeeper** (`houses.js`): sets the cup right too, once its door is unbarred. The pantry is a floor of its own to it, so it comes by the door and not through the wall.
+- **When a keeper has fallen:** with the Lock open, the lead wheel is only a wheel. With the Housekeeper broken, nobody keeps the cupboard, and it opens as he comes near.
+
+**Changed from the sheet, and why.**
+*The bud:* the light is a shaft at the canopy's west end, behind a curtain of wall hung from the roof, and the terrace it throws him to is on the wall between the canopy and the sundial. He comes down from it into the sundial, so the way back is the prize's own way down. The bud throws whoever steps on it once it is open, as every bloom does; one walking through to the sundial can be thrown, and lands unhurt.
+*Carried off:* the sluices' own keepers can be broken, so one of them by the wheel would be a fight and not a puzzle. This one has stood so long in its channel that lime has set round its feet: nothing hurts it, and it hurts nobody. It is carried to the foot of the fall below, not of all the sluices, and it stays there until he rests; it does not walk back. So the sheet's check, that its walk is longer than his climb, has nothing to measure. The channel runs seven seconds from one turn, then its tank is empty and fills again. Once he has stopped the fall it stays stopped.
+*Let it in:* in the hall itself the Housekeeper can already walk to everything, so a barred door there would keep nothing out. The cupboard, the cup and the door are in a room of their own at the hall's end.
+
+**Checked**
+
+- 19 new checks (`tests/side-puzzles-gardens.test.mjs`): each puzzle by its own rule with the real motor and creatures, left half done and tried again, kept in the save; and the walk of the whole Gardens with nothing worked out (neither terrace nor ledge is come to, the cupboard is shut) and with everything (all three).
+- 960 checks, all pass. **The whole set was run once, on builds 149 to 152 together**, since the four were finished at the same time: 968 of 971 passed, the other three were put right, and their files run again pass in full (what they were: build 149).
+- **Played in the test browser**, each from the first look to the chest, desktop (1280 by 720) and phone (844 by 390, touch): no page errors. The creatures round about were taken out for these plays, and he was put down at the start of each part rather than walked there. On the phone the page was the phone's and the keys were a keyboard's; the buttons were on the screen and were not pressed.
+- **Real blows** from all six weapons, in the browser, at the vine, the root, both wheels and the bar. All six find each of them, though not from everywhere: with the bow the channel's wheel needs a shot from the air (two of three tries hit), because the block it stands on stops a level one. The bar cannot be drawn from the pantry with any of them.
+
+**What the checks found**
+
+- The chest under the fall could be broken open from the shelf below it, through the water, with nothing worked out (above).
+- Two that build 149 had put right already, for every region: an arrow pushed what it hit along, and his first blow could carry him past a thin wheel before the blade came down.
+- For one try in 480 the hooks beat the keeper to the ledge. It turns its wheel back in a fifth of a second now, not three tenths, and none of 480 tries with each weapon gets there.
+
+**Not checked**
+
+- With the hammer he cannot reach the vine's root (he never could reach the chest on that ledge with it). He has the sword for it.
+- The fights round the puzzles were not played as part of them: the landing's own sluice-keeper does interrupt him at the lead wheel if it is left standing.
+- A real phone, and real fingers.
 
 ### Build 150: the Tempest's three puzzles
 

@@ -544,7 +544,7 @@ put the pack down and does not know what to do with her hands), Corwen on the te
 **Underneath.** Worry left to grow; and rest.
 
 **Rooms.** stormdoor · terraces · wellspring (*the Aqueducts open below it*) · brambles · arbor · orangery · cascade ·
-sundial (*the walled garden, and the Topiary, open off its west wall*) · canopy · bower · *the gardeners' gate* (new: the way to the Keepers' Houses).
+sundial (*the walled garden, and the Topiary, open off its west wall*) · canopy (*a roof light at its west end, a bloom under it, and over the wall a terrace that looks down on the sundial*, build 151) · bower · *the gardeners' gate* (new: the way to the Keepers' Houses).
 
 ### The Aqueducts
 *Gardens, west and below · 9 screens (built, build 68) · open*
@@ -562,11 +562,11 @@ Elite: *the Lock*, a great gate that fights as it opens.
 
 **Underneath.** The water reaches even here. The same water. Nobody up here remembers where it comes from.
 
-**Rooms.** *the head* (where the water comes out of the rock) · *the arches* · *the sluices* · *the lock* · *the spill* (a
+**Rooms.** *the head* (where the water comes out of the rock) · *the arches* · *the sluices* (*at the top landing, a ledge under a fall of its own, and a keeper that has stood in one channel until the lime set round its feet*, build 151) · *the lock* · *the spill* (a
 shortcut to the wellspring).
 
 ### The Keepers' Houses
-*Gardens, east · 8 screens (built, build 69; the plan said 9) · the Toll's step*
+*Gardens, east · 9 screens (built, build 69; the pantry added, build 151) · the Toll's step*
 
 **History.** Where the keepers of the flame lived: his house among them. They left after the dark. The house's servants
 did not.
@@ -581,7 +581,7 @@ house to house setting the tables for people who are not coming. One house is hi
 **Underneath.** Loneliness: rooms kept ready for no one. In his house the table is laid for two.
 
 **Rooms.** *the lane* · *the houses* (three, each a small climb inside) · *the Housekeeper's round* · *his house* (a relic;
-the table laid for two; nothing said) · *the back way* (a shortcut to the bower).
+the table laid for two; nothing said) · *the back way* (a shortcut to the bower) · *the pantry* (past the end of the long table: a cupboard, a little table laid for one, and the servants' door, build 151) · *the servants' passage* (over it, from the lane's stair).
 
 ### The Long Stair
 *Seam, Gardens to Firmament · 8 screens*

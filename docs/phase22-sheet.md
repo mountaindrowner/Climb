@@ -254,7 +254,7 @@ cut into the same levels (question 5).
 2. **The Cloister, the Scriptorium, the Bell-Foundry:** the ringers' rope, "Let it stand", the alarm, used. *Built: build 148 (as built, below).*
 3. **The Spires, the Cairns, the Glacier:** blocks on the ice, a cairn for a step, a fire in the ice. *Built: build 149 (as built, below).*
 4. **The Tempest, the Works, the Eye:** the tallest rod, stopping an arm, the weight that falls while he waits. *Built: build 150 (as built, below).*
-5. **The Gardens, the Aqueducts, the Houses:** the bud in the shade, "Carried off", "Let it in".
+5. **The Gardens, the Aqueducts, the Houses:** the bud in the shade, "Carried off", "Let it in". *Built: build 151 (as built, below).*
 6. **The Firmament and the Orrery Wing:** the lens, the hour after.
 7. **The Deep, its upper three:** which prop, two plates, the flap.
 8. **The Deep, its lower two:** the missing mark, the camp's lamp.
@@ -385,3 +385,13 @@ Where they are is at the top of `src/side/regions/tempestpuzzles.js`.
 - **The weight that falls while he waits.** The gate goes up six rows in a little under ten seconds of standing still, anywhere in the middle of the room. It counts from a fifth of a second after he stops, as the Hush do. They are on him well before it is high enough, so it takes more than one stand, or he puts them down first. It never sinks back while he is there; after a rest it is shut again, unless he was in.
 - **What it asks of him:** any shape for the rods; any but the hammer's for the other two.
 - **For the next ones:** a creature more than 24 units from him is asleep and does nothing, so one that asks another what it is doing must be able to do without the answer. With the hooks he has three jumps and a dash: a prize kept from him by height alone has to be fifteen rows over everything he can stand on in the room, not only over what is under it. A new room is worn by `addRoom` after it is drawn, so what must be clear is cleared again after.
+
+### The Gardens' three (build 151, 31 Dec 2026)
+
+Where they are is at the top of `src/side/regions/gardenspuzzles.js`.
+
+- **The bud in the shade.** The vine runs from its root, on the ledge past the thorns, up the wall, along under the roof and down the light's shaft, and can be followed by eye. Cut at its end it waits 0.7 seconds and takes three more to come back; the bud would need five in the light. So it is seen to stir, and to shut. The canopy's own bloom, in its own light, throws him to the root. The root cut, the vine goes brown from end to end and the bud opens. The terrace is seventeen rows up, over the wall to the sundial, behind a curtain of the same vine that withers with it.
+- **Carried off.** The lead wheel and its lead pipe go to the gate over the ledge. The channel's wheel is across the landing, on the block in the third fall, and its bronze pipe goes to the channel's mouth: metal tells the two apart. The keeper leaves its wheel turned for a fifth of a second. A blow from its far side does not get past it to the wheel. The water carries it off the edge in about a second and runs for seven.
+- **Let it in.** The cupboard shows three cups on their hooks. The Housekeeper comes within about fourteen seconds of the bar being drawn, sets the cup on its saucer, and goes back to its round. There is a step at the passage's end, out of its reach, to wait on. The cupboard also waits for anything he has knocked over in the hall; the cup counts for the cupboard only, never for the Housekeeper's house or the Last House.
+- **What it asks of him:** any shape for the cup and for the keeper; any but the hammer's for the vine's root.
+- **For the next ones:** a chest that can be seen before it can be had needs `within`, or a blow from below or beside will open it: blows at chests do not ask what is between. A lever should be at least a tile and a half wide to the blade (`w: 1.5`), whatever is drawn. Try real blows in the browser with the game's own names for the weapons (`blade`, `spade`, `clapper`, `tooth`, `bow`, `thorns`); the forms' names (`sword`, `hammer`…) are taken without complaint and give the wrong blows.
