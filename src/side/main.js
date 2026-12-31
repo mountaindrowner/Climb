@@ -1522,6 +1522,9 @@ function onEvent(e){
     case 'leaf': if (e.what === 'scrape'){ sfx.swing(); sfx.creep(); fx.burst(e.at, 10, 0xfff2d0); } if (e.what === 'blot' || e.what === 'drip'){ sfx.spit(); fx.burst(e.at, e.what === 'blot' ? 16 : 5, 0x3a4466); } if (e.what === 'take' || e.what === 'hang') sfx.creak(); if (e.what === 'burn') sfx.flareup(); break;
     case 'shelf': if (e.what === 'wind') sfx.creak(); if (e.what === 'out' || e.what === 'in') sfx.chainrun(); if (e.what === 'there'){ sfx.clang(); fx.dust(e.at, 8, 2); } break;
     case 'tongue': sfx.creak(); break;
+    // the Firmament's two (phase 22; regions/firmamentpuzzles.js): the telescope turned and what the clock lets out; the dial and the hatch
+    case 'lens': if (e.what === 'notch'){ sfx.clang(); sfx.creak(); fx.burst(e.at, 6, 0xfeae34); } if (e.what === 'out') sfx.tink(0.12); if (e.what === 'slip') sfx.whoosh(); if (e.what === 'smash'){ sfx.glass(); fx.burst(e.at, 12, 0x2ce8f5); fx.burst(e.at, 5, 0xfeae34); } if (e.what === 'cup'){ sfx.clang(); sfx.chainrun(); fx.burst(e.at, 10, 0x9fe8ff); R.glint(e.at.x, e.at.y, 0x9fe8ff, 1, 6, 0.4); } break;
+    case 'dial': if (e.what === 'hour') sfx.crackbell(false); if (e.what === 'knock') sfx.tink(0.16); if (e.what === 'open') sfx.chainrun(); if (e.what === 'shut') sfx.creak(); break;
     case 'missed': sfx.block(); sfx.creak(); fx.burst(e.at, 6, 0xc0cbdc); break;   // struck, and there is nothing in it to hold
     case 'bier': if (e.what === 'haul' || e.what === 'drop') sfx.chainrun(); if (e.what === 'laid') sfx.creep(); if (e.what === 'up' || e.what === 'down') sfx.creak(); if (e.what === 'thud'){ sfx.slam(); fx.dust(e.at, 14, 3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.14); } break;
     // the Pilgrims' Cairns: a wind-break knocked down. The wind goes through, for good; his save keeps it

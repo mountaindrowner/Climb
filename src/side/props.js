@@ -1,7 +1,7 @@
 // What stands in the world and changes: star-glass ledges that keep time, blooms that throw him, rising air, and cracked
 // rock that breaks. The painted layers leave these out (render.js, paintAt); they are drawn here, small meshes over them.
 //   makeProps(scene, R) -> { step(dt, t, P), bounce(mark), breakAt(x, y, r) -> [{ id, x, y }], breakId(id), cracks }
-import { T, LEVEL, CRACKED, GLASS_A, GLASS_B, EMPTY, HOLD, DOOR, GIVEN, LIVE, VELLUM, SHUTTER, STILLED, FACED, MELT, IRON_A, IRON_B, CALM, KEPT, SLUICE, flowOn, moverAt, liveAt, RULE, rawAt, glassOn, gustOn, PHASE, waterTop } from './level.js';
+import { T, LEVEL, CRACKED, GLASS_A, GLASS_B, EMPTY, HOLD, DOOR, GIVEN, LIVE, VELLUM, SHUTTER, STILLED, FACED, MELT, IRON_A, IRON_B, CALM, KEPT, SLUICE, flowOn, moverAt, liveAt, RULE, rawAt, glassOn, beamOn, gustOn, PHASE, waterTop } from './level.js';
 import { PPU, PAL, lit, themeNow } from './render.js';
 const THREE = window.THREE;
 const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -227,14 +227,15 @@ function shaftTex(){
 export function makeProps(scene, R){
   const W = LEVEL.W, H = LEVEL.H, glass = [], blooms = [], drafts = [], cracks = [], rnd = rng(99), warm = LEVEL.theme === 'gardens';
   const basic = (map, o = {}) => new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, ...o });
-  // ---- star-glass: each run along a row is one plank
+  // ---- star-glass: each run along a row is one plank (or is cut into shorter ones: the lens, whose beam lies on one at a time)
+  const cut = new Set(LEVEL.marks.flatMap(m => (m.cuts || []).map(([a, b]) => (m.x + a) + ',' + (m.y + b))));
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++){
-    const k = rawAt(i, j); if ((k !== GLASS_A && k !== GLASS_B) || rawAt(i - 1, j) === k) continue;
-    let e = i; while (rawAt(e + 1, j) === k) e++;
+    const k = rawAt(i, j); if ((k !== GLASS_A && k !== GLASS_B) || (rawAt(i - 1, j) === k && !cut.has(i + ',' + j))) continue;
+    let e = i; while (rawAt(e + 1, j) === k && !cut.has((e + 1) + ',' + j)) e++;
     const n = e - i + 1, m = new THREE.Mesh(new THREE.PlaneGeometry(n * T, 6 / PPU), basic(glassTex(n, warm)));
     m.position.set((i + n / 2) * T, (j + 1) * T - 3 / PPU, 0.02); scene.add(m);
     const gl = new THREE.Mesh(new THREE.PlaneGeometry(n * T + 0.6, 0.9), basic(null, { color: warm ? 0xffc060 : 0x60d8ff, blending: THREE.AdditiveBlending, opacity: 0.16 })); gl.position.set(m.position.x, m.position.y - 0.05, 0.015); scene.add(gl);
-    glass.push({ k, m, gl, x: m.position.x, y: m.position.y, was: null });
+    glass.push({ k, i, j, m, gl, x: m.position.x, y: m.position.y, was: null });
   }
   // ---- blooms
   const bt = bloomTex();
@@ -498,7 +499,7 @@ export function makeProps(scene, R){
         for (const S of L.spl){ S.t += dt; S.m.scale.set(0.1 + S.t * 0.9, 1, 1); S.m.material.opacity = Math.max(0, 0.8 - S.t * 1.8); }
         while (L.spl.length && L.spl[0].t > 0.45){ const S = L.spl.shift(); scene.remove(S.m); S.m.geometry.dispose(); S.m.material.dispose(); } }
       const left = PHASE.period - (PHASE.t % PHASE.period);   // until the beat turns
-      for (const G of glass){ const on = glassOn(G.k), going = on && left < 0.5 && !PHASE.all;
+      for (const G of glass){ const held = beamOn(G.i, G.j), on = held || glassOn(G.k), going = on && !held && left < 0.5 && !PHASE.all;
         G.m.material.opacity = on ? (going && Math.floor(t * 16) % 2 ? 0.45 : 1) : 0.13; G.gl.material.opacity = on ? 0.16 + Math.sin(t * 3 + G.x) * 0.04 : 0.02; G.turned = G.was !== null && G.was !== on; G.was = on; }
       for (const B of blooms){ B.t += dt; const u = Math.min(1, B.t / 0.5), k = u < 0.18 ? 1 - u / 0.18 * 0.55 : 0.45 + 0.55 * (1 - Math.cos((u - 0.18) / 0.82 * Math.PI * 2.5) * Math.exp(-(u - 0.18) * 5)) ; B.m.scale.set(1 + (1 - Math.min(1, k)) * 0.35, Math.max(0.4, k) + Math.sin(t * 1.7 + B.mk.x) * 0.02, 1); }
       const blow = gustOn();
