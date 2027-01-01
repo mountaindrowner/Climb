@@ -260,7 +260,7 @@ cut into the same levels (question 5).
 8. **The Deep, its lower two:** the missing mark, the camp's lamp. *Built: build 154 (as built, below).*
 9. **The great puzzle's pieces:** the six stones, the floor's picture changed, the pool's hollows filling. *Built: build 155 (as built, below).* Nothing is
    given yet; a save that fills all five is given the prize the first time it is at the pool after build 10.
-10. **The great puzzle's prize:** the bowl, after its own short sheet has your yes; and Ordric's two lines.
+10. **The great puzzle's prize:** the bowl, after its own short sheet has your yes; and Ordric's two lines. *The sheet: `docs/bowl-sheet.md`, waiting for a yes.*
 
 **Drawings wanted:** none. The stones, the bowl and the grey thread are painted in code; every creature called uses
 its own drawing. About $0.
