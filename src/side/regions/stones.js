@@ -38,7 +38,7 @@ const BUILD = {
       fill(we, ...W.pit, EMPTY); fill(we, W.lid[0], W.pit[3] + 1, W.lid[1], W.pit[3] + 1, LEDGE); fill(we, gx, gy, gx + gw - 1, gy + gh - 1, SLUICE);
       put(we, 'gate', gx, gy, { w: gw, h: gh, key: 'cut' }); put(we, 'windlass', ...W.wheel, { key: 'cut' }); put(we, 'kstone', W.x, W.floor, { key: 'weir' });
       put(we, 'deco', W.wheel[0] - 1, W.wheel[1], { kind: 'chain' }); put(we, 'deco', 22, 29, { kind: 'chainh' }); put(we, 'deco', 32, 19, { kind: 'chain' });
-      for (const [x, to] of [[13, 15], [33, 35]]){ const t = find(we, 'torch', x, 23); if (t) t.x = we.tx0 + to; }   // (out of the windlass's way; and not stood on the boards)
+      const t0 = find(we, 'torch', 13, 23), t1 = find(we, 'torch', 33, 23); if (t0) t0.x = we.tx0 + 15; if (t1){ t1.x = we.tx0 + 36; t1.mount = 'wall'; t1.side = 1; delete t1.base; }   // (out of the windlass's way; and on the wall, not stood on the boards)
     } },
   1(X){ const { put, find } = helpers(X), R = X.roomOf('refectory'); if (!R) return; const u = find(R, 'urn', 26, 2); if (u) u.x = R.tx0 + TABLE.urn; put(R, 'kstone', TABLE.x, TABLE.y, { key: 'refectory' }); },
   // the shelter: a shelf of the rock that hangs from the roof, over the way down; the fire on it. (`own`: this fire melts

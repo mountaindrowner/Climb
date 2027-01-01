@@ -17,7 +17,7 @@ test('ten screens east of the horn, behind a pane of thin ice in it: the Toll\'s
   const te = room('teeth'), pane = []; for (let y = 38; y <= 43; y++) pane.push(L.tiles[(te.ty0 + y) * L.W + te.tx1 - 4]); assert.ok(pane.every(t => t === LV.VELLUM), 'the pane in the horn');
 });
 test('ice a fire melts: rock while its brazier is cold, gone when that one is lit, and only that one', () => {
-  R.graph(2, [...R.GIFTS, 'unlit']); const W = LV.LEVEL.W, sh = room('shelter'), fires = L.marks.filter(m => m.type === 'brazier' && inRoom(m, sh)).map(m => m.x + ',' + m.y); assert.equal(fires.length, 2);
+  R.graph(2, [...R.GIFTS, 'unlit']); const W = LV.LEVEL.W, sh = room('shelter'), fires = L.marks.filter(m => m.type === 'brazier' && !m.own && inRoom(m, sh)) /* (the third is the stone's own: side-stones) */.map(m => m.x + ',' + m.y); assert.equal(fires.length, 2);
   const tiles = []; for (let k = 0; k < LV.LEVEL.tiles.length; k++) if (LV.LEVEL.tiles[k] === LV.MELT && inRoom({ x: k % W, y: Math.floor(k / W) }, sh)) tiles.push(k);
   const of = key => tiles.filter(k => LV.LEVEL.meltOf.get(k) === key), at = k => LV.tileAt(k % W, Math.floor(k / W)); assert.ok(of(fires[0]).length && of(fires[1]).length && of(fires[0]).length + of(fires[1]).length === tiles.length, 'every piece answers to one of the two');
   assert.ok(tiles.every(k => at(k) === LV.ROCK), 'cold: all of it holds'); LV.RULE.lit.add(fires[0]);
