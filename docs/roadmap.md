@@ -602,6 +602,8 @@ of phase 20 (the phone, the polish passes) does not depend on it.
 
 **31 Dec 2026:** the Firmament's two are in (build 152): the lens and the hour after. Every region on the mountain has its puzzles now. Four builds to go: the Deep's five, in two builds; the great puzzle's stones; and its prize.
 
+**31 Dec 2026:** the Deep's five are in (builds 153 and 154): which prop, two plates, and the flap; the missing mark, and the camp's lamp. All twenty-two of the regions' puzzles are built. Two builds to go: the great puzzle's stones, and its prize.
+
 *Added 2026-11-19, on your word: "I'd like to have some puzzles... every section to have a puzzle", and "some big
 puzzles that unlock really cool stuff... a more cryptic, hinted-at puzzle that has to be pieced together".*
 

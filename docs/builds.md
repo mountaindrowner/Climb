@@ -66,6 +66,8 @@ The plain summary for a reader is in `CHANGELOG.md`.
 | 150 | 31 Dec 2026 | `0f4defc` | Phase 22, the Tempest's three puzzles: the tallest rod, on the anchorage's deck; stopping an arm, in the Wreck of the Works (a new room past the cranes, the far pier); and the weight that falls while he waits, in the Eye of the Storm. A chest of shards behind each | three more things a level's opened gates can name (`rods`, `arm`, `weight`); nothing moved | yes |
 | 151 | 31 Dec 2026 | `76ca40d` | Phase 22, the Gardens' three puzzles: the bud in the shade, in the canopy; "Carried off", in the Aqueducts' sluices; and "Let it in", at the end of the Keepers' Houses' long table, with a small new room there, the pantry, and a passage over it. A chest of shards behind each | four more things a level's opened gates can name (`bud`, `carried`, `servbar`, `cupboard`); nothing moved | yes |
 | 152 | 31 Dec 2026 | `ba3f05a` | Phase 22, the Firmament's two puzzles: the lens, in the lens room, and the hour after, in the Orrery Wing's arms. A chest of shards behind each | two more things a level's opened gates can name (`lens`, `hourhatch`); nothing moved | yes |
+| 153 | 31 Dec 2026 | `0870050` | Phase 22, the Deep's upper three puzzles: which prop, in the hanging stope (a new hall past the Workings' props); two plates, in the ore-house (new, under the Vein's knot); and the flap, in the two waters (new, past the Flooded Levels' air-pockets). A chest of shards behind each. A slope he can walk up | three more things a level's opened gates can name (`slab`, `plates`, `flap`); one crystal in the knot stands five tiles from where it did | with 154 |
+| 154 | 31 Dec 2026 | `7fd1d6f` | Phase 22, the Deep's lower two puzzles: the missing mark, down the Great Shaft's east wall, and the camp's lamp, in the Hollow's camp, with a small new cave behind it. The Source is given at the Source and nowhere else | two more (`mark`, `camplamp`). A small lamp in the camp is gone and another has moved, so that one is dark again if he had lit it | yes |
 | 141 | 25 Dec 2026 | `a9339cb` | Phase 21, the seventh miniboss: the Hoistman, in the new winding-shaft beside the Great Shaft's drop. The only way to him is in the kibble he hauls, and he lets go of what he finds in it; the rope on him is his cover; from half he swings it from wall to wall; afterwards it is a lift; the Hoistman's Hook (cold air lifts you) | no (as it was) | yes |
 | 140 | 24 Dec 2026 | `cb5295f` | Phase 21, the sixth miniboss: the Shot-firer, in the new powder-room at the west end of the Hollow's circles. He sets a charge, lights the fuse and backs off: cut the fuse, or crouch in a rut while the blast goes over; his own roof can come down on him; the Shot-firer's Tin (cracked stone you break hurts what is close to it); a way up from the circles to the roof's water | no (follows) | yes |
 | 139 | 24 Dec 2026 | `c180055` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes |
@@ -168,6 +170,77 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 154: the Deep's lower two puzzles
+
+*Phase 22, the eighth of its ten builds (the sheet: `docs/phase22-sheet.md`, now as built).
+Pictures: `docs/puzzles-build154.png` (desktop) and `docs/puzzles-phone-build154.png`.*
+
+**For the player**
+
+- **The missing mark** (the Great Shaft, the drop). The guild cut marks down the shaft's east wall as they went, all the same distance apart, each with one more stroke than the last. Where one of them should be, an iron plate hangs on a peg.
+- **The camp's lamp** (the Hollow, the guild's last camp). A great lamp hangs at the top of a mast, dark, under an iron hood. A rope runs from it down to a post some way off along the camp. High in the east wall there is a cleft, and Echoes stand in it so close together that you cannot get by.
+- **The Source.** You are given what the Source gives when you get to it. Until now it could be handed to you in the rooms straight above.
+- **To try:** climb the shaft and count. In the camp, go and look at the cleft first.
+
+**What changed**
+
+- **The two of them** (`src/side/regions/deeplower.js`): cut into the levels last of all. The niche is five tiles deep in the shaft's own wall. In the camp a ledge comes out of the east wall over the way down, and the cleft is a small room behind it. The small lamp by the mast is gone, and the one over the way down hangs under the plank now, because its light would have reached the ledge. The plank itself is a tile lower, so that an ordinary double jump gets him onto it.
+- **The great lamp's light is a lamp's light** (`vein.js`): the Echoes that follow you keep out of it too, and one it comes over goes. It reaches a good deal further than a small lamp's.
+- **The Source** (`main.js`): it asked only how far along he was, not how far down. So in the circles, straight over it, he was given the flask and the card without having been there.
+
+**Changed from the sheet, and why.** *The missing mark:* the marks are down the east wall and not at every stage. The stages are at uneven heights and on both sides, and the marks have to be evenly spaced or the gap is not plain. Each has its number in strokes, which says the same thing again. *The camp's lamp:* the Echoes stand in the mouth of the cleft and not all along the ledge, so that he can climb up and see them. The lamp up in its hood cannot be lit, because he can jump as high as it hangs. Nothing was put on the Hollow's roof: that Echoes stop at a lit lamp's light is learned in the Vein, and again from the small lamps in this camp.
+
+**Checked**
+
+- 1013 checks, all pass. 15 new ones in `tests/side-puzzles-lower.test.mjs`.
+- **The whole set was run once, on builds 153 and 154 together**, since the two were finished one after the other: 1007 of 1013 passed. The other six were all in the Great Shaft and the Hollow. They were put right, and every file that covers either place was run again and passes (319 checks, the playthrough among them).
+- Every shape can do both. In none can he get through the Echoes, walking, rolling or jumping; they hurt him and put him back. In none can he light the lamp in its hood.
+- The camp's lamp is worked by its own rule: down and not lit, up again and not lit, lit and left down, and lit and sent up. Only the last opens the cleft.
+- **What the whole set found, and is put right:** the first of the marks had been cut across the way to the Hoistman, which is in the same wall, and it shut him off. In the browser nothing showed it, because the puzzle itself worked. The marks start under that way now, and there are four of them and not five. A check of this puzzle's own holds the way open too.
+- **What the pictures found, and is put right:** the blow that struck the plate opened the chest behind it, because a blow at a chest does not ask what is between. A chest can say what shuts it in, and these do now (the ore-house's too). An Echo was left standing in the great lamp's light. The Source's card came up in the cleft.
+- Each was played in the test browser from the first look to the chest, on a desktop screen and a phone's, with no errors. He was put down at the foot of each climb.
+
+**Save:** each solve is one more name in the list of gates opened in its level (`mark`, `camplamp`). A save from before loads as it did. Who has had the Source's gift keeps it.
+
+**Not checked:** by a person's hands, or on a real phone.
+
+**Cost:** nothing. All of it is painted in code.
+
+### Build 153: the Deep's upper three puzzles
+
+*Phase 22, the seventh of its ten builds (the sheet: `docs/phase22-sheet.md`, now as built).
+Pictures: `docs/puzzles-build153.png` (desktop) and `docs/puzzles-phone-build153.png`. It went up to itch.io inside build 154.*
+
+**For the player**
+
+- **Which prop** (the Workings, the hanging stope: a new hall past the props). A slab of the roof hangs level on two timbers. By the way in lies another, smaller, that came down long ago. High on one side there is an opening.
+- **Two plates** (the Vein, the ore-house: new, down through the boards in the floor of the knot). The guild's ore-door goes up while both its plates are down. They are too far apart for one body.
+- **The flap** (the Flooded Levels, the two waters: new, past the air-pockets). A beam works two pools by turns, one up and one down. In the wall between them, under the water, a flap is hung. You need to be able to dive.
+- **Nothing is lost by getting one wrong.** The slab is propped again after a rest, the door comes down slowly, and the waters go on rising and sinking.
+- **To try:** walk up the old slab first. In the ore-house, stand still a moment and look behind you.
+
+**What changed**
+
+- **The three of them** (`src/side/regions/deeppuzzles.js`): each is a new room set in last of all. One crystal in the knot stands five tiles from where it did, because the way down is there now.
+- **A slope he can walk** (`motor.js`): a slab that leans is a floor. He walks up it and down it without leaving it, is taken up onto it from the floor, and stops where his head meets the roof. Nothing else in the game leans, and nothing else has changed.
+- **Two waters that go by turns** (`level.js`).
+
+**Changed from the sheet, and why.** *Which prop:* there is no short way from the stope to the long level; the long level is a floor below on the other side of the hall. *The flap:* the two waters have a beam of their own. The Pump's tide moves every water in the level at once, so two of them could never be level with each other and then not.
+
+**Checked**
+
+- 998 checks, all pass. 27 new ones in `tests/side-puzzles-deep.test.mjs`.
+- **The whole set was run once, on builds 153 and 154 together** (build 154).
+- In no shape can he get to the stope with the slab propped, leaning the wrong way, or flat on the floor. In every shape but the hammer's he can walk up it the right way and get in. The hammer's is too heavy to leap from its end: he changes weapon there.
+- **What the real blows found, and is put right:** in the simulation the props and the flap could be struck, and in the game every blow went straight through them. They were marked as harmless, which to a blow means nothing is there. A check strikes them with a real blow now.
+- Each was played in the test browser from the first look to the chest, on a desktop screen and a phone's, with no errors. He was put down at the foot of each climb.
+
+**Save:** each solve is one more name in the list of gates opened in its level (`slab`, `plates`, `flap`). A save from before loads as it did.
+
+**Not checked:** by a person's hands, or on a real phone.
+
+**Cost:** nothing. All of it is painted in code.
 
 ### Build 152: the Firmament's two puzzles
 

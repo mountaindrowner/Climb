@@ -150,7 +150,7 @@ never do.
 
 **Rooms.** *pithead* (the winding gear, the guild's sign, the first lamp) · *the cage* (a shaft with the lift stuck in it;
 he climbs the frame) · *the tally-house* (two hundred years of shifts chalked on a wall, all in one hand) · *bunkhouse* (cots,
-boots, a hymn scratched on a beam, every verse numbered so none would be missed) · *the long level* (a rail line across the whole section, carts, Hewers) ·
+boots, a hymn scratched on a beam, every verse numbered so none would be missed) · *the long level* (a rail line across the whole section, carts, Hewers) · *the hanging stope* (past the props, build 153: a slab of the roof on two timbers) ·
 *the props* (a gallery held up by rotten timbers: it falls behind him) · *the cistern* (the bottom of the Workings, where
 the water came in; see the Flooded Levels).
 
@@ -174,7 +174,7 @@ stopped (fought among its pistons and valves).
 holds him: the thread opens under the water as it does in rising air, and carries him. Nobody says so.
 
 **Rooms.** *the cistern* (shared with the Workings; where he first goes under, and the thread opens) · *drowned level* (a whole gallery under
-water, lamps still lit along it) · *air-pockets* (rooms of trapped air in a flooded level, one after the other) · *the great dome*
+water, lamps still lit along it) · *air-pockets* (rooms of trapped air in a flooded level, one after the other) · *the two waters* (past them, build 153: a beam that works two pools by turns) · *the great dome*
 (over the pockets, by a flooded flue in their first wall, build 143: one wide dome of air on deep water, where the Lid lies) · *the
 pump-house* (the elite) · *the overflow* (where the water pours down a stair into the dark) · *the chapel of the shift*
 (a niche the miners carved, flooded to the altar; a guild lamp on it, still burning under the water).
@@ -199,7 +199,7 @@ strike where he was). Elite: *the Assayer*, who weighs what is brought to it and
 it again.
 
 **Rooms.** *the seal* (the guild's door, broken with the Warden's weight) · *the glitter* (the first crystal gallery) ·
-*the knot* (tunnels that loop through one another; the map is needed) · *the ring* (off the foot of the knot, build 142: two galleries round an island, where the Geode runs) · *the assay* (the elite) · *the Auger's cradle*
+*the knot* (tunnels that loop through one another; the map is needed) · *the ore-house* (under the knot's floor, build 153: the guild's door and its two plates) · *the ring* (off the foot of the knot, build 142: two galleries round an island, where the Geode runs) · *the assay* (the elite) · *the Auger's cradle*
 (the hall where the engine was built, empty, its track going down into a hole) · *the lip* (the edge of the Great Shaft).
 
 ### The Great Shaft
@@ -217,7 +217,7 @@ walls the guild's last camp hangs on ropes, and their last marks: depth, date, a
 **Underneath.** Going all the way down to the thing you are afraid of. It is the longest glide in the game and the
 quietest place.
 
-**Rooms.** *the drop* (three screens of shaft, the hanging camp in it; the winding-shaft, and the Hoistman, open off its east wall) · *the floor* (where he lands, and sees the light).
+**Rooms.** *the drop* (three screens of shaft, the hanging camp in it; the winding-shaft, and the Hoistman, open off its east wall; *a row of the guild's marks down that wall, and one missing*, build 154) · *the floor* (where he lands, and sees the light).
 
 ### The Hollow
 *−2,900 to −3,100 m · 14 screens (built, build 74) · the Auger is here; past it, the Source*
@@ -242,7 +242,7 @@ years ago. Its order was *deeper*. It fights by tearing up the floor: where he s
 getting onto it and breaking its bit when it bites in. It leaves him its grip: he can cling to rock and climb it.
 
 **Rooms.** *the roof* (where the Shaft comes out, under the falling water) · *the guild's last camp* (tents, a fire long
-out, the last page of the tally) · *the circles* (where the Auger has torn the floor; the powder-room, and the Shot-firer, open off its west wall) · *the bore* (the keeper's arena:
+out, the last page of the tally; *the great lamp on its mast, and the cleft*, build 154) · *the circles* (where the Auger has torn the floor; the powder-room, and the Shot-firer, open off its west wall) · *the bore* (the keeper's arena:
 a floor that drops in stages as the fight goes on) · **the Source** (the end: a spring rising in the floor of the
 Hollow, and beside it a flame burning low, kept by no one he can see; it lights his flask to the brim, and the water runs
 up from here to the pool, to the Well, under the whole mountain). After the Source the grip opens a climb straight back up

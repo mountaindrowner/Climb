@@ -256,8 +256,8 @@ cut into the same levels (question 5).
 4. **The Tempest, the Works, the Eye:** the tallest rod, stopping an arm, the weight that falls while he waits. *Built: build 150 (as built, below).*
 5. **The Gardens, the Aqueducts, the Houses:** the bud in the shade, "Carried off", "Let it in". *Built: build 151 (as built, below).*
 6. **The Firmament and the Orrery Wing:** the lens, the hour after. *Built: build 152 (as built, below).*
-7. **The Deep, its upper three:** which prop, two plates, the flap.
-8. **The Deep, its lower two:** the missing mark, the camp's lamp.
+7. **The Deep, its upper three:** which prop, two plates, the flap. *Built: build 153 (as built, below).*
+8. **The Deep, its lower two:** the missing mark, the camp's lamp. *Built: build 154 (as built, below).*
 9. **The great puzzle's pieces:** the six stones, the floor's picture changed, the pool's hollows filling. Nothing is
    given yet; a save that fills all five is given the prize the first time it is at the pool after build 10.
 10. **The great puzzle's prize:** the bowl, after its own short sheet has your yes; and Ordric's two lines.
@@ -405,3 +405,15 @@ Where they are is at the top of `src/side/regions/firmamentpuzzles.js`.
 - **The hour after.** The dial has three hours and turns every seven seconds, as a planet comes to the foot of its turn. The hatch has the second cut over it and opens at the third, for about three seconds, as a planet goes up past it. At any other hour the planet only knocks the pin beside it. So it opens for one pass in three, and a rider is by it every fourteen seconds. It is never shut on him, and once he is in it stays open. A shaft runs from the dial to the hatch, and that is the only sign that the two belong together.
 - **What it asks of him:** any shape for either.
 - **For the next ones:** `RULE.beam` is the plank a light holds. A mark's `cuts` says where a run of star-glass is to be drawn as separate planks. A creature's own code has the beat now (`c.PHASE`).
+
+### The Deep's five (builds 153 and 154, 31 Dec 2026)
+
+Where they are is at the top of `src/side/regions/deeppuzzles.js` and of `src/side/regions/deeplower.js`.
+
+- **Which prop.** The slab is 26 tiles long and hangs 13 over the floor. Two blows and a prop is out; the slab waits a breath, drops dust, and comes down at that end. The prop nearer the way in out, it leans up to the stope. The other out, it leans up to bare rock; then the first as well, and it lies flat. A rest props it again. No short way to the long level: it is a floor below, on the other side.
+- **Two plates.** They are fifteen tiles apart. The door takes a second of both to go up and nearly two and a half to come down, so his Echo has time to stand on the first while he stands on the second. Two lamps over the door show which plates are down.
+- **The flap.** The two waters have a beam of their own and not the Pump: the Pump moves every water in the level together. They go round in thirteen seconds and are level twice in that, for a little over a second. The flap stirs then. Struck at any other time it only thuds. A tide-mark on each side of the wall shows where level is.
+- **The missing mark.** Down the east wall only, six rows apart, one stroke to four; the plate is in the place of the second. The first is just under the way to the Hoistman, which is in the same wall, and all of them can be seen from the plate. Marks at every stage would not have been evenly spaced.
+- **The camp's lamp.** The Echoes stand in the mouth of the cleft. The lamp's light reaches nearly twelve units; down, that is short of them, and up it is not. It can only be lit when it is down out of its hood.
+- **What it asks of him:** any shape for four of them; any but the hammer's for the slab. The flap needs the Wyrm's wind, as all that part of the level does.
+- **For the next ones:** `harmless` on a thing means no blow finds it: what he strikes must not have it. A chest behind anything needs `within`. A mover with `sl` is a slope. `RULE.great` is a light with its own reach that Echoes keep out of. What stands in a room and asks where he is must ask how far down as well as how far along: rooms lie over one another. Before a wall is cut, see what else is in it.
