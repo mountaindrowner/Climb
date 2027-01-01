@@ -604,6 +604,8 @@ of phase 20 (the phone, the polish passes) does not depend on it.
 
 **31 Dec 2026:** the Deep's five are in (builds 153 and 154): which prop, two plates, and the flap; the missing mark, and the camp's lamp. All twenty-two of the regions' puzzles are built. Two builds to go: the great puzzle's stones, and its prize.
 
+**1 Jan 2027:** the great puzzle's stones are in (build 155): the long one at the pool, and the five. Nothing is given yet. One build to go: its prize, the Keepers' Bowl, which needs its own short sheet and a yes first, and Ordric's two lines.
+
 *Added 2026-11-19, on your word: "I'd like to have some puzzles... every section to have a puzzle", and "some big
 puzzles that unlock really cool stuff... a more cryptic, hinted-at puzzle that has to be pieced together".*
 

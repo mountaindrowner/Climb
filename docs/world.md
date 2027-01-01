@@ -264,9 +264,17 @@ Corwen in the chamber.
 
 **Light.** The pool's pale light, the flames, his thread.
 
+**The stones (true, and never said; build 155).** The Well's keepers were the first people on the mountain. They kept the
+water at its foot, and they believed that what is given to the water comes back. When people came down for it and carried
+it up, the keepers set a stone wherever it was carried to: a block of their pale stone, knee high, with a round hollow in
+its top and a hole through the hollow's floor, down into the rock, so that a little could be poured back. At the first
+water, the pool he wakes in, they set one long stone with a hollow for each of the others. There are five: at the weir in
+their own halls, at the foot of the Cloister's long table, in the Glacier's shelter, in the Eye's first still, and at the
+Aqueducts' head. Nobody has poured any back since the dark. The floor of their drowned hall shows it being done.
+
 **Underneath.** Being held down; the dark as a place you start from.
 
-**Rooms.** start (the pool) · corridor · shaft · tunnel (*the Pithead opens off it; the delver's crust in its floor*, build 147) · chamber · ascent · gallery · well (*the
+**Rooms.** start (the pool; *the long stone on its far lip*, build 155) · corridor · shaft · tunnel (*the Pithead opens off it; the delver's crust in its floor*, build 147) · chamber · ascent · gallery · well (*the
 Well's keepers' stair, carved steps worn to a curve*) · roost · bridge · grotto · arena · *the drawing-place* (new: where
 the Well's keepers drew water; buckets on chains going down into the pool) · *the Ossuary door* (new: a cracked wall,
 bones behind it; see the Ossuary).
@@ -326,7 +334,7 @@ Corwen in the library.
 **Underneath.** Compulsion and ritual, done for a light that cannot see it.
 
 **Rooms.** undercroft · nave · belfry (*the Chapter-house, off its stair; the ringers' loft near its top*, build 148) · stairwell · cells · library (*the Scriptorium opens off it*) · cloister · chapel ·
-*the refectory* (new: a long table set for pilgrims, bread turned to stone) · *the slype* (new: the passage to the
+*the refectory* (new: a long table set for pilgrims, bread turned to stone; *two servers who go up and down it, and a stone at its foot*, build 155) · *the slype* (new: the passage to the
 Bell-Foundry).
 
 ### The Scriptorium
@@ -441,7 +449,7 @@ drift.
 
 **Underneath.** Freezing: the rest that becomes stopping. Mirel sits here once, and gets up.
 
-**Rooms.** *the shelter* · *the sitters* · *the deep ice* (*a fire shut in ice on its lowest floor*, build 149) · *the Seated* · *the meltwater* (a stream running out; a shortcut).
+**Rooms.** *the shelter* (*a stone on its sill with ice in it, and a fire on a shelf*, build 155) · *the sitters* · *the deep ice* (*a fire shut in ice on its lowest floor*, build 149) · *the Seated* · *the meltwater* (a stream running out; a shortcut).
 
 ### The Last Hut
 *Seam, Spires to Tempest · 6 screens*
@@ -510,7 +518,7 @@ a relic) · *the cable run* (a shortcut along a cable to the anchorage).
 
 **Underneath.** The calm that is worse. He must go through it moving.
 
-**Rooms.** *the wall* (the storm's wall, gone through on the wind) · *the still* (*a gate and a weight on one chain*, build 150) · *the seat* · *the way out* (falling
+**Rooms.** *the wall* (the storm's wall, gone through on the wind) · *the still* (*a gate and a weight on one chain*, build 150; *a stone under a low cloud*, build 155) · *the seat* · *the way out* (falling
 back into the storm; a shortcut to the gale).
 
 ### The Breach
@@ -562,7 +570,7 @@ Elite: *the Lock*, a great gate that fights as it opens.
 
 **Underneath.** The water reaches even here. The same water. Nobody up here remembers where it comes from.
 
-**Rooms.** *the head* (where the water comes out of the rock) · *the arches* · *the sluices* (*at the top landing, a ledge under a fall of its own, and a keeper that has stood in one channel until the lime set round its feet*, build 151) · *the lock* · *the spill* (a
+**Rooms.** *the head* (where the water comes out of the rock; *the spout it came out of before, and a stone under it*, build 155) · *the arches* · *the sluices* (*at the top landing, a ledge under a fall of its own, and a keeper that has stood in one channel until the lime set round its feet*, build 151) · *the lock* · *the spill* (a
 shortcut to the wellspring).
 
 ### The Keepers' Houses

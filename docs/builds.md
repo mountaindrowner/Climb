@@ -68,6 +68,7 @@ The plain summary for a reader is in `CHANGELOG.md`.
 | 152 | 31 Dec 2026 | `ba3f05a` | Phase 22, the Firmament's two puzzles: the lens, in the lens room, and the hour after, in the Orrery Wing's arms. A chest of shards behind each | two more things a level's opened gates can name (`lens`, `hourhatch`); nothing moved | yes |
 | 153 | 31 Dec 2026 | `0870050` | Phase 22, the Deep's upper three puzzles: which prop, in the hanging stope (a new hall past the Workings' props); two plates, in the ore-house (new, under the Vein's knot); and the flap, in the two waters (new, past the Flooded Levels' air-pockets). A chest of shards behind each. A slope he can walk up | three more things a level's opened gates can name (`slab`, `plates`, `flap`); one crystal in the knot stands five tiles from where it did | with 154 |
 | 154 | 31 Dec 2026 | `7fd1d6f` | Phase 22, the Deep's lower two puzzles: the missing mark, down the Great Shaft's east wall, and the camp's lamp, in the Hollow's camp, with a small new cave behind it. The Source is given at the Source and nowhere else | two more (`mark`, `camplamp`). A small lamp in the camp is gone and another has moved, so that one is dark again if he had lit it | yes |
+| 155 | 1 Jan 2027 | `0022cd9` | Phase 22, the great puzzle's pieces: a long stone with five hollows at the pool he wakes in, and five stones about the mountain, each given water by its own place's rule. The refectory's servers go up and down their table. The drowned hall's floor picture redrawn. Nothing is given yet | two new things: which stones have had water, and how many hollows he has seen fill. Four small things moved to make room (two torches, an urn, two crystals) | yes |
 | 141 | 25 Dec 2026 | `a9339cb` | Phase 21, the seventh miniboss: the Hoistman, in the new winding-shaft beside the Great Shaft's drop. The only way to him is in the kibble he hauls, and he lets go of what he finds in it; the rope on him is his cover; from half he swings it from wall to wall; afterwards it is a lift; the Hoistman's Hook (cold air lifts you) | no (as it was) | yes |
 | 140 | 24 Dec 2026 | `cb5295f` | Phase 21, the sixth miniboss: the Shot-firer, in the new powder-room at the west end of the Hollow's circles. He sets a charge, lights the fuse and backs off: cut the fuse, or crouch in a rut while the blast goes over; his own roof can come down on him; the Shot-firer's Tin (cracked stone you break hurts what is close to it); a way up from the circles to the roof's water | no (follows) | yes |
 | 139 | 24 Dec 2026 | `c180055` | Phase 21, the fifth miniboss: the Topiary, in a new walled garden west of the Gardens' sundial. It is only as large as it has grown: cut it small to hurt it, and cut its yews before it eats them; the Topiarist's Shears (the first hit on a creature does double); a hedge as a way over the canopy's wall | no (follows) | yes |
@@ -170,6 +171,46 @@ here. The rows from 54 down were filled in from the commit history when this log
 gone over again.
 
 ## The entries
+
+### Build 155: six old stones
+
+*Phase 22, the ninth of its ten builds (the sheet: `docs/phase22-sheet.md`, now as built).
+Pictures: `docs/puzzles-build155.png` (desktop) and `docs/puzzles-phone-build155.png`.*
+
+**For the player**
+
+- **At the pool you wake in** there is a long pale stone behind the water, with five hollows in it, all dry.
+- **Five more like it** stand about the mountain, one in each of five regions, on ways you walk. Each is dry where it ought not to be. Each can be given water, in a different way, and the place shows you how. When one has had some, go back and look at the long one.
+- **Nobody tells you any of this,** and none of it is on the map.
+- **Nothing comes of it yet.** What you do now is kept. If all five are done when the next build comes, what it gives will be waiting at the pool.
+- **The refectory's two servers** go up and down the long table, and stop for whoever waits at a place.
+- **The picture in the drowned hall's floor** has changed. Look at it when the water is down.
+- **To try:** find them without reading on. If you want one to start with: stand still at a place at the refectory's table.
+
+**What changed**
+
+- **The stones** (`src/side/regions/stones.js`): all six, with what each place needed for its own. A cut in the weir's east bank, with a gate and a windlass. A shelf with a fire on it in the Glacier's shelter. A low cloud in the Eye's first still. An old spout and a wheel at the Aqueducts' head.
+- **The servers** walk, stop, and pour. They had stood still since build 65.
+- **The save** keeps which stones have had water, and how many hollows he has seen fill.
+
+**Changed from the sheet, and why.** *The long stone* is behind the pool, because there was no room beside it. *The shelter's stone* is up on the sill with its own fire near it, because ice there always answers to the nearest fire. *The head* is past the Lock, so it cannot be reached from the first, and only its own channel runs dry. The rest is in the sheet, as built.
+
+**Checked**
+
+- 1032 checks, all pass. 19 new ones in `tests/side-stones.test.mjs`. The whole set was run once on this build: 1027 of 1032 passed. The other 5 were put right, and each was run again and passes.
+- Each stone is given water by its own place's rule, with only the gifts its wing needs. Left alone, all five stay dry.
+- Each is a few tiles from a way he walks to that wing's prize.
+- Any order fills the hollows west to east. A stone given water twice counts once.
+- **What the checks found, and is put right:** the shelf in the shelter hung across the way down, and shut it. Both servers came to the same place at the table. In the still, standing and waiting cost up to eleven hearts, and now it costs two to four, or one or two behind his guard.
+- **What the whole set found:** a torch I had moved at the weir had its stand through the rock. It is on the wall now. The other four were counts that are one more now: a wheel, a gate, a fire, and the boards over the weir's stone, which are held by the bank at both ends.
+- **What the pictures found, and is put right:** the stones were as grey as the rock round them, and the long one was lost in the pool's glow. The cloud was a flight of steps, and the ice sat on its stone like a bowl.
+- Each was played in the test browser on a desktop screen, and the pool, the table and the still on a phone's, with no errors. He was put down near each stone and did not walk there.
+
+**Save:** two new lines, for the stones. A save from before loads as it did.
+
+**Not checked:** by a person's hands, or on a real phone.
+
+**Cost:** nothing. All of it is painted in code.
 
 ### Build 154: the Deep's lower two puzzles
 

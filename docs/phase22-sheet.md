@@ -258,7 +258,7 @@ cut into the same levels (question 5).
 6. **The Firmament and the Orrery Wing:** the lens, the hour after. *Built: build 152 (as built, below).*
 7. **The Deep, its upper three:** which prop, two plates, the flap. *Built: build 153 (as built, below).*
 8. **The Deep, its lower two:** the missing mark, the camp's lamp. *Built: build 154 (as built, below).*
-9. **The great puzzle's pieces:** the six stones, the floor's picture changed, the pool's hollows filling. Nothing is
+9. **The great puzzle's pieces:** the six stones, the floor's picture changed, the pool's hollows filling. *Built: build 155 (as built, below).* Nothing is
    given yet; a save that fills all five is given the prize the first time it is at the pool after build 10.
 10. **The great puzzle's prize:** the bowl, after its own short sheet has your yes; and Ordric's two lines.
 
@@ -417,3 +417,19 @@ Where they are is at the top of `src/side/regions/deeppuzzles.js` and of `src/si
 - **The camp's lamp.** The Echoes stand in the mouth of the cleft. The lamp's light reaches nearly twelve units; down, that is short of them, and up it is not. It can only be lit when it is down out of its hood.
 - **What it asks of him:** any shape for four of them; any but the hammer's for the slab. The flap needs the Wyrm's wind, as all that part of the level does.
 - **For the next ones:** `harmless` on a thing means no blow finds it: what he strikes must not have it. A chest behind anything needs `within`. A mover with `sl` is a slope. `RULE.great` is a light with its own reach that Echoes keep out of. What stands in a room and asks where he is must ask how far down as well as how far along: rooms lie over one another. Before a wall is cut, see what else is in it.
+
+### The great puzzle's pieces (build 155, 1 Jan 2027)
+
+Where each is, and every number, is at the top of `src/side/regions/stones.js`.
+
+- **A stone** is 26 pixels wide and 15 high, paler than any rock round it. Given water, it fills in a second and a half, stands full for a breath, and goes down the hole with the pool's own sound. It counts at the moment it is full. Then it stays darker, with wet in its hollow.
+- **The long stone** is at the back of the pool, behind the water, and not between the pool and the first step: there is one tile of floor there and no room for it. He sees the whole of it from where he wakes. Its hollows fill west to east, one at a time, and only while he is in the room, so he sees it happen.
+- **1. The weir.** The cut is a small pit in the east bank with boards over it, level with the bank, so the way across is what it was. Its gate is under the high water's top. The windlass is across the pond.
+- **2. The refectory.** The two servers had stood still since build 65. They go up and down the table now and stop at each place. To one who stands still for a second, the nearer one comes and pours until he moves. At a set place the cup spills over.
+- **3. The shelter.** The stone is up on the sill and not under it beside the first fire, and its own fire is on a shelf hung from the roof, over the way down. In the Glacier, ice always answers to the nearest fire, and that is a rule he has learned: a stone beside one fire that wanted another would have broken it. The third fire is the nearest to the stone, and it melts nothing else.
+- **4. The still.** The rain takes as long as a door of cloud does: two and a half seconds. The Hush come meanwhile and knock him about. The cloud keeps what he has stood while he is under it, so a knock does not start him over.
+- **5. The head.** It is past the Lock, so it is not open from the first. Only that room's channel runs dry when he shuts the mouth. The sluices below keep their own water, because their puzzles stand on it.
+- **The picture** is in three places in the hall's floor and not five. In the other two there was not floor enough for the whole of it.
+- **The save** keeps which stones by name, and how many hollows he has seen fill. Nothing in it says where a stone stands, so a level can grow.
+- **For the next build:** `RULE.stones` has the names and `RULE.stonesSeen` the count. All five seen is what gives the prize. Ordric's two lines go on "none yet" and "at least one".
+
