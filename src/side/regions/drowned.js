@@ -73,7 +73,7 @@ function drownedhall(){
   water(r, 14, 3, 9, 5); water(r, 48, 3, 9, 5); drain(r, 64, 16); breathes(r, 0, 80);
   tide(r, 11, -1); tide(r, 68, 1);
   for (const x of [11, 25, 39, 53, 67]) deco(r, 'column', x, 8, { h: 36 });
-  for (const x of [8, 30, 39, 46, 60]) deco(r, 'mosaic', x, 8);
+  for (const x of [8, 30, 60]) deco(r, 'mosaic', x, 8);   // (where there is floor enough for the whole of it: build 155)
   mark(r, 'lamprey', 8, 22); mark(r, 'windlass', 71, 24, { key: 'cells' });
   mark(r, 'skimmer', 18, 5, { span: 4 }); mark(r, 'skimmer', 52, 5, { span: 4 });   // one over each pool: at low water that is all the water it has
   for (const x of [15, 35, 55]) deco(r, 'chainh', x, 34); deco(r, 'chain', 70, 25); deco(r, 'chain', 3, 14);
@@ -178,10 +178,14 @@ export const decoDef = (px, PAL) => ({
   tidemark(g, x, y, r){ for (let k = 0; k < 18; k++){ const w = 2 + Math.floor(r() * 4); px(g, k % 3 ? '#8fd3c0' : '#c0cbdc', x - 9 + k, y, 1, 1); if (r() < 0.6) px(g, '#2f6f62', x - 9 + k, y + 1, 1, w); } },
   // a column of the hall, behind him: its shaft, a band every so often, its foot
   column(g, x, y){ const h = 36 * 8; for (let k = 0; k < h; k++){ px(g, PAL.ink, x - 7, y - 1 - k, 14, 1); px(g, k % 40 < 3 ? PAL.dark : PAL.deep, x - 6, y - 1 - k, 12, 1); px(g, PAL.dark, x - 6, y - 1 - k, 2, 1); if (k < 80) px(g, '#1f4f48', x - 6 + (k * 7) % 11, y - 1 - k, 1, 1); } px(g, PAL.ink, x - 10, y - 6, 20, 6); px(g, PAL.dark, x - 9, y - 5, 18, 4); px(g, PAL.mid, x - 9, y - 5, 18, 1); },
-  // the floor's picture: small stones, people carrying water up a mountain on their shoulders
-  mosaic(g, x, y, r){ const cols = ['#3e8948', '#0099db', '#c0cbdc', '#b86f50', '#feae34'];
-    for (let i = -28; i < 28; i += 2) for (let j = 0; j < 3; j++) px(g, r() < 0.2 ? cols[Math.floor(r() * cols.length)] : j ? PAL.dark : PAL.mid, x + i, y + 1 + j * 2, 2, 2);
-    for (let k = 0; k < 4; k++){ const fx = x - 21 + k * 13, up = k * 1; px(g, '#c0cbdc', fx, y + 2 - up, 2, 3); px(g, '#0099db', fx - 2, y + 1 - up, 6, 1); px(g, '#2ce8f5', fx - 2, y + 2 - up, 1, 1); px(g, '#2ce8f5', fx + 3, y + 2 - up, 1, 1); } },
+  // the floor's picture: small stones. People carry water up a mountain; on its side five pale stones, one of them being
+  // poured into (not the same one in each); at its foot a long one (build 155: until then only the people)
+  mosaic(g, x, y, r){ const B = '#1f3f48', A = '#2f6f62', top = h => Math.round(17 - h), rise = i => i < -14 ? 1 : 1 + (i + 14) * 0.33, who = (fx, fy) => { px(g, '#b86f50', fx, fy - 4, 2, 4); px(g, '#ead4aa', fx, fy - 5, 2, 1); px(g, '#2ce8f5', fx - 2, fy - 6, 6, 1); };
+    px(g, PAL.ink, x - 29, y, 58, 20); for (let i = -28; i < 28; i += 2) for (let j = 1; j < 19; j += 2){ const hill = 19 - j <= rise(i) + 1; px(g, hill ? (r() < 0.25 ? '#5a6988' : r() < 0.3 ? '#4a5678' : '#3a4466') : r() < 0.14 ? A : B, x + i, y + j, r() < 0.12 ? 1 : 2, 2); }
+    for (let i = -28; i < 28; i += 4) px(g, i % 8 ? '#b86f50' : '#feae34', x + i, y + 1, 3, 1);
+    const at = [-7, 1, 9, 17, 24], one = ((Math.round(x / 8) % 5) + 5) % 5, foot = i => y + top(rise(i)); px(g, '#c0cbdc', x - 27, y + 14, 15, 3); px(g, '#8b9bb4', x - 27, y + 16, 15, 1); for (let k = 0; k < 5; k++) px(g, PAL.ink, x - 26 + k * 3, y + 14, 1, 1);
+    at.forEach((i, k) => { const fy = foot(i); px(g, '#c0cbdc', x + i, fy - 2, 4, 3); px(g, '#8b9bb4', x + i, fy, 4, 1); px(g, k === one ? '#2ce8f5' : PAL.ink, x + i + 1, fy - 2, 2, 1); if (k === one){ who(x + i - 4, fy + 1); px(g, '#2ce8f5', x + i, fy - 5, 1, 1); px(g, '#0099db', x + i + 1, fy - 4, 1, 2); } });
+    for (const i of [-20, -11, 5, 13]) if (Math.abs(i - at[one] + 4) > 3) who(x + i, foot(i) + (i < -14 ? -3 : 0)); },
   // a chain on the wall, from a windlass to its gate: ten tiles of it upright, or twenty along
   chain(g, x, y){ for (let k = 0; k < 80; k += 4){ px(g, PAL.ink, x - 2, y - k - 4, 4, 4); px(g, k % 8 ? PAL.light : PAL.mid, x - 1, y - k - 3, 2, 2); } },
   chainh(g, x, y){ for (let k = -80; k < 80; k += 4){ const sag = Math.round(3 * Math.cos(k / 80 * Math.PI / 2 * 2)); px(g, PAL.ink, x + k, y - 4 + sag, 4, 4); px(g, k % 8 ? PAL.light : PAL.mid, x + k + 1, y - 3 + sag, 2, 2); } },

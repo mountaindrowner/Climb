@@ -12,6 +12,7 @@
 //   G.falls   how many times he has fallen, which is how many times he has been raised; G.fallsBy[n] in region n
 //   G.blocked[n] the cracked stone he has come to in region n and could not break (Corwen's map marks it);
 //   G.sealed[n] region n's page is full: every room seen, every strand, chest and relic found
+//   G.stones the keepers' stones he has given water to, in any order (regions/stones.js); G.stonesSeen how many he has seen fill at the pool
 //   G.seen, G.slain, G.keepers: what he has met, killed, and which keepers he has faced (Corwen's Annals, annals.js)
 import { TUNE } from '../config/tuning.js';
 const KEY = 'climb-side', OKEY = 'climb-side-opts';

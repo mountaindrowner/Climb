@@ -40,7 +40,7 @@ const MV = TUNE.move;
 // Where the game is, set with every build: the build's number, the day, which phase of the plan (docs/roadmap.md) it
 // is in, and the last thing built. Shown on the title and the opening (top right), over the pause screen, and (the
 // number alone) in the corner in play, so a stale copy is easy to spot
-const VERSION = { build: 154, date: '31 DEC 2026', phase: 22, phases: 22, last: 'THE DEEP: LOWER PUZZLES' };
+const VERSION = { build: 155, date: '1 JAN 2027', phase: 22, phases: 22, last: 'SIX OLD STONES' };
 const BUILD = 'SIDE ' + VERSION.build, VERSION_LINES = [`BUILD ${VERSION.build} - ${VERSION.date}`, `PHASE ${VERSION.phase} OF ${VERSION.phases} - ${VERSION.last}`];
 
 const canvas = document.getElementById('gl'), hud = document.getElementById('hud'), hx = hud.getContext('2d');
@@ -123,6 +123,7 @@ function setup(walked = false){
   RULE.upset = 0; RULE.unkept = !!(G.unkept && G.unkept[LEVEL.index]);   // the Keepers' Houses: everything in its place; and whether their keeper is broken (its own switch: the Gardens have two wing keepers, and the Lock's is `still`)
   setGates((G.gates && G.gates[LEVEL.index]) || {}, (G.pans && G.pans[LEVEL.index]) || {}, (G.walls && G.walls[LEVEL.index]) || [], (G.rails && G.rails[LEVEL.index]) || {});   // the Drowned Galleries: each gate as he left it, and the water it holds
   RULE.wetAll = false; RULE.wet = new Set(LEVEL.marks.filter(m => m.type === 'wheel' && m.open !== false).map(m => m.key)); { const W0 = G.wet && G.wet[LEVEL.index]; if (W0) for (const k of Object.keys(W0)){ if (W0[k]) RULE.wet.add(k); else RULE.wet.delete(k); } }   // the Aqueducts: each sluice wheel as he left it (or as its keeper did)
+  RULE.stones = new Set(G.stones || []); RULE.stonesSeen = G.stonesSeen || 0;   // the keepers' stones (regions/stones.js): one count for the whole mountain
   RULE.hush = 0; RULE.open = 0; RULE.calmFree = false; EYE.door = EYE.held = null; EYE.p = 0;   // the Eye of the Storm: its doors of cloud shut
   RULE.sw = (G.sw && G.sw[LEVEL.index]) || 0; RULE.surge = 0; RULE.swFree = false;   // the Wreck of the Works: the lever as he left it
   RULE.litAll = false; RULE.lit = new Set((G.lit && G.lit[LEVEL.index]) || []);   // the Glacier Galleries: the fires he has lit here burn on
@@ -1544,6 +1545,11 @@ function onEvent(e){
       // the lower two (deeplower.js): the plate on its peg; the cleat, the lamp on its way, and lit
       if (w === 'plate'){ sfx.clang(); sfx.creak(); fx.burst(e.at, 14, 0xc0cbdc); fx.dust(e.at, 10, 2); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.12); } if (w === 'lower' || w === 'haul'){ sfx.block(); sfx.chainrun(); fx.burst(e.at, 6, 0xe4a672); }
       if (w === 'hung' || w === 'home'){ sfx.tink(0.2); sfx.creak(); } if (w === 'light'){ sfx.relic(); fx.burst(e.at, 20, 0xffd9a0); R.glint(e.at.x, e.at.y, 0xffffff, 1.6, 10, 0.6); } break; }
+    // the keepers' stones (build 155; regions/stones.js): one is full, and counts, once; it goes down the hole with the sound
+    // of the pool he is raised from; and at that pool, a hollow fills. Nothing is said
+    case 'stone': { const w = e.what; if (w === 'full'){ if (!RULE.stones.has(e.key)){ RULE.stones.add(e.key); G.stones = [...RULE.stones]; store(); } sfx.tink(0.12); R.glint(e.at.x, e.at.y, 0x9fe8ff, 1, 4, 0.8); }
+      if (w === 'down' || w === 'pool'){ sfx.splash(); sfx.shrine(); R.glint(e.at.x, e.at.y, 0xbfe8ff, 1.2, 6, 1.4); } if (w === 'kept'){ G.stonesSeen = RULE.stonesSeen; store(); R.glint(e.at.x, e.at.y, 0xbfe8ff, 0.8, 5, 0.6); }
+      if (w === 'pour' || w === 'spill'){ sfx.tink(0.08); sfx.creep(); if (w === 'spill') fx.burst(e.at, 5, 0x2ce8f5); } if (w === 'rain') sfx.gust(); if (w === 'spout'){ sfx.splash(); fx.burst(e.at, 8, 0xbfe8ff); } break; }
     case 'missed': sfx.block(); sfx.creak(); fx.burst(e.at, 6, 0xc0cbdc); break;   // struck, and there is nothing in it to hold
     case 'bier': if (e.what === 'haul' || e.what === 'drop') sfx.chainrun(); if (e.what === 'laid') sfx.creep(); if (e.what === 'up' || e.what === 'down') sfx.creak(); if (e.what === 'thud'){ sfx.slam(); fx.dust(e.at, 14, 3); FEEL_FX.shake = Math.max(FEEL_FX.shake, 0.14); } break;
     // the Pilgrims' Cairns: a wind-break knocked down. The wind goes through, for good; his save keeps it
